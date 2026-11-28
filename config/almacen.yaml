@@ -1,0 +1,28 @@
+# Data Warehouse DuckDB (T12): esquema en estrella en data/almacen.duckdb.
+# Módulos: src/p3_planificacion_cpd/almacen/. Punto de entrada: python -m p3_planificacion_cpd.almacen
+
+# Nombre oficial del INE de cada comunidad o ciudad autónoma (código de 2 dígitos).
+# dim_ccaa se carga desde aquí: las fuentes de bronze no traen el nombre con el código INE.
+ccaa_nombres:
+  "01": "Andalucía"
+  "02": "Aragón"
+  "03": "Principado de Asturias"
+  "04": "Illes Balears"
+  "05": "Canarias"
+  "06": "Cantabria"
+  "07": "Castilla y León"
+  "08": "Castilla-La Mancha"
+  "09": "Cataluña"
+  "10": "Comunitat Valenciana"
+  "11": "Extremadura"
+  "12": "Galicia"
+  "13": "Comunidad de Madrid"
+  "14": "Región de Murcia"
+  "15": "Comunidad Foral de Navarra"
+  "16": "País Vasco"
+  "17": "La Rioja"
+  "18": "Ciudad Autónoma de Ceuta"
+  "19": "Ciudad Autónoma de Melilla"
+
+consultas:
+  top_n_defecto: 10  # municipios en la consulta de ranking si no se indica N
