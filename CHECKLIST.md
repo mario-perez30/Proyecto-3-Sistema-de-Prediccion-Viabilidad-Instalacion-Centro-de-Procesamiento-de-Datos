@@ -53,5 +53,5 @@ Actualizado: 2026-11-29 · Leyenda: `[x]` hecho · `[ ]` pendiente · 🔄 en cu
 - [ ] T29 · Revisión final del repositorio y decisión de merge
 
 ## Transversal
-- [x] Bitácora de decisiones al día (D01–D143)
+- [x] Bitácora de decisiones al día (D01–D151 a 29 nov)
 - [x] Páginas de modelos: M1 hecha · [ ] M2 · [ ] M3 · [ ] M4
