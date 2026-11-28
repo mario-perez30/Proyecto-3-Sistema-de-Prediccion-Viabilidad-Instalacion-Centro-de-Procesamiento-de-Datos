@@ -1,45 +1,22 @@
-# Byte-compiled / optimized / DLL files
+# Entorno
+.venv/
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Caches
 .pytest_cache/
-.ipynb_checkpoints/
-.mypy_cache/
 .ruff_cache/
-.coverage
-coverage.xml
-htmlcov/
-*.egg-info/
-build/
-dist/
+.ipynb_checkpoints/
 
-# Environments
+# Secretos (las claves van en .env; se versiona .env.example)
 .env
-.venv
-env/
-venv/
-ENV/
 
-# OS generated files
-.DS_Store
-Thumbs.db
+# Datos: se regeneran con el pipeline (bronze/silver/gold y DuckDB)
+data/
 
-# Datos originales: no se suben (hay ficheros de mas de 100 MB).
-# Solo se versiona el registro de descargas; el catalogo esta en data/FUENTES.md.
-data/raw/*
-!data/raw/_descargas.csv
+# Material de clase y briefing (documentos de terceros, ~95 MB)
+docs/briefing/
 
-# Zonas generadas por el pipeline (se regeneran con `python -m cpd ...`).
-data/processed/
-data/warehouse/
-models/**/*.joblib
+# Web de documentación generada por MkDocs
+site/
 
-# Material de clase (PDF con derechos del centro); el enunciado sí se versiona.
-*.pdf
-!P3 Enunciado.pdf
-
-# Documento de entrega generado (se construye desde docs/ con scripts/generar_docx.py)
-docs/entrega/*.docx
-~$*.docx
+# Configuración local de Claude Code
+.claude/settings.local.json
