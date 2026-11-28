@@ -1,0 +1,132 @@
+# Capa silver (T11): tabla municipio × indicador a partir de data/bronze/ y data/silver/geo/.
+# Módulos: src/p3_planificacion_cpd/limpieza/. Punto de entrada: python -m p3_planificacion_cpd.limpieza
+
+salida:
+  silver: "indicadores.parquet"  # en data/silver/
+  calidad: "reports/calidad.md"  # relativo a la raíz del repo
+  clave: "cod_ine"
+
+# Rutas relativas a data/bronze/ de las fuentes que lee la capa silver.
+fuentes:
+  ree_renovable: "ree/renovable_ccaa.parquet"
+  salario: "ine/salario/salario.parquet"
+  educacion: "ine/educacion/educacion.parquet"
+  poblacion: "ine/poblacion/poblacion.parquet"
+  agua: "ine/agua/agua.parquet"
+  suelo_precio: "suelo_precio/suelo_precio.parquet"
+  cobertura: "cobertura/cobertura_municipios.parquet"
+  ixp: "peeringdb/ix.parquet"
+  aemet_inventario: "aemet/estaciones_inventario.parquet"
+  aemet_clima: "aemet/clima_estaciones.parquet"  # pendiente: lo genera la ingesta AEMET
+
+# Tabla oficial del INE de provincia (código de 2 dígitos) a comunidad o ciudad autónoma
+# (código INE 01-19). Fuente: INE, códigos de provincias y comunidades autónomas.
+ccaa_ine:
+  provincia_a_ccaa:
+    "01": "16"  # Araba/Álava -> País Vasco
+    "02": "08"  # Albacete -> Castilla-La Mancha
+    "03": "10"  # Alicante -> C. Valenciana
+    "04": "01"  # Almería -> Andalucía
+    "05": "07"  # Ávila -> Castilla y León
+    "06": "11"  # Badajoz -> Extremadura
+    "07": "04"  # Balears (Illes) -> Illes Balears
+    "08": "09"  # Barcelona -> Cataluña
+    "09": "07"  # Burgos -> Castilla y León
+    "10": "11"  # Cáceres -> Extremadura
+    "11": "01"  # Cádiz -> Andalucía
+    "12": "10"  # Castellón -> C. Valenciana
+    "13": "08"  # Ciudad Real -> Castilla-La Mancha
+    "14": "01"  # Córdoba -> Andalucía
+    "15": "12"  # A Coruña -> Galicia
+    "16": "08"  # Cuenca -> Castilla-La Mancha
+    "17": "09"  # Girona -> Cataluña
+    "18": "01"  # Granada -> Andalucía
+    "19": "08"  # Guadalajara -> Castilla-La Mancha
+    "20": "16"  # Gipuzkoa -> País Vasco
+    "21": "01"  # Huelva -> Andalucía
+    "22": "02"  # Huesca -> Aragón
+    "23": "01"  # Jaén -> Andalucía
+    "24": "07"  # León -> Castilla y León
+    "25": "09"  # Lleida -> Cataluña
+    "26": "17"  # La Rioja -> La Rioja
+    "27": "12"  # Lugo -> Galicia
+    "28": "13"  # Madrid -> Comunidad de Madrid
+    "29": "01"  # Málaga -> Andalucía
+    "30": "14"  # Murcia -> Región de Murcia
+    "31": "15"  # Navarra -> Navarra
+    "32": "12"  # Ourense -> Galicia
+    "33": "03"  # Asturias -> Principado de Asturias
+    "34": "07"  # Palencia -> Castilla y León
+    "35": "05"  # Las Palmas -> Canarias
+    "36": "12"  # Pontevedra -> Galicia
+    "37": "07"  # Salamanca -> Castilla y León
+    "38": "05"  # Santa Cruz de Tenerife -> Canarias
+    "39": "06"  # Cantabria -> Cantabria
+    "40": "07"  # Segovia -> Castilla y León
+    "41": "01"  # Sevilla -> Andalucía
+    "42": "07"  # Soria -> Castilla y León
+    "43": "09"  # Tarragona -> Cataluña
+    "44": "02"  # Teruel -> Aragón
+    "45": "08"  # Toledo -> Castilla-La Mancha
+    "46": "10"  # Valencia -> C. Valenciana
+    "47": "07"  # Valladolid -> Castilla y León
+    "48": "16"  # Bizkaia -> País Vasco
+    "49": "07"  # Zamora -> Castilla y León
+    "50": "02"  # Zaragoza -> Aragón
+    "51": "18"  # Ceuta -> Ceuta
+    "52": "19"  # Melilla -> Melilla
+
+talento:
+  nivel_educacion: "educacion_superior"  # valor de la columna `nivel` de la fuente INE
+
+precios:
+  suelo:
+    nivel: "provincia"
+    tipo: "urbano"
+    operacion: "compra"
+    # Provincias sin dato (Ceuta 51 y Melilla 52) toman el precio de la provincia más cercana.
+  agua_ambito: "nacional"  # INE, valor único: aproximación de precio nacional
+
+conectividad:
+  # Código de la fuente que no existe en municipios.parquet (sobra respecto al mapa).
+  codigos_descartar: ["48916"]
+  rango: [0.0, 1.0]  # fracciones; se recorta a este rango
+
+clima:
+  # Columnas que debe traer la tabla tabular por estación de AEMET (cuando exista).
+  columnas_fichero: ["indicativo", "temp_media_anual", "temp_max_abs", "dias_calor"]
+  columnas_inventario: ["indicativo", "latitud_dec", "longitud_dec", "altitud_m"]
+  # Gradiente térmico vertical (°C por metro). Solo se aplica si el municipio tiene altitud.
+  gradiente_temp_c_por_m: -0.0065
+  columna_altitud_municipio: "altitud_municipio_m"
+
+ixp:
+  # Un IXP cuyo nombre cita una ciudad y cuyas coordenadas distan más de este umbral del
+  # centro de esa ciudad se revisa (se lista en el informe).
+  umbral_revision_km: 25.0
+  # Correcciones de coordenadas (nombre exacto en PeeringDB -> ciudad real).
+  # Las coordenadas son el centro de la ciudad, no el local del IXP: aproximación.
+  correcciones:
+    "ESpanix Barcelona Lower LAN":
+      ciudad: "Barcelona"
+      lat: 41.3874
+      lon: 2.1686
+      fuente: "Centro de Barcelona (Plaça de Sant Jaume), coordenadas de referencia; PeeringDB da las de Irueste"
+    "ESpanix Barcelona Upper LAN":
+      ciudad: "Barcelona"
+      lat: 41.3874
+      lon: 2.1686
+      fuente: "Centro de Barcelona (Plaça de Sant Jaume), coordenadas de referencia; PeeringDB da las de Irueste"
+    "ESpanix Madrid Lower LAN":
+      ciudad: "Madrid"
+      lat: 40.4168
+      lon: -3.7038
+      fuente: "Centro de Madrid (Puerta del Sol), coordenadas de referencia; PeeringDB da las de Irueste (66 km)"
+    "ESpanix Madrid Upper LAN":
+      ciudad: "Madrid"
+      lat: 40.4168
+      lon: -3.7038
+      fuente: "Centro de Madrid (Puerta del Sol), coordenadas de referencia; PeeringDB da las de Irueste (66 km)"
+
+calidad:
+  factor_iqr: 1.5  # outliers fuera de [Q1 - k·IQR, Q3 + k·IQR]; solo informativo
