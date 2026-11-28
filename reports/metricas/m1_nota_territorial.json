@@ -83,12 +83,12 @@
       "mean": 5.5
     },
     "nota_global": {
-      "min": 3.2,
-      "25%": 5.3,
-      "50%": 5.9,
-      "75%": 6.4,
-      "max": 8.0,
-      "mean": 5.86
+      "min": 2.9,
+      "25%": 5.2,
+      "50%": 5.8,
+      "75%": 6.3,
+      "max": 7.9,
+      "mean": 5.71
     }
   },
   "extremos": {
@@ -107,7 +107,7 @@
         "nota_logistica": 8.6,
         "nota_talento": 9.1,
         "nota_terreno": 9.7,
-        "nota_global": 8.0,
+        "nota_global": 7.9,
         "ranking": 1
       },
       {
@@ -124,7 +124,7 @@
         "nota_logistica": 9.2,
         "nota_talento": 9.2,
         "nota_terreno": 8.8,
-        "nota_global": 8.0,
+        "nota_global": 7.9,
         "ranking": 2
       },
       {
@@ -141,25 +141,8 @@
         "nota_logistica": 9.4,
         "nota_talento": 9.2,
         "nota_terreno": 8.7,
-        "nota_global": 7.9,
+        "nota_global": 7.8,
         "ranking": 3
-      },
-      {
-        "cod_ine": "08101",
-        "nombre": "L'Hospitalet de Llobregat",
-        "provincia": "Barcelona",
-        "nota_energia": 9.6,
-        "nota_renovables": 1.9,
-        "nota_agua": 7.5,
-        "nota_clima": 5.2,
-        "nota_conectividad": 9.7,
-        "nota_latencia": 10.0,
-        "nota_sismicidad": 8.0,
-        "nota_logistica": 9.1,
-        "nota_talento": 9.4,
-        "nota_terreno": 8.7,
-        "nota_global": 7.9,
-        "ranking": 4
       },
       {
         "cod_ine": "08200",
@@ -175,8 +158,8 @@
         "nota_logistica": 9.3,
         "nota_talento": 9.1,
         "nota_terreno": 8.2,
-        "nota_global": 7.9,
-        "ranking": 5
+        "nota_global": 7.8,
+        "ranking": 4
       },
       {
         "cod_ine": "08001",
@@ -192,25 +175,8 @@
         "nota_logistica": 8.9,
         "nota_talento": 9.3,
         "nota_terreno": 6.6,
-        "nota_global": 7.9,
-        "ranking": 6
-      },
-      {
-        "cod_ine": "37092",
-        "nombre": "Castellanos de Moriscos",
-        "provincia": "Salamanca",
-        "nota_energia": 5.6,
-        "nota_renovables": 8.8,
-        "nota_agua": 9.6,
-        "nota_clima": 6.0,
-        "nota_conectividad": 9.3,
-        "nota_latencia": 5.7,
-        "nota_sismicidad": 10.0,
-        "nota_logistica": 8.1,
-        "nota_talento": 6.0,
-        "nota_terreno": 9.8,
-        "nota_global": 7.9,
-        "ranking": 7
+        "nota_global": 7.8,
+        "ranking": 5
       },
       {
         "cod_ine": "46022",
@@ -226,8 +192,25 @@
         "nota_logistica": 8.9,
         "nota_talento": 8.0,
         "nota_terreno": 9.7,
-        "nota_global": 7.9,
-        "ranking": 8
+        "nota_global": 7.8,
+        "ranking": 6
+      },
+      {
+        "cod_ine": "09439",
+        "nombre": "Villalbilla de Burgos",
+        "provincia": "Burgos",
+        "nota_energia": 9.8,
+        "nota_renovables": 8.8,
+        "nota_agua": 5.0,
+        "nota_clima": 8.5,
+        "nota_conectividad": 8.0,
+        "nota_latencia": 4.9,
+        "nota_sismicidad": 10.0,
+        "nota_logistica": 8.1,
+        "nota_talento": 5.7,
+        "nota_terreno": 8.4,
+        "nota_global": 7.8,
+        "ranking": 7
       },
       {
         "cod_ine": "46013",
@@ -243,161 +226,59 @@
         "nota_logistica": 9.0,
         "nota_talento": 8.2,
         "nota_terreno": 9.8,
-        "nota_global": 7.9,
+        "nota_global": 7.8,
+        "ranking": 8
+      },
+      {
+        "cod_ine": "08101",
+        "nombre": "L'Hospitalet de Llobregat",
+        "provincia": "Barcelona",
+        "nota_energia": 9.6,
+        "nota_renovables": 1.9,
+        "nota_agua": 7.5,
+        "nota_clima": 5.2,
+        "nota_conectividad": 9.7,
+        "nota_latencia": 10.0,
+        "nota_sismicidad": 8.0,
+        "nota_logistica": 9.1,
+        "nota_talento": 9.4,
+        "nota_terreno": 8.7,
+        "nota_global": 7.8,
         "ranking": 9
       },
       {
-        "cod_ine": "08279",
-        "nombre": "Terrassa",
-        "provincia": "Barcelona",
-        "nota_energia": 9.3,
-        "nota_renovables": 1.9,
-        "nota_agua": 7.5,
-        "nota_clima": 7.6,
-        "nota_conectividad": 9.5,
-        "nota_latencia": 9.7,
-        "nota_sismicidad": 8.0,
-        "nota_logistica": 8.8,
-        "nota_talento": 9.3,
-        "nota_terreno": 6.7,
+        "cod_ine": "37092",
+        "nombre": "Castellanos de Moriscos",
+        "provincia": "Salamanca",
+        "nota_energia": 5.6,
+        "nota_renovables": 8.8,
+        "nota_agua": 9.6,
+        "nota_clima": 6.0,
+        "nota_conectividad": 9.3,
+        "nota_latencia": 5.7,
+        "nota_sismicidad": 10.0,
+        "nota_logistica": 8.1,
+        "nota_talento": 6.0,
+        "nota_terreno": 9.8,
         "nota_global": 7.8,
         "ranking": 10
       },
       {
-        "cod_ine": "46014",
-        "nombre": "Albuixech",
-        "provincia": "València",
-        "nota_energia": 8.2,
-        "nota_renovables": 2.7,
-        "nota_agua": 7.4,
-        "nota_clima": 5.6,
-        "nota_conectividad": 9.6,
-        "nota_latencia": 9.9,
-        "nota_sismicidad": 8.0,
-        "nota_logistica": 8.9,
-        "nota_talento": 8.3,
-        "nota_terreno": 9.9,
+        "cod_ine": "24089",
+        "nombre": "León",
+        "provincia": "León",
+        "nota_energia": 9.4,
+        "nota_renovables": 8.8,
+        "nota_agua": 4.9,
+        "nota_clima": 8.6,
+        "nota_conectividad": 9.4,
+        "nota_latencia": 3.1,
+        "nota_sismicidad": 10.0,
+        "nota_logistica": 9.0,
+        "nota_talento": 5.3,
+        "nota_terreno": 8.6,
         "nota_global": 7.8,
         "ranking": 11
-      },
-      {
-        "cod_ine": "46163",
-        "nombre": "Massalfassar",
-        "provincia": "València",
-        "nota_energia": 8.0,
-        "nota_renovables": 2.7,
-        "nota_agua": 7.4,
-        "nota_clima": 5.6,
-        "nota_conectividad": 9.9,
-        "nota_latencia": 9.9,
-        "nota_sismicidad": 8.0,
-        "nota_logistica": 8.7,
-        "nota_talento": 8.2,
-        "nota_terreno": 9.9,
-        "nota_global": 7.8,
-        "ranking": 12
-      },
-      {
-        "cod_ine": "46166",
-        "nombre": "Meliana",
-        "provincia": "València",
-        "nota_energia": 8.5,
-        "nota_renovables": 2.7,
-        "nota_agua": 7.4,
-        "nota_clima": 5.6,
-        "nota_conectividad": 9.6,
-        "nota_latencia": 9.9,
-        "nota_sismicidad": 8.0,
-        "nota_logistica": 8.8,
-        "nota_talento": 8.0,
-        "nota_terreno": 9.8,
-        "nota_global": 7.8,
-        "ranking": 13
-      },
-      {
-        "cod_ine": "46199",
-        "nombre": "la Pobla de Farnals",
-        "provincia": "València",
-        "nota_energia": 8.0,
-        "nota_renovables": 2.7,
-        "nota_agua": 7.4,
-        "nota_clima": 5.6,
-        "nota_conectividad": 9.6,
-        "nota_latencia": 9.9,
-        "nota_sismicidad": 8.0,
-        "nota_logistica": 8.8,
-        "nota_talento": 8.4,
-        "nota_terreno": 9.8,
-        "nota_global": 7.8,
-        "ranking": 14
-      },
-      {
-        "cod_ine": "46250",
-        "nombre": "València",
-        "provincia": "València",
-        "nota_energia": 7.9,
-        "nota_renovables": 2.7,
-        "nota_agua": 7.4,
-        "nota_clima": 5.6,
-        "nota_conectividad": 9.7,
-        "nota_latencia": 9.9,
-        "nota_sismicidad": 8.0,
-        "nota_logistica": 9.1,
-        "nota_talento": 8.1,
-        "nota_terreno": 9.6,
-        "nota_global": 7.8,
-        "ranking": 15
-      },
-      {
-        "cod_ine": "46164",
-        "nombre": "Massamagrell",
-        "provincia": "València",
-        "nota_energia": 8.1,
-        "nota_renovables": 2.7,
-        "nota_agua": 7.4,
-        "nota_clima": 5.6,
-        "nota_conectividad": 9.7,
-        "nota_latencia": 9.9,
-        "nota_sismicidad": 8.0,
-        "nota_logistica": 8.3,
-        "nota_talento": 8.2,
-        "nota_terreno": 9.8,
-        "nota_global": 7.8,
-        "ranking": 16
-      },
-      {
-        "cod_ine": "46103",
-        "nombre": "Quartell",
-        "provincia": "València",
-        "nota_energia": 8.7,
-        "nota_renovables": 2.7,
-        "nota_agua": 7.4,
-        "nota_clima": 3.2,
-        "nota_conectividad": 9.7,
-        "nota_latencia": 9.6,
-        "nota_sismicidad": 10.0,
-        "nota_logistica": 8.0,
-        "nota_talento": 8.3,
-        "nota_terreno": 9.9,
-        "nota_global": 7.7,
-        "ranking": 17
-      },
-      {
-        "cod_ine": "47010",
-        "nombre": "Arroyo de la Encomienda",
-        "provincia": "Valladolid",
-        "nota_energia": 8.4,
-        "nota_renovables": 8.8,
-        "nota_agua": 5.0,
-        "nota_clima": 5.6,
-        "nota_conectividad": 9.8,
-        "nota_latencia": 6.2,
-        "nota_sismicidad": 10.0,
-        "nota_logistica": 8.5,
-        "nota_talento": 7.2,
-        "nota_terreno": 7.9,
-        "nota_global": 7.7,
-        "ranking": 18
       },
       {
         "cod_ine": "34079",
@@ -413,8 +294,76 @@
         "nota_logistica": 7.1,
         "nota_talento": 6.9,
         "nota_terreno": 8.7,
+        "nota_global": 7.8,
+        "ranking": 12
+      },
+      {
+        "cod_ine": "39009",
+        "nombre": "Bárcena de Cicero",
+        "provincia": "Cantabria",
+        "nota_energia": 9.6,
+        "nota_renovables": 7.5,
+        "nota_agua": 8.8,
+        "nota_clima": 7.0,
+        "nota_conectividad": 8.6,
+        "nota_latencia": 2.3,
+        "nota_sismicidad": 10.0,
+        "nota_logistica": 8.0,
+        "nota_talento": 8.8,
+        "nota_terreno": 6.1,
+        "nota_global": 7.8,
+        "ranking": 13
+      },
+      {
+        "cod_ine": "09338",
+        "nombre": "San Mamés de Burgos",
+        "provincia": "Burgos",
+        "nota_energia": 9.9,
+        "nota_renovables": 8.8,
+        "nota_agua": 5.0,
+        "nota_clima": 8.5,
+        "nota_conectividad": 8.1,
+        "nota_latencia": 4.9,
+        "nota_sismicidad": 10.0,
+        "nota_logistica": 8.2,
+        "nota_talento": 5.6,
+        "nota_terreno": 7.7,
+        "nota_global": 7.8,
+        "ranking": 14
+      },
+      {
+        "cod_ine": "39008",
+        "nombre": "El Astillero",
+        "provincia": "Cantabria",
+        "nota_energia": 8.6,
+        "nota_renovables": 7.5,
+        "nota_agua": 8.8,
+        "nota_clima": 5.9,
+        "nota_conectividad": 9.7,
+        "nota_latencia": 2.3,
+        "nota_sismicidad": 10.0,
+        "nota_logistica": 8.8,
+        "nota_talento": 7.1,
+        "nota_terreno": 8.2,
         "nota_global": 7.7,
-        "ranking": 19
+        "ranking": 15
+      },
+      {
+        "cod_ine": "08279",
+        "nombre": "Terrassa",
+        "provincia": "Barcelona",
+        "nota_energia": 9.3,
+        "nota_renovables": 1.9,
+        "nota_agua": 7.5,
+        "nota_clima": 7.6,
+        "nota_conectividad": 9.5,
+        "nota_latencia": 9.7,
+        "nota_sismicidad": 8.0,
+        "nota_logistica": 8.8,
+        "nota_talento": 9.3,
+        "nota_terreno": 6.7,
+        "nota_global": 7.7,
+        "ranking": 16
       },
       {
         "cod_ine": "09059",
@@ -431,112 +380,61 @@
         "nota_talento": 5.1,
         "nota_terreno": 7.8,
         "nota_global": 7.7,
+        "ranking": 17
+      },
+      {
+        "cod_ine": "09434",
+        "nombre": "Villagonzalo Pedernales",
+        "provincia": "Burgos",
+        "nota_energia": 9.0,
+        "nota_renovables": 8.8,
+        "nota_agua": 5.0,
+        "nota_clima": 8.5,
+        "nota_conectividad": 8.5,
+        "nota_latencia": 5.0,
+        "nota_sismicidad": 10.0,
+        "nota_logistica": 8.5,
+        "nota_talento": 5.4,
+        "nota_terreno": 8.5,
+        "nota_global": 7.7,
+        "ranking": 18
+      },
+      {
+        "cod_ine": "46166",
+        "nombre": "Meliana",
+        "provincia": "València",
+        "nota_energia": 8.5,
+        "nota_renovables": 2.7,
+        "nota_agua": 7.4,
+        "nota_clima": 5.6,
+        "nota_conectividad": 9.6,
+        "nota_latencia": 9.9,
+        "nota_sismicidad": 8.0,
+        "nota_logistica": 8.8,
+        "nota_talento": 8.0,
+        "nota_terreno": 9.8,
+        "nota_global": 7.7,
+        "ranking": 19
+      },
+      {
+        "cod_ine": "39023",
+        "nombre": "Colindres",
+        "provincia": "Cantabria",
+        "nota_energia": 8.8,
+        "nota_renovables": 7.5,
+        "nota_agua": 8.8,
+        "nota_clima": 7.0,
+        "nota_conectividad": 8.6,
+        "nota_latencia": 2.4,
+        "nota_sismicidad": 10.0,
+        "nota_logistica": 8.4,
+        "nota_talento": 8.4,
+        "nota_terreno": 6.8,
+        "nota_global": 7.7,
         "ranking": 20
       }
     ],
     "bottom": [
-      {
-        "cod_ine": "04061",
-        "nombre": "Lúcar",
-        "provincia": "Almería",
-        "nota_energia": 3.6,
-        "nota_renovables": 4.5,
-        "nota_agua": 2.2,
-        "nota_clima": 1.3,
-        "nota_conectividad": 3.3,
-        "nota_latencia": 2.9,
-        "nota_sismicidad": 4.0,
-        "nota_logistica": 4.4,
-        "nota_talento": 4.3,
-        "nota_terreno": 3.3,
-        "nota_global": 3.4,
-        "ranking": 8122
-      },
-      {
-        "cod_ine": "29033",
-        "nombre": "Canillas de Aceituno",
-        "provincia": "Málaga",
-        "nota_energia": 3.2,
-        "nota_renovables": 4.5,
-        "nota_agua": 2.2,
-        "nota_clima": 1.8,
-        "nota_conectividad": 2.9,
-        "nota_latencia": 1.8,
-        "nota_sismicidad": 2.0,
-        "nota_logistica": 6.0,
-        "nota_talento": 7.3,
-        "nota_terreno": 1.8,
-        "nota_global": 3.4,
-        "ranking": 8123
-      },
-      {
-        "cod_ine": "29085",
-        "nombre": "Salares",
-        "provincia": "Málaga",
-        "nota_energia": 2.5,
-        "nota_renovables": 4.5,
-        "nota_agua": 2.2,
-        "nota_clima": 3.5,
-        "nota_conectividad": 2.3,
-        "nota_latencia": 1.8,
-        "nota_sismicidad": 2.0,
-        "nota_logistica": 6.1,
-        "nota_talento": 6.8,
-        "nota_terreno": 2.0,
-        "nota_global": 3.4,
-        "ranking": 8124
-      },
-      {
-        "cod_ine": "04070",
-        "nombre": "Oria",
-        "provincia": "Almería",
-        "nota_energia": 2.5,
-        "nota_renovables": 4.5,
-        "nota_agua": 2.2,
-        "nota_clima": 1.3,
-        "nota_conectividad": 2.1,
-        "nota_latencia": 3.1,
-        "nota_sismicidad": 4.0,
-        "nota_logistica": 4.8,
-        "nota_talento": 4.0,
-        "nota_terreno": 4.9,
-        "nota_global": 3.3,
-        "ranking": 8125
-      },
-      {
-        "cod_ine": "29002",
-        "nombre": "Alcaucín",
-        "provincia": "Málaga",
-        "nota_energia": 3.2,
-        "nota_renovables": 4.5,
-        "nota_agua": 2.2,
-        "nota_clima": 1.8,
-        "nota_conectividad": 2.7,
-        "nota_latencia": 1.8,
-        "nota_sismicidad": 2.0,
-        "nota_logistica": 5.5,
-        "nota_talento": 7.6,
-        "nota_terreno": 1.9,
-        "nota_global": 3.3,
-        "ranking": 8126
-      },
-      {
-        "cod_ine": "04084",
-        "nombre": "Sierro",
-        "provincia": "Almería",
-        "nota_energia": 4.3,
-        "nota_renovables": 4.5,
-        "nota_agua": 2.2,
-        "nota_clima": 1.3,
-        "nota_conectividad": 1.8,
-        "nota_latencia": 2.8,
-        "nota_sismicidad": 4.0,
-        "nota_logistica": 5.2,
-        "nota_talento": 5.2,
-        "nota_terreno": 1.8,
-        "nota_global": 3.3,
-        "ranking": 8127
-      },
       {
         "cod_ine": "04021",
         "nombre": "Bayarque",
@@ -551,25 +449,59 @@
         "nota_logistica": 4.8,
         "nota_talento": 4.4,
         "nota_terreno": 1.9,
-        "nota_global": 3.3,
-        "ranking": 8128
+        "nota_global": 3.1,
+        "ranking": 8122
       },
       {
-        "cod_ine": "04087",
-        "nombre": "Suflí",
-        "provincia": "Almería",
-        "nota_energia": 4.0,
+        "cod_ine": "29016",
+        "nombre": "Árchez",
+        "provincia": "Málaga",
+        "nota_energia": 2.3,
         "nota_renovables": 4.5,
         "nota_agua": 2.2,
-        "nota_clima": 1.3,
-        "nota_conectividad": 1.4,
-        "nota_latencia": 2.8,
-        "nota_sismicidad": 4.0,
-        "nota_logistica": 5.4,
-        "nota_talento": 5.0,
-        "nota_terreno": 2.3,
-        "nota_global": 3.3,
-        "ranking": 8129
+        "nota_clima": 3.5,
+        "nota_conectividad": 2.5,
+        "nota_latencia": 1.7,
+        "nota_sismicidad": 2.0,
+        "nota_logistica": 6.5,
+        "nota_talento": 7.2,
+        "nota_terreno": 2.0,
+        "nota_global": 3.1,
+        "ranking": 8123
+      },
+      {
+        "cod_ine": "23043",
+        "nombre": "Hornos",
+        "provincia": "Jaén",
+        "nota_energia": 1.2,
+        "nota_renovables": 4.5,
+        "nota_agua": 2.2,
+        "nota_clima": 3.4,
+        "nota_conectividad": 2.4,
+        "nota_latencia": 4.7,
+        "nota_sismicidad": 8.0,
+        "nota_logistica": 2.8,
+        "nota_talento": 2.6,
+        "nota_terreno": 2.9,
+        "nota_global": 3.1,
+        "ranking": 8124
+      },
+      {
+        "cod_ine": "29034",
+        "nombre": "Canillas de Albaida",
+        "provincia": "Málaga",
+        "nota_energia": 2.2,
+        "nota_renovables": 4.5,
+        "nota_agua": 2.2,
+        "nota_clima": 3.5,
+        "nota_conectividad": 3.2,
+        "nota_latencia": 1.8,
+        "nota_sismicidad": 2.0,
+        "nota_logistica": 6.1,
+        "nota_talento": 7.1,
+        "nota_terreno": 1.8,
+        "nota_global": 3.1,
+        "ranking": 8125
       },
       {
         "cod_ine": "04085",
@@ -585,7 +517,75 @@
         "nota_logistica": 4.7,
         "nota_talento": 4.0,
         "nota_terreno": 3.6,
-        "nota_global": 3.3,
+        "nota_global": 3.1,
+        "ranking": 8126
+      },
+      {
+        "cod_ine": "29085",
+        "nombre": "Salares",
+        "provincia": "Málaga",
+        "nota_energia": 2.5,
+        "nota_renovables": 4.5,
+        "nota_agua": 2.2,
+        "nota_clima": 3.5,
+        "nota_conectividad": 2.3,
+        "nota_latencia": 1.8,
+        "nota_sismicidad": 2.0,
+        "nota_logistica": 6.1,
+        "nota_talento": 6.8,
+        "nota_terreno": 2.0,
+        "nota_global": 3.1,
+        "ranking": 8127
+      },
+      {
+        "cod_ine": "29033",
+        "nombre": "Canillas de Aceituno",
+        "provincia": "Málaga",
+        "nota_energia": 3.2,
+        "nota_renovables": 4.5,
+        "nota_agua": 2.2,
+        "nota_clima": 1.8,
+        "nota_conectividad": 2.9,
+        "nota_latencia": 1.8,
+        "nota_sismicidad": 2.0,
+        "nota_logistica": 6.0,
+        "nota_talento": 7.3,
+        "nota_terreno": 1.8,
+        "nota_global": 3.1,
+        "ranking": 8128
+      },
+      {
+        "cod_ine": "29002",
+        "nombre": "Alcaucín",
+        "provincia": "Málaga",
+        "nota_energia": 3.2,
+        "nota_renovables": 4.5,
+        "nota_agua": 2.2,
+        "nota_clima": 1.8,
+        "nota_conectividad": 2.7,
+        "nota_latencia": 1.8,
+        "nota_sismicidad": 2.0,
+        "nota_logistica": 5.5,
+        "nota_talento": 7.6,
+        "nota_terreno": 1.9,
+        "nota_global": 3.0,
+        "ranking": 8129
+      },
+      {
+        "cod_ine": "23047",
+        "nombre": "La Iruela",
+        "provincia": "Jaén",
+        "nota_energia": 2.0,
+        "nota_renovables": 4.5,
+        "nota_agua": 2.2,
+        "nota_clima": 1.7,
+        "nota_conectividad": 2.8,
+        "nota_latencia": 4.0,
+        "nota_sismicidad": 8.0,
+        "nota_logistica": 2.9,
+        "nota_talento": 3.9,
+        "nota_terreno": 2.2,
+        "nota_global": 3.0,
         "ranking": 8130
       },
       {
@@ -602,7 +602,7 @@
         "nota_logistica": 6.0,
         "nota_talento": 6.5,
         "nota_terreno": 2.1,
-        "nota_global": 3.2,
+        "nota_global": 2.9,
         "ranking": 8131
       }
     ]
@@ -611,138 +611,122 @@
     {
       "cod_ccaa": "06",
       "ccaa": "Cantabria",
-      "nota_media": 6.75,
-      "nota_min": 5.2,
-      "nota_max": 7.7,
+      "nota_media": 6.73,
+      "nota_min": 5.0,
+      "nota_max": 7.8,
       "municipios": 102
-    },
-    {
-      "cod_ccaa": "13",
-      "ccaa": "Comunidad de Madrid",
-      "nota_media": 6.58,
-      "nota_min": 5.1,
-      "nota_max": 7.7,
-      "municipios": 179
     },
     {
       "cod_ccaa": "16",
       "ccaa": "País Vasco",
       "nota_media": 6.25,
-      "nota_min": 5.4,
+      "nota_min": 5.2,
       "nota_max": 7.2,
       "municipios": 251
     },
     {
-      "cod_ccaa": "07",
-      "ccaa": "Castilla y León",
-      "nota_media": 6.2,
-      "nota_min": 4.6,
-      "nota_max": 7.9,
-      "municipios": 2248
-    },
-    {
-      "cod_ccaa": "15",
-      "ccaa": "Comunidad Foral de Navarra",
-      "nota_media": 6.19,
-      "nota_min": 4.8,
-      "nota_max": 7.5,
-      "municipios": 272
-    },
-    {
-      "cod_ccaa": "09",
-      "ccaa": "Cataluña",
-      "nota_media": 6.17,
-      "nota_min": 4.3,
-      "nota_max": 8.0,
-      "municipios": 947
-    },
-    {
-      "cod_ccaa": "10",
-      "ccaa": "Comunitat Valenciana",
-      "nota_media": 5.97,
+      "cod_ccaa": "13",
+      "ccaa": "Comunidad de Madrid",
+      "nota_media": 6.13,
       "nota_min": 4.4,
-      "nota_max": 7.9,
-      "municipios": 542
+      "nota_max": 7.4,
+      "municipios": 179
     },
     {
       "cod_ccaa": "12",
       "ccaa": "Galicia",
-      "nota_media": 5.96,
+      "nota_media": 6.12,
       "nota_min": 4.7,
       "nota_max": 7.5,
       "municipios": 313
     },
     {
-      "cod_ccaa": "17",
-      "ccaa": "La Rioja",
-      "nota_media": 5.95,
+      "cod_ccaa": "15",
+      "ccaa": "Comunidad Foral de Navarra",
+      "nota_media": 6.11,
       "nota_min": 4.7,
-      "nota_max": 7.3,
-      "municipios": 174
+      "nota_max": 7.5,
+      "municipios": 272
+    },
+    {
+      "cod_ccaa": "07",
+      "ccaa": "Castilla y León",
+      "nota_media": 6.1,
+      "nota_min": 4.3,
+      "nota_max": 7.8,
+      "municipios": 2248
+    },
+    {
+      "cod_ccaa": "09",
+      "ccaa": "Cataluña",
+      "nota_media": 5.94,
+      "nota_min": 4.0,
+      "nota_max": 7.9,
+      "municipios": 947
     },
     {
       "cod_ccaa": "03",
       "ccaa": "Principado de Asturias",
-      "nota_media": 5.79,
-      "nota_min": 4.5,
-      "nota_max": 7.3,
+      "nota_media": 5.88,
+      "nota_min": 4.4,
+      "nota_max": 7.5,
       "municipios": 78
+    },
+    {
+      "cod_ccaa": "17",
+      "ccaa": "La Rioja",
+      "nota_media": 5.81,
+      "nota_min": 4.6,
+      "nota_max": 7.3,
+      "municipios": 174
     },
     {
       "cod_ccaa": "02",
       "ccaa": "Aragón",
-      "nota_media": 5.78,
+      "nota_media": 5.72,
       "nota_min": 4.2,
       "nota_max": 7.5,
       "municipios": 731
     },
     {
-      "cod_ccaa": "08",
-      "ccaa": "Castilla-La Mancha",
+      "cod_ccaa": "10",
+      "ccaa": "Comunitat Valenciana",
       "nota_media": 5.65,
-      "nota_min": 3.7,
-      "nota_max": 7.5,
-      "municipios": 919
+      "nota_min": 3.8,
+      "nota_max": 7.8,
+      "municipios": 542
     },
     {
-      "cod_ccaa": "14",
-      "ccaa": "Región de Murcia",
-      "nota_media": 5.28,
-      "nota_min": 4.1,
-      "nota_max": 6.5,
-      "municipios": 45
+      "cod_ccaa": "08",
+      "ccaa": "Castilla-La Mancha",
+      "nota_media": 5.4,
+      "nota_min": 3.3,
+      "nota_max": 7.3,
+      "municipios": 919
     },
     {
       "cod_ccaa": "11",
       "ccaa": "Extremadura",
-      "nota_media": 5.18,
-      "nota_min": 4.0,
-      "nota_max": 6.6,
+      "nota_media": 5.2,
+      "nota_min": 3.7,
+      "nota_max": 6.7,
       "municipios": 388
     },
     {
-      "cod_ccaa": "04",
-      "ccaa": "Illes Balears",
-      "nota_media": 4.98,
+      "cod_ccaa": "14",
+      "ccaa": "Región de Murcia",
+      "nota_media": 5.03,
       "nota_min": 3.8,
-      "nota_max": 6.0,
-      "municipios": 67
+      "nota_max": 6.4,
+      "municipios": 45
     },
     {
       "cod_ccaa": "05",
       "ccaa": "Canarias",
-      "nota_media": 4.93,
-      "nota_min": 4.0,
-      "nota_max": 6.1,
+      "nota_media": 4.68,
+      "nota_min": 3.7,
+      "nota_max": 6.0,
       "municipios": 88
-    },
-    {
-      "cod_ccaa": "01",
-      "ccaa": "Andalucía",
-      "nota_media": 4.7,
-      "nota_min": 3.2,
-      "nota_max": 6.4,
-      "municipios": 785
     },
     {
       "cod_ccaa": "18",
@@ -753,286 +737,302 @@
       "municipios": 1
     },
     {
+      "cod_ccaa": "01",
+      "ccaa": "Andalucía",
+      "nota_media": 4.53,
+      "nota_min": 2.9,
+      "nota_max": 6.2,
+      "municipios": 785
+    },
+    {
+      "cod_ccaa": "04",
+      "ccaa": "Illes Balears",
+      "nota_media": 4.52,
+      "nota_min": 3.4,
+      "nota_max": 5.6,
+      "municipios": 67
+    },
+    {
       "cod_ccaa": "19",
       "ccaa": "Ciudad Autónoma de Melilla",
-      "nota_media": 4.6,
-      "nota_min": 4.6,
-      "nota_max": 4.6,
+      "nota_media": 4.4,
+      "nota_min": 4.4,
+      "nota_max": 4.4,
       "municipios": 1
     }
   ],
   "cpd_existentes": {
     "municipios_con_cpd": 33,
-    "percentil_mediano": 94.9,
-    "percentil_medio": 81.6,
+    "percentil_mediano": 92.7,
+    "percentil_medio": 79.6,
     "dentro_del_top": {
       "top_10_pct": 20,
       "top_25_pct": 21
     },
     "detalle": [
       {
-        "cod_ine": "08101",
-        "nombre": "L'Hospitalet de Llobregat",
-        "n_cpd_existentes": 2,
-        "nota_global": 7.9,
-        "ranking": 4,
-        "percentil": 100.0
-      },
-      {
         "cod_ine": "08200",
         "nombre": "Sant Boi de Llobregat",
         "n_cpd_existentes": 1,
-        "nota_global": 7.9,
-        "ranking": 5,
+        "nota_global": 7.8,
+        "ranking": 4,
         "percentil": 100.0
       },
       {
         "cod_ine": "46022",
         "nombre": "Alfafar",
         "n_cpd_existentes": 1,
-        "nota_global": 7.9,
-        "ranking": 8,
+        "nota_global": 7.8,
+        "ranking": 6,
+        "percentil": 99.9
+      },
+      {
+        "cod_ine": "08101",
+        "nombre": "L'Hospitalet de Llobregat",
+        "n_cpd_existentes": 2,
+        "nota_global": 7.8,
+        "ranking": 9,
+        "percentil": 99.9
+      },
+      {
+        "cod_ine": "24089",
+        "nombre": "León",
+        "n_cpd_existentes": 1,
+        "nota_global": 7.8,
+        "ranking": 11,
         "percentil": 99.9
       },
       {
         "cod_ine": "46250",
         "nombre": "València",
         "n_cpd_existentes": 1,
-        "nota_global": 7.8,
-        "ranking": 15,
-        "percentil": 99.8
-      },
-      {
-        "cod_ine": "24089",
-        "nombre": "León",
-        "n_cpd_existentes": 1,
-        "nota_global": 7.7,
-        "ranking": 26,
-        "percentil": 99.7
+        "nota_global": 7.6,
+        "ranking": 32,
+        "percentil": 99.6
       },
       {
         "cod_ine": "08194",
         "nombre": "Sant Adrià de Besòs",
         "n_cpd_existentes": 2,
-        "nota_global": 7.6,
-        "ranking": 49,
-        "percentil": 99.4
+        "nota_global": 7.4,
+        "ranking": 139,
+        "percentil": 98.3
       },
       {
         "cod_ine": "46190",
         "nombre": "Paterna",
         "n_cpd_existentes": 3,
-        "nota_global": 7.5,
-        "ranking": 110,
-        "percentil": 98.7
-      },
-      {
-        "cod_ine": "28079",
-        "nombre": "Madrid",
-        "n_cpd_existentes": 18,
-        "nota_global": 7.5,
-        "ranking": 126,
-        "percentil": 98.5
+        "nota_global": 7.4,
+        "ranking": 149,
+        "percentil": 98.2
       },
       {
         "cod_ine": "28127",
         "nombre": "Las Rozas de Madrid",
         "n_cpd_existentes": 1,
-        "nota_global": 7.5,
-        "ranking": 136,
-        "percentil": 98.3
-      },
-      {
-        "cod_ine": "28134",
-        "nombre": "San Sebastián de los Reyes",
-        "n_cpd_existentes": 1,
-        "nota_global": 7.5,
-        "ranking": 144,
-        "percentil": 98.2
-      },
-      {
-        "cod_ine": "28006",
-        "nombre": "Alcobendas",
-        "n_cpd_existentes": 5,
-        "nota_global": 7.4,
-        "ranking": 187,
-        "percentil": 97.7
-      },
-      {
-        "cod_ine": "28130",
-        "nombre": "San Fernando de Henares",
-        "n_cpd_existentes": 1,
-        "nota_global": 7.4,
-        "ranking": 188,
-        "percentil": 97.7
-      },
-      {
-        "cod_ine": "28065",
-        "nombre": "Getafe",
-        "n_cpd_existentes": 1,
-        "nota_global": 7.4,
-        "ranking": 207,
-        "percentil": 97.5
-      },
-      {
-        "cod_ine": "08019",
-        "nombre": "Barcelona",
-        "n_cpd_existentes": 5,
-        "nota_global": 7.4,
-        "ranking": 214,
-        "percentil": 97.4
-      },
-      {
-        "cod_ine": "28005",
-        "nombre": "Alcalá de Henares",
-        "n_cpd_existentes": 2,
-        "nota_global": 7.3,
-        "ranking": 230,
-        "percentil": 97.2
-      },
-      {
-        "cod_ine": "28115",
-        "nombre": "Pozuelo de Alarcón",
-        "n_cpd_existentes": 2,
         "nota_global": 7.2,
-        "ranking": 380,
-        "percentil": 95.3
-      },
-      {
-        "cod_ine": "08266",
-        "nombre": "Cerdanyola del Vallès",
-        "n_cpd_existentes": 2,
-        "nota_global": 7.1,
-        "ranking": 418,
-        "percentil": 94.9
+        "ranking": 303,
+        "percentil": 96.3
       },
       {
         "cod_ine": "48901",
         "nombre": "Derio",
         "n_cpd_existentes": 1,
         "nota_global": 7.1,
-        "ranking": 434,
-        "percentil": 94.7
+        "ranking": 351,
+        "percentil": 95.7
       },
       {
-        "cod_ine": "46214",
-        "nombre": "Riba-roja de Túria",
+        "cod_ine": "28079",
+        "nombre": "Madrid",
+        "n_cpd_existentes": 18,
+        "nota_global": 7.1,
+        "ranking": 371,
+        "percentil": 95.4
+      },
+      {
+        "cod_ine": "08019",
+        "nombre": "Barcelona",
+        "n_cpd_existentes": 5,
+        "nota_global": 7.1,
+        "ranking": 375,
+        "percentil": 95.4
+      },
+      {
+        "cod_ine": "28130",
+        "nombre": "San Fernando de Henares",
         "n_cpd_existentes": 1,
         "nota_global": 7.1,
-        "ranking": 442,
-        "percentil": 94.6
+        "ranking": 396,
+        "percentil": 95.1
+      },
+      {
+        "cod_ine": "28134",
+        "nombre": "San Sebastián de los Reyes",
+        "n_cpd_existentes": 1,
+        "nota_global": 7.1,
+        "ranking": 406,
+        "percentil": 95.0
       },
       {
         "cod_ine": "48015",
         "nombre": "Basauri",
         "n_cpd_existentes": 1,
         "nota_global": 7.1,
-        "ranking": 466,
-        "percentil": 94.3
+        "ranking": 409,
+        "percentil": 95.0
+      },
+      {
+        "cod_ine": "28006",
+        "nombre": "Alcobendas",
+        "n_cpd_existentes": 5,
+        "nota_global": 7.1,
+        "ranking": 420,
+        "percentil": 94.8
+      },
+      {
+        "cod_ine": "46214",
+        "nombre": "Riba-roja de Túria",
+        "n_cpd_existentes": 1,
+        "nota_global": 7.0,
+        "ranking": 483,
+        "percentil": 94.1
       },
       {
         "cod_ine": "20069",
         "nombre": "Donostia",
         "n_cpd_existentes": 1,
+        "nota_global": 6.9,
+        "ranking": 595,
+        "percentil": 92.7
+      },
+      {
+        "cod_ine": "28065",
+        "nombre": "Getafe",
+        "n_cpd_existentes": 1,
+        "nota_global": 6.9,
+        "ranking": 609,
+        "percentil": 92.5
+      },
+      {
+        "cod_ine": "28005",
+        "nombre": "Alcalá de Henares",
+        "n_cpd_existentes": 2,
+        "nota_global": 6.9,
+        "ranking": 619,
+        "percentil": 92.4
+      },
+      {
+        "cod_ine": "08266",
+        "nombre": "Cerdanyola del Vallès",
+        "n_cpd_existentes": 2,
+        "nota_global": 6.9,
+        "ranking": 668,
+        "percentil": 91.8
+      },
+      {
+        "cod_ine": "28115",
+        "nombre": "Pozuelo de Alarcón",
+        "n_cpd_existentes": 2,
         "nota_global": 6.8,
-        "ranking": 846,
-        "percentil": 89.6
+        "ranking": 826,
+        "percentil": 89.9
       },
       {
         "cod_ine": "01047",
         "nombre": "Erriberabeitia",
         "n_cpd_existentes": 1,
-        "nota_global": 6.4,
-        "ranking": 2170,
-        "percentil": 73.3
+        "nota_global": 6.3,
+        "ranking": 2266,
+        "percentil": 72.1
       },
       {
         "cod_ine": "41091",
         "nombre": "Sevilla",
         "n_cpd_existentes": 1,
-        "nota_global": 6.3,
-        "ranking": 2392,
-        "percentil": 70.6
+        "nota_global": 6.1,
+        "ranking": 2665,
+        "percentil": 67.2
       },
       {
         "cod_ine": "30035",
         "nombre": "San Javier",
         "n_cpd_existentes": 1,
-        "nota_global": 6.2,
-        "ranking": 2628,
-        "percentil": 67.7
-      },
-      {
-        "cod_ine": "41081",
-        "nombre": "La Rinconada",
-        "n_cpd_existentes": 1,
         "nota_global": 6.1,
-        "ranking": 3096,
-        "percentil": 61.9
-      },
-      {
-        "cod_ine": "30005",
-        "nombre": "Alcantarilla",
-        "n_cpd_existentes": 2,
-        "nota_global": 6.0,
-        "ranking": 3490,
-        "percentil": 57.1
+        "ranking": 2841,
+        "percentil": 65.1
       },
       {
         "cod_ine": "03133",
         "nombre": "Torrevieja",
         "n_cpd_existentes": 1,
-        "nota_global": 6.0,
-        "ranking": 3493,
-        "percentil": 57.1
+        "nota_global": 5.9,
+        "ranking": 3320,
+        "percentil": 59.2
       },
       {
-        "cod_ine": "07040",
-        "nombre": "Palma",
+        "cod_ine": "30005",
+        "nombre": "Alcantarilla",
+        "n_cpd_existentes": 2,
+        "nota_global": 5.9,
+        "ranking": 3418,
+        "percentil": 58.0
+      },
+      {
+        "cod_ine": "41081",
+        "nombre": "La Rinconada",
         "n_cpd_existentes": 1,
         "nota_global": 5.9,
-        "ranking": 3998,
-        "percentil": 50.8
+        "ranking": 3582,
+        "percentil": 56.0
       },
       {
         "cod_ine": "29067",
         "nombre": "Málaga",
         "n_cpd_existentes": 2,
-        "nota_global": 5.9,
-        "ranking": 4242,
-        "percentil": 47.8
-      },
-      {
-        "cod_ine": "03065",
-        "nombre": "Elx",
-        "n_cpd_existentes": 1,
-        "nota_global": 5.8,
-        "ranking": 4456,
-        "percentil": 45.2
+        "nota_global": 5.7,
+        "ranking": 4279,
+        "percentil": 47.4
       },
       {
         "cod_ine": "30030",
         "nombre": "Murcia",
         "n_cpd_existentes": 3,
-        "nota_global": 5.7,
-        "ranking": 4805,
-        "percentil": 40.9
+        "nota_global": 5.6,
+        "ranking": 4468,
+        "percentil": 45.1
+      },
+      {
+        "cod_ine": "03065",
+        "nombre": "Elx",
+        "n_cpd_existentes": 1,
+        "nota_global": 5.6,
+        "ranking": 4624,
+        "percentil": 43.1
       },
       {
         "cod_ine": "38023",
         "nombre": "San Cristóbal de La Laguna",
         "n_cpd_existentes": 1,
-        "nota_global": 5.7,
-        "ranking": 4851,
-        "percentil": 40.4
+        "nota_global": 5.5,
+        "ranking": 4856,
+        "percentil": 40.3
+      },
+      {
+        "cod_ine": "07040",
+        "nombre": "Palma",
+        "n_cpd_existentes": 1,
+        "nota_global": 5.4,
+        "ranking": 5184,
+        "percentil": 36.3
       },
       {
         "cod_ine": "35004",
         "nombre": "Arrecife",
         "n_cpd_existentes": 1,
-        "nota_global": 5.6,
-        "ranking": 5143,
-        "percentil": 36.8
+        "nota_global": 5.2,
+        "ranking": 6085,
+        "percentil": 25.2
       }
     ]
   },
@@ -1052,8 +1052,8 @@
       "nota_logistica": 8.0,
       "nota_talento": 9.7,
       "nota_terreno": 8.3,
-      "nota_global": 7.5,
-      "ranking": 126
+      "nota_global": 7.1,
+      "ranking": 371
     },
     {
       "caso": "Barcelona",
@@ -1070,8 +1070,8 @@
       "nota_logistica": 8.9,
       "nota_talento": 9.2,
       "nota_terreno": 7.5,
-      "nota_global": 7.4,
-      "ranking": 214
+      "nota_global": 7.1,
+      "ranking": 375
     },
     {
       "caso": "Zaragoza",
@@ -1089,7 +1089,7 @@
       "nota_talento": 7.7,
       "nota_terreno": 7.8,
       "nota_global": 7.5,
-      "ranking": 139
+      "ranking": 88
     },
     {
       "caso": "Talavera de la Reina",
@@ -1106,8 +1106,8 @@
       "nota_logistica": 5.3,
       "nota_talento": 4.2,
       "nota_terreno": 8.2,
-      "nota_global": 6.2,
-      "ranking": 2820
+      "nota_global": 6.0,
+      "ranking": 3278
     },
     {
       "caso": "Alcobendas",
@@ -1124,8 +1124,8 @@
       "nota_logistica": 7.6,
       "nota_talento": 9.6,
       "nota_terreno": 8.8,
-      "nota_global": 7.4,
-      "ranking": 187
+      "nota_global": 7.1,
+      "ranking": 420
     }
   ],
   "correlacion_spearman": {

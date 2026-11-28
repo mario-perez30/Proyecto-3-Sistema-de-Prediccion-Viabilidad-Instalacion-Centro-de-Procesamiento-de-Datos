@@ -372,23 +372,23 @@
     "disponible": true,
     "n_municipios": 8131,
     "nota_como_puntuacion": {
-      "roc_auc": 0.8154650980039965,
-      "pr_auc": 0.0698831088365696,
-      "recall_top_k": 0.19114219114219114
+      "roc_auc": 0.7950653734180531,
+      "pr_auc": 0.05565034582941272,
+      "recall_top_k": 0.15728715728715728
     },
     "spearman_prob_oof_vs_nota": {
-      "rho": 0.20339145865034378,
-      "p_valor": 1.1519302250486401e-76
+      "rho": 0.20594234073860784,
+      "p_valor": 1.35617062519581e-78
     },
     "solape_top_k": {
       "k": 100.0,
-      "en_comun": 29.0
+      "en_comun": 28.0
     },
-    "nota_media_con_cpd": 6.9,
-    "nota_media_sin_cpd": 5.8525685354408505,
+    "nota_media_con_cpd": 6.7,
+    "nota_media_sin_cpd": 5.710323536675722,
     "spearman_prob_final_vs_nota": {
-      "rho": 0.22749723890339388,
-      "p_valor": 6.061670670957021e-96
+      "rho": 0.22358399790229386,
+      "p_valor": 1.1830326951971464e-92
     },
     "modelo": "hist_gradient_boosting"
   },

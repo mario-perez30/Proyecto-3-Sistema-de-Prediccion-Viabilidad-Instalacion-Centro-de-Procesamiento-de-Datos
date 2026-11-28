@@ -25,7 +25,7 @@ Actualizado: 2026-11-29 · Leyenda: `[x]` hecho · `[ ]` pendiente · 🔄 en cu
 - [x] T13 · Análisis exploratorio y correlaciones (notebook y página «Análisis»)
 - [x] T14 · M1 Nota territorial 1–10 por municipio y dimensión (página del modelo)
 - [x] T15 · M4 Validación con CPD reales (clasificador, validación espacial, SHAP)
-- [ ] 🚦 Gate 2 · Revisión del ranking y de los pesos
+- [x] 🚦 Gate 2 · Ranking revisado; pesos «CPD grande» (D152)
 
 ## F3 · Costes y previsión (4–6 dic)
 - [ ] T16 · M3 Previsión del precio eléctrico a 10 años con backtesting

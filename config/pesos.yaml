@@ -1,12 +1,15 @@
-# Peso de cada dimensión en la nota de viabilidad (D03: pesos iguales por defecto).
-# Valores ≥ 0 y suma > 0. Se revisan tras ver el ranking.
-energia: 1.0
-renovables: 1.0
-agua: 1.0
-clima: 1.0
-conectividad: 1.0
-latencia: 1.0
-sismicidad: 1.0
-logistica: 1.0
-talento: 1.0
-terreno: 1.0
+# Peso de cada dimensión en la nota de viabilidad.
+# Perfil «CPD grande» aprobado en el Gate 2 (D152): prioriza lo que decide un CPD de gran
+# capacidad (energía, agua, terreno, clima) y reduce lo urbano (logística y talento están
+# correlacionadas, 0,72, y juntas pesaban de hecho más de 2/10 con pesos iguales).
+# Valores ≥ 0 y suma > 0; se normalizan al combinar. El dashboard permite cambiarlos.
+energia: 0.18
+renovables: 0.10
+agua: 0.14
+clima: 0.12
+conectividad: 0.08
+latencia: 0.08
+sismicidad: 0.06
+logistica: 0.06
+talento: 0.06
+terreno: 0.12
