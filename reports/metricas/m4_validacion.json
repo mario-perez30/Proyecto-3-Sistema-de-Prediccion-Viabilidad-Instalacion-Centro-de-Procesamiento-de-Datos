@@ -1,0 +1,737 @@
+{
+  "semilla": 42,
+  "n_municipios": 8131,
+  "n_positivos": 33,
+  "prevalencia": 0.004058541384823515,
+  "validacion_cruzada": {
+    "n_splits": 5,
+    "n_repeticiones": 5,
+    "top_k": 100
+  },
+  "variables": [
+    "superficie_km2",
+    "pct_renovable",
+    "salario_medio_eur",
+    "pct_estudios_superiores",
+    "precio_suelo_urbano_eur_m2",
+    "cobertura_ftth",
+    "cobertura_100mbps",
+    "cobertura_1gbps",
+    "dist_subestacion_220kv_km",
+    "dist_subestacion_400kv_km",
+    "dist_ixp_km",
+    "dist_autopista_km",
+    "dist_aeropuerto_km",
+    "dist_puerto_km",
+    "poblacion_50km",
+    "crecimiento_10a_pct",
+    "pct_suelo_industrial",
+    "pct_terreno_llano",
+    "pendiente_media_pct",
+    "estres_hidrico_score",
+    "estres_hidrico_2050",
+    "sismicidad_ab_g",
+    "temp_media_anual",
+    "temp_max_abs",
+    "dias_calor"
+  ],
+  "variables_descartadas": {
+    "cod_ine": "Clave, etiqueta o grupo de validación.",
+    "nombre": "No numérica.",
+    "cod_provincia": "No numérica.",
+    "provincia": "No numérica.",
+    "lon": "Coordenada: dejaría al modelo memorizar dónde están las ciudades en lugar de aprender por qué.",
+    "lat": "Coordenada: dejaría al modelo memorizar dónde están las ciudades en lugar de aprender por qué.",
+    "cod_ccaa_ine": "Clave, etiqueta o grupo de validación.",
+    "salario_medio_imputado": "Marca de imputación: describe el tratamiento del dato, no el territorio.",
+    "precio_suelo_imputado": "Marca de imputación: describe el tratamiento del dato, no el territorio.",
+    "precio_agua_eur_m3": "Constante: no aporta información.",
+    "dist_cpd_km": "Fuga de información: se calcula con los mismos CPD que definen la etiqueta.",
+    "n_cpd_existentes": "Fuga de información: se calcula con los mismos CPD que definen la etiqueta.",
+    "hay_cpd": "Fuga de información: se calcula con los mismos CPD que definen la etiqueta.",
+    "estres_hidrico_cat": "Código categórico de la misma medida que estres_hidrico_score.",
+    "estres_hidrico_label": "No numérica.",
+    "estres_hidrico_imputado": "Marca de imputación: describe el tratamiento del dato, no el territorio.",
+    "sismicidad_listado": "Booleana (marca o indicador derivado): no es un indicador numérico bruto.",
+    "estacion_aemet_cod": "No numérica.",
+    "dist_estacion_km": "Artefacto de medida del clima (distancia a la estación AEMET), no un rasgo del territorio."
+  },
+  "modelos": {
+    "aleatoria": {
+      "dummy": {
+        "por_fold": {
+          "roc_auc": {
+            "media": 0.5,
+            "desv": 0.0,
+            "n": 25
+          },
+          "pr_auc": {
+            "media": 0.004058511390276779,
+            "desv": 0.0003070636583211736,
+            "n": 25
+          },
+          "recall_top_k": {
+            "media": 0.012298611000861086,
+            "desv": 3.086357828978325e-06,
+            "n": 25
+          }
+        },
+        "agrupado": {
+          "roc_auc": {
+            "media": 0.48174259263417085,
+            "desv": 0.0,
+            "n": 5
+          },
+          "pr_auc": {
+            "media": 0.003889688077378992,
+            "desv": 0.0,
+            "n": 5
+          },
+          "recall_top_k": {
+            "media": 0.011181930001118194,
+            "desv": 0.0,
+            "n": 5
+          }
+        },
+        "n_folds": 25,
+        "n_folds_con_positivos": 25
+      },
+      "logistica": {
+        "por_fold": {
+          "roc_auc": {
+            "media": 0.9459200237915494,
+            "desv": 0.05790084855462786,
+            "n": 25
+          },
+          "pr_auc": {
+            "media": 0.22042509552546619,
+            "desv": 0.10992663941974624,
+            "n": 25
+          },
+          "recall_top_k": {
+            "media": 0.4714285714285715,
+            "desv": 0.15897798114293754,
+            "n": 25
+          }
+        },
+        "agrupado": {
+          "roc_auc": {
+            "media": 0.9454358352604834,
+            "desv": 0.002786203091713081,
+            "n": 5
+          },
+          "pr_auc": {
+            "media": 0.1540243971371397,
+            "desv": 0.011476491081863452,
+            "n": 5
+          },
+          "recall_top_k": {
+            "media": 0.4787878787878788,
+            "desv": 0.03951031760728877,
+            "n": 5
+          }
+        },
+        "n_folds": 25,
+        "n_folds_con_positivos": 25
+      },
+      "random_forest": {
+        "por_fold": {
+          "roc_auc": {
+            "media": 0.9662618232417148,
+            "desv": 0.04641589172020743,
+            "n": 25
+          },
+          "pr_auc": {
+            "media": 0.27126921502447354,
+            "desv": 0.13080720094305232,
+            "n": 25
+          },
+          "recall_top_k": {
+            "media": 0.5161904761904762,
+            "desv": 0.17124107912720604,
+            "n": 25
+          }
+        },
+        "agrupado": {
+          "roc_auc": {
+            "media": 0.9659844929911612,
+            "desv": 0.01401275338797731,
+            "n": 5
+          },
+          "pr_auc": {
+            "media": 0.22273110190482187,
+            "desv": 0.025457520093245926,
+            "n": 5
+          },
+          "recall_top_k": {
+            "media": 0.509090909090909,
+            "desv": 0.025353334137396207,
+            "n": 5
+          }
+        },
+        "n_folds": 25,
+        "n_folds_con_positivos": 25
+      },
+      "hist_gradient_boosting": {
+        "por_fold": {
+          "roc_auc": {
+            "media": 0.9684331539889155,
+            "desv": 0.030764277648748072,
+            "n": 25
+          },
+          "pr_auc": {
+            "media": 0.29178577617497503,
+            "desv": 0.1378651885411646,
+            "n": 25
+          },
+          "recall_top_k": {
+            "media": 0.4904761904761905,
+            "desv": 0.1651003497040851,
+            "n": 25
+          }
+        },
+        "agrupado": {
+          "roc_auc": {
+            "media": 0.9641722235943032,
+            "desv": 0.00720433761634874,
+            "n": 5
+          },
+          "pr_auc": {
+            "media": 0.22918040863392108,
+            "desv": 0.03918781464197713,
+            "n": 5
+          },
+          "recall_top_k": {
+            "media": 0.4787878787878788,
+            "desv": 0.08938109820456139,
+            "n": 5
+          }
+        },
+        "n_folds": 25,
+        "n_folds_con_positivos": 25
+      }
+    },
+    "espacial": {
+      "dummy": {
+        "por_fold": {
+          "roc_auc": {
+            "media": 0.5,
+            "desv": 0.0,
+            "n": 25
+          },
+          "pr_auc": {
+            "media": 0.006907205302270255,
+            "desv": 0.007413681007610205,
+            "n": 25
+          },
+          "recall_top_k": {
+            "media": 0.01220924685378439,
+            "desv": 0.0007617885046285617,
+            "n": 25
+          }
+        },
+        "agrupado": {
+          "roc_auc": {
+            "media": 0.2930633826534049,
+            "desv": 0.06182414416749912,
+            "n": 5
+          },
+          "pr_auc": {
+            "media": 0.0030007151880054256,
+            "desv": 0.00016331717491718296,
+            "n": 5
+          },
+          "recall_top_k": {
+            "media": 0.0038921761736846186,
+            "desv": 0.003713492537863883,
+            "n": 5
+          }
+        },
+        "n_folds": 25,
+        "n_folds_con_positivos": 25
+      },
+      "logistica": {
+        "por_fold": {
+          "roc_auc": {
+            "media": 0.915778274503924,
+            "desv": 0.07689437377188467,
+            "n": 25
+          },
+          "pr_auc": {
+            "media": 0.16047721847237334,
+            "desv": 0.15912554057222145,
+            "n": 25
+          },
+          "recall_top_k": {
+            "media": 0.2673903873903874,
+            "desv": 0.2856659022937574,
+            "n": 25
+          }
+        },
+        "agrupado": {
+          "roc_auc": {
+            "media": 0.8926506357723942,
+            "desv": 0.019296393178286596,
+            "n": 5
+          },
+          "pr_auc": {
+            "media": 0.058401580203262415,
+            "desv": 0.011696178413703528,
+            "n": 5
+          },
+          "recall_top_k": {
+            "media": 0.22424242424242422,
+            "desv": 0.09725337294473461,
+            "n": 5
+          }
+        },
+        "n_folds": 25,
+        "n_folds_con_positivos": 25
+      },
+      "random_forest": {
+        "por_fold": {
+          "roc_auc": {
+            "media": 0.9629413088303944,
+            "desv": 0.02583210249273819,
+            "n": 25
+          },
+          "pr_auc": {
+            "media": 0.22442841665166202,
+            "desv": 0.1223240768460268,
+            "n": 25
+          },
+          "recall_top_k": {
+            "media": 0.3489559329559329,
+            "desv": 0.23256201301886345,
+            "n": 25
+          }
+        },
+        "agrupado": {
+          "roc_auc": {
+            "media": 0.9680852735804576,
+            "desv": 0.0019500930776258072,
+            "n": 5
+          },
+          "pr_auc": {
+            "media": 0.14108517521195071,
+            "desv": 0.021782450294907333,
+            "n": 5
+          },
+          "recall_top_k": {
+            "media": 0.3575757575757576,
+            "desv": 0.03951031760728877,
+            "n": 5
+          }
+        },
+        "n_folds": 25,
+        "n_folds_con_positivos": 25
+      },
+      "hist_gradient_boosting": {
+        "por_fold": {
+          "roc_auc": {
+            "media": 0.9415931736723623,
+            "desv": 0.06242112057197406,
+            "n": 25
+          },
+          "pr_auc": {
+            "media": 0.23666819259670105,
+            "desv": 0.13911687478473503,
+            "n": 25
+          },
+          "recall_top_k": {
+            "media": 0.4178030858030858,
+            "desv": 0.3080186646471487,
+            "n": 25
+          }
+        },
+        "agrupado": {
+          "roc_auc": {
+            "media": 0.951312333011518,
+            "desv": 0.011850802669972772,
+            "n": 5
+          },
+          "pr_auc": {
+            "media": 0.14383368019583587,
+            "desv": 0.014330238157434522,
+            "n": 5
+          },
+          "recall_top_k": {
+            "media": 0.35757575757575755,
+            "desv": 0.10141333654958493,
+            "n": 5
+          }
+        },
+        "n_folds": 25,
+        "n_folds_con_positivos": 25
+      }
+    }
+  },
+  "mejor_modelo": "hist_gradient_boosting",
+  "mejor_modelo_arboles": "hist_gradient_boosting",
+  "contraste_m1": {
+    "disponible": true,
+    "n_municipios": 8131,
+    "nota_como_puntuacion": {
+      "roc_auc": 0.8154650980039965,
+      "pr_auc": 0.0698831088365696,
+      "recall_top_k": 0.19114219114219114
+    },
+    "spearman_prob_oof_vs_nota": {
+      "rho": 0.20339145865034378,
+      "p_valor": 1.1519302250486401e-76
+    },
+    "solape_top_k": {
+      "k": 100.0,
+      "en_comun": 29.0
+    },
+    "nota_media_con_cpd": 6.9,
+    "nota_media_sin_cpd": 5.8525685354408505,
+    "spearman_prob_final_vs_nota": {
+      "rho": 0.22749723890339388,
+      "p_valor": 6.061670670957021e-96
+    },
+    "modelo": "hist_gradient_boosting"
+  },
+  "sensibilidad": {
+    "sin_gran_ciudad": {
+      "descripcion": "Sin poblacion_50km ni dist_ixp_km (los IXP están en Madrid y Barcelona).",
+      "variables": [
+        "superficie_km2",
+        "pct_renovable",
+        "salario_medio_eur",
+        "pct_estudios_superiores",
+        "precio_suelo_urbano_eur_m2",
+        "cobertura_ftth",
+        "cobertura_100mbps",
+        "cobertura_1gbps",
+        "dist_subestacion_220kv_km",
+        "dist_subestacion_400kv_km",
+        "dist_autopista_km",
+        "dist_aeropuerto_km",
+        "dist_puerto_km",
+        "crecimiento_10a_pct",
+        "pct_suelo_industrial",
+        "pct_terreno_llano",
+        "pendiente_media_pct",
+        "estres_hidrico_score",
+        "estres_hidrico_2050",
+        "sismicidad_ab_g",
+        "temp_media_anual",
+        "temp_max_abs",
+        "dias_calor"
+      ],
+      "modelos": {
+        "dummy": {
+          "por_fold": {
+            "roc_auc": {
+              "media": 0.5,
+              "desv": 0.0,
+              "n": 25
+            },
+            "pr_auc": {
+              "media": 0.006907205302270255,
+              "desv": 0.007413681007610205,
+              "n": 25
+            },
+            "recall_top_k": {
+              "media": 0.01220924685378439,
+              "desv": 0.0007617885046285617,
+              "n": 25
+            }
+          },
+          "agrupado": {
+            "roc_auc": {
+              "media": 0.2930633826534049,
+              "desv": 0.06182414416749912,
+              "n": 5
+            },
+            "pr_auc": {
+              "media": 0.0030007151880054256,
+              "desv": 0.00016331717491718296,
+              "n": 5
+            },
+            "recall_top_k": {
+              "media": 0.0038921761736846186,
+              "desv": 0.003713492537863883,
+              "n": 5
+            }
+          },
+          "n_folds": 25,
+          "n_folds_con_positivos": 25
+        },
+        "logistica": {
+          "por_fold": {
+            "roc_auc": {
+              "media": 0.913467734220382,
+              "desv": 0.09099765684205187,
+              "n": 25
+            },
+            "pr_auc": {
+              "media": 0.13776395202301736,
+              "desv": 0.12190298858708949,
+              "n": 25
+            },
+            "recall_top_k": {
+              "media": 0.24998013098013097,
+              "desv": 0.19458920323297907,
+              "n": 25
+            }
+          },
+          "agrupado": {
+            "roc_auc": {
+              "media": 0.8928916230719146,
+              "desv": 0.015085310912261517,
+              "n": 5
+            },
+            "pr_auc": {
+              "media": 0.0612055511368787,
+              "desv": 0.009872889472109845,
+              "n": 5
+            },
+            "recall_top_k": {
+              "media": 0.2606060606060606,
+              "desv": 0.027103854272724718,
+              "n": 5
+            }
+          },
+          "n_folds": 25,
+          "n_folds_con_positivos": 25
+        },
+        "random_forest": {
+          "por_fold": {
+            "roc_auc": {
+              "media": 0.96869996639705,
+              "desv": 0.025108997842969605,
+              "n": 25
+            },
+            "pr_auc": {
+              "media": 0.23593710520003802,
+              "desv": 0.1413957691384465,
+              "n": 25
+            },
+            "recall_top_k": {
+              "media": 0.41802186702186694,
+              "desv": 0.29633978614832646,
+              "n": 25
+            }
+          },
+          "agrupado": {
+            "roc_auc": {
+              "media": 0.973708435303891,
+              "desv": 0.003069800361667625,
+              "n": 5
+            },
+            "pr_auc": {
+              "media": 0.14967501378567122,
+              "desv": 0.02101438665261498,
+              "n": 5
+            },
+            "recall_top_k": {
+              "media": 0.38181818181818183,
+              "desv": 0.04595682087303969,
+              "n": 5
+            }
+          },
+          "n_folds": 25,
+          "n_folds_con_positivos": 25
+        },
+        "hist_gradient_boosting": {
+          "por_fold": {
+            "roc_auc": {
+              "media": 0.9576363808304076,
+              "desv": 0.04250861708519892,
+              "n": 25
+            },
+            "pr_auc": {
+              "media": 0.22208818165986202,
+              "desv": 0.12879261480523027,
+              "n": 25
+            },
+            "recall_top_k": {
+              "media": 0.40472416472416467,
+              "desv": 0.3008498357075327,
+              "n": 25
+            }
+          },
+          "agrupado": {
+            "roc_auc": {
+              "media": 0.9658112365941459,
+              "desv": 0.007079181667069853,
+              "n": 5
+            },
+            "pr_auc": {
+              "media": 0.13967737181167705,
+              "desv": 0.016079131303905685,
+              "n": 5
+            },
+            "recall_top_k": {
+              "media": 0.4121212121212121,
+              "desv": 0.05070666827479246,
+              "n": 5
+            }
+          },
+          "n_folds": 25,
+          "n_folds_con_positivos": 25
+        }
+      }
+    }
+  },
+  "explicabilidad": {
+    "modelo": "hist_gradient_boosting",
+    "salida_explicada": "log-odds de CPD (clase 1)",
+    "n_filas": 8131,
+    "error_aditividad_max": 1.2434497875801753e-14,
+    "importancia": [
+      {
+        "variable": "superficie_km2",
+        "media_abs_shap": 0.5857477374857151,
+        "porcentaje": 0.16294220467745701,
+        "relacion_spearman": 0.9291369055600065
+      },
+      {
+        "variable": "dist_aeropuerto_km",
+        "media_abs_shap": 0.4076312385407609,
+        "porcentaje": 0.11339409177803916,
+        "relacion_spearman": -0.5938510454345188
+      },
+      {
+        "variable": "dist_autopista_km",
+        "media_abs_shap": 0.3085130636918932,
+        "porcentaje": 0.08582158419515833,
+        "relacion_spearman": -0.5662148158934123
+      },
+      {
+        "variable": "dist_subestacion_220kv_km",
+        "media_abs_shap": 0.29176501456089426,
+        "porcentaje": 0.08116264336652579,
+        "relacion_spearman": -0.2718864843568537
+      },
+      {
+        "variable": "pct_suelo_industrial",
+        "media_abs_shap": 0.2834823554888284,
+        "porcentaje": 0.07885858883344778,
+        "relacion_spearman": 0.3834584515492135
+      },
+      {
+        "variable": "pct_renovable",
+        "media_abs_shap": 0.22016417166910898,
+        "porcentaje": 0.061244855467539244,
+        "relacion_spearman": -0.6408356078780566
+      },
+      {
+        "variable": "pendiente_media_pct",
+        "media_abs_shap": 0.1731207415245435,
+        "porcentaje": 0.048158402489934055,
+        "relacion_spearman": -0.7794365204180781
+      },
+      {
+        "variable": "crecimiento_10a_pct",
+        "media_abs_shap": 0.16808072126867712,
+        "porcentaje": 0.04675637912807696,
+        "relacion_spearman": -0.28013875772701013
+      },
+      {
+        "variable": "pct_terreno_llano",
+        "media_abs_shap": 0.1619864641286274,
+        "porcentaje": 0.04506109013125817,
+        "relacion_spearman": 0.796476333493529
+      },
+      {
+        "variable": "temp_max_abs",
+        "media_abs_shap": 0.16187407039493196,
+        "porcentaje": 0.04502982465366729,
+        "relacion_spearman": 0.6225149839422681
+      },
+      {
+        "variable": "dias_calor",
+        "media_abs_shap": 0.15987596377256105,
+        "porcentaje": 0.04447399510897753,
+        "relacion_spearman": -0.4593383612364086
+      },
+      {
+        "variable": "poblacion_50km",
+        "media_abs_shap": 0.12085728172196739,
+        "porcentaje": 0.033619851473318155,
+        "relacion_spearman": 0.6088537473925651
+      },
+      {
+        "variable": "cobertura_100mbps",
+        "media_abs_shap": 0.10107212464784328,
+        "porcentaje": 0.028116053665433006,
+        "relacion_spearman": 0.3157193254812803
+      },
+      {
+        "variable": "cobertura_1gbps",
+        "media_abs_shap": 0.09516611523755938,
+        "porcentaje": 0.026473131068261324,
+        "relacion_spearman": 0.5722862856622899
+      },
+      {
+        "variable": "precio_suelo_urbano_eur_m2",
+        "media_abs_shap": 0.0829680634659261,
+        "porcentaje": 0.023079899953154952,
+        "relacion_spearman": 0.6706484083015382
+      },
+      {
+        "variable": "dist_puerto_km",
+        "media_abs_shap": 0.0787966842333611,
+        "porcentaje": 0.021919513518514264,
+        "relacion_spearman": -0.6567503183058383
+      },
+      {
+        "variable": "dist_ixp_km",
+        "media_abs_shap": 0.06407700283734373,
+        "porcentaje": 0.01782482021400054,
+        "relacion_spearman": 0.7893359443606922
+      },
+      {
+        "variable": "temp_media_anual",
+        "media_abs_shap": 0.052054341845231986,
+        "porcentaje": 0.01448037897628748,
+        "relacion_spearman": 0.6281193377498054
+      },
+      {
+        "variable": "dist_subestacion_400kv_km",
+        "media_abs_shap": 0.028196658700291338,
+        "porcentaje": 0.007843693520498348,
+        "relacion_spearman": 0.5262127868121712
+      },
+      {
+        "variable": "cobertura_ftth",
+        "media_abs_shap": 0.021806635895563965,
+        "porcentaje": 0.006066128986982932,
+        "relacion_spearman": 0.06237333510112015
+      },
+      {
+        "variable": "estres_hidrico_score",
+        "media_abs_shap": 0.011603964793944394,
+        "porcentaje": 0.003227969116263132,
+        "relacion_spearman": 0.8087217118740765
+      },
+      {
+        "variable": "sismicidad_ab_g",
+        "media_abs_shap": 0.00577861888777218,
+        "porcentaje": 0.001607485341054956,
+        "relacion_spearman": 0.4422725505497801
+      },
+      {
+        "variable": "estres_hidrico_2050",
+        "media_abs_shap": 0.005549583788786671,
+        "porcentaje": 0.0015437727876998037,
+        "relacion_spearman": 0.706967137412748
+      },
+      {
+        "variable": "salario_medio_eur",
+        "media_abs_shap": 0.0031010822146191135,
+        "porcentaje": 0.000862653221854591,
+        "relacion_spearman": 0.3384936650884535
+      },
+      {
+        "variable": "pct_estudios_superiores",
+        "media_abs_shap": 0.0015493250363565728,
+        "porcentaje": 0.00043098832659524845,
+        "relacion_spearman": -0.7694910142942599
+      }
+    ]
+  }
+}

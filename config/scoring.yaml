@@ -1,0 +1,69 @@
+# M1 · Nota territorial (T14). Código: src/p3_planificacion_cpd/scoring/
+# Punto de entrada: uv run python -m p3_planificacion_cpd.scoring
+# Los pesos entre dimensiones están en config/pesos.yaml (D03); aquí van los indicadores de
+# cada dimensión, su sentido y su peso interno (se normalizan: no hace falta que sumen 1).
+
+entrada: indicadores.parquet            # en data/silver/
+salida:
+  nota: nota_municipios.parquet         # en data/gold/
+  dimensiones: nota_dimensiones.parquet # notas de dimensión sin redondear, para recombinar pesos
+  metricas: reports/metricas/m1_nota_territorial.json   # relativa a la raíz del repo
+
+escala:
+  nota_min: 1.0
+  nota_max: 10.0
+  nota_neutra: 5.5      # nota de un indicador sin dato (punto medio de la escala)
+  decimales: 1          # redondeo de las notas publicadas (el cálculo interno no redondea)
+
+# Sismicidad (D125): tramos de la NCSE-02 sobre la aceleración básica ab (en g).
+# Cada tramo vale para ab < `hasta` (límite superior excluido); el último no tiene límite.
+tramos_sismicos:
+  - { hasta: 0.04, nota: 10 }
+  - { hasta: 0.08, nota: 8 }
+  - { hasta: 0.12, nota: 6 }
+  - { hasta: 0.16, nota: 4 }
+  - { nota: 2 }
+
+# metodo: percentil (por defecto) o tramos. sentido: enum Sentido (mayor_mejor | menor_mejor).
+dimensiones:
+  energia:
+    dist_subestacion_220kv_km: { sentido: menor_mejor, peso: 0.6 }
+    dist_subestacion_400kv_km: { sentido: menor_mejor, peso: 0.4 }
+  renovables:
+    pct_renovable: { sentido: mayor_mejor, peso: 1.0 }
+  agua:
+    estres_hidrico_score: { sentido: menor_mejor, peso: 0.7 }
+    estres_hidrico_2050: { sentido: menor_mejor, peso: 0.3 }
+  clima:
+    temp_media_anual: { sentido: menor_mejor, peso: 0.5 }
+    dias_calor: { sentido: menor_mejor, peso: 0.3 }
+    temp_max_abs: { sentido: menor_mejor, peso: 0.2 }
+  conectividad:
+    cobertura_ftth: { sentido: mayor_mejor, peso: 0.5 }
+    cobertura_1gbps: { sentido: mayor_mejor, peso: 0.5 }
+  latencia:
+    dist_ixp_km: { sentido: menor_mejor, peso: 1.0 }
+  sismicidad:
+    sismicidad_ab_g: { sentido: menor_mejor, metodo: tramos, peso: 1.0 }
+  logistica:
+    dist_autopista_km: { sentido: menor_mejor, peso: 0.5 }
+    dist_aeropuerto_km: { sentido: menor_mejor, peso: 0.3 }
+    dist_puerto_km: { sentido: menor_mejor, peso: 0.2 }
+  talento:
+    poblacion_50km: { sentido: mayor_mejor, peso: 0.6 }
+    pct_estudios_superiores: { sentido: mayor_mejor, peso: 0.2 }
+    crecimiento_10a_pct: { sentido: mayor_mejor, peso: 0.2 }   # NaN -> nota neutra
+  terreno:                                                     # D124
+    pct_terreno_llano: { sentido: mayor_mejor, peso: 0.7 }
+    pct_suelo_industrial: { sentido: mayor_mejor, peso: 0.3 }
+
+diagnostico:               # verificación para el Gate 2
+  top: 20
+  bottom: 10
+  percentiles_cpd: [0.10, 0.25]   # fracción superior del ranking en la que se cuenta cada CPD
+  municipios_caso:
+    "28079": Madrid
+    "08019": Barcelona
+    "50297": Zaragoza
+    "45165": Talavera de la Reina
+    "28006": Alcobendas

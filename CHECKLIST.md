@@ -24,7 +24,7 @@ Actualizado: 2026-11-29 · Leyenda: `[x]` hecho · `[ ]` pendiente · 🔄 en cu
 ## F2 · Nota y análisis (2–4 dic)
 - [x] T13 · Análisis exploratorio y correlaciones (notebook y página «Análisis»)
 - [x] T14 · M1 Nota territorial 1–10 por municipio y dimensión (página del modelo)
-- [ ] 🔄 T15 · M4 Validación con CPD reales (clasificador, validación espacial, SHAP)
+- [x] T15 · M4 Validación con CPD reales (clasificador, validación espacial, SHAP)
 - [ ] 🚦 Gate 2 · Revisión del ranking y de los pesos
 
 ## F3 · Costes y previsión (4–6 dic)
@@ -54,4 +54,4 @@ Actualizado: 2026-11-29 · Leyenda: `[x]` hecho · `[ ]` pendiente · 🔄 en cu
 
 ## Transversal
 - [x] Bitácora de decisiones al día (D01–D151 a 29 nov)
-- [x] Páginas de modelos: M1 hecha · [ ] M2 · [ ] M3 · [ ] M4
+- [x] Páginas de modelos: M1 y M4 hechas · [ ] M2 · [ ] M3

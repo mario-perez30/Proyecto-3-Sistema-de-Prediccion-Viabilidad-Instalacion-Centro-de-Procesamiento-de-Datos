@@ -1,0 +1,93 @@
+# M4 · Validación con CPD reales (clasificador de ML). Módulo: src/p3_planificacion_cpd/validacion/.
+# Punto de entrada: uv run python -m p3_planificacion_cpd.validacion
+# No es el modelo principal: comprueba si los indicadores territoriales explican dónde ha
+# instalado CPD el mercado (PeeringDB) y lo contrasta con la nota M1.
+
+semilla: 42  # semilla única: particiones, modelos y muestreo de SHAP
+
+entradas:
+  indicadores: "indicadores.parquet"       # en data/silver/
+  nota_m1: "nota_municipios.parquet"       # en data/gold/ (la escribe M1); opcional
+  columna_nota: "nota_global"              # columna de la nota en la tabla de M1
+
+datos:
+  clave: "cod_ine"
+  etiqueta: "hay_cpd"                      # True si el municipio tiene al menos un CPD
+  grupo: "cod_ccaa_ine"                    # grupo de la validación espacial
+
+# Variables: todas las numéricas (no booleanas) de silver salvo las de esta lista, las marcas de
+# imputación, las constantes y la clave/etiqueta/grupo. Cada exclusión lleva su motivo.
+columnas:
+  excluir_por_fuga:                        # derivan de la misma información que la etiqueta
+    - n_cpd_existentes
+    - hay_cpd
+    - dist_cpd_km
+  motivo_fuga: "Fuga de información: se calcula con los mismos CPD que definen la etiqueta."
+  excluir_otras:
+    lon: "Coordenada: dejaría al modelo memorizar dónde están las ciudades en lugar de aprender por qué."
+    lat: "Coordenada: dejaría al modelo memorizar dónde están las ciudades en lugar de aprender por qué."
+    estres_hidrico_cat: "Código categórico de la misma medida que estres_hidrico_score."
+    dist_estacion_km: "Artefacto de medida del clima (distancia a la estación AEMET), no un rasgo del territorio."
+  sufijos_marca_imputacion: ["_imputado"]  # marcas de imputación (también booleanas)
+
+# Análisis de sensibilidad: se repite la validación espacial sin las variables que codifican
+# directamente «ser gran ciudad». Se reporta junto al resultado principal, no lo sustituye.
+sensibilidad:
+  sin_gran_ciudad:
+    descripcion: "Sin poblacion_50km ni dist_ixp_km (los IXP están en Madrid y Barcelona)."
+    excluir: ["poblacion_50km", "dist_ixp_km"]
+
+validacion:
+  n_splits: 5
+  n_repeticiones: 5        # repeticiones con particiones distintas (semilla + repetición)
+  top_k: 100               # recall@top-k: CPD que caen entre los k municipios con más probabilidad
+  tipos: ["espacial", "aleatoria"]  # GroupKFold por CCAA y StratifiedKFold
+
+preprocesado:
+  imputacion: "median"     # solo hay NaN en crecimiento_10a_pct (14 municipios)
+
+# Sin búsqueda de hiperparámetros: con 33 positivos no hay datos para ajustarlos sin sobreajustar.
+modelos:
+  dummy:
+    nombre: "Baseline (prevalencia)"
+    escalar: false
+    hiperparametros: { strategy: prior }
+  logistica:
+    nombre: "Regresión logística"
+    escalar: true
+    hiperparametros: { C: 1.0, max_iter: 2000, class_weight: balanced }
+  random_forest:
+    nombre: "Random Forest"
+    escalar: false
+    hiperparametros:
+      n_estimators: 300
+      min_samples_leaf: 5
+      max_features: sqrt
+      class_weight: balanced_subsample
+      n_jobs: -1
+  hist_gradient_boosting:
+    nombre: "Gradient Boosting (HGB)"
+    escalar: false
+    hiperparametros:
+      max_iter: 200
+      learning_rate: 0.05
+      max_depth: 3
+      min_samples_leaf: 20
+      l2_regularization: 1.0
+      class_weight: balanced
+      early_stopping: false
+
+seleccion:
+  referencia: "dummy"                      # baseline excluido de la elección del mejor modelo
+  arboles: ["random_forest", "hist_gradient_boosting"]  # candidatos para SHAP (TreeExplainer)
+  criterio: "pr_auc"                       # media del PR-AUC agrupado de la validación espacial
+
+shap:
+  max_filas: 10000                         # muestra aleatoria (semilla) si hay más filas (8.131 = todas)
+  max_variables_figura: 15
+  tolerancia_aditividad: 0.001             # |base + suma(SHAP) - salida del modelo|
+
+salida:
+  metricas: "reports/metricas/m4_validacion.json"   # relativo a la raíz del repo
+  figuras: "documentacion/img"
+  prefijo_figuras: "m4_"
