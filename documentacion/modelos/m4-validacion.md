@@ -163,13 +163,13 @@ La nota global de M1 se usa como puntuación de `hay_cpd`, sin entrenar nada, y 
 
 | Puntuación | ROC-AUC | PR-AUC | recall@100 |
 |---|---|---|---|
-| Nota global M1 | 0,815 | 0,070 | 0,191 |
+| Nota global M1 | 0,795 | 0,056 | 0,157 |
 | HGB (validación espacial, agrupado) | 0,951 | 0,144 | 0,358 |
 | Prevalencia / azar | 0,5 | 0,004 | 0,012 |
 
-- La nota M1 **sí ordena a favor de los CPD reales**: la nota media de los municipios con CPD es 6,9 frente a 5,85 en el resto, y su ROC-AUC (0,82) está claramente por encima del azar, **sin haber visto jamás una etiqueta**. PR-AUC 0,070 es unas 17 veces la prevalencia.
-- **Es peor que el clasificador supervisado** (la mitad de PR-AUC y de recall@100). Es lo esperable: M1 mide qué tan favorable es el territorio con pesos neutros, mientras que el modelo aprende directamente dónde están los 33 CPD.
-- **La correlación de Spearman entre la probabilidad del modelo y la nota M1 es baja: 0,20** (0,23 con el modelo reentrenado en muestra). Ambos coinciden en 29 municipios de sus 100 primeros (aproximación, porque la nota tiene un decimal y hay muchos empates). Apuntan, por tanto, a conjuntos de municipios solo en parte coincidentes.
+- La nota M1 **sí ordena a favor de los CPD reales**: la nota media de los municipios con CPD es 6,7 frente a 5,71 en el resto, y su ROC-AUC (0,795) está claramente por encima del azar, **sin haber visto jamás una etiqueta**. PR-AUC 0,056 es unas 14 veces la prevalencia.
+- **Es peor que el clasificador supervisado** (menos de la mitad de PR-AUC y de recall@100). Es lo esperable: M1 mide qué tan favorable es el territorio con pesos neutros, mientras que el modelo aprende directamente dónde están los 33 CPD.
+- **La correlación de Spearman entre la probabilidad del modelo y la nota M1 es baja: 0,21** (0,22 con el modelo reentrenado en muestra). Ambos coinciden en 28 municipios de sus 100 primeros (aproximación, porque la nota tiene un decimal y hay muchos empates). Apuntan, por tanto, a conjuntos de municipios solo en parte coincidentes.
 - Esa diferencia no indica por sí sola que M1 esté mal: una posible explicación es que la nota premia dimensiones (clima fresco, renovables, agua) que no distinguen dónde hay CPD hoy, mientras que el modelo ML aprende «dónde hay CPD», que seguramente depende también de la demanda y de la historia de cada ciudad, factores que ningún indicador recoge.
 
 ![Contraste de la nota M1 y la probabilidad del modelo](../img/m4_m1_contraste.png)
