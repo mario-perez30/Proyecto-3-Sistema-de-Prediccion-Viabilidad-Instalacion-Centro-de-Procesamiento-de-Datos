@@ -18,5 +18,6 @@ docs/briefing/
 # Web de documentación generada por MkDocs
 site/
 
-# Configuración local de Claude Code
-.claude/settings.local.json
+
+# Agentes y skills locales de Claude Code (incluyen componentes de terceros)
+.claude/

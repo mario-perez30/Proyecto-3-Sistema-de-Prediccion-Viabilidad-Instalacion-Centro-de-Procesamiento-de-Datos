@@ -1,0 +1,40 @@
+site_name: Viabilidad de CPD por municipio
+site_description: Nota de viabilidad 1-10 y estimación de CAPEX/OPEX para instalar un CPD en cualquier municipio español
+docs_dir: documentacion
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+  palette:
+    - scheme: default
+      toggle: { icon: material/brightness-7, name: Modo oscuro }
+    - scheme: slate
+      toggle: { icon: material/brightness-4, name: Modo claro }
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - { name: mermaid, class: mermaid, format: !!python/name:pymdownx.superfences.fence_code_format }
+nav:
+  - Inicio: index.md
+  - Especificación: especificacion.md
+  - Datos: datos.md
+  - Almacenamiento: almacenamiento.md
+  - Análisis: analisis.md
+  - Modelos:
+      - modelos/index.md
+      - M1 · Nota territorial: modelos/m1-nota-territorial.md
+      - M2 · CAPEX y OPEX: modelos/m2-capex-opex.md
+      - M3 · Precio eléctrico: modelos/m3-precio-electrico.md
+      - M4 · Validación con CPD reales: modelos/m4-validacion.md
+  - Dashboard: dashboard.md
+  - Manuales:
+      - Instalación y despliegue: manuales/instalacion.md
+      - Usuario: manuales/usuario.md
+  - Bitácora de decisiones: bitacora.md

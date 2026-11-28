@@ -1,0 +1,46 @@
+[project]
+name = "p3-planificacion-cpd"
+version = "0.1.0"
+description = "Viabilidad (nota 1-10) y CAPEX/OPEX de un CPD en cada municipio español"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Arnau Higueras" }]
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "pyarrow>=15",
+    "duckdb>=1.0",
+    "requests>=2.31",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.5",
+]
+docs = [
+    "mkdocs-material>=9.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/p3_planificacion_cpd"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = [".claude", "site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["red: necesita conexión a internet; se omite con -m 'not red'"]
