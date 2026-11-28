@@ -1,0 +1,13 @@
+# Parámetros comunes de las descargas (src/p3_planificacion_cpd/ingesta/http.py).
+# User-Agent genérico: no contiene datos personales.
+user_agent: "p3-planificacion-cpd/0.1 (proyecto academico)"
+timeout_segundos: 60
+
+reintentos:
+  total: 5
+  backoff_factor: 1
+  codigos_estado: [429, 500, 502, 503, 504]
+  respetar_retry_after: true
+
+descarga:
+  tamano_bloque_bytes: 65536

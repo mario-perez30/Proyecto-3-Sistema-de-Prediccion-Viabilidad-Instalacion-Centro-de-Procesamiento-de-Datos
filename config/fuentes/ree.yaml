@@ -1,0 +1,57 @@
+# Fuente: Red Eléctrica de España (REData), API abierta sin clave.
+# El código compone las URLs con api_base, los widgets y los parámetros de cada ámbito.
+#
+# Los geo_id no vienen con nombre en la respuesta. Se identificaron contrastando cada región
+# con su perfil de generación y demanda (ver documentacion/bitacora.md, decisión D21).
+nombre_fuente: ree
+api_base: "https://apidatos.ree.es/es/datos"
+licencia: "Datos abiertos de Red Eléctrica de España (REData), con atribución a Red Eléctrica de España"
+pausa_entre_peticiones_segundos: 0.5
+
+# Primer día con precio del mercado spot en la API (antes responde con error).
+inicio_historico: "2014-01-01"
+# Años completos anteriores al año en curso para la renovable por CCAA.
+anios_renovable: 3
+
+widgets:
+  renovable:
+    categoria: generacion
+    widget: evolucion-renovable-no-renovable
+    time_trunc: year
+  # La API no admite time_trunc=day en este widget: se pide por hora y se agrega a día.
+  precios:
+    categoria: mercados
+    widget: precios-mercados-tiempo-real
+    time_trunc: hour
+  demanda:
+    categoria: demanda
+    widget: evolucion
+    time_trunc: day
+
+ambito_demanda_peninsular:
+  geo_trunc: electric_system
+  geo_limit: peninsular
+  geo_id: 8741
+
+# Código INE de la CCAA (texto con ceros a la izquierda) y ámbito de REData.
+ccaa:
+  - {cod: "01", nombre: "Andalucía", geo_limit: ccaa, geo_id: 4}
+  - {cod: "02", nombre: "Aragón", geo_limit: ccaa, geo_id: 5}
+  - {cod: "03", nombre: "Principado de Asturias", geo_limit: ccaa, geo_id: 11}
+  - {cod: "04", nombre: "Illes Balears", geo_limit: ccaa, geo_id: 18}
+  - {cod: "05", nombre: "Canarias", geo_limit: ccaa, geo_id: 19}
+  - {cod: "06", nombre: "Cantabria", geo_limit: ccaa, geo_id: 6}
+  - {cod: "07", nombre: "Castilla y León", geo_limit: ccaa, geo_id: 8}
+  - {cod: "08", nombre: "Castilla-La Mancha", geo_limit: ccaa, geo_id: 7}
+  - {cod: "09", nombre: "Cataluña", geo_limit: ccaa, geo_id: 9}
+  - {cod: "10", nombre: "Comunitat Valenciana", geo_limit: ccaa, geo_id: 15}
+  - {cod: "11", nombre: "Extremadura", geo_limit: ccaa, geo_id: 16}
+  - {cod: "12", nombre: "Galicia", geo_limit: ccaa, geo_id: 17}
+  - {cod: "13", nombre: "Comunidad de Madrid", geo_limit: ccaa, geo_id: 13}
+  - {cod: "14", nombre: "Región de Murcia", geo_limit: ccaa, geo_id: 21}
+  - {cod: "15", nombre: "Comunidad Foral de Navarra", geo_limit: ccaa, geo_id: 14}
+  - {cod: "16", nombre: "País Vasco", geo_limit: ccaa, geo_id: 10}
+  - {cod: "17", nombre: "La Rioja", geo_limit: ccaa, geo_id: 20}
+  # Ceuta y Melilla se piden por su sistema eléctrico (la CCAA 12 de la API devuelve lo mismo que Ceuta).
+  - {cod: "18", nombre: "Ceuta", geo_limit: ceuta, geo_id: 8744}
+  - {cod: "19", nombre: "Melilla", geo_limit: melilla, geo_id: 8745}

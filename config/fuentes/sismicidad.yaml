@@ -1,0 +1,20 @@
+# Fuente sismicidad: aceleración sísmica básica (ab/g) por municipio, Anejo 1 de la
+# Norma de Construcción Sismorresistente NCSR-02 (Real Decreto 997/2002, BOE-A-2002-19687).
+# Parser: src/p3_planificacion_cpd/ingesta/sismicidad.py
+url_pdf: "https://www.boe.es/boe/dias/2002/10/11/pdfs/A35898-35967.pdf"
+boe_id: "BOE-A-2002-19687"
+# Páginas del PDF (numeración 1-based) que contienen el Anejo 1.
+pagina_inicial: 52
+pagina_final: 70
+# Ciudades autónomas: aparecen como municipio y sin provincia; su provincia es su propio nombre.
+ciudades_autonomas:
+  - "CIUDAD DE CEUTA"
+  - "CIUDAD DE MELILLA"
+# Nombres que el PDF corta en una línea sin valor ni continuación: se descartan y se anotan.
+nombres_incompletos:
+  - "CRUÏLLES, MONELLS I SANT"
+ficheros:
+  pdf: "NCSR-02_anejo1_BOE-A-2002-19687.pdf"
+  tabla: "anejo1_aceleracion_sismica.parquet"
+licencia: "BOE: reutilización de la información permitida citando la fuente (Ley 37/2007); licencia exacta pendiente de verificar en el aviso legal del BOE"
+descripcion: "NCSR-02 Anejo 1: aceleración sísmica básica ab/g y coeficiente de contribución K de los términos municipales con ab >= 0,04 g. Tabla extraída con pdfplumber; municipios sin cambios de nombre (se emparejarán con INE en limpieza)."

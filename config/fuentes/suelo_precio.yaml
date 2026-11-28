@@ -1,0 +1,87 @@
+# Fuente suelo_precio: precio medio del metro cuadrado de suelo urbano por provincia.
+# Ministerio de Vivienda y Agenda Urbana (antes MITMA/Fomento), Boletín Estadístico Online,
+# «Tabla 4. Precio medio del metro cuadrado de suelo urbano por comunidades autónomas y
+# provincias», series trimestrales desde 2004. Estructura del xls comprobada el 2026-11-28
+# sobre la copia de la Wayback Machine (ver bitácora). Módulo: ingesta/suelo_precio.py
+fuente: "Ministerio de Vivienda y Agenda Urbana (MIVAU), precio medio del m2 de suelo urbano"
+licencia: "Reutilización de información del sector público, citando la fuente: Ministerio de Vivienda y Agenda Urbana"
+descripcion: "Precio medio del metro cuadrado de suelo urbano (euros/m2) por provincia, media de los trimestres del último año completo"
+
+# Descarga: primero la URL oficial; si falla (el servidor devolvió 503 en la sesión de
+# exploración y mivau.gob.es bloquea clientes automáticos), la copia de la Wayback Machine
+# (captura 2024-09-10, última disponible; llega hasta el primer trimestre de 2024).
+url_oficial: "https://apps.fomento.gob.es/BoletinOnline2/sedal/36400500.XLS"
+url_respaldo: "https://web.archive.org/web/20240910232623id_/https://apps.fomento.gob.es/BoletinOnline2/sedal/36400500.XLS"
+nombre_fichero: "precio_suelo_urbano_provincias.xls"
+nombre_parquet: "suelo_precio.parquet"
+
+# Distribución del xls (índices desde 0).
+hoja: 0
+fila_anios: 10          # celdas «Año 2004», «Año 2005»... una cada 4 columnas
+fila_trimestres: 12     # etiquetas «1º»..«4º»; solo existen en los trimestres publicados
+primera_fila_datos: 13
+columna_nombre: 1
+trimestres_por_anio: 4
+# Mínimo de trimestres con valor numérico para dar un precio anual a una provincia
+# (los trimestres sin dato aparecen como «n.s.» o «.» por secreto estadístico).
+trimestres_minimos_validos: 2
+
+# Valores de las columnas de salida.
+nivel: "provincia"
+tipo: "urbano"
+operacion: "compra"
+
+# Nombre de la fila (sin tildes, minúsculas) -> código INE de provincia. Las filas que no están
+# aquí (total nacional, cabeceras de comunidad autónoma, «Ceuta y Melilla» agregadas)
+# se descartan. Las comunidades uniprovinciales figuran con el nombre de la comunidad.
+provincias:
+  almeria: "04"
+  cadiz: "11"
+  cordoba: "14"
+  granada: "18"
+  huelva: "21"
+  jaen: "23"
+  malaga: "29"
+  sevilla: "41"
+  huesca: "22"
+  teruel: "44"
+  zaragoza: "50"
+  "asturias (principado de )": "33"
+  balears (illes): "07"
+  palmas (las): "35"
+  santa cruz de tenerife: "38"
+  cantabria: "39"
+  avila: "05"
+  burgos: "09"
+  leon: "24"
+  palencia: "34"
+  salamanca: "37"
+  segovia: "40"
+  soria: "42"
+  valladolid: "47"
+  zamora: "49"
+  albacete: "02"
+  ciudad real: "13"
+  cuenca: "16"
+  guadalajara: "19"
+  toledo: "45"
+  barcelona: "08"
+  girona: "17"
+  lleida: "25"
+  tarragona: "43"
+  alicante/alacant: "03"
+  castellon/castello: "12"
+  valencia/valencia: "46"
+  badajoz: "06"
+  caceres: "10"
+  coruna (a): "15"
+  lugo: "27"
+  ourense: "32"
+  pontevedra: "36"
+  madrid (comunidad de): "28"
+  murcia (region de): "30"
+  navarra (comunidad foral de): "31"
+  alava: "01"
+  guipuzcoa: "20"
+  vizcaya: "48"
+  rioja (la): "26"

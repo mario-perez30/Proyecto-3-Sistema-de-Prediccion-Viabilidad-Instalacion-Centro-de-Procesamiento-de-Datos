@@ -1,0 +1,23 @@
+# Fuente cobertura: cobertura de banda ancha por municipio (informe anual «Cobertura de banda
+# ancha en España», Secretaría de Estado de Telecomunicaciones e Infraestructuras Digitales).
+# Parser: src/p3_planificacion_cpd/ingesta/cobertura.py
+# El dominio antiguo avance.digital.gob.es redirige a la página de banda ancha y ya no sirve el
+# fichero; el vigente (2021-2025) cuelga de digital.gob.es y está catalogado en datos.gob.es.
+url_xlsx: "https://digital.gob.es/content/dam/portal-mtdfp/avance-digital/telecomunicacion-e-infraestructuras-digitales/areas_interes/banda-ancha/cobertura/documents/Cobertura_BA_Espa%C3%B1a_2021-2025_MUN_PROV_CCAA_Nacional_datosgob_DEF.xlsx"
+url_pagina: "https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/banda-ancha/informacion-cobertura"
+# Hoja municipal con el porcentaje de hogares (2023-2025); la de viviendas llega a 2021.
+hoja_municipios: "Municipio_%hogar"
+columna_codigo_ine: "CMUN"
+longitud_codigo_ine: 5
+# Indicador -> prefijo de la cabecera (en minúsculas y con espacios normalizados). El año sale
+# del sufijo «(junio AAAA)» de cada cabecera.
+indicadores:
+  pct_ftth: "ftth"
+  pct_100mbps: "cob. 100mbps"
+  pct_1gbps: "cob. 1gbps"
+patron_anio: '\(junio (\d{4})\)'
+ficheros:
+  xlsx: "cobertura_ba_2021-2025_mun_prov_ccaa.xlsx"
+  tabla: "cobertura_municipios.parquet"
+licencia: "Datos abiertos de la Administración General del Estado (catálogo datos.gob.es); reutilización con cita de la fuente (Ley 37/2007)"
+descripcion: "Cobertura de banda ancha por municipio (% de hogares con FTTH, con 100 Mbps y con 1 Gbps en condiciones de máxima demanda), junio de 2023 a 2025. Tabla larga (cod_ine, anio, pct_*) sin limpiar; valores en fracción 0-1 tal como los publica el informe."

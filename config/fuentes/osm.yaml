@@ -1,0 +1,43 @@
+# Fuente OpenStreetMap (Overpass API): infraestructuras de España.
+# Código: src/p3_planificacion_cpd/ingesta/osm.py. Los endpoints se prueban en orden.
+endpoints:
+  - "https://overpass-api.de/api/interpreter"
+  - "https://overpass.kumi.systems/api/interpreter"
+
+# Timeout de cada petición HTTP (la consulta Overpass lleva su propio [timeout:N]).
+timeout_segundos: 900
+# Pausa antes de cada consulta enviada, para no saturar los servidores públicos.
+pausa_entre_consultas_segundos: 15
+# Reintentos de POST ante 429, 502 y 503 (urllib3 no reintenta POST por defecto).
+# El 504 no se reintenta: es el tiempo de Overpass agotado y reintentar la misma consulta no sirve.
+reintentos:
+  total: 3
+  backoff_factor: 15
+  codigos_estado: [429, 502, 503]
+
+# Tensión mínima (voltios) para contar una subestación como de alta tensión.
+umbral_alta_tension_voltios: 220000
+
+# Etiquetas OSM que se copian a las tablas Parquet (las demás quedan solo en el JSON original).
+tags_utiles: [voltage, name, iata, ref]
+
+licencia: "ODbL 1.0: © colaboradores de OpenStreetMap (https://www.openstreetmap.org/copyright)"
+descripcion: "Subestaciones eléctricas, salidas de autopista, aeropuertos, puertos y suelo industrial de España (OpenStreetMap). Filas de _meta.json = suma de las filas de las cinco capas"
+
+capas:
+  subestaciones:
+    consulta: '[out:json][timeout:600];area["ISO3166-1"="ES"][admin_level=2]->.es;(node["power"="substation"](area.es);way["power"="substation"](area.es););out center tags;'
+  salidas_autopista:
+    consulta: '[out:json][timeout:600];area["ISO3166-1"="ES"][admin_level=2]->.es;node["highway"="motorway_junction"](area.es);out;'
+  aeropuertos:
+    consulta: '[out:json][timeout:300];area["ISO3166-1"="ES"][admin_level=2]->.es;(node["aeroway"="aerodrome"]["iata"](area.es);way["aeroway"="aerodrome"]["iata"](area.es);relation["aeroway"="aerodrome"]["iata"](area.es););out center tags;'
+  puertos:
+    consulta: '[out:json][timeout:300];area["ISO3166-1"="ES"][admin_level=2]->.es;(way["landuse"="port"](area.es);relation["landuse"="port"](area.es);node["harbour"="yes"](area.es););out center tags;'
+  suelo_industrial:
+    consulta: '[out:json][timeout:900];area["ISO3166-1"="ES"][admin_level=2]->.es;(way["landuse"="industrial"](area.es);relation["landuse"="industrial"](area.es););out geom;'
+    # Geometría de polígonos: el Parquet lleva la columna geometry (GeoParquet, EPSG:4326).
+    con_geometria: true
+    # Si la consulta completa falla (timeout o memoria), se descarga por comunidad autónoma.
+    trozos:
+      plantilla: '[out:json][timeout:900];area["ISO3166-2"="{codigo}"]->.zona;(way["landuse"="industrial"](area.zona);relation["landuse"="industrial"](area.zona););out geom;'
+      codigos: [ES-AN, ES-AR, ES-AS, ES-IB, ES-CN, ES-CB, ES-CL, ES-CM, ES-CT, ES-EX, ES-GA, ES-RI, ES-MD, ES-MC, ES-NC, ES-PV, ES-VC, ES-CE, ES-ML]

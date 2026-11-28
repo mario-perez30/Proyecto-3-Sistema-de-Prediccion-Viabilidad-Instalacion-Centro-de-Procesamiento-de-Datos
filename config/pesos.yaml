@@ -1,0 +1,12 @@
+# Peso de cada dimensión en la nota de viabilidad (D03: pesos iguales por defecto).
+# Valores ≥ 0 y suma > 0. Se revisan tras ver el ranking.
+energia: 1.0
+renovables: 1.0
+agua: 1.0
+clima: 1.0
+conectividad: 1.0
+latencia: 1.0
+sismicidad: 1.0
+logistica: 1.0
+talento: 1.0
+terreno: 1.0

@@ -1,0 +1,38 @@
+# Fuente INE: tablas de la API JSON de tablas (Tempus) del Instituto Nacional de Estadística.
+# Identificadores de tabla, variables y etiquetas comprobados el 2026-11-28 (ver bitácora D21-D25).
+# Módulo: src/p3_planificacion_cpd/ingesta/ine.py
+fuente: "INE"
+licencia: "Reutilización libre citando la fuente: Instituto Nacional de Estadística (INE)"
+api_base: "https://servicios.ine.es/wstempus/js/ES"
+# Parámetro que añade los códigos INE (municipio, CCAA) a cada serie.
+consulta_metadatos: "tip=M"
+# Último periodo publicado de la tabla.
+consulta_ultimo: "nult=1"
+# Fecha de referencia del padrón (cifras a 1 de enero), formato MMDD.
+fecha_referencia_padron: "0101"
+
+poblacion:
+  tabla: 29005
+  descripcion: "Cifras oficiales de población de los municipios (Revisión del Padrón Municipal): población total a 1 de enero, último año publicado y el de hace 10 años"
+  anios_comparacion: 10
+  variable_municipio: 19
+  variable_sexo: 18
+  etiqueta_sexo_total: "Total"
+
+salario:
+  tabla: 28191
+  descripcion: "Encuesta Anual de Estructura Salarial: media de la distribución salarial (€) por comunidad autónoma, ambos sexos"
+  variable_ccaa: 70
+  etiquetas: ["Ambos sexos", "Media"]
+
+agua:
+  tabla: 74959
+  descripcion: "Coste unitario del agua suministrada (euros/m3), España. La API del INE no publica desglose por comunidad autónoma"
+  etiquetas: ["Coste unitario por agua suministrada"]
+
+educacion:
+  tabla: 66018
+  descripcion: "Encuesta de Población Activa: población de 16 y más años por nivel de formación alcanzado, en porcentaje sobre la población de cada comunidad autónoma. Nivel de educación superior, ambos sexos"
+  variable_ccaa: 70
+  etiquetas: ["Ambos sexos", "Educación superior"]
+  nivel_salida: "educacion_superior"

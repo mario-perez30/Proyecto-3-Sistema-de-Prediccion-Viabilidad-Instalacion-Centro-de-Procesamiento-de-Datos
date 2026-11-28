@@ -1,0 +1,47 @@
+# Fuente AEMET: inventario de estaciones y resumen climático por estación (src/p3_planificacion_cpd/ingesta/aemet.py).
+# La clave se lee de la variable de entorno indicada (fichero .env de la raíz); nunca se escribe aquí.
+url_base: "https://opendata.aemet.es/opendata"
+variable_clave: "AEMET_API_KEY"
+cabecera_clave: "api_key"
+fuente: "AEMET OpenData - inventario de estaciones y valores climatológicos mensuales"
+licencia: "Reutilización con atribución «© AEMET» (AEMET OpenData)"
+descripcion: "Inventario de estaciones (indicativo, nombre, provincia, coordenadas DMS convertidas a decimal, altitud) y valores climatológicos mensuales de los últimos 3 años completos, con resumen por año y por estación. Filas de _meta.json = filas de estaciones_clima.parquet (todas las estaciones del inventario; sin datos válidos = anios_validos 0)."
+
+endpoints:
+  inventario: "/api/valores/climatologicos/inventarioestaciones/todasestaciones"
+  mensuales_anuales: "/api/valores/climatologicos/mensualesanuales/datos/anioini/{anio_ini}/aniofin/{anio_fin}/estacion/{indicativo}"
+
+# Años completos a descargar. Con 3 años el rango cabe en una sola petición por estación
+# (la API rechaza rangos de más de 36 meses: con 5 años serían dos peticiones).
+anios_completos: 3
+max_meses_por_peticion: 36
+
+# Pausa tras cada petición: el límite de la API es de unas 50 peticiones por minuto.
+pausa_entre_peticiones_s: 1.5
+
+# Un año cuenta como válido si tiene al menos este número de meses con temperatura media.
+minimo_meses_anio: 10
+
+# Campos verificados con respuestas reales (2026-11-28). Los meses van como «AAAA-M» sin cero
+# inicial; el mes 13 es el total anual, que no siempre viene informado, así que no se usa.
+# ta_max trae la fecha entre paréntesis («40.0(21/ago)»): se toma el número.
+campos_inventario:
+  indicativo: indicativo
+  nombre: nombre
+  provincia: provincia
+  latitud: latitud
+  longitud: longitud
+  altitud: altitud
+campos_mensuales:
+  fecha: fecha
+  temperatura_media: tm_mes
+  temperatura_maxima_absoluta: ta_max
+  dias_tmax_ge_30: nt_30
+variable_calor: "nt_30: días con temperatura máxima ≥ 30 °C (no existe campo de ≥ 35 °C en mensualesanuales)"
+
+ficheros:
+  inventario_json: "inventario_estaciones.json"
+  inventario_parquet: "estaciones_inventario.parquet"
+  carpeta_estaciones: "estaciones"
+  valores_parquet: "valores_anuales.parquet"
+  estaciones_parquet: "estaciones_clima.parquet"

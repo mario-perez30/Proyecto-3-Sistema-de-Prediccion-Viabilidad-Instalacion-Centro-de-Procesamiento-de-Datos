@@ -1,0 +1,16 @@
+# Fuente PeeringDB: centros de datos (facilities) e IXP de España.
+# API pública sin clave (src/p3_planificacion_cpd/ingesta/peeringdb.py).
+url_base: "https://www.peeringdb.com/api"
+pais: "ES"
+recursos:
+  facilities: "fac"
+  ix: "ix"
+  ixfac: "ixfac"
+ficheros:
+  facilities_json: "fac_es.json"
+  ix_json: "ix_es.json"
+  ixfac_json: "ixfac_es.json"
+  facilities_parquet: "facilities.parquet"
+  ix_parquet: "ix.parquet"
+licencia: "PeeringDB: uso permitido con atribución (ver política de uso aceptable de PeeringDB; los datos son de la comunidad)"
+descripcion: "Centros de datos (facilities) y puntos neutros de Internet (IXP) de España, con coordenadas. Filas de _meta.json = facilities + IXP."

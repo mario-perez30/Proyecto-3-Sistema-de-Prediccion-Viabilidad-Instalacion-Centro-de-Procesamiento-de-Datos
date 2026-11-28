@@ -1,0 +1,31 @@
+# Parámetros de la capa geográfica base (municipios).
+municipios:
+  fuente: "Opendatasoft georef-spain-municipio (IGN/CNIG, límites municipales 2022)"
+  url: "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/georef-spain-municipio/exports/geojson"
+  licencia: "CC BY 4.0 (Opendatasoft; datos de origen IGN/CNIG)"
+  crs_origen: "EPSG:4326"
+  crs_salida: "EPSG:4326"
+  # CRS de área igual (LAEA Europa); mantiene el área exacta también en Canarias.
+  crs_area: "EPSG:3035"
+  # Campos de la fuente -> columnas de silver.
+  campos:
+    mun_code: cod_ine
+    mun_name: nombre
+    prov_code: cod_provincia
+    prov_name: provincia
+    acom_code: cod_ccaa
+    acom_name: ccaa
+  descarga:
+    timeout_s: 600
+    reintentos: 3
+    pausa_reintento_s: 5
+    tam_bloque_bytes: 1048576
+  mapa:
+    # Tolerancia de simplificación topológica (en metros, CRS de área igual).
+    tolerancia_m: 300
+    decimales: 5
+    tam_max_mb: 15
+  # Prefijos de provincia INE que corresponden a municipios reales (01-52, incl. Ceuta y
+  # Melilla); se excluyen 53 (comunidades de terreno) y 54 (peñones e islas).
+  prov_ine_min: 1
+  prov_ine_max: 52

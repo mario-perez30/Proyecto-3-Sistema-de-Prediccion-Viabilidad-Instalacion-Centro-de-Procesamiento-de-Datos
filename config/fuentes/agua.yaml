@@ -1,0 +1,81 @@
+# Fuente agua: estrés hídrico por subcuenca en España (WRI Aqueduct 4.0, línea base anual).
+# Descarga del ZIP global y extracción de las filas de España (src/p3_planificacion_cpd/ingesta/agua.py).
+fuente: "WRI Aqueduct 4.0 - estrés hídrico de línea base (subcuencas, filas de España)"
+url: "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip"
+licencia: "CC BY 4.0 (World Resources Institute, Aqueduct 4.0)"
+descripcion: "Subcuencas de España de Aqueduct 4.0 (CSV baseline annual, publicado 2023-07). Indicador principal bws_raw = baseline water stress (ratio demanda/disponibilidad, 0-1 ≈ 0-100 %). Valor ausente = -9999 (sin limpiar en bronze). No contiene demarcaciones hidrográficas."
+nombre_zip: "aqueduct-4-0-water-risk-data.zip"
+nombre_tabla: "aqueduct_subcuencas_espana.parquet"
+miembro_csv: "Aqueduct40_waterrisk_download_Y2023M07D05/CVS/Aqueduct40_baseline_annual_y2023m07d05.csv"
+codigo_pais: "ESP"
+valor_ausente: -9999
+columnas:
+  - aqid
+  - pfaf_id
+  - gid_1
+  - name_1
+  - area_km2
+  - bws_raw
+  - bws_score
+  - bws_cat
+  - bws_label
+  - bwd_raw
+  - bwd_label
+
+# Aproximación municipio → demarcación: demarcación principal por provincia (código INE de
+# provincia). Es conocimiento de la geografía de las demarcaciones, NO extraído de una fuente
+# descargada; cada provincia puede drenar a varias demarcaciones. Pendiente de sustituir por la
+# capa oficial de demarcaciones (MITECO) cuando haya descarga directa.
+provincias_demarcacion:
+  "01": {provincia: "Álava", demarcacion: "Ebro"}
+  "02": {provincia: "Albacete", demarcacion: "Júcar"}
+  "03": {provincia: "Alicante", demarcacion: "Júcar"}
+  "04": {provincia: "Almería", demarcacion: "Cuencas Mediterráneas Andaluzas"}
+  "05": {provincia: "Ávila", demarcacion: "Duero"}
+  "06": {provincia: "Badajoz", demarcacion: "Guadiana"}
+  "07": {provincia: "Illes Balears", demarcacion: "Islas Baleares"}
+  "08": {provincia: "Barcelona", demarcacion: "Cuencas Internas de Cataluña"}
+  "09": {provincia: "Burgos", demarcacion: "Ebro"}
+  "10": {provincia: "Cáceres", demarcacion: "Tajo"}
+  "11": {provincia: "Cádiz", demarcacion: "Guadalete y Barbate"}
+  "12": {provincia: "Castellón", demarcacion: "Júcar"}
+  "13": {provincia: "Ciudad Real", demarcacion: "Guadiana"}
+  "14": {provincia: "Córdoba", demarcacion: "Guadalquivir"}
+  "15": {provincia: "A Coruña", demarcacion: "Galicia-Costa"}
+  "16": {provincia: "Cuenca", demarcacion: "Júcar"}
+  "17": {provincia: "Girona", demarcacion: "Cuencas Internas de Cataluña"}
+  "18": {provincia: "Granada", demarcacion: "Guadalquivir"}
+  "19": {provincia: "Guadalajara", demarcacion: "Tajo"}
+  "20": {provincia: "Gipuzkoa", demarcacion: "Cantábrico Oriental"}
+  "21": {provincia: "Huelva", demarcacion: "Tinto, Odiel y Piedras"}
+  "22": {provincia: "Huesca", demarcacion: "Ebro"}
+  "23": {provincia: "Jaén", demarcacion: "Guadalquivir"}
+  "24": {provincia: "León", demarcacion: "Duero"}
+  "25": {provincia: "Lleida", demarcacion: "Ebro"}
+  "26": {provincia: "La Rioja", demarcacion: "Ebro"}
+  "27": {provincia: "Lugo", demarcacion: "Miño-Sil"}
+  "28": {provincia: "Madrid", demarcacion: "Tajo"}
+  "29": {provincia: "Málaga", demarcacion: "Cuencas Mediterráneas Andaluzas"}
+  "30": {provincia: "Murcia", demarcacion: "Segura"}
+  "31": {provincia: "Navarra", demarcacion: "Ebro"}
+  "32": {provincia: "Ourense", demarcacion: "Miño-Sil"}
+  "33": {provincia: "Asturias", demarcacion: "Cantábrico Occidental"}
+  "34": {provincia: "Palencia", demarcacion: "Duero"}
+  "35": {provincia: "Las Palmas", demarcacion: "Islas Canarias"}
+  "36": {provincia: "Pontevedra", demarcacion: "Miño-Sil"}
+  "37": {provincia: "Salamanca", demarcacion: "Duero"}
+  "38": {provincia: "Santa Cruz de Tenerife", demarcacion: "Islas Canarias"}
+  "39": {provincia: "Cantabria", demarcacion: "Cantábrico Occidental"}
+  "40": {provincia: "Segovia", demarcacion: "Duero"}
+  "41": {provincia: "Sevilla", demarcacion: "Guadalquivir"}
+  "42": {provincia: "Soria", demarcacion: "Duero"}
+  "43": {provincia: "Tarragona", demarcacion: "Ebro"}
+  "44": {provincia: "Teruel", demarcacion: "Ebro"}
+  "45": {provincia: "Toledo", demarcacion: "Tajo"}
+  "46": {provincia: "Valencia", demarcacion: "Júcar"}
+  "47": {provincia: "Valladolid", demarcacion: "Duero"}
+  "48": {provincia: "Bizkaia", demarcacion: "Cantábrico Oriental"}
+  "49": {provincia: "Zamora", demarcacion: "Duero"}
+  "50": {provincia: "Zaragoza", demarcacion: "Ebro"}
+  "51": {provincia: "Ceuta", demarcacion: "Ceuta"}
+  "52": {provincia: "Melilla", demarcacion: "Melilla"}

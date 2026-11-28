@@ -1,0 +1,22 @@
+# Presets de tamaño del CPD del panel lateral (D08).
+# Claves = valores de PresetTamano; tier y refrigeracion = valores de Tier y Refrigeracion.
+edge:
+  potencia_it_mw: 1
+  tier: II
+  refrigeracion: aire
+  uso: 0.6
+  vida_util_anios: 15
+
+empresa:
+  potencia_it_mw: 10
+  tier: III
+  refrigeracion: aire
+  uso: 0.7
+  vida_util_anios: 15
+
+hyperscale:
+  potencia_it_mw: 100
+  tier: III
+  refrigeracion: evaporativa
+  uso: 0.8
+  vida_util_anios: 15

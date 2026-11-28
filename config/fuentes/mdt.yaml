@@ -1,0 +1,19 @@
+# Modelo digital del terreno (src/p3_planificacion_cpd/ingesta/mdt.py).
+# Fuente: Copernicus DEM GLO-90 en AWS Open Data (descarga directa, sin registro).
+# Las teselas se nombran por su esquina inferior-izquierda (sur y oeste) en grados enteros.
+
+fuente: mdt
+descripcion: "Copernicus DEM GLO-90 (teselas 1x1 grado) para calcular pendientes de los municipios"
+licencia: "Copernicus DEM: uso libre con atribucion. © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto bajo COPERNICUS por la UE y ESA"
+url_base: "https://copernicus-dem-90m.s3.amazonaws.com"
+# {celda} se sustituye por p. ej. N40_00_W004_00; la clave es el nombre de la carpeta y del fichero .tif
+plantilla_clave: "Copernicus_DSM_COG_30_{celda}_DEM"
+
+# Esquina inferior-izquierda de cada tesela: latitud en [min, max) y longitud en [min, max)
+cobertura:
+  latitud_min: 27    # 27 N: al sur de El Hierro (~27,7 N)
+  latitud_max: 44    # teselas hasta 43-44 N: punta norte de Galicia (~43,8 N)
+  longitud_min: -19  # 19 W: al oeste de La Palma (~17,9 W)
+  longitud_max: 5    # teselas hasta 4-5 E: Baleares (~4,3 E)
+
+paralelismo: 4
