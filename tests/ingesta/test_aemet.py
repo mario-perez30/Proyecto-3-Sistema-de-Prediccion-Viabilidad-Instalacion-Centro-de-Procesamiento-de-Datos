@@ -335,22 +335,24 @@ def test_descarga_inventario_y_valores_y_es_reanudable(
     mock_http.add(responses.GET, URL_DATOS_MENSUALES, json=mensuales)
 
     # Act
-    ruta_estaciones = aemet.descargar(carpeta=tmp_path, hoy=HOY)
+    ruta_clima = aemet.descargar(carpeta=tmp_path, hoy=HOY)
     peticiones_primera_vez = len(mock_http.calls)
     aemet.descargar(carpeta=tmp_path, hoy=HOY)
 
     # Assert
-    estaciones = pd.read_parquet(ruta_estaciones)
-    assert estaciones.loc[0, "latitud_dec"] == pytest.approx(41 + 35 / 60 + 12 / 3600)
-    assert estaciones.loc[0, "anios_validos"] == 2
-    assert estaciones.loc[0, "tm_anual_c"] == pytest.approx(10.0)
-    assert estaciones.loc[0, "tmax_abs_c"] == pytest.approx(30.0)
-    assert estaciones.loc[0, "dias_calor_anual"] == pytest.approx(24.0)
+    clima = pd.read_parquet(ruta_clima)
+    assert list(clima.columns) == aemet.COLUMNAS_CLIMA
+    assert clima.loc[0, "lat"] == pytest.approx(41 + 35 / 60 + 12 / 3600)
+    assert clima.loc[0, "anios_validos"] == 2
+    assert clima.loc[0, "variable_dias_calor"] == CONFIG["variable_calor"]
+    assert clima.loc[0, "temp_media_anual"] == pytest.approx(10.0)
+    assert clima.loc[0, "temp_max_abs"] == pytest.approx(30.0)
+    assert clima.loc[0, "dias_calor"] == pytest.approx(24.0)
     valores = pd.read_parquet(tmp_path / CONFIG["ficheros"]["valores_parquet"])
     assert sorted(valores["anio"]) == ["2023", "2024", "2025"]
     assert len(mock_http.calls) == peticiones_primera_vez
     meta = json.loads((tmp_path / "_meta.json").read_text(encoding="utf-8"))
-    assert meta["filas"] == len(estaciones)
+    assert meta["filas"] == len(clima)
     assert meta["licencia"] == CONFIG["licencia"]
 
 
@@ -385,13 +387,13 @@ def test_un_fallo_de_servidor_en_una_estacion_no_detiene_la_descarga(
     mock_http.add(responses.GET, URL_DATOS_MENSUALES, json=_mensuales(2023, 12))
 
     # Act
-    ruta_estaciones = aemet.descargar(carpeta=tmp_path, hoy=HOY)
+    ruta_clima = aemet.descargar(carpeta=tmp_path, hoy=HOY)
 
     # Assert
     assert not aemet._ruta_estacion(tmp_path, CONFIG, INDICATIVO, ANIO_INI, ANIO_FIN).exists()
     assert aemet._ruta_estacion(tmp_path, CONFIG, SEGUNDO_INDICATIVO, ANIO_INI, ANIO_FIN).exists()
-    estaciones = pd.read_parquet(ruta_estaciones)
-    assert len(estaciones) == 2
+    clima = pd.read_parquet(ruta_clima)
+    assert clima["indicativo"].tolist() == [SEGUNDO_INDICATIVO]
     meta = json.loads((tmp_path / "_meta.json").read_text(encoding="utf-8"))
     assert "no descargadas en esta ejecución: 1" in meta["descripcion"]
 
@@ -408,3 +410,47 @@ def test_una_clave_rechazada_detiene_la_descarga(
     with pytest.raises(aemet.ClaveRechazadaError):
         aemet.descargar(carpeta=tmp_path, hoy=HOY)
     assert len(mock_http.calls) == 3
+
+
+def test_clima_estaciones_solo_incluye_estaciones_con_datos_y_renombra_columnas() -> None:
+    # Arrange
+    estaciones = pd.DataFrame(
+        [
+            {
+                "indicativo": INDICATIVO,
+                "nombre": "A",
+                "provincia": "P",
+                "latitud_dec": 40.0,
+                "longitud_dec": -3.0,
+                "altitud_m": 600.0,
+                "tm_anual_c": 15.0,
+                "tmax_abs_c": 38.0,
+                "dias_calor_anual": 20.0,
+                "anios_validos": 3,
+                "variable_calor": "nt_30",
+            },
+            {
+                "indicativo": SEGUNDO_INDICATIVO,
+                "nombre": "B",
+                "provincia": "Q",
+                "latitud_dec": 41.0,
+                "longitud_dec": -2.0,
+                "altitud_m": 10.0,
+                "tm_anual_c": None,
+                "tmax_abs_c": None,
+                "dias_calor_anual": None,
+                "anios_validos": 0,
+                "variable_calor": "nt_30",
+            },
+        ]
+    )
+
+    # Act
+    clima = aemet.construir_clima_estaciones(estaciones)
+
+    # Assert
+    assert list(clima.columns) == aemet.COLUMNAS_CLIMA
+    assert clima["indicativo"].tolist() == [INDICATIVO]
+    assert clima.loc[0, "lat"] == 40.0
+    assert clima.loc[0, "temp_max_abs"] == 38.0
+    assert clima.loc[0, "variable_dias_calor"] == "nt_30"

@@ -5,7 +5,7 @@ variable_clave: "AEMET_API_KEY"
 cabecera_clave: "api_key"
 fuente: "AEMET OpenData - inventario de estaciones y valores climatológicos mensuales"
 licencia: "Reutilización con atribución «© AEMET» (AEMET OpenData)"
-descripcion: "Inventario de estaciones (indicativo, nombre, provincia, coordenadas DMS convertidas a decimal, altitud) y valores climatológicos mensuales de los últimos 3 años completos, con resumen por año y por estación. Filas de _meta.json = filas de estaciones_clima.parquet (todas las estaciones del inventario; sin datos válidos = anios_validos 0)."
+descripcion: "Inventario de estaciones (indicativo, nombre, provincia, coordenadas DMS convertidas a decimal, altitud) y valores climatológicos mensuales de los últimos 3 años completos, con resumen por año y por estación. Filas de _meta.json = filas de clima_estaciones.parquet (solo estaciones con al menos un año válido)."
 
 endpoints:
   inventario: "/api/valores/climatologicos/inventarioestaciones/todasestaciones"
@@ -44,4 +44,4 @@ ficheros:
   inventario_parquet: "estaciones_inventario.parquet"
   carpeta_estaciones: "estaciones"
   valores_parquet: "valores_anuales.parquet"
-  estaciones_parquet: "estaciones_clima.parquet"
+  clima_parquet: "clima_estaciones.parquet"

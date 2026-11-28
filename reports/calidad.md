@@ -7,7 +7,7 @@ Generado por `uv run python -m p3_planificacion_cpd.limpieza`. No editar a mano.
 - **Filas:** 8131
 - **cod_ine duplicados:** 0
 - **cod_ine huérfanos respecto a municipios:** 0
-- **clima_pendiente:** True
+- **clima_pendiente:** False
 - **Corrección por altitud aplicada:** False
 - **Coincidencia CCAA derivada vs. fuente:** 100.0 %
 - **Códigos de cobertura descartados:** 48916
@@ -58,11 +58,11 @@ Outliers: fuera de 1,5·IQR (k = 1.5), solo informativo.
 | estres_hidrico_2050 | float64 | 0.000 | — | 0.000 | 4.591 | 5.000 | 276.000 |
 | sismicidad_listado | bool | 0.000 | — | — | — | — | — |
 | sismicidad_ab_g | float64 | 0.000 | — | 0.000 | 0.000 | 0.250 | 390.000 |
-| estacion_aemet_cod | object | 100.000 | — | — | — | — | — |
-| dist_estacion_km | float64 | 100.000 | — | — | — | — | 0.000 |
-| temp_media_anual | float64 | 100.000 | — | — | — | — | 0.000 |
-| temp_max_abs | float64 | 100.000 | — | — | — | — | 0.000 |
-| dias_calor | float64 | 100.000 | — | — | — | — | 0.000 |
+| estacion_aemet_cod | str | 0.000 | — | — | — | — | — |
+| dist_estacion_km | float64 | 0.000 | — | 0.146 | 11.199 | 38.832 | 92.000 |
+| temp_media_anual | float64 | 0.000 | — | 3.292 | 14.742 | 22.876 | 20.000 |
+| temp_max_abs | float64 | 0.000 | — | 21.300 | 40.400 | 46.800 | 180.000 |
+| dias_calor | float64 | 0.000 | — | 0.000 | 60.667 | 143.333 | 0.000 |
 
 ## Correcciones de coordenadas de IXP
 

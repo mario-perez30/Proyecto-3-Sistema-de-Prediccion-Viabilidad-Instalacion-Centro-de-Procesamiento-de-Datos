@@ -3,8 +3,8 @@
 Cada petición a la API devuelve un JSON con una URL `datos` que se pide en un segundo paso.
 Se guarda el JSON del inventario y una respuesta por estación (reanudable: no repite lo ya
 descargado). Con esos ficheros se generan `valores_anuales.parquet` (un año por fila) y
-`estaciones_clima.parquet` (una estación por fila, con temperatura media, máxima absoluta y días
-con máxima ≥ 30 °C).
+`clima_estaciones.parquet` (una estación con datos por fila, con temperatura media, máxima
+absoluta y días con máxima ≥ 30 °C).
 
 La clave se lee de la variable `AEMET_API_KEY` (fichero `.env` en la raíz del repo) y se envía
 en la cabecera `api_key`; nunca se imprime ni aparece en mensajes de error.
@@ -66,6 +66,30 @@ COLUMNAS_ESTACIONES = [
     "dias_calor_anual",
     "anios_validos",
     "variable_calor",
+]
+
+
+NOMBRES_CLIMA = {
+    "latitud_dec": "lat",
+    "longitud_dec": "lon",
+    "altitud_m": "altitud",
+    "tm_anual_c": "temp_media_anual",
+    "tmax_abs_c": "temp_max_abs",
+    "dias_calor_anual": "dias_calor",
+    "variable_calor": "variable_dias_calor",
+}
+COLUMNAS_CLIMA = [
+    "indicativo",
+    "nombre",
+    "provincia",
+    "lat",
+    "lon",
+    "altitud",
+    "temp_media_anual",
+    "temp_max_abs",
+    "dias_calor",
+    "variable_dias_calor",
+    "anios_validos",
 ]
 
 
@@ -143,7 +167,7 @@ def descargar(forzar: bool = False, carpeta: Path | None = None, hoy: date | Non
 
     Es idempotente y reanudable: el inventario y cada estación se guardan en su fichero y no
     se vuelven a pedir salvo con `forzar`. Lanza ClaveAemetError si falta la clave.
-    Devuelve la ruta de `estaciones_clima.parquet`.
+    Devuelve la ruta de `clima_estaciones.parquet`.
     """
     config = cargar_config()
     clave = obtener_clave(config["variable_clave"])
@@ -158,18 +182,25 @@ def descargar(forzar: bool = False, carpeta: Path | None = None, hoy: date | Non
         )
     valores = construir_valores_anuales(carpeta, config, anio_ini, anio_fin)
     estaciones = resumir_estaciones(inventario, valores, config)
+    clima = construir_clima_estaciones(estaciones)
     valores.to_parquet(carpeta / config["ficheros"]["valores_parquet"], index=False)
-    ruta_estaciones = carpeta / config["ficheros"]["estaciones_parquet"]
-    estaciones.to_parquet(ruta_estaciones, index=False)
+    ruta_clima = carpeta / config["ficheros"]["clima_parquet"]
+    clima.to_parquet(ruta_clima, index=False)
     guardar_meta(
         carpeta,
         fuente=config["fuente"],
         url=config["url_base"],
         licencia=config["licencia"],
         descripcion=_descripcion_meta(config, anio_ini, anio_fin, estaciones, fallidas),
-        filas=len(estaciones),
+        filas=len(clima),
     )
-    return ruta_estaciones
+    return ruta_clima
+
+
+def construir_clima_estaciones(estaciones: pd.DataFrame) -> pd.DataFrame:
+    """Estaciones con al menos un año válido, con los nombres de columna que espera la limpieza."""
+    con_dato = estaciones[estaciones["anios_validos"] > 0]
+    return con_dato.rename(columns=NOMBRES_CLIMA)[COLUMNAS_CLIMA].reset_index(drop=True)
 
 
 def _descargar_estaciones(
