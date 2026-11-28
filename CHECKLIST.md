@@ -28,9 +28,9 @@ Actualizado: 2026-11-29 · Leyenda: `[x]` hecho · `[ ]` pendiente · 🔄 en cu
 - [x] 🚦 Gate 2 · Ranking revisado; pesos «CPD grande» (D152)
 
 ## F3 · Costes y previsión (4–6 dic)
-- [ ] T16 · M3 Previsión del precio eléctrico a 10 años con backtesting
-- [ ] T17 · M2 CAPEX/OPEX paramétrico con TDD (compra o alquiler, rangos, ROI, CO₂)
-- [ ] T18 · Cálculo de costes vectorizado para todos los municipios (< 1 s)
+- [x] T16 · M3 Previsión del precio eléctrico a 10 años con backtesting
+- [x] T17 · M2 CAPEX/OPEX paramétrico con TDD (compra o alquiler, rangos, ROI, CO₂)
+- [x] T18 · Cálculo de costes vectorizado para todos los municipios (< 1 s)
 - [ ] 🚦 Gate 3 · Cifras de costes creíbles
 
 ## F4 · Dashboard (5–8 dic)
@@ -54,4 +54,4 @@ Actualizado: 2026-11-29 · Leyenda: `[x]` hecho · `[ ]` pendiente · 🔄 en cu
 
 ## Transversal
 - [x] Bitácora de decisiones al día (D01–D151 a 29 nov)
-- [x] Páginas de modelos: M1 y M4 hechas · [ ] M2 · [ ] M3
+- [x] Páginas de modelos: M1, M2, M3 y M4 hechas

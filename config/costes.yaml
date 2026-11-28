@@ -1,0 +1,311 @@
+# Supuestos del modelo M2 (CAPEX y OPEX paramétrico). Cada supuesto lleva su valor, unidad,
+# fuente (tipo de fuente, sin cifras atribuidas a un documento concreto), año aproximado y la
+# marca `aproximado`: true cuando es una estimación de orden de magnitud y no una cifra oficial.
+# Todos los importes en euros constantes; todo se puede editar sin tocar el código.
+# Los tramos usan el límite inferior incluido y el superior excluido (misma convención que D130).
+
+salida:
+  carpeta_metricas: reports/metricas
+  metricas: m2_costes.json
+  prefijo_gold: costes_            # data/gold/costes_<preset>.parquet
+  sufijo_serie: _serie_opex        # data/gold/costes_<preset>_serie_opex.parquet
+  prevision: prevision_precio_electrico.parquet   # entrada de M3 en data/gold/
+  indicadores: indicadores.parquet                # entrada en data/silver/
+  figura: documentacion/img/m2_capex_opex.png
+  validacion_hyperscale_meur: [600, 1200]         # rango plausible del CAPEX central (M€)
+
+general:
+  horas_anio:
+    valor: 8760
+    unidad: h/año
+    fuente: Calendario (365 días por 24 horas)
+    anio: 2026
+    aproximado: false
+  tasa_descuento:
+    valor: 0.05
+    unidad: fracción anual
+    fuente: Tasa de descuento real típica de infraestructuras de larga vida (referencia de consultoras financieras)
+    anio: 2025
+    aproximado: true
+  ipc_anual:
+    valor: 0.02
+    unidad: fracción anual
+    fuente: Objetivo de inflación del BCE (2 %) como supuesto de largo plazo
+    anio: 2025
+    aproximado: false
+
+ratios:
+  parcela_m2_por_mw:
+    valor: 2500
+    unidad: m² de parcela por MW de TI
+    fuente: Campus de CPD de colocación e hiperescala publicados por operadores (orden de magnitud), con zonas de seguridad y subestación propia
+    anio: 2024
+    aproximado: true
+  edificio_m2_por_mw:
+    valor: 1000
+    unidad: m² construidos por MW de TI
+    fuente: Densidad típica de sala y planta técnica en CPD modernos (orden de magnitud)
+    anio: 2024
+    aproximado: true
+  kw_por_rack:
+    valor: {aire: 8, evaporativa: 10, adiabatica: 10, inmersion: 40}
+    unidad: kW de TI por rack
+    fuente: Encuestas de densidad de rack del sector (Uptime Institute y operadores); inmersión admite densidades mucho mayores
+    anio: 2024
+    aproximado: true
+  servidores_por_rack:
+    valor: 16
+    unidad: servidores por rack
+    fuente: Rack de 42U con servidores de 2U de uso general (supuesto de ingeniería)
+    anio: 2024
+    aproximado: true
+  fte_por_mw:
+    valor: 1.0
+    unidad: personas equivalentes a jornada completa por MW de TI
+    fuente: Plantillas de operación de CPD de colocación (24x7, seguridad y mantenimiento), con economías de escala
+    anio: 2024
+    aproximado: true
+  fte_minimo:
+    valor: 2
+    unidad: personas equivalentes a jornada completa
+    fuente: Dotación mínima de un CPD pequeño (supuesto de ingeniería)
+    anio: 2024
+    aproximado: true
+
+refrigeracion:
+  temperatura_referencia_c:
+    valor: 15
+    unidad: °C
+    fuente: Temperatura media anual cercana a la mediana de los municipios; el PUE base se define a esta temperatura
+    anio: 2025
+    aproximado: true
+  pue_minimo:
+    valor: 1.05
+    unidad: adimensional
+    fuente: Límite inferior práctico del PUE (inmersión y free cooling en climas fríos)
+    anio: 2024
+    aproximado: true
+  pue_maximo:
+    valor: 2.0
+    unidad: adimensional
+    fuente: Techo razonable para instalaciones de refrigeración por aire en climas cálidos
+    anio: 2024
+    aproximado: true
+  tipos:
+    valor:
+      aire: {pue_base: 1.50, pue_sens_c: 0.015, wue_base: 0.0, wue_sens_c: 0.0}
+      evaporativa: {pue_base: 1.25, pue_sens_c: 0.008, wue_base: 1.8, wue_sens_c: 0.10}
+      adiabatica: {pue_base: 1.30, pue_sens_c: 0.010, wue_base: 0.6, wue_sens_c: 0.04}
+      inmersion: {pue_base: 1.08, pue_sens_c: 0.002, wue_base: 0.0, wue_sens_c: 0.0}
+    unidad: PUE adimensional, sensibilidad en PUE por °C, WUE en L/kWh de TI, sensibilidad en L/kWh por °C
+    fuente: Encuestas anuales de PUE de Uptime Institute (media de la industria cerca de 1,5-1,6; hiperescala cerca de 1,1-1,3) e informes de WUE del sector (The Green Grid, operadores)
+    anio: 2024
+    aproximado: true
+
+capex:
+  coste_mw_base_eur:
+    valor: 8000000
+    unidad: € por MW de TI (Tier III, terreno llano, sin riesgo sísmico)
+    fuente: Índices de coste de construcción de CPD de consultoras inmobiliarias y de ingeniería (orden de 7-12 M€/MW en Europa)
+    anio: 2024
+    aproximado: true
+  factor_tier:
+    valor: {I: 0.65, II: 0.80, III: 1.00, IV: 1.35}
+    unidad: factor sobre el coste base
+    fuente: Uptime Institute (niveles Tier) y comparativas de coste por nivel de redundancia de consultoras; relación aproximada
+    anio: 2024
+    aproximado: true
+  factor_pendiente:
+    valor:
+      desde: [0, 5, 10, 15, 25]
+      factor: [1.00, 1.03, 1.07, 1.12, 1.20]
+    unidad: factor sobre el coste de edificio según la pendiente media (%)
+    fuente: Sobrecoste de movimiento de tierras y cimentación en parcelas con pendiente (supuesto de ingeniería civil)
+    anio: 2024
+    aproximado: true
+  factor_sismico:
+    valor:
+      desde: [0.00, 0.04, 0.08, 0.12, 0.16]
+      factor: [1.00, 1.01, 1.03, 1.05, 1.08]
+    unidad: factor sobre el coste de edificio según la aceleración sísmica básica (g)
+    fuente: Tramos de aceleración de la norma NCSE-02 (coherentes con D125 y D130); sobrecoste de refuerzo estructural supuesto
+    anio: 2024
+    aproximado: true
+  factor_optimista:
+    valor: 0.85
+    unidad: factor sobre el coste por MW
+    fuente: Dispersión de los índices de coste de consultoras (escenario bajo)
+    anio: 2024
+    aproximado: true
+  factor_pesimista:
+    valor: 1.20
+    unidad: factor sobre el coste por MW
+    fuente: Dispersión de los índices de coste de consultoras (escenario alto)
+    anio: 2024
+    aproximado: true
+
+conexion:
+  coste_posicion_eur:
+    valor: 3000000
+    unidad: € por posición de conexión en la subestación
+    fuente: Costes unitarios de instalaciones de transporte de red (referencia de la regulación de retribución de transporte, orden de magnitud)
+    anio: 2024
+    aproximado: true
+  coste_linea_eur_km:
+    valor: 600000
+    unidad: € por km de línea de ≥ 220 kV
+    fuente: Costes unitarios de línea aérea de 220 kV en la regulación de retribución del transporte eléctrico (orden de magnitud)
+    anio: 2024
+    aproximado: true
+  umbral_potencia_400kv_mw:
+    valor: 100
+    unidad: MW de TI a partir de los cuales se espera una subestación de 400 kV
+    fuente: Criterio de ingeniería de conexión de grandes consumos (por encima de unos 100 MW se recurre a 400 kV)
+    anio: 2024
+    aproximado: true
+  radio_400kv_km:
+    valor: 40
+    unidad: km
+    fuente: Distancia a partir de la cual no se considera una subestación de 400 kV cercana (supuesto)
+    anio: 2024
+    aproximado: true
+  sobrecoste_sin_400kv_eur:
+    valor: 25000000
+    unidad: € de subestación de transformación y refuerzo de red
+    fuente: Subestación de transformación 400/220 kV con dos transformadores (orden de magnitud, costes unitarios de transporte)
+    anio: 2024
+    aproximado: true
+
+suelo:
+  factor_industrial:
+    valor: 0.5
+    unidad: factor sobre el precio de suelo urbano
+    fuente: El suelo industrial suele valer entre un tercio y la mitad del residencial (estadística de valor de suelo del Ministerio de Transportes y mercado, orden de magnitud)
+    anio: 2024
+    aproximado: true
+  rentabilidad_alquiler:
+    valor: 0.06
+    unidad: fracción anual del precio de compra
+    fuente: Rentabilidad bruta típica de alquiler de suelo e inmuebles industriales (informes de mercado inmobiliario)
+    anio: 2024
+    aproximado: true
+
+equipos_ti:
+  coste_servidor_eur:
+    valor: 9000
+    unidad: € por servidor
+    fuente: Precio de lista medio de un servidor de uso general de 2U (orden de magnitud)
+    anio: 2024
+    aproximado: true
+  coste_rack_eur:
+    valor: 6000
+    unidad: € por rack (armario, PDU y cableado)
+    fuente: Precio de rack con distribución eléctrica y cableado estructurado (orden de magnitud)
+    anio: 2024
+    aproximado: true
+
+fotovoltaica:
+  horas_equivalentes_h:
+    valor: 1700
+    unidad: kWh por kWp y año
+    fuente: Producción media de una planta fotovoltaica fija en la península ibérica (PVGIS, orden de magnitud nacional)
+    anio: 2024
+    aproximado: true
+  capex_eur_mwp:
+    valor: 650000
+    unidad: € por MWp instalado
+    fuente: Coste de plantas fotovoltaicas a escala de servicios públicos (IRENA e IDAE, orden de magnitud)
+    anio: 2024
+    aproximado: true
+
+energia:
+  peajes_cargos_eur_mwh:
+    valor: 18
+    unidad: €/MWh
+    fuente: Peajes de transporte y distribución y cargos del sistema para grandes consumidores en alta tensión (CNMC, orden de magnitud)
+    anio: 2025
+    aproximado: true
+  precio_plano_eur_mwh:
+    valor: {central: 70, bajo: 50, alto: 95}
+    unidad: €/MWh
+    fuente: Reserva si falta la previsión de M3. Media del mercado mayorista diario en España en los últimos años (OMIE, orden de magnitud)
+    anio: 2025
+    aproximado: true
+  anio_inicio_plano:
+    valor: 2027
+    unidad: año
+    fuente: Primer año de la previsión de M3
+    anio: 2026
+    aproximado: false
+  anios_plano:
+    valor: 15
+    unidad: años
+    fuente: Horizonte de la previsión de M3
+    anio: 2026
+    aproximado: false
+
+opex:
+  mantenimiento_pct_capex:
+    valor: 0.02
+    unidad: fracción anual del CAPEX de edificio e instalaciones
+    fuente: Costes de mantenimiento de instalaciones técnicas (2-4 % anual en CPD; informes de operadores y consultoras)
+    anio: 2024
+    aproximado: true
+  otros_pct_capex:
+    valor: 0.01
+    unidad: fracción anual del CAPEX total (seguros e impuestos)
+    fuente: Primas de seguro de infraestructura crítica e IBI y tasas locales (orden de magnitud)
+    anio: 2024
+    aproximado: true
+  factor_coste_empresa:
+    valor: 1.32
+    unidad: factor sobre el salario bruto
+    fuente: Cotización de la empresa a la Seguridad Social (cerca del 30 %) más otros costes laborales (Ministerio de Seguridad Social y encuesta de coste laboral del INE)
+    anio: 2025
+    aproximado: true
+
+emisiones:
+  factor_nacional_t_mwh:
+    valor: 0.12
+    unidad: t de CO2 por MWh de consumo de red
+    fuente: Factor de emisión del mix eléctrico peninsular (Red Eléctrica de España y CNMC, orden de magnitud 2023-2024)
+    anio: 2024
+    aproximado: true
+  pct_renovable_nacional:
+    valor: 50
+    unidad: "% de generación renovable"
+    fuente: Cuota renovable de la generación eléctrica nacional (Red Eléctrica de España, orden de magnitud)
+    anio: 2024
+    aproximado: true
+  peso_local:
+    valor: 0.5
+    unidad: fracción (0 = solo mix nacional, 1 = solo mix de la comunidad)
+    fuente: "Supuesto: la red está interconectada, así que el mix local solo influye en parte"
+    anio: 2026
+    aproximado: true
+
+avisos:
+  potencia_conexion_costosa_mw:
+    valor: 50
+    unidad: MW de TI
+    fuente: Umbral de decisión del proyecto
+    anio: 2026
+    aproximado: true
+  distancia_conexion_costosa_km:
+    valor: 30
+    unidad: km a subestación de ≥ 220 kV
+    fuente: Umbral de decisión del proyecto
+    anio: 2026
+    aproximado: true
+  estres_hidrico_riesgo:
+    valor: 4
+    unidad: puntuación 0-5 de estrés hídrico
+    fuente: Escala de estrés hídrico del WRI Aqueduct (4 = alto)
+    anio: 2026
+    aproximado: false
+  sismicidad_refuerzo_g:
+    valor: 0.16
+    unidad: g
+    fuente: Último tramo de la NCSE-02 usado en D125 y D130
+    anio: 2026
+    aproximado: false

@@ -1,0 +1,92 @@
+# M3 · Previsión del precio eléctrico a 10-15 años. Módulo: src/p3_planificacion_cpd/forecast/.
+# Punto de entrada: uv run python -m p3_planificacion_cpd.forecast
+# Serie objetivo: precio spot (mercado diario) en EUR/MWh nominales, media mensual. El PVPC solo
+# se usa como referencia descriptiva (otra definición de precio, desde 2021).
+
+semilla: 42  # los modelos son deterministas; se fija por reproducibilidad de cualquier optimizador
+
+datos:
+  entrada: "ree/precios_diarios.parquet"   # en data/bronze/
+  tipo_spot: "Precio mercado spot"
+  tipo_referencia: "PVPC"                  # solo descriptivo
+  min_cobertura_mes: 0.9                   # fracción de días para dar por válido un mes
+                                           # (noviembre de 2026 tiene 28/30 días)
+
+# Años con el nivel roto por la crisis energética: se excluyen del índice estacional, del nivel de
+# largo plazo y de la evaluación «sin crisis». Fechas inclusivas (primer día de cada mes).
+crisis:
+  inicio: "2021-01-01"
+  fin: "2023-12-01"
+
+modelos:
+  media: {nombre: "Media histórica"}
+  naive: {nombre: "Naïve (último valor)"}
+  naive_estacional: {nombre: "Naïve estacional (mismo mes del año anterior)"}
+  ets:
+    nombre: "ETS / Holt-Winters (log, tendencia amortiguada)"
+    tendencia: "add"
+    amortiguada: true
+    estacionalidad: "add"                  # aditiva en log-precio = multiplicativa en nivel
+    periodo: 12
+    inicializacion: "heuristic"            # menos parámetros libres que «estimated» (60-150 datos)
+  sarima:
+    nombre: "SARIMA(1,0,0)(1,0,0)12 con constante (log)"
+    orden: [1, 0, 0]                       # PACF de log-precio con corte en el retardo 1
+    orden_estacional: [1, 0, 0, 12]
+    tendencia: "c"
+    # Vecinos del orden elegido, solo para la tabla de AIC sobre la primera ventana de
+    # entrenamiento (sin d ni D distintos: el AIC no es comparable entre ellos).
+    candidatas:
+      - {orden: [1, 0, 0], orden_estacional: [1, 0, 0, 12]}
+      - {orden: [1, 0, 1], orden_estacional: [1, 0, 0, 12]}
+      - {orden: [2, 0, 0], orden_estacional: [1, 0, 0, 12]}
+      - {orden: [1, 0, 0], orden_estacional: [0, 0, 1, 12]}
+  reversion:
+    nombre: "Reversión a la media (log, AR(1) + estacionalidad mensual)"
+    phi_max: 0.99                          # el AR(1) estimado se recorta para ser estacionario
+
+# Línea base y candidatos: los candidatos compiten por el menor MAE; las referencias solo
+# sirven para comprobar que el elegido las mejora.
+seleccion:
+  candidatos: ["ets", "sarima", "reversion"]
+  referencias: ["media", "naive", "naive_estacional"]
+  referencia_criterio: "naive"             # MAPE del elegido < MAPE de este modelo
+  banda_criterio: "h1_24"
+  evaluacion_criterio: "completo"          # completo | sin_crisis
+
+backtesting:
+  origen_inicial: "2019-01-01"             # primer mes previsto; se entrena con todo lo anterior
+  paso_origen_meses: 3
+  horizonte_max: 24
+  min_meses_reales: 12                     # un origen solo se usa si hay ≥ 12 meses observados
+  bandas_horizonte:                        # meses de horizonte, ambos extremos incluidos
+    h1_12: [1, 12]
+    h13_24: [13, 24]
+    h1_24: [1, 24]
+  origen_figura: "2023-01-01"              # origen cuya previsión se dibuja frente a lo real
+
+# Previsión final: el modelo elegido manda al principio y converge a un nivel de largo plazo.
+largo_plazo:
+  primer_anio: 2027                        # el año siguiente al último completo (2026 va a medias)
+  anios: 15                                # más allá de 10 la incertidumbre es muy alta
+  meses_convergencia: 24                   # peso del modelo: lineal de 1 (h=0) a 0 (h=24 meses)
+  # Periodos que definen el nivel de largo plazo (sin 2021-2023). Se calcula sobre el precio
+  # desestacionalizado, así que un año incompleto no sesga el nivel.
+  periodos_nivel:
+    - ["2015-01-01", "2019-12-01"]         # antes de la crisis (2014 se excluye: nivel bajo de arranque)
+    - ["2024-01-01", "2026-11-01"]         # después de la crisis
+  intervalo: 0.80                          # probabilidad cubierta entre bajo y alto
+  anios_convergencia_sigma: 10             # año en que la dispersión alcanza la histórica anual
+  # Evaluación del backtesting que fija σ de los años 1 y 2. «sin_crisis»: el error «completo»
+  # (RMSE log 0,49 y 0,71) supera la dispersión histórica anual (0,46) porque ningún modelo
+  # anticipó 2022; esa cola ya la lleva σ histórica, que se alcanza en el año 10.
+  sigma_backtest: "sin_crisis"
+
+salidas:
+  gold_anual: "prevision_precio_electrico.parquet"
+  gold_mensual: "prevision_precio_electrico_mensual.parquet"
+  metricas: "m3_precio.json"
+  figuras:
+    serie: "m3_serie_prevision.png"
+    error_horizonte: "m3_error_horizonte.png"
+    backtest_origen: "m3_backtest_origen.png"

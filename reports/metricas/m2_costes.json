@@ -1,0 +1,282 @@
+{
+  "modelo": "M2 CAPEX y OPEX paramétrico",
+  "municipios": 8131,
+  "precio_electrico": "prevision_precio_electrico.parquet",
+  "presets": {
+    "edge": {
+      "parametros": {
+        "potencia_it_mw": 1,
+        "tier": "II",
+        "refrigeracion": "aire",
+        "uso": 0.6,
+        "vida_util_anios": 15,
+        "terreno": "compra",
+        "pue_objetivo": null,
+        "fv_mwp": 0.0,
+        "ingreso_eur_kw_mes": null,
+        "incluir_equipos_ti": false
+      },
+      "derivados": {
+        "parcela_m2": 2500.0,
+        "edificio_m2": 1000.0,
+        "racks": 125,
+        "servidores": 2000,
+        "fte": 2.0
+      },
+      "capex_total": {
+        "minimo": 9649877.733117923,
+        "mediana": 19600674.481265396,
+        "maximo": 146629252.03758287
+      },
+      "capex_total_bajo": {
+        "minimo": 8689877.733117923,
+        "mediana": 18578107.744682338,
+        "maximo": 145543300.03758287
+      },
+      "capex_total_alto": {
+        "minimo": 10929877.733117923,
+        "mediana": 20972015.112741653,
+        "maximo": 148077188.03758287
+      },
+      "opex_anio1": {
+        "minimo": 999013.9844027694,
+        "mediana": 1135475.8555081263,
+        "maximo": 2440793.7530761966
+      },
+      "coste_total_vida_util": {
+        "minimo": 22935611.456784323,
+        "mediana": 34759924.90372354,
+        "maximo": 181297626.09539112
+      },
+      "co2_t_anio": {
+        "minimo": 493.530333842093,
+        "mediana": 781.0292848772942,
+        "maximo": 1487.9076786734097
+      },
+      "pue_real": {
+        "minimo": 1.3243833333333332,
+        "mediana": 1.496125,
+        "maximo": 1.6181420454545454
+      },
+      "extremos": {
+        "capex_minimo": {
+          "cod_ine": "09108",
+          "nombre": "Cogollos",
+          "capex_total": 9649877.733117923,
+          "opex_anio1": 1006757.378091919
+        },
+        "capex_maximo": {
+          "cod_ine": "35010",
+          "nombre": "Haría",
+          "capex_total": 146629252.03758287,
+          "opex_anio1": 2440793.7530761966
+        }
+      },
+      "desglose_capex_mediano": {
+        "edificio": 6592000.0,
+        "conexion": 12660884.641303774,
+        "suelo": 138712.5,
+        "ti": 0.0,
+        "fv": 0.0
+      },
+      "desglose_opex_anio1_mediano": {
+        "energia": 726851.8935052425,
+        "agua": 0.0,
+        "personal": 69108.0192,
+        "mantenimiento": 131840.0,
+        "otros": 196006.74481265395,
+        "alquiler": 0.0
+      },
+      "municipios_con_aviso": {
+        "refuerzo sísmico": 131
+      }
+    },
+    "empresa": {
+      "parametros": {
+        "potencia_it_mw": 10,
+        "tier": "III",
+        "refrigeracion": "aire",
+        "uso": 0.7,
+        "vida_util_anios": 15,
+        "terreno": "compra",
+        "pue_objetivo": null,
+        "fv_mwp": 0.0,
+        "ingreso_eur_kw_mes": null,
+        "incluir_equipos_ti": false
+      },
+      "derivados": {
+        "parcela_m2": 25000.0,
+        "edificio_m2": 10000.0,
+        "racks": 1250,
+        "servidores": 20000,
+        "fte": 10.0
+      },
+      "capex_total": {
+        "minimo": 84138177.73311792,
+        "mediana": 99119503.65327546,
+        "maximo": 232833522.03758287
+      },
+      "capex_total_bajo": {
+        "minimo": 72138177.73311792,
+        "mediana": 86421036.90658781,
+        "maximo": 219259122.03758287
+      },
+      "capex_total_alto": {
+        "minimo": 100138177.73311792,
+        "mediana": 116030102.71507183,
+        "maximo": 250932722.03758287
+      },
+      "opex_anio1": {
+        "minimo": 10878544.209019847,
+        "mediana": 11558146.024809007,
+        "maximo": 13376058.913880121
+      },
+      "coste_total_vida_util": {
+        "minimo": 227658129.73551977,
+        "mediana": 250881761.87731495,
+        "maximo": 410799862.9652133
+      },
+      "co2_t_anio": {
+        "minimo": 5757.853894824419,
+        "mediana": 9112.008323568436,
+        "maximo": 17358.92291785645
+      },
+      "pue_real": {
+        "minimo": 1.3243833333333332,
+        "mediana": 1.496125,
+        "maximo": 1.6181420454545454
+      },
+      "extremos": {
+        "capex_minimo": {
+          "cod_ine": "09108",
+          "nombre": "Cogollos",
+          "capex_total": 84138177.73311792,
+          "opex_anio1": 11107011.99153981
+        },
+        "capex_maximo": {
+          "cod_ine": "35010",
+          "nombre": "Haría",
+          "capex_total": 232833522.03758287,
+          "opex_anio1": 13376058.913880121
+        }
+      },
+      "desglose_capex_mediano": {
+        "edificio": 82400000.0,
+        "conexion": 12660884.641303774,
+        "suelo": 1387125.0,
+        "ti": 0.0,
+        "fv": 0.0
+      },
+      "desglose_opex_anio1_mediano": {
+        "energia": 8479938.757561164,
+        "agua": 0.0,
+        "personal": 345540.096,
+        "mantenimiento": 1648000.0,
+        "otros": 991195.0365327547,
+        "alquiler": 0.0
+      },
+      "municipios_con_aviso": {
+        "refuerzo sísmico": 131
+      }
+    },
+    "hyperscale": {
+      "parametros": {
+        "potencia_it_mw": 100,
+        "tier": "III",
+        "refrigeracion": "evaporativa",
+        "uso": 0.8,
+        "vida_util_anios": 15,
+        "terreno": "compra",
+        "pue_objetivo": null,
+        "fv_mwp": 0.0,
+        "ingreso_eur_kw_mes": null,
+        "incluir_equipos_ti": false
+      },
+      "derivados": {
+        "parcela_m2": 250000.0,
+        "edificio_m2": 100000.0,
+        "racks": 10000,
+        "servidores": 160000,
+        "fte": 100.0
+      },
+      "capex_total": {
+        "minimo": 810062695.7732424,
+        "mediana": 870168598.8019474,
+        "maximo": 1125693017.8594334
+      },
+      "capex_total_bajo": {
+        "minimo": 690062695.7732424,
+        "mediana": 745580041.8279947,
+        "maximo": 970173017.8594333
+      },
+      "capex_total_alto": {
+        "minimo": 970062695.7732424,
+        "mediana": 1034973818.3004895,
+        "maximo": 1333053017.8594334
+      },
+      "opex_anio1": {
+        "minimo": 106848529.89787598,
+        "mediana": 111721052.84214811,
+        "maximo": 121165317.9774592
+      },
+      "coste_total_vida_util": {
+        "minimo": 2221104924.408862,
+        "mediana": 2337531181.75854,
+        "maximo": 2723661347.960352
+      },
+      "co2_t_anio": {
+        "minimo": 56343.54496249148,
+        "mediana": 86297.45393029513,
+        "maximo": 162571.5598174452
+      },
+      "pue_real": {
+        "minimo": 1.1563377777777777,
+        "mediana": 1.2479333333333333,
+        "maximo": 1.313009090909091
+      },
+      "extremos": {
+        "capex_minimo": {
+          "cod_ine": "24160",
+          "nombre": "Santas Martas",
+          "capex_total": 810062695.7732424,
+          "opex_anio1": 108784328.97038503
+        },
+        "capex_maximo": {
+          "cod_ine": "29053",
+          "nombre": "Frigiliana",
+          "capex_total": 1125693017.8594334,
+          "opex_anio1": 120677148.733801
+        }
+      },
+      "desglose_capex_mediano": {
+        "edificio": 824000000.0,
+        "conexion": 14620926.743348168,
+        "suelo": 13871250.0,
+        "ti": 0.0,
+        "fv": 0.0
+      },
+      "desglose_opex_anio1_mediano": {
+        "energia": 80836624.06119296,
+        "agua": 1374969.6,
+        "personal": 3455400.96,
+        "mantenimiento": 16480000.0,
+        "otros": 8701685.988019474,
+        "alquiler": 0.0
+      },
+      "municipios_con_aviso": {
+        "conexión eléctrica costosa": 1615,
+        "refuerzo sísmico": 131,
+        "riesgo hídrico": 3358
+      }
+    }
+  },
+  "validacion_hyperscale": {
+    "rango_plausible_meur": [
+      600,
+      1200
+    ],
+    "mediana_en_rango": true,
+    "minimo_en_rango": true,
+    "maximo_en_rango": true
+  }
+}

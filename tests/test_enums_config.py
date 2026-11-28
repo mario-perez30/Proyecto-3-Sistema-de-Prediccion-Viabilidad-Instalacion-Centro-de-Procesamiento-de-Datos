@@ -52,11 +52,12 @@ def test_enums_de_cadenas_se_comparan_con_su_valor():
     assert Sentido.MENOR_MEJOR == "menor_mejor"
 
 
-def test_cargar_pesos_devuelve_las_diez_dimensiones_con_peso_uno():
+def test_cargar_pesos_devuelve_las_diez_dimensiones_con_el_perfil_cpd_grande():
     pesos = cargar_pesos()
 
     assert set(pesos) == set(Dimension)
-    assert all(peso == 1.0 for peso in pesos.values())
+    assert pesos[Dimension.ENERGIA] == 0.18  # perfil «CPD grande» (D152)
+    assert abs(sum(pesos.values()) - 1.0) < 1e-9
 
 
 def test_presets_usan_valores_validos_de_los_enums():
