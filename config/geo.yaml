@@ -29,3 +29,80 @@ municipios:
   # Melilla); se excluyen 53 (comunidades de terreno) y 54 (peñones e islas).
   prov_ine_min: 1
   prov_ine_max: 52
+
+# Indicadores geoespaciales por municipio (T10): distancias, población, suelo, relieve, agua y sismicidad.
+indicadores:
+  radio_tierra_km: 6371.0088  # radio medio (IUGG) para la distancia haversine
+  distancias:
+    voltaje_220kv_min_v: 220000
+    voltaje_400kv_min_v: 400000
+    # Puertos de recreo, clubes náuticos y marinas no son puertos de mercancías: se excluyen por nombre.
+    puertos_excluir_patron: "deportiv|n[aáà]utic|marina|yate|club"
+  poblacion:
+    radio_km: 50
+    anio_actual: 2025
+    anio_base: 2015
+  relieve:
+    carpeta_cache: pendiente  # dentro de data/silver/geo/
+    factor_remuestreo: 2  # GLO-90 (~90 m) -> bloques de 2x2 = ~180 m
+    tam_tesela_px: 1200  # píxeles por lado de una tesela GLO-90 de 1 grado
+    margen_px: 1  # margen entre teselas, en píxeles remuestreados
+    metros_por_grado_lon: 111320  # dx = res * este valor * cos(lat)
+    metros_por_grado_lat: 110540  # dy = res * este valor
+    umbral_llano_pct: 5  # una celda es llana si su pendiente es menor que este valor
+  agua:
+    zip: aqueduct-4-0-water-risk-data.zip
+    gdb_interno: Aqueduct40_waterrisk_download_Y2023M07D05/GDB/Aq40_Y2023D07M05.gdb
+    capa_actual: baseline_annual
+    capa_futura: future_annual
+    pais_iso3: ESP
+    valor_nulo: -9999
+    bbox_margen_grados: 0.5  # margen alrededor de los límites de los municipios al filtrar el GDB
+    campo_futuro: bau50_ws_x_s  # estrés hídrico 2050, escenario business-as-usual, puntuación 0-5
+  validacion:
+    distancia_max_km: 1000
+    distancia_max_canarias_km: 3000  # la infraestructura peninsular está a más de 1.000 km
+    provincias_canarias: ["35", "38"]
+  sismicidad:
+    # Artículos que se descartan al normalizar nombres de municipio y provincia.
+    articulos: [el, la, los, las, l, els, les, lo, o, a, os, as, es, sa, ses, na]
+    # Provincias del anejo cuyo nombre no coincide con el de silver (clave normalizada -> cod_provincia).
+    provincias_alias:
+      alava: "01"
+      guipuzcoa: "20"
+      ceuta: "51"
+      "ciudad de ceuta": "51"
+      "ciudad de melilla": "52"
+      melilla: "52"
+    # Umbral de similitud (difflib) y longitud mínima de clave para emparejar por contención de palabras.
+    similitud_minima: 0.85
+    longitud_minima_contencion: 5
+    # Municipios del anejo que ninguna regla de normalización empareja ("PROVINCIA|MUNICIPIO" -> cod_ine).
+    # Revisados a mano tras el emparejado automático: cambios de nombre oficial desde 2002,
+    # nombres en castellano frente al catalán o gallego de silver y erratas del PDF; los
+    # que la contención de palabras o la similitud habrían emparejado mal también van aquí.
+    nombres_alias:
+      "CÓRDOBA|SAN SEBASTIÁN CHIPIONA": "11016"  # fila del PDF mezclada: Chipiona (Cádiz)
+      "CÓRDOBA|DE LOS BALLESTEROS": "14059"  # San Sebastián de los Ballesteros partido en dos filas
+      "GIRONA|BOADELLA D'EMPORDÀ": "17029"  # Boadella i les Escaules
+      "GIRONA|SAUS": "17187"  # Saus, Camallera i Llampaies
+      "BARCELONA|CABRERA D'IGUALADA": "08028"  # hoy Cabrera d'Anoia
+      "BARCELONA|SANTA MARIA DE CORCÓ": "08254"  # hoy l'Esquirol
+      "LAS PALMAS|SAN NICOLÁS DE TOLENTINO": "35020"  # La Aldea de San Nicolás
+      "ALICANTE/ALACANT|ALCOCER DE PLANES": "03007"  # Alcosser
+      "ALICANTE/ALACANT|ADSUBIA": "03001"  # l'Atzúbia
+      "ALICANTE/ALACANT|FACHECA": "03067"  # Fageca
+      "ALICANTE/ALACANT|HONDÓN DE LAS NIEVES": "03077"  # el Fondó de les Neus
+      "VALENCIA/VALÈNCIA|LUGAR NUEVO DE LA CORONA": "46152"  # Llocnou de la Corona
+      "VALENCIA/VALÈNCIA|MONTICHELVO": "46175"  # Montitxelvo
+      "VALENCIA/VALÈNCIA|PUIG": "46204"  # el Puig de Santa Maria
+      "VALENCIA/VALÈNCIA|REAL DE MONTROI": "46212"  # Real
+      "VALENCIA/VALÈNCIA|SAN JUAN DE ÉNOVA": "46222"  # Sant Joanet
+      "VALENCIA/VALÈNCIA|VILLANUEVA DE CASTELLÓN": "46257"  # Castelló
+      "PONTEVEDRA|MONDARIZ BALNEARIO O TRONCOSO": "36031"  # Mondariz-Balneario
+      "ILLES BALEARS|DEYÁ": "07018"  # Deià
+      "ILLES BALEARS|SAN JOSÉ": "07048"  # Sant Josep de sa Talaia
+      "NAVARRA|OLLO": "31194"  # Valle de Ollo
+      "NAVARRA|OLZA": "31193"  # Cendea de Olza
+      "NAVARRA|ORCOYEN": "31906"  # Orkoien
+      "GUIPÚZCOA|DONOSITA SAN SEBASTIÁN": "20069"  # Donostia
