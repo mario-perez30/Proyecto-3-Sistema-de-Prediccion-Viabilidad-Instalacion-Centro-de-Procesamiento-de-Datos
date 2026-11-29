@@ -54,6 +54,8 @@ def config_redonda() -> dict[str, dict[str, Any]]:
             "umbral_potencia_400kv_mw": _v(100),
             "radio_400kv_km": _v(40),
             "sobrecoste_sin_400kv_eur": _v(5_000_000),
+            "potencia_distribucion_mw": _v(10),
+            "coste_distribucion_eur": _v(2_000_000),
         },
         "suelo": {"factor_industrial": _v(0.5), "rentabilidad_alquiler": _v(0.1)},
         "equipos_ti": {"coste_servidor_eur": _v(10_000), "coste_rack_eur": _v(5_000)},
@@ -63,6 +65,8 @@ def config_redonda() -> dict[str, dict[str, Any]]:
             "precio_plano_eur_mwh": _v({"central": 50, "bajo": 40, "alto": 60}),
             "anio_inicio_plano": _v(2027),
             "anios_plano": _v(15),
+            "precio_crisis_eur_mwh": _v(200),
+            "anios_crisis": _v(2),
         },
         "opex": {
             "mantenimiento_pct_capex": _v(0.02),
@@ -79,6 +83,8 @@ def config_redonda() -> dict[str, dict[str, Any]]:
             "distancia_conexion_costosa_km": _v(30),
             "estres_hidrico_riesgo": _v(4),
             "sismicidad_refuerzo_g": _v(0.16),
+            "potencia_400kv_mw": _v(50),
+            "distancia_400kv_km": _v(40),
         },
     }
 

@@ -175,6 +175,18 @@ conexion:
     fuente: Subestación de transformación 400/220 kV con dos transformadores (orden de magnitud, costes unitarios de transporte)
     anio: 2024
     aproximado: true
+  potencia_distribucion_mw:
+    valor: 10
+    unidad: MW de TI por debajo de los cuales se conecta a la red de distribución (D174)
+    fuente: Decisión del usuario en el Gate 3; la red de distribución en media tensión admite cargas de pocos MW
+    anio: 2026
+    aproximado: true
+  coste_distribucion_eur:
+    valor: 1500000
+    unidad: € de conexión a la red de distribución (línea de media tensión y centro de seccionamiento), fijo e independiente de la distancia a 220 kV
+    fuente: Costes unitarios de instalaciones de distribución (regulación de retribución de la distribución, orden de magnitud)
+    anio: 2024
+    aproximado: true
 
 suelo:
   factor_industrial:
@@ -243,6 +255,18 @@ energia:
     fuente: Horizonte de la previsión de M3
     anio: 2026
     aproximado: false
+  precio_crisis_eur_mwh:
+    valor: 167.5
+    unidad: €/MWh
+    fuente: Media anual del precio spot de 2022 según Red Eléctrica de España (escenario de crisis, D175)
+    anio: 2022
+    aproximado: false
+  anios_crisis:
+    valor: 2
+    unidad: años iniciales de la serie con el precio de crisis
+    fuente: Decisión del usuario en el Gate 3 (D175)
+    anio: 2026
+    aproximado: true
 
 opex:
   mantenimiento_pct_capex:
@@ -303,6 +327,18 @@ avisos:
     fuente: Escala de estrés hídrico del WRI Aqueduct (4 = alto)
     anio: 2026
     aproximado: false
+  potencia_400kv_mw:
+    valor: 50
+    unidad: MW de TI a partir de los cuales se avisa si la subestación de 400 kV está lejos (D174)
+    fuente: Decisión del usuario en el Gate 3
+    anio: 2026
+    aproximado: true
+  distancia_400kv_km:
+    valor: 40
+    unidad: km a la subestación de 400 kV
+    fuente: Decisión del usuario en el Gate 3
+    anio: 2026
+    aproximado: true
   sismicidad_refuerzo_g:
     valor: 0.16
     unidad: g

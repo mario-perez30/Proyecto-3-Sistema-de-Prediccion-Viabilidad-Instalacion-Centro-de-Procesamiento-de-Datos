@@ -116,16 +116,20 @@ def _capex(
         * s.factor_tier[params.tier]
         * m.factor_obra
     )
-    # Con potencia grande se espera conectar a 400 kV: si no hay una cerca, se suma una
-    # subestación de transformación sobre la línea hasta la de >= 220 kV más próxima.
-    sin_400kv = (params.potencia_it_mw >= s.umbral_potencia_400kv_mw) & (
-        m.dist_400kv > s.radio_400kv_km
-    )
-    conexion = (
-        s.coste_posicion_eur
-        + m.dist_220kv * s.coste_linea_eur_km
-        + sin_400kv * s.sobrecoste_sin_400kv_eur
-    )
+    if params.potencia_it_mw < s.potencia_distribucion_mw:
+        # Potencia pequeña (D174): red de distribución, coste fijo sin depender de la distancia.
+        conexion = np.full(n, s.coste_distribucion_eur)
+    else:
+        # Con potencia grande se espera conectar a 400 kV: si no hay una cerca, se suma una
+        # subestación de transformación sobre la línea hasta la de >= 220 kV más próxima.
+        sin_400kv = (params.potencia_it_mw >= s.umbral_potencia_400kv_mw) & (
+            m.dist_400kv > s.radio_400kv_km
+        )
+        conexion = (
+            s.coste_posicion_eur
+            + m.dist_220kv * s.coste_linea_eur_km
+            + sin_400kv * s.sobrecoste_sin_400kv_eur
+        )
     compra = params.terreno is Terreno.COMPRA
     suelo = derivados.parcela_m2 * m.precio_suelo if compra else np.zeros(n)
     equipos = (
@@ -192,6 +196,20 @@ def _escenario(
     return _Escenario(capex=capex, opex=_opex(params, s, m, capex, precio))
 
 
+def _precios(
+    prevision: pd.DataFrame, params: ParametrosCPD, supuestos: SupuestosCostes
+) -> dict[str, Vector]:
+    """Precios por escenario de la vida útil, con el precio de crisis si está activado."""
+    if params.escenario_crisis:
+        return precios_por_escenario(
+            prevision,
+            params.vida_util_anios,
+            supuestos.precio_plano.precio_crisis,
+            supuestos.precio_plano.anios_crisis,
+        )
+    return precios_por_escenario(prevision, params.vida_util_anios)
+
+
 def _payback(neto_anual: Matriz, capex: Vector) -> Vector:
     """Años hasta recuperar el CAPEX con el flujo neto anual, interpolando dentro del año.
 
@@ -236,7 +254,7 @@ def calcular_costes(
     """
     _validar_indicadores(indicadores)
     m = _preparar_municipios(indicadores, params, supuestos)
-    precios = precios_por_escenario(prevision, params.vida_util_anios)
+    precios = _precios(prevision, params, supuestos)
     escenarios = {
         "central": _escenario(params, supuestos, m, 1.0, precios["central"]),
         "bajo": _escenario(params, supuestos, m, supuestos.factor_optimista, precios["bajo"]),
@@ -289,7 +307,7 @@ def serie_opex(
     _validar_indicadores(indicadores)
     m = _preparar_municipios(indicadores, params, supuestos)
     anios = params.vida_util_anios
-    precio = precios_por_escenario(prevision, anios)["central"]
+    precio = _precios(prevision, params, supuestos)["central"]
     esc = _escenario(params, supuestos, m, 1.0, precio)
     n = len(indicadores)
     tabla: dict[str, object] = {

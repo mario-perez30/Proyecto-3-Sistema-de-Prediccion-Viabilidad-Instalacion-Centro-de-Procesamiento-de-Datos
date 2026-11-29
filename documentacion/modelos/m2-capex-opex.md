@@ -21,7 +21,7 @@ Estimar, para cada uno de los 8.131 municipios, **cuánto costaría construir (C
 
 - Indicadores: `data/silver/indicadores.parquet` (la tarea decía `data/gold/`, pero los indicadores municipales viven en silver; ver bitácora). Columnas usadas: `temp_media_anual`, `pendiente_media_pct`, `sismicidad_ab_g`, `dist_subestacion_220kv_km`, `dist_subestacion_400kv_km`, `precio_suelo_urbano_eur_m2`, `precio_agua_eur_m3`, `salario_medio_eur`, `pct_renovable` (CCAA) y, para los avisos, `estres_hidrico_score`. Si falta una columna o hay nulos, el modelo falla indicando cuál.
 - Precio eléctrico: `data/gold/prevision_precio_electrico.parquet` de [M3](m3-precio-electrico.md) (`anio`, `precio_central_eur_mwh`, `precio_bajo_eur_mwh`, `precio_alto_eur_mwh`, 15 años desde 2027). Si el fichero no existe se usa un precio plano de `config/costes.yaml` con un `UserWarning`. Si la vida útil supera la previsión se repite el último precio.
-- Parámetros del CPD (`ParametrosCPD`, dataclass inmutable): `potencia_it_mw`, `tier`, `refrigeracion`, `uso` (0-1), `vida_util_anios`, `terreno` (compra o alquiler) y, opcionales, `pue_objetivo`, `fv_mwp`, `ingreso_eur_kw_mes` e `incluir_equipos_ti` (desactivado por defecto). `ParametrosCPD.desde_preset()` lee `config/presets.yaml`.
+- Parámetros del CPD (`ParametrosCPD`, dataclass inmutable): `potencia_it_mw`, `tier`, `refrigeracion`, `uso` (0-1), `vida_util_anios`, `terreno` (compra o alquiler) y, opcionales, `pue_objetivo`, `fv_mwp`, `ingreso_eur_kw_mes` e `incluir_equipos_ti` (desactivado por defecto) y `escenario_crisis` (desactivado por defecto). `ParametrosCPD.desde_preset()` lee `config/presets.yaml`.
 
 Derivados con ratios de config (`derivar`): parcela = MW · m²/MW; edificio = MW · m²/MW; racks = ⌈kW de TI / kW por rack⌉ (la densidad depende de la refrigeración); servidores = racks · servidores por rack; plantilla = máx(mínimo, MW · FTE/MW).
 
@@ -34,12 +34,12 @@ Notación: P = potencia de TI (MW), u = uso, h = 8.760 h/año, t = año (1 a la 
 | Partida | Fórmula |
 |---|---|
 | Edificio e instalaciones | `P · coste_mw_base · f_tier · f_pend · f_sism` |
-| Conexión eléctrica | `coste_posición + dist_220kV · €/km + [P ≥ 100 MW y dist_400kV > 40 km] · sobrecoste_sin_400kV` |
+| Conexión eléctrica | si P < 10 MW: `coste_distribución` (fijo); si P ≥ 10 MW: `coste_posición + dist_220kV · €/km + [P ≥ 100 MW y dist_400kV > 40 km] · sobrecoste_sin_400kV` |
 | Suelo (solo compra) | `m²_parcela · precio_suelo_urbano · factor_industrial` |
 | Equipos TI (opcional) | `servidores · coste_servidor + racks · coste_rack` |
 | Fotovoltaica propia | `MWp · capex_€/MWp` |
 
-Criterio de la conexión: se paga siempre la posición y la línea hasta la subestación de ≥ 220 kV más cercana. Si la potencia es grande (≥ 100 MW) se espera una conexión a 400 kV; si no hay una a menos de 40 km se suma el coste de una subestación de transformación 400/220 kV. No se cambia la distancia usada: el sobrecoste fijo evita que Canarias, sin 400 kV, dispare la línea a 1.400 km.
+Criterio de la conexión (D174): por debajo de 10 MW el CPD se conecta a la red de distribución con un coste fijo (1,5 M€, aproximado) que no depende de la distancia a ninguna subestación, de modo que el preset edge ya no la paga. Desde 10 MW se paga la posición y la línea hasta la subestación de ≥ 220 kV más cercana. Si además la potencia es grande (≥ 100 MW) se espera una conexión a 400 kV: si no hay una a menos de 40 km se suma el coste de una subestación de transformación 400/220 kV. No se cambia la distancia usada: el sobrecoste fijo evita que Canarias, sin 400 kV, dispare la línea a 1.400 km.
 
 **OPEX anual** (€, año `t`):
 
@@ -64,6 +64,12 @@ Criterio de la conexión: se paga siempre la posición y la línea hasta la sube
 
 **Serie de OPEX**: `serie_opex()` devuelve el formato largo (`cod_ine`, `anio`, una columna por partida y `opex_total`), que es el que escribe `costes_<preset>_serie_opex.parquet`.
 
+## Escenario de crisis
+
+`ParametrosCPD(escenario_crisis=True)` (D175) sustituye los **2 primeros años** de la serie de precios por un precio tipo 2022 (`energia.precio_crisis_eur_mwh` = 167,5 €/MWh, media anual del spot de 2022 según Red Eléctrica de España; `energia.anios_crisis` = 2) **en los tres escenarios** bajo, central y alto. Los años siguientes no cambian, y si la vida útil es de un año solo se sustituye ese. Sin el campo (por defecto `False`) el resultado es idéntico al del modelo base.
+
+Efecto en el OPEX del año 1 mediano: hyperscale pasa de 111,7 M€ a 193,3 M€ (+73,0 %), porque la energía pesa el 73 % del OPEX y el precio de crisis duplica con creces el de la previsión de M3 en 2027 (74,4 €/MWh). En edge el incremento es del 71,8 % y en empresa del 73,9 %. El CAPEX no cambia.
+
 ## Ajustes por municipio
 
 - **PUE real** = PUE base de la refrigeración + sensibilidad · (`temp_media_anual` − 15 °C), acotado entre 1,05 y 2,0. Si el usuario da `pue_objetivo`, sustituye al PUE base y el ajuste climático se sigue aplicando. No se añade un recargo por `dias_calor`: está muy correlacionado con la temperatura media y duplicaría el efecto (ver bitácora).
@@ -79,6 +85,7 @@ Criterio de la conexión: se paga siempre la posición y la línea hasta la sube
 | Aviso | Condición |
 |---|---|
 | conexión eléctrica costosa | P ≥ 50 MW y subestación de ≥ 220 kV a más de 30 km |
+| subestación de 400 kV lejana | P ≥ 50 MW y subestación de 400 kV a más de 40 km |
 | riesgo hídrico | refrigeración evaporativa o adiabática y `estres_hidrico_score` ≥ 4 |
 | refuerzo sísmico | `sismicidad_ab_g` ≥ 0,16 g |
 
@@ -114,6 +121,8 @@ Todos viven en `config/costes.yaml` con su unidad, fuente, año y la marca `apro
 | `conexion.umbral_potencia_400kv_mw` | 100 | MW de TI a partir de los cuales se espera una subestación de 400 kV | Criterio de ingeniería de conexión de grandes consumos (por encima de unos 100 MW se recurre a 400 kV) | 2024 | sí |
 | `conexion.radio_400kv_km` | 40 | km | Distancia a partir de la cual no se considera una subestación de 400 kV cercana (supuesto) | 2024 | sí |
 | `conexion.sobrecoste_sin_400kv_eur` | 25.000.000 | € de subestación de transformación y refuerzo de red | Subestación de transformación 400/220 kV con dos transformadores (orden de magnitud, costes unitarios de transporte) | 2024 | sí |
+| `conexion.potencia_distribucion_mw` | 10 | MW de TI por debajo de los cuales se conecta a la red de distribución (D174) | Decisión del usuario en el Gate 3; la red de distribución en media tensión admite cargas de pocos MW | 2026 | sí |
+| `conexion.coste_distribucion_eur` | 1.500.000 | € de conexión a la red de distribución (línea de media tensión y centro de seccionamiento), fijo e independiente de la distancia a 220 kV | Costes unitarios de instalaciones de distribución (regulación de retribución de la distribución, orden de magnitud) | 2024 | sí |
 | `suelo.factor_industrial` | 0,5 | factor sobre el precio de suelo urbano | El suelo industrial suele valer entre un tercio y la mitad del residencial (estadística de valor de suelo del Ministerio de Transportes y mercado, orden de magnitud) | 2024 | sí |
 | `suelo.rentabilidad_alquiler` | 0,06 | fracción anual del precio de compra | Rentabilidad bruta típica de alquiler de suelo e inmuebles industriales (informes de mercado inmobiliario) | 2024 | sí |
 | `equipos_ti.coste_servidor_eur` | 9.000 | € por servidor | Precio de lista medio de un servidor de uso general de 2U (orden de magnitud) | 2024 | sí |
@@ -124,6 +133,8 @@ Todos viven en `config/costes.yaml` con su unidad, fuente, año y la marca `apro
 | `energia.precio_plano_eur_mwh` | central: 70, bajo: 50, alto: 95 | €/MWh | Reserva si falta la previsión de M3. Media del mercado mayorista diario en España en los últimos años (OMIE, orden de magnitud) | 2025 | sí |
 | `energia.anio_inicio_plano` | 2.027 | año | Primer año de la previsión de M3 | 2026 | no |
 | `energia.anios_plano` | 15 | años | Horizonte de la previsión de M3 | 2026 | no |
+| `energia.precio_crisis_eur_mwh` | 167,5 | €/MWh | Media anual del precio spot de 2022 según Red Eléctrica de España (escenario de crisis, D175) | 2022 | no |
+| `energia.anios_crisis` | 2 | años iniciales de la serie con el precio de crisis | Decisión del usuario en el Gate 3 (D175) | 2026 | sí |
 | `opex.mantenimiento_pct_capex` | 0,02 | fracción anual del CAPEX de edificio e instalaciones | Costes de mantenimiento de instalaciones técnicas (2-4 % anual en CPD; informes de operadores y consultoras) | 2024 | sí |
 | `opex.otros_pct_capex` | 0,01 | fracción anual del CAPEX total (seguros e impuestos) | Primas de seguro de infraestructura crítica e IBI y tasas locales (orden de magnitud) | 2024 | sí |
 | `opex.factor_coste_empresa` | 1,32 | factor sobre el salario bruto | Cotización de la empresa a la Seguridad Social (cerca del 30 %) más otros costes laborales (Ministerio de Seguridad Social y encuesta de coste laboral del INE) | 2025 | sí |
@@ -133,6 +144,8 @@ Todos viven en `config/costes.yaml` con su unidad, fuente, año y la marca `apro
 | `avisos.potencia_conexion_costosa_mw` | 50 | MW de TI | Umbral de decisión del proyecto | 2026 | sí |
 | `avisos.distancia_conexion_costosa_km` | 30 | km a subestación de ≥ 220 kV | Umbral de decisión del proyecto | 2026 | sí |
 | `avisos.estres_hidrico_riesgo` | 4 | puntuación 0-5 de estrés hídrico | Escala de estrés hídrico del WRI Aqueduct (4 = alto) | 2026 | no |
+| `avisos.potencia_400kv_mw` | 50 | MW de TI a partir de los cuales se avisa si la subestación de 400 kV está lejos (D174) | Decisión del usuario en el Gate 3 | 2026 | sí |
+| `avisos.distancia_400kv_km` | 40 | km a la subestación de 400 kV | Decisión del usuario en el Gate 3 | 2026 | sí |
 | `avisos.sismicidad_refuerzo_g` | 0,16 | g | Último tramo de la NCSE-02 usado en D125 y D130 | 2026 | no |
 
 ## Calibración
@@ -150,7 +163,7 @@ Un CPD de ejemplo por preset en terreno comprado, sin fotovoltaica ni ingreso, c
 
 | Preset | MW | CAPEX mediano | CAPEX mín. - máx. | CAPEX central, rango bajo - alto (mediana) | OPEX año 1 mediano | OPEX año 1 mín. - máx. | Coste vida útil mediano | CO2 mediano (t/año) |
 |---|---|---|---|---|---|---|---|---|
-| edge | 1 | 19,6 | 9,6 - 146,6 | 18,6 - 21,0 | 1,14 | 1,00 - 2,44 | 34,8 | 781 |
+| edge | 1 | 8,3 | 8,0 - 10,1 | 7,3 - 9,6 | 1,02 | 0,96 - 1,11 | 21,8 | 781 |
 | empresa | 10 | 99,1 | 84,1 - 232,8 | 86,4 - 116,0 | 11,56 | 10,88 - 13,38 | 250,9 | 9.112 |
 | hyperscale | 100 | 870,2 | 810,1 - 1.125,7 | 745,6 - 1.035,0 | 111,72 | 106,85 - 121,17 | 2.337,5 | 86.297 |
 
@@ -160,7 +173,7 @@ Municipios extremos (por CAPEX central):
 
 | Preset | CAPEX mínimo (M€) | CAPEX máximo (M€) |
 |---|---|---|
-| edge | Cogollos (9,6) | Haría (146,6) |
+| edge | Algadefe (8,0) | Alcaucín (10,1) |
 | empresa | Cogollos (84,1) | Haría (232,8) |
 | hyperscale | Santas Martas (810,1) | Frigiliana (1.125,7) |
 
@@ -169,13 +182,15 @@ Lectura:
 - En hyperscale el edificio supone el 97 % del CAPEX mediano; la conexión y el suelo suman solo el 3 %. El territorio mueve el CAPEX sobre todo por los factores de pendiente y sismo y por la distancia a la subestación.
 - La energía es el 73 % del OPEX del año 1 en hyperscale; el agua, solo el 1,2 %: con 1,09 €/m³ el coste del agua es marginal, así que el estrés hídrico se refleja en el aviso de riesgo y en M1, no en el OPEX.
 - Avisos hyperscale: 1615 municipios con conexión costosa, 3358 con riesgo hídrico y 131 con refuerzo sísmico.
+- En edge la conexión ya no domina: pasa de unos 12,7 M€ a 1,5 M€ y el CAPEX mediano de 19,6 a 8,3 M€ (rango 8,0 - 10,1 M€, sin los máximos de Canarias de antes).
+- En hyperscale 2307 municipios reciben el aviso de 400 kV lejana.
 - El OPEX varía poco entre municipios (la energía domina y el precio es el mismo para todos); el CAPEX varía más por conexión y obra.
 
 ## Limitaciones
 
 - **Valores aproximados**: la mayoría de supuestos son órdenes de magnitud de tipos de fuente, sin cifra comprobada (columna «Aprox.»). El rango bajo/central/alto cubre solo la incertidumbre del coste por MW y del precio eléctrico, no la de los demás supuestos.
 - **Sin economías de escala**: el coste por MW es el mismo para 1 MW que para 100 MW, y la plantilla escala linealmente por encima del mínimo.
-- **Conexión para CPD pequeños**: la fórmula usa siempre la subestación de ≥ 220 kV más cercana, también para el preset edge (1 MW), que en la práctica se conectaría a distribución. Por eso el CAPEX del edge está dominado por la conexión (mediana de unos 12,7 M€ frente a 6,6 M€ de edificio) y sus máximos (Canarias) no son realistas. Es el criterio pedido; conviene revisarlo si se usa el edge.
+- **Conexión de distribución**: el coste fijo de 1,5 M€ para P < 10 MW es una cifra única y aproximada; no distingue municipios ni tensión de conexión. El salto en 10 MW es discontinuo: con 9,9 MW se paga 1,5 M€ y con 10 MW, 3 M€ más la línea.
 - **Precio nominal sin IPC salvo en el alquiler**: salarios, agua y peajes se mantienen constantes; solo el alquiler sube con el IPC. El precio de M3 se toma tal como viene.
 - **Agua constante**: un precio nacional único (1,09 €/m³, D103) y sin escasez local.
 - **Fotovoltaica simplificada**: horas equivalentes únicas para toda España, sin degradación, sin venta de excedentes y sin ahorro de peajes. Se ha añadido su CAPEX, que el encargo no listaba, porque de otro modo la energía propia sería gratis.
@@ -185,4 +200,4 @@ Lectura:
 
 ## Decisiones relacionadas
 
-Ver la [bitácora](../bitacora.md): D06 (sin ML), D07 (compra o alquiler), D08 (presets), D103 (precio de agua), D125 y D130 (tramos sísmicos).
+Ver la [bitácora](../bitacora.md): D06 (sin ML), D07 (compra o alquiler), D08 (presets), D103 (precio de agua), D125 y D130 (tramos sísmicos), D174 (conexión por potencia) y D175 (escenario de crisis).

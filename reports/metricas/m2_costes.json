@@ -14,7 +14,8 @@
         "pue_objetivo": null,
         "fv_mwp": 0.0,
         "ingreso_eur_kw_mes": null,
-        "incluir_equipos_ti": false
+        "incluir_equipos_ti": false,
+        "escenario_crisis": false
       },
       "derivados": {
         "parcela_m2": 2500.0,
@@ -24,29 +25,29 @@
         "fte": 2.0
       },
       "capex_total": {
-        "minimo": 9649877.733117923,
-        "mediana": 19600674.481265396,
-        "maximo": 146629252.03758287
+        "minimo": 7956712.5,
+        "mediana": 8268187.5,
+        "maximo": 10143975.0
       },
       "capex_total_bajo": {
-        "minimo": 8689877.733117923,
-        "mediana": 18578107.744682338,
-        "maximo": 145543300.03758287
+        "minimo": 6996712.5,
+        "mediana": 7283862.5,
+        "maximo": 8899815.0
       },
       "capex_total_alto": {
-        "minimo": 10929877.733117923,
-        "mediana": 20972015.112741653,
-        "maximo": 148077188.03758287
+        "minimo": 9236712.5,
+        "mediana": 9586587.5,
+        "maximo": 11802855.0
       },
       "opex_anio1": {
-        "minimo": 999013.9844027694,
-        "mediana": 1135475.8555081263,
-        "maximo": 2440793.7530761966
+        "minimo": 955516.9455736529,
+        "mediana": 1022105.5155108818,
+        "maximo": 1107104.400937593
       },
       "coste_total_vida_util": {
-        "minimo": 22935611.456784323,
-        "mediana": 34759924.90372354,
-        "maximo": 181297626.09539112
+        "minimo": 20604013.012921948,
+        "mediana": 21806626.876223736,
+        "maximo": 24787888.85473795
       },
       "co2_t_anio": {
         "minimo": 493.530333842093,
@@ -60,21 +61,21 @@
       },
       "extremos": {
         "capex_minimo": {
-          "cod_ine": "09108",
-          "nombre": "Cogollos",
-          "capex_total": 9649877.733117923,
-          "opex_anio1": 1006757.378091919
+          "cod_ine": "24002",
+          "nombre": "Algadefe",
+          "capex_total": 7956712.5,
+          "opex_anio1": 989699.485397644
         },
         "capex_maximo": {
-          "cod_ine": "35010",
-          "nombre": "Haría",
-          "capex_total": 146629252.03758287,
-          "opex_anio1": 2440793.7530761966
+          "cod_ine": "29002",
+          "nombre": "Alcaucín",
+          "capex_total": 10143975.0,
+          "opex_anio1": 1107104.400937593
         }
       },
       "desglose_capex_mediano": {
         "edificio": 6592000.0,
-        "conexion": 12660884.641303774,
+        "conexion": 1500000.0,
         "suelo": 138712.5,
         "ti": 0.0,
         "fv": 0.0
@@ -84,11 +85,18 @@
         "agua": 0.0,
         "personal": 69108.0192,
         "mantenimiento": 131840.0,
-        "otros": 196006.74481265395,
+        "otros": 82681.875,
         "alquiler": 0.0
       },
       "municipios_con_aviso": {
         "refuerzo sísmico": 131
+      },
+      "efecto_crisis": {
+        "precio_crisis_eur_mwh": 167.5,
+        "anios_crisis": 2,
+        "opex_anio1_mediano": 1022105.5155108818,
+        "opex_anio1_crisis_mediano": 1755869.3412181817,
+        "incremento_pct": 71.78943999148079
       }
     },
     "empresa": {
@@ -102,7 +110,8 @@
         "pue_objetivo": null,
         "fv_mwp": 0.0,
         "ingreso_eur_kw_mes": null,
-        "incluir_equipos_ti": false
+        "incluir_equipos_ti": false,
+        "escenario_crisis": false
       },
       "derivados": {
         "parcela_m2": 25000.0,
@@ -177,6 +186,13 @@
       },
       "municipios_con_aviso": {
         "refuerzo sísmico": 131
+      },
+      "efecto_crisis": {
+        "precio_crisis_eur_mwh": 167.5,
+        "anios_crisis": 2,
+        "opex_anio1_mediano": 11558146.024809007,
+        "opex_anio1_crisis_mediano": 20101607.33418538,
+        "incremento_pct": 73.91722938123677
       }
     },
     "hyperscale": {
@@ -190,7 +206,8 @@
         "pue_objetivo": null,
         "fv_mwp": 0.0,
         "ingreso_eur_kw_mes": null,
-        "incluir_equipos_ti": false
+        "incluir_equipos_ti": false,
+        "escenario_crisis": false
       },
       "derivados": {
         "parcela_m2": 250000.0,
@@ -266,7 +283,15 @@
       "municipios_con_aviso": {
         "conexión eléctrica costosa": 1615,
         "refuerzo sísmico": 131,
-        "riesgo hídrico": 3358
+        "riesgo hídrico": 3358,
+        "subestación de 400 kV lejana": 2307
+      },
+      "efecto_crisis": {
+        "precio_crisis_eur_mwh": 167.5,
+        "anios_crisis": 2,
+        "opex_anio1_mediano": 111721052.84214811,
+        "opex_anio1_crisis_mediano": 193326515.15095854,
+        "incremento_pct": 73.04394313586687
       }
     }
   },

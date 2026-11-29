@@ -33,6 +33,7 @@ class ParametrosCPD:
     fv_mwp: float = 0.0
     ingreso_eur_kw_mes: float | None = None
     incluir_equipos_ti: bool = False
+    escenario_crisis: bool = False
 
     def __post_init__(self) -> None:
         # Las cadenas se convierten a enum (frozen: se usa object.__setattr__).
@@ -94,6 +95,8 @@ class PrecioPlano:
     alto: float
     anio_inicio: int
     anios: int
+    precio_crisis: float
+    anios_crisis: int
 
 
 @dataclass(frozen=True)
@@ -124,6 +127,8 @@ class SupuestosCostes:
     umbral_potencia_400kv_mw: float
     radio_400kv_km: float
     sobrecoste_sin_400kv_eur: float
+    potencia_distribucion_mw: float
+    coste_distribucion_eur: float
     factor_industrial: float
     rentabilidad_alquiler: float
     coste_servidor_eur: float
@@ -142,6 +147,8 @@ class SupuestosCostes:
     avisos_distancia_conexion_km: float
     avisos_estres_hidrico: float
     avisos_sismicidad_g: float
+    avisos_potencia_400kv_mw: float
+    avisos_distancia_400kv_km: float
 
 
 @dataclass(frozen=True)
@@ -236,6 +243,8 @@ def supuestos_desde_dict(cfg: dict[str, Any]) -> SupuestosCostes:
         umbral_potencia_400kv_mw=v("conexion", "umbral_potencia_400kv_mw"),
         radio_400kv_km=v("conexion", "radio_400kv_km"),
         sobrecoste_sin_400kv_eur=v("conexion", "sobrecoste_sin_400kv_eur"),
+        potencia_distribucion_mw=v("conexion", "potencia_distribucion_mw"),
+        coste_distribucion_eur=v("conexion", "coste_distribucion_eur"),
         factor_industrial=v("suelo", "factor_industrial"),
         rentabilidad_alquiler=v("suelo", "rentabilidad_alquiler"),
         coste_servidor_eur=v("equipos_ti", "coste_servidor_eur"),
@@ -249,6 +258,8 @@ def supuestos_desde_dict(cfg: dict[str, Any]) -> SupuestosCostes:
             alto=float(plano["alto"]),
             anio_inicio=int(_valor(cfg, "energia", "anio_inicio_plano")),
             anios=int(_valor(cfg, "energia", "anios_plano")),
+            precio_crisis=v("energia", "precio_crisis_eur_mwh"),
+            anios_crisis=int(_valor(cfg, "energia", "anios_crisis")),
         ),
         mantenimiento_pct_capex=v("opex", "mantenimiento_pct_capex"),
         otros_pct_capex=v("opex", "otros_pct_capex"),
@@ -260,6 +271,8 @@ def supuestos_desde_dict(cfg: dict[str, Any]) -> SupuestosCostes:
         avisos_distancia_conexion_km=v("avisos", "distancia_conexion_costosa_km"),
         avisos_estres_hidrico=v("avisos", "estres_hidrico_riesgo"),
         avisos_sismicidad_g=v("avisos", "sismicidad_refuerzo_g"),
+        avisos_potencia_400kv_mw=v("avisos", "potencia_400kv_mw"),
+        avisos_distancia_400kv_km=v("avisos", "distancia_400kv_km"),
     )
 
 

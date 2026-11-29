@@ -64,17 +64,28 @@ def cargar_prevision(supuestos: SupuestosCostes, ruta: Path | None = None) -> pd
     return prevision
 
 
-def precios_por_escenario(prevision: pd.DataFrame, n_anios: int) -> dict[str, NDArray[np.float64]]:
+def precios_por_escenario(
+    prevision: pd.DataFrame,
+    n_anios: int,
+    precio_crisis: float | None = None,
+    anios_crisis: int = 0,
+) -> dict[str, NDArray[np.float64]]:
     """Vectores de precio (€/MWh) de `n_anios` años por escenario, ordenados por año.
 
     Si la vida útil supera la previsión se repite el último año; si es menor, se recorta.
+    Con `precio_crisis` los primeros `anios_crisis` años valen ese precio en los tres
+    escenarios (escenario de crisis tipo 2022, D175) y el resto no cambia.
     """
     ordenada = prevision.sort_values("anio")
     posiciones = np.minimum(np.arange(n_anios), len(ordenada) - 1)
-    return {
+    precios = {
         nombre: ordenada[columna].to_numpy(dtype=float)[posiciones]
         for nombre, columna in ESCENARIOS.items()
     }
+    if precio_crisis is not None:
+        for vector in precios.values():
+            vector[:anios_crisis] = precio_crisis
+    return precios
 
 
 def anios_de_la_serie(prevision: pd.DataFrame, n_anios: int) -> NDArray[np.int64]:

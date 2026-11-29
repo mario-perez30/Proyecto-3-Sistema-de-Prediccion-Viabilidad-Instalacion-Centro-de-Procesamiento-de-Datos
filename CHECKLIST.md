@@ -31,7 +31,7 @@ Actualizado: 2026-11-29 · Leyenda: `[x]` hecho · `[ ]` pendiente · 🔄 en cu
 - [x] T16 · M3 Previsión del precio eléctrico a 10 años con backtesting
 - [x] T17 · M2 CAPEX/OPEX paramétrico con TDD (compra o alquiler, rangos, ROI, CO₂)
 - [x] T18 · Cálculo de costes vectorizado para todos los municipios (< 1 s)
-- [ ] 🚦 Gate 3 · Cifras de costes creíbles
+- [x] 🚦 Gate 3 · Costes revisados; conexión por potencia (D174) y escenario de crisis (D175)
 
 ## F4 · Dashboard (5–8 dic)
 - [ ] T19 · Mapa de polígonos municipales clicable (nota, CAPEX u OPEX)

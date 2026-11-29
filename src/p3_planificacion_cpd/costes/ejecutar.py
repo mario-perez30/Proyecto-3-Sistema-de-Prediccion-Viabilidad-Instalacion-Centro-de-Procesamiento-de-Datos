@@ -120,6 +120,26 @@ def resumir_preset(
     return resumen
 
 
+def efecto_crisis(
+    indicadores: pd.DataFrame,
+    params: ParametrosCPD,
+    supuestos: SupuestosCostes,
+    prevision: pd.DataFrame,
+) -> dict[str, float]:
+    """OPEX del año 1 mediano sin y con el escenario de crisis (D175) y su incremento (%)."""
+    normal = calcular_costes(indicadores, params.con(escenario_crisis=False), supuestos, prevision)
+    crisis = calcular_costes(indicadores, params.con(escenario_crisis=True), supuestos, prevision)
+    base = float(normal["opex_anio1"].median())
+    estres = float(crisis["opex_anio1"].median())
+    return {
+        "precio_crisis_eur_mwh": supuestos.precio_plano.precio_crisis,
+        "anios_crisis": supuestos.precio_plano.anios_crisis,
+        "opex_anio1_mediano": base,
+        "opex_anio1_crisis_mediano": estres,
+        "incremento_pct": (estres / base - 1) * 100,
+    }
+
+
 def _escribir_json(contenido: dict[str, Any], destino: Path) -> None:
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(contenido, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -153,6 +173,9 @@ def main() -> None:
         tabla = calcular_preset(indicadores, params, supuestos, prevision, rutas.GOLD, preset.value)
         tablas[preset.value] = tabla
         metricas["presets"][preset.value] = resumir_preset(tabla, indicadores, params, supuestos)
+        metricas["presets"][preset.value]["efecto_crisis"] = efecto_crisis(
+            indicadores, params, supuestos, prevision
+        )
         LOG.info(
             "Preset %s: CAPEX mediano %.1f M€", preset.value, tabla["capex_total"].median() / 1e6
         )

@@ -43,3 +43,14 @@ def test_resumen_es_serializable_y_trae_extremos(municipios, supuestos, previsio
 def test_dentro_de_rango_compara_en_millones_de_euros():
     assert ejecutar.dentro_de_rango(800e6, (600, 1200))
     assert not ejecutar.dentro_de_rango(1300e6, (600, 1200))
+
+
+def test_efecto_crisis_compara_el_opex_del_anio_1_mediano(municipios, supuestos, prevision):
+    params = ParametrosCPD.desde_preset("empresa", vida_util_anios=3)
+
+    efecto = ejecutar.efecto_crisis(municipios(n=3), params, supuestos, prevision)
+
+    assert efecto["opex_anio1_mediano"] < efecto["opex_anio1_crisis_mediano"]
+    assert efecto["incremento_pct"] > 0
+    assert efecto["precio_crisis_eur_mwh"] == supuestos.precio_plano.precio_crisis
+    json.dumps(efecto)
