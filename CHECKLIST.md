@@ -34,9 +34,9 @@ Actualizado: 2026-11-29 · Leyenda: `[x]` hecho · `[ ]` pendiente · 🔄 en cu
 - [x] 🚦 Gate 3 · Costes revisados; conexión por potencia (D174) y escenario de crisis (D175)
 
 ## F4 · Dashboard (5–8 dic)
-- [ ] T19 · Mapa de polígonos municipales clicable (nota, CAPEX u OPEX)
-- [ ] T20 · Panel lateral (presets de tamaño, parámetros del CPD, terreno compra/alquiler)
-- [ ] T21 · Ficha del municipio (nota, desglose, avisos, CAPEX/OPEX, gráfico a 10 años)
+- [x] T19 · Mapa de polígonos municipales clicable (nota, CAPEX u OPEX)
+- [x] T20 · Panel lateral (presets de tamaño, parámetros del CPD, terreno compra/alquiler)
+- [x] T21 · Ficha del municipio (nota, desglose, avisos, CAPEX/OPEX, gráfico a 10 años)
 - [ ] T22 · Rendimiento y despliegue en Render (opcional)
 - [ ] 🚦 Gate 4 · Prueba del dashboard por el usuario
 
