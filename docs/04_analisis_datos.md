@@ -267,34 +267,53 @@ La amplitud entre escenarios (de 10 a 65 M€ al año) muestra que **el precio d
 |---|---|---|
 | Municipios | INE (relación 2026 y padrón 2025 y 2015) + Eurostat GISCO (LAU 2024) | 8.132 municipios y 49.114.494 habitantes; población, crecimiento a 10 años, superficie, densidad y centroide. Todos con coordenadas dentro de España; 15 sin población de 2015 porque se crearon después |
 | Clima municipal | AEMET, datos diarios 2023-2025 de todas las estaciones | 831 estaciones válidas (≥ 80 % de días) de 926. Cada municipio recibe la más cercana: 12 km de media, 41 km como máximo. Ejemplos: Córdoba tiene 84 días al año ≥ 35 °C y 841 grados-día; Lugo, 5 días y 83 grados-día |
+| Transporte | OpenStreetMap + OurAirports | 9.968 salidas de autovía y 42 aeropuertos. Mediana de los 8.132 municipios: 9,1 km a la salida y 55,2 km al aeropuerto; entre los candidatos, 2,9 km y 32 km |
 | CPD existentes | PeeringDB | 69 CPD con coordenadas (21 en Madrid capital, 6 en Barcelona…), usados solo para **validar** |
 
 ### Método: análisis multicriterio
 
 1. Para cada municipio se calculan las variables según el CPD que se quiere instalar (por defecto, 50 MW TI, PUE 1,3 y carga del 75 %).
 2. **Exclusiones**: municipios con menos de 5.000 habitantes (sin suelo industrial, servicios ni accesos para un CPD grande), con menos de 100.000 habitantes a 50 km (sin personal técnico) o sin datos. Opcionalmente, islas, Ceuta y Melilla. Quedan **1.292 candidatos**.
-3. Cada variable se normaliza de 0 a 100 entre los candidatos (min-max recortado a los percentiles 2 y 98).
+   Si se elige una **zona** (comunidades o provincias), también se excluyen los municipios de fuera.
+3. Cada variable se normaliza de 0 a 100 entre los candidatos (min-max recortado a los percentiles 2 y 98). Con una zona elegida, la escala se calcula solo dentro de ella: la nota responde a "¿cuál es el mejor municipio de esta zona?" y **no se puede comparar con la de otra zona**.
 4. Las variables se agregan en dimensiones y las dimensiones, con sus pesos, en la puntuación global. Las dimensiones sin datos se excluyen y se reescalan las demás.
 
 | Dimensión | Variables (peso interno) | Peso | Peso efectivo hoy |
 |---|---|---|---|
-| Clima | Grados-día de refrigeración (50 %), días ≥ 35 °C (30 %), máxima absoluta (20 %) | 25 % | 33 % |
-| Energía | Consumo del CPD sobre la demanda de su comunidad (60 %), sistema peninsular (40 %) | 15 % | 20 % |
+| Clima | Grados-día de refrigeración (50 %), días ≥ 35 °C (30 %), máxima absoluta (20 %) | 20 % | 27 % |
+| Energía | Consumo del CPD sobre la demanda de su comunidad (60 %), sistema peninsular (40 %) | 10 % | 13 % |
 | Conectividad | Pendiente (Arnau Higueras) | 20 % | — |
-| Talento | Población a 50 km, en escala logarítmica (70 %); crecimiento a 10 años (30 %) | 30 % | 40 % |
+| Talento | Población a 50 km, en escala logarítmica (70 %); crecimiento a 10 años (30 %) | 25 % | 33 % |
+| Transporte | Distancia a la salida de autovía, en escala logarítmica (60 %); distancia al aeropuerto con vuelos regulares (40 %) | 15 % | 20 % |
 | Suelo | Cercanía a una densidad periurbana de 1.000 hab/km² | 5 % | 7 % |
 | Agua | Pendiente | 5 % | — |
 
+### Accesibilidad por transporte
+
+No es un modelo predictivo: son dos distancias medidas que entran en la puntuación como una dimensión más.
+
+- **Carretera (60 %)**: la obra, los equipos pesados, los repuestos y los técnicos llegan por carretera. Se mide la distancia a la **salida** y no a la vía, porque una autovía que cruza un municipio sin salida no le da acceso. La escala es logarítmica: pasar de 1 a 5 km importa más que pasar de 40 a 44 km.
+- **Aeropuerto (40 %)**: facilita la llegada de personal especializado y clientes.
+
+Limitaciones:
+
+- Las distancias son **en línea recta** desde el **centroide** del municipio: no son kilómetros por carretera ni tiempo de viaje. En municipios muy extensos, el centroide puede quedar lejos del casco urbano y de sus accesos.
+- En las islas, Ceuta y Melilla, el punto más cercano puede estar al otro lado del mar (Melilla, a 162 km de una salida).
+- Solo cuentan los enlaces etiquetados como `motorway_junction` en OpenStreetMap; puede faltar alguno.
+- No se incluyen el ferrocarril ni los puertos.
+
 ### Validación con los CPD existentes
 
-Si la puntuación tiene sentido, los municipios donde el mercado ya ha construido CPD deberían salir bien puntuados. Cada uno de los 69 CPD de PeeringDB se asigna a su municipio y se mira su percentil:
+Si la puntuación tiene sentido, los municipios donde el mercado ya ha construido CPD deberían salir bien puntuados. Cada uno de los 69 CPD de PeeringDB se asigna al municipio candidato más cercano y se mira su percentil. Los CPD a más de 25 km de cualquier candidato no cuentan; con toda España cuentan los 69:
 
-| Versión | Percentil mediano | En el 25 % superior | Problema |
-|---|---|---|---|
-| Primera | 24 | 0 % | Premiaba pueblos de montaña remotos: Capileira, en Sierra Nevada, salía 2.º |
-| **Final** | **77** | **52 %** | — |
+| Versión | Percentil mediano | En el 25 % superior | En el 10 % superior | Comentario |
+|---|---|---|---|---|
+| Primera | 24 | 0 % | — | Premiaba pueblos de montaña remotos: Capileira, en Sierra Nevada, salía 2.º |
+| Segunda, sin transporte | 77,4 | 52,2 % | 5,8 % | Cambios explicados más abajo |
+| Con transporte (peso 0,10), sin tocar el resto de pesos | 80,3 | 55,1 % | 17,4 % | Efecto de añadir solo el transporte |
+| **Actual: transporte al 15 % y pesos revisados** | **81,3** | **59,4 %** | **21,7 %** | Clima, energía y talento bajan 5 puntos cada uno para que los pesos sumen el 100 % |
 
-Los cambios entre la primera versión y la final tienen sentido por sí mismos, no solo porque mejoren el resultado:
+Los cambios entre la primera versión y la segunda tienen sentido por sí mismos, no solo porque mejoren el resultado:
 
 - el mínimo de 5.000 habitantes por municipio;
 - más peso al talento, que mide la cercanía a un área metropolitana (personal, clientes y fibra);
@@ -302,7 +321,9 @@ Los cambios entre la primera versión y la final tienen sentido por sí mismos, 
 - menos peso a la energía, que apenas distingue entre municipios peninsulares;
 - la escala se calcula solo entre candidatos.
 
-Hay riesgo de sobreajustar al mercado actual, así que los pesos se presentan como configurables, no como verdad.
+**Cómo leer esta mejora.** Los pesos actuales se eligieron comparando siete combinaciones con transporte sobre **los mismos 69 CPD** con los que se valida, así que no es una prueba independiente: las cifras pueden ser optimistas. Además, los 69 CPD se reparten en solo 37 municipios, y los que comparten municipio cuentan varias veces. No se eligió la combinación con el percentil mediano más alto (84,1), porque dejaba la energía en solo un 5 %. Los pesos se presentan como configurables, no como verdad.
+
+**Dentro de una zona, la validación puede ser más débil.** Al elegir solo la Comunidad de Madrid (31 CPD), el percentil mediano baja a 57,8 y solo el 35,5 % está en el 25 % superior: la puntuación distingue peor entre municipios de una misma área metropolitana. Ahí pueden pesar factores que aún no están, como la conectividad, el suelo disponible y la capacidad de la red. En Cataluña (12 CPD) el percentil es 81,5 y en Andalucía (4 CPD), 80,3, pero son muy pocos casos para sacar conclusiones.
 
 ![Mapa de viabilidad](figuras/12_mapa_viabilidad.png)
 
@@ -310,25 +331,27 @@ Hay riesgo de sobreajustar al mercado actual, así que los pesos se presentan co
 
 | Puesto | Municipio | Provincia | Puntuación |
 |---|---|---|---|
-| 1 | Becerril de la Sierra | Madrid | 92,0 |
-| 2 | Guadarrama | Madrid | 88,4 |
-| 3 | Cercedilla | Madrid | 88,3 |
-| 4 | Masquefa | Barcelona | 88,2 |
-| 5 | Vacarisses | Barcelona | 87,6 |
-| 7 | San Lorenzo de El Escorial | Madrid | 86,3 |
-| 10 | **Tres Cantos** | Madrid | 85,0 |
-| 20 | Colmenar Viejo | Madrid | 82,9 |
+| 1 | **Tres Cantos** | Madrid | 87,0 |
+| 2 | Guadarrama | Madrid | 85,4 |
+| 3 | Abrera | Barcelona | 84,6 |
+| 4 | Vacarisses | Barcelona | 84,5 |
+| 5 | Colmenar Viejo | Madrid | 83,9 |
+| 6 | Sant Pol de Mar | Barcelona | 83,0 |
+| 7 | Viladecavalls | Barcelona | 82,9 |
+| 8 | Becerril de la Sierra | Madrid | 82,3 |
+| 8 | Esparreguera | Barcelona | 82,3 |
+| 10 | Sant Vicenç de Montalt | Barcelona | 82,0 |
 
-Los mejores municipios son de la **sierra de Madrid** (clima fresco a menos de 50 km de la capital) y del **entorno de Barcelona** (Baix Llobregat, Vallès y Maresme). **Tres Cantos**, uno de los polos reales de CPD de Madrid, sale 10.º de 1.292. Las grandes ciudades bajan por el clima y por la falta de suelo (Madrid capital, 276.ª; Sevilla, 1.092.ª, con la peor nota de clima).
+Los mejores municipios están en el **norte de Madrid** y en el **entorno de Barcelona**. El transporte y los nuevos pesos cambian el orden. **Tres Cantos**, uno de los polos reales de CPD de Madrid, pasa del puesto 10.º al 1.º: está a 0,2 km de una salida de autovía y a 18 km de Barajas. Algunos municipios de la sierra bajan: Becerril de la Sierra (a 10,3 km de una salida) pasa del 1.º al 8.º, y Cercedilla, del 3.º al 47.º. Las grandes ciudades tienen buen transporte, pero siguen lejos de los primeros puestos: Barcelona, 175.ª; Madrid capital, 242.ª; y Sevilla, 935.ª, con una nota de clima de 0,6 sobre 100.
 
-**Limitación principal:** falta la **conectividad**, que es lo que más pesa en las decisiones reales (puntos neutros, fibra y latencia con los clientes) y explica que la mitad de los CPD reales aún no estén en el 25 % superior. Cuando Arnau integre su módulo entrará con un 20 % de peso, sin cambiar el resto.
+**Limitación principal:** falta la **conectividad**, que es lo que más pesa en las decisiones reales (puntos neutros, fibra y latencia con los clientes) y puede explicar en parte que cuatro de cada diez CPD reales aún no estén en el 25 % superior. Cuando Arnau integre su módulo entrará con un 20 % de peso, sin cambiar el resto.
 
 ## 4.10 Conclusiones y limitaciones
 
 | Conclusión | Evidencia |
 |---|---|
 | La demanda es muy predecible a corto plazo | MAPE del 2,94 % a 30 días (1,82 % en la primera semana), un 48 % mejor que el modelo ingenuo |
-| La mejor ubicación para un CPD grande hoy es la periferia fresca de Madrid y Barcelona | Puntuación multicriterio validada con los CPD reales (percentil mediano 77) |
+| Con los factores disponibles, las mejores ubicaciones para un CPD grande están en la periferia bien comunicada de Madrid y Barcelona | Puntuación multicriterio contrastada con los CPD reales (percentil mediano 81, con pesos ajustados sobre esos mismos CPD) |
 | La punta del sistema ya es de verano y está creciendo | Récord de 45.772 MW el 23-07-2026 a las 14 h; en 2026 la punta de verano supera a la de invierno |
 | La punta es predecible a 1 semana pero difícil a 30 días | MAPE de 2,78 % en los días 1-7 y de 5,92 % en los días 8-30; a 1 día, REE es el referente (0,78 %) |
 | La temperatura es el principal factor externo de la demanda | Forma de U con mínimo a 18 °C; +24 % a 28 °C; −19 % de error al incluirla |

@@ -683,123 +683,123 @@
     "top20": [
       {
         "ranking": 1.0,
-        "nombre": "Becerril de la Sierra",
+        "nombre": "Tres Cantos",
         "provincia": "Madrid",
-        "puntuacion": 92.0
+        "puntuacion": 87.0
       },
       {
         "ranking": 2.0,
         "nombre": "Guadarrama",
         "provincia": "Madrid",
-        "puntuacion": 88.4
+        "puntuacion": 85.4
       },
       {
         "ranking": 3.0,
-        "nombre": "Cercedilla",
-        "provincia": "Madrid",
-        "puntuacion": 88.3
+        "nombre": "Abrera",
+        "provincia": "Barcelona",
+        "puntuacion": 84.6
       },
       {
         "ranking": 4.0,
-        "nombre": "Masquefa",
+        "nombre": "Vacarisses",
         "provincia": "Barcelona",
-        "puntuacion": 88.2
+        "puntuacion": 84.5
       },
       {
         "ranking": 5.0,
-        "nombre": "Vacarisses",
-        "provincia": "Barcelona",
-        "puntuacion": 87.6
+        "nombre": "Colmenar Viejo",
+        "provincia": "Madrid",
+        "puntuacion": 83.9
       },
       {
         "ranking": 6.0,
-        "nombre": "Piera",
-        "provincia": "Barcelona",
-        "puntuacion": 86.4
-      },
-      {
-        "ranking": 7.0,
-        "nombre": "San Lorenzo de El Escorial",
-        "provincia": "Madrid",
-        "puntuacion": 86.3
-      },
-      {
-        "ranking": 8.0,
-        "nombre": "Sant Antoni de Vilamajor",
-        "provincia": "Barcelona",
-        "puntuacion": 85.8
-      },
-      {
-        "ranking": 9.0,
-        "nombre": "Abrera",
-        "provincia": "Barcelona",
-        "puntuacion": 85.3
-      },
-      {
-        "ranking": 10.0,
-        "nombre": "Tres Cantos",
-        "provincia": "Madrid",
-        "puntuacion": 85.0
-      },
-      {
-        "ranking": 11.0,
-        "nombre": "Olesa de Montserrat",
-        "provincia": "Barcelona",
-        "puntuacion": 84.4
-      },
-      {
-        "ranking": 12.0,
-        "nombre": "Esparreguera",
-        "provincia": "Barcelona",
-        "puntuacion": 84.3
-      },
-      {
-        "ranking": 12.0,
-        "nombre": "Santa Maria de Palautordera",
-        "provincia": "Barcelona",
-        "puntuacion": 84.3
-      },
-      {
-        "ranking": 14.0,
-        "nombre": "Sant Pere de Vilamajor",
-        "provincia": "Barcelona",
-        "puntuacion": 84.2
-      },
-      {
-        "ranking": 15.0,
-        "nombre": "Cardedeu",
-        "provincia": "Barcelona",
-        "puntuacion": 83.7
-      },
-      {
-        "ranking": 15.0,
-        "nombre": "Sant Andreu de Llavaneres",
-        "provincia": "Barcelona",
-        "puntuacion": 83.7
-      },
-      {
-        "ranking": 17.0,
-        "nombre": "Viladecavalls",
-        "provincia": "Barcelona",
-        "puntuacion": 83.5
-      },
-      {
-        "ranking": 18.0,
-        "nombre": "Sitges",
-        "provincia": "Barcelona",
-        "puntuacion": 83.1
-      },
-      {
-        "ranking": 19.0,
-        "nombre": "Sant Vicenç de Montalt",
+        "nombre": "Sant Pol de Mar",
         "provincia": "Barcelona",
         "puntuacion": 83.0
       },
       {
-        "ranking": 20.0,
-        "nombre": "Colmenar Viejo",
-        "provincia": "Madrid",
+        "ranking": 7.0,
+        "nombre": "Viladecavalls",
+        "provincia": "Barcelona",
         "puntuacion": 82.9
+      },
+      {
+        "ranking": 8.0,
+        "nombre": "Esparreguera",
+        "provincia": "Barcelona",
+        "puntuacion": 82.3
+      },
+      {
+        "ranking": 8.0,
+        "nombre": "Becerril de la Sierra",
+        "provincia": "Madrid",
+        "puntuacion": 82.3
+      },
+      {
+        "ranking": 10.0,
+        "nombre": "Sant Vicenç de Montalt",
+        "provincia": "Barcelona",
+        "puntuacion": 82.0
+      },
+      {
+        "ranking": 11.0,
+        "nombre": "Masquefa",
+        "provincia": "Barcelona",
+        "puntuacion": 81.9
+      },
+      {
+        "ranking": 12.0,
+        "nombre": "Sant Just Desvern",
+        "provincia": "Barcelona",
+        "puntuacion": 81.7
+      },
+      {
+        "ranking": 13.0,
+        "nombre": "Canyelles",
+        "provincia": "Barcelona",
+        "puntuacion": 81.6
+      },
+      {
+        "ranking": 13.0,
+        "nombre": "Sant Antoni de Vilamajor",
+        "provincia": "Barcelona",
+        "puntuacion": 81.6
+      },
+      {
+        "ranking": 13.0,
+        "nombre": "Cunit",
+        "provincia": "Tarragona",
+        "puntuacion": 81.6
+      },
+      {
+        "ranking": 16.0,
+        "nombre": "Boadilla del Monte",
+        "provincia": "Madrid",
+        "puntuacion": 81.5
+      },
+      {
+        "ranking": 17.0,
+        "nombre": "Molar, El",
+        "provincia": "Madrid",
+        "puntuacion": 81.4
+      },
+      {
+        "ranking": 18.0,
+        "nombre": "Calella",
+        "provincia": "Barcelona",
+        "puntuacion": 81.2
+      },
+      {
+        "ranking": 18.0,
+        "nombre": "Santa Maria de Palautordera",
+        "provincia": "Barcelona",
+        "puntuacion": 81.2
+      },
+      {
+        "ranking": 20.0,
+        "nombre": "Piera",
+        "provincia": "Barcelona",
+        "puntuacion": 81.1
       }
     ],
     "validacion": {
@@ -811,13 +811,16 @@
       "filtros": {
         "poblacion_50km_minima": 100000,
         "poblacion_municipio_minima": 5000,
-        "excluir_extrapeninsulares": false
+        "excluir_extrapeninsulares": false,
+        "comunidades": [],
+        "provincias": []
       },
       "dimensiones_usadas": {
-        "clima": 0.333,
-        "energia": 0.2,
-        "talento": 0.4,
-        "suelo": 0.067
+        "clima": 0.267,
+        "energia": 0.133,
+        "talento": 0.333,
+        "suelo": 0.067,
+        "transporte": 0.2
       },
       "dimensiones_pendientes": {
         "conectividad": "Arnau Higueras",
@@ -828,9 +831,9 @@
       "validacion_cpd_existentes": {
         "cpd": 69,
         "municipios_con_cpd": 37,
-        "percentil_mediano": 77.4,
-        "pct_en_el_25_superior": 52.2,
-        "pct_en_el_10_superior": 5.8
+        "percentil_mediano": 81.3,
+        "pct_en_el_25_superior": 59.4,
+        "pct_en_el_10_superior": 21.7
       }
     }
   },

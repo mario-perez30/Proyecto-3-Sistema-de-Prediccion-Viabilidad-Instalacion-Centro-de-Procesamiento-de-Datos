@@ -16,8 +16,10 @@ Todas las operaciones se lanzan con `python -m cpd <comando>` (o `cpd <comando>`
 | `python -m cpd entrenar punta` | Igual para la potencia punta diaria y mensual; además compara la predicción a 1 día con la previsión oficial de REE | Después de cada descarga |
 | `python -m cpd descargar --sin-horaria` | Descarga sin la demanda cada 5 minutos (la más lenta la primera vez) | Actualizaciones rápidas |
 | `python -m cpd entrenar precio` | Lo mismo para el precio de la electricidad | Después de cada descarga |
-| `python -m cpd puntuar` | Puntuación de viabilidad de todos los municipios para un CPD (opciones: `--potencia-mw`, `--pue`, `--factor-carga`, `--poblacion-minima`, `--excluir-islas`, `--top`). Guarda `models/viabilidad/puntuacion_municipios.csv` | Para comparar ubicaciones |
+| `python -m cpd puntuar` | Puntuación de viabilidad de todos los municipios para un CPD (opciones: `--potencia-mw`, `--pue`, `--factor-carga`, `--poblacion-minima`, `--excluir-islas`, `--comunidad`, `--provincia`, `--top`). Guarda `models/viabilidad/puntuacion_municipios.csv` | Para comparar ubicaciones |
 | `python -m cpd descargar --sin-municipios` | Descarga sin los municipios ni su clima | Actualizaciones rápidas |
+| `python -m cpd descargar --sin-transporte` | Igual, sin las distancias a la autovía y al aeropuerto | Si OpenStreetMap no responde |
+| `python -m cpd puntuar --comunidad MD --comunidad CT` | Busca solo en esas comunidades (por código). `--provincia Sevilla` hace lo mismo con provincias (nombre del INE); si se usan las dos opciones, el municipio debe cumplir ambas. Sustituye el último resultado guardado | Para elegir dentro de una zona |
 | `python -m cpd -v <comando>` | Muestra el detalle del proceso (cada consulta a la API, etc.) | Para seguir el progreso o diagnosticar |
 
 ### Ejemplo: descargar los datos
@@ -133,15 +135,17 @@ Se abre en el navegador en `http://localhost:8501`. Para cerrarlo, pulsa Ctrl+C 
 ### Uso paso a paso
 
 1. **Describe el CPD** en la barra lateral: potencia TI (por ejemplo 50 MW), PUE (1,3 es habitual en un CPD moderno), factor de carga y, si los conoces, los peajes y cargos de tu tarifa (€/MWh).
-2. **Ajusta los filtros**: habitantes mínimos del municipio (5.000 por defecto) y, si solo te interesa la península, marca "Solo sistema peninsular".
+2. **Ajusta los filtros**: habitantes mínimos del municipio (5.000 por defecto) y, si solo te interesa la península, marca "Solo sistema peninsular". Para buscar **dentro de una zona**, elige una o varias comunidades o provincias; si lo dejas vacío, busca en toda España.
 3. **Ajusta los pesos** si quieres dar más importancia a un criterio. Los pesos se normalizan solos: no hace falta que sumen 1.
 4. En **🗺️ Ranking**, mira el mapa (pasa el ratón por un punto para ver el municipio y su puntuación) y la tabla. Con el control deslizante eliges cuántos municipios ver; con el botón descargas todos en CSV.
-5. En **🧮 Simulador**, escribe o elige un municipio. Verás su puntuación, el consumo y el coste anual del CPD (con el rango entre el escenario optimista y el pesimista), su peso en la red y su clima. En "Comparar con" añade otros municipios para verlos lado a lado.
+5. En **🧮 Simulador**, escribe o elige un municipio. Verás su puntuación, el consumo y el coste anual del CPD (con el rango entre el escenario optimista y el pesimista), su peso en la red, su clima y la distancia a la autovía y al aeropuerto más cercanos. En "Comparar con" añade otros municipios para verlos lado a lado.
 6. En **⚡ Energía** y **✅ Calidad de los modelos** tienes las previsiones y la fiabilidad de cada modelo.
 
 ### Cómo interpretar los resultados
 
 - La **puntuación** (0-100) es relativa: compara cada municipio con el resto de candidatos, no es una probabilidad de éxito.
+- Si eliges una **zona**, la nota se recalcula solo con sus municipios: un 85 en Andalucía y un 85 en Madrid no significan lo mismo.
+- Las distancias de **transporte** son en línea recta desde el centroide del municipio, no por carretera. Conviene comprobar el acceso real de la parcela.
 - Un municipio **excluido** no aparece en el ranking; en el simulador se indica el motivo.
 - El **coste** es solo de la energía. No incluye la inversión, el personal ni el agua.
 - Mientras falte la conectividad, la puntuación no tiene en cuenta la fibra ni los puntos neutros.
