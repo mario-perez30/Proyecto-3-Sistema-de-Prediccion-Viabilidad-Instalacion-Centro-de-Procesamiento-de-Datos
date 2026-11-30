@@ -291,7 +291,7 @@ La amplitud entre escenarios (de 10 a 65 M€ al año) muestra que **el precio d
 
 Los pesos entre dimensiones son los de Mario y no cambian: las variables de Arnau entran **como criterios dentro de sus dimensiones** (`CRITERIOS` en `src/cpd/viabilidad.py`). En energía y suelo, las variables de Mario conservan su proporción y pasan a pesar el 40 % de la dimensión. Si una tabla territorial aún no se ha generado, sus criterios se ignoran y la dimensión se calcula con el resto; si una dimensión entera no tiene datos, se excluye y se reescalan las demás.
 
-<!-- CIFRA PENDIENTE: peso efectivo de cada dimensión, porque el clima (AEMET) aún no está descargado en esta copia -->
+Con todas las tablas generadas (clima de AEMET incluido) no queda ninguna dimensión pendiente, así que el **peso efectivo coincide con el nominal**: clima 20 %, energía 10 %, conectividad 20 %, talento 25 %, transporte 15 %, suelo 5 % y agua 5 % (`models/viabilidad/resumen.json`).
 
 ### Accesibilidad por transporte
 
@@ -332,11 +332,30 @@ Los cambios entre la primera versión y la segunda tienen sentido por sí mismos
 
 ![Mapa de viabilidad](figuras/12_mapa_viabilidad.png)
 
-### Resultado (CPD de 50 MW, versión anterior a la integración)
+### Resultado tras la integración (CPD de 50 MW, las siete dimensiones)
 
-La tabla siguiente es la de la versión de Mario, **sin conectividad, agua ni las variables nuevas**. Se conserva como referencia histórica y se sustituirá cuando se descargue el clima y se recalcule con todas las dimensiones.
+Con las siete dimensiones y las variables nuevas (`python -m cpd puntuar`, 30-11-2026):
 
-<!-- CIFRA PENDIENTE: ranking de los diez primeros municipios y percentiles de validación con las siete dimensiones y el clima descargado -->
+| Puesto | Municipio | Provincia | Puntuación | Clima | Conectividad | Agua |
+|---|---|---|---|---|---|---|
+| 1 | **Tres Cantos** | Madrid | 80,4 | 65,4 | 97,2 | 0,0 |
+| 2 | Abrera | Barcelona | 78,9 | 82,5 | 89,6 | 50,5 |
+| 3 | El Prat de Llobregat | Barcelona | 78,4 | 68,5 | 99,4 | 50,5 |
+| 4 | Sant Boi de Llobregat | Barcelona | 78,2 | 68,5 | 99,3 | 50,5 |
+| 5 | Cornellà de Llobregat | Barcelona | 78,1 | 68,5 | 99,9 | 50,5 |
+| 6 | L'Hospitalet de Llobregat | Barcelona | 78,0 | 63,3 | 100,0 | 50,5 |
+| 7 | Sant Joan Despí | Barcelona | 77,2 | 61,7 | 99,2 | 50,5 |
+| 8 | Sant Adrià de Besòs | Barcelona | 77,1 | 68,0 | 99,1 | 9,0 |
+| 9 | Sant Just Desvern | Barcelona | 77,0 | 61,7 | 93,2 | 50,5 |
+| 10 | Esplugues de Llobregat | Barcelona | 76,4 | 61,7 | 97,9 | 50,5 |
+
+**Validación con los 69 CPD de PeeringDB** (mismo método que antes): percentil mediano **90,5** (antes 81,3), **75,4 %** en el 25 % superior (antes 59,4 %) y **52,2 %** en el 10 % superior (antes 21,7 %). La conectividad (distancia al punto neutro y fibra) es la que más acerca la puntuación a los CPD reales: los municipios del Llobregat, junto al punto neutro de Barcelona, suben a los primeros puestos. **No es una validación independiente**: los pesos entre dimensiones se eligieron con estos mismos CPD y los pesos internos de las variables nuevas son de criterio propio; la validación independiente es la de la sección 4.13.
+
+Otros municipios: Colmenar Viejo 11.º, Guadarrama 14.º, Barcelona 47.ª, Alcobendas 54.º, Madrid 96.ª y Sevilla 860.ª. El agua penaliza a todo el centro peninsular (Tres Cantos, 0 sobre 100: estrés hídrico máximo en WRI Aqueduct), pero solo pesa un 5 %.
+
+### Resultado de la versión anterior a la integración (referencia)
+
+Versión de Mario, **sin conectividad, agua ni las variables nuevas**; se conserva para comparar.
 
 | Puesto | Municipio | Provincia | Puntuación |
 |---|---|---|---|
@@ -353,14 +372,14 @@ La tabla siguiente es la de la versión de Mario, **sin conectividad, agua ni la
 
 Los mejores municipios están en el **norte de Madrid** y en el **entorno de Barcelona**. El transporte y los nuevos pesos cambian el orden. **Tres Cantos**, uno de los polos reales de CPD de Madrid, pasa del puesto 10.º al 1.º: está a 0,2 km de una salida de autovía y a 18 km de Barajas. Algunos municipios de la sierra bajan: Becerril de la Sierra (a 10,3 km de una salida) pasa del 1.º al 8.º, y Cercedilla, del 3.º al 47.º. Las grandes ciudades tienen buen transporte, pero siguen lejos de los primeros puestos: Barcelona, 175.ª; Madrid capital, 242.ª; y Sevilla, 935.ª, con una nota de clima de 0,6 sobre 100.
 
-**Cambio tras la integración:** la **conectividad** (puntos neutros, fibra y latencia con los clientes) entra ya con un 20 % de peso y el **agua** con un 5 %, sin cambiar los pesos entre dimensiones. Se esperaba que mejorase la posición de los CPD reales que quedaban fuera del 25 % superior; esa comprobación depende de recalcular con el clima y está pendiente.
+**Cambio tras la integración:** la **conectividad** (puntos neutros, fibra y latencia con los clientes) entra ya con un 20 % de peso y el **agua** con un 5 %, sin cambiar los pesos entre dimensiones. Como se esperaba, mejora la posición de los CPD reales: el percentil mediano pasa de 81,3 a 90,5 (tabla del apartado anterior).
 
 ## 4.10 Conclusiones y limitaciones
 
 | Conclusión | Evidencia |
 |---|---|
 | La demanda es muy predecible a corto plazo | MAPE del 2,94 % a 30 días (1,82 % en la primera semana), un 48 % mejor que el modelo ingenuo |
-| Con los factores disponibles, las mejores ubicaciones para un CPD grande están en la periferia bien comunicada de Madrid y Barcelona | Puntuación multicriterio contrastada con los CPD reales (percentil mediano 81, con pesos ajustados sobre esos mismos CPD) |
+| Con los factores disponibles, las mejores ubicaciones para un CPD grande están en la periferia bien comunicada de Madrid y Barcelona | Puntuación multicriterio contrastada con los CPD reales (percentil mediano 90,5 tras añadir conectividad y agua; los pesos entre dimensiones se ajustaron sobre esos mismos CPD) |
 | La punta del sistema ya es de verano y está creciendo | Récord de 45.772 MW el 23-07-2026 a las 14 h; en 2026 la punta de verano supera a la de invierno |
 | La punta es predecible a 1 semana pero difícil a 30 días | MAPE de 2,78 % en los días 1-7 y de 5,92 % en los días 8-30; a 1 día, REE es el referente (0,78 %) |
 | La temperatura es el principal factor externo de la demanda | Forma de U con mínimo a 18 °C; +24 % a 28 °C; −19 % de error al incluirla |
@@ -402,9 +421,20 @@ Puntos a tener en cuenta al interpretarlos:
 - **Sismicidad**: la mayoría de municipios vale 0 g (no figuran en el anejo), por lo que la variable distingue sobre todo entre «listado» y «no listado».
 - Las distancias son en línea recta desde el centroide del municipio.
 
-Cada ETL se ha verificado con tests sintéticos (`tests/etl/test_<módulo>.py`). El análisis exploratorio del trabajo de Arnau (distribuciones, correlaciones de Pearson, Spearman y Kendall y comparación de los municipios con CPD frente al resto) se hizo sobre su versión de los datos; no se reproduce aquí porque las cifras hay que recalcularlas con las tablas actuales.
+Cada ETL se ha verificado con tests sintéticos (`tests/etl/test_<módulo>.py`).
 
-<!-- CIFRA PENDIENTE: correlaciones entre indicadores y comparación de municipios con CPD frente al resto, recalculadas con data/processed (incluido el clima) -->
+**Correlaciones** (Spearman, 7.975 municipios peninsulares, sin islas, Ceuta ni Melilla para que las distancias no queden dominadas por el mar). Ningún par de indicadores de dimensiones distintas supera |ρ| = 0,41, así que las dimensiones no se duplican entre sí:
+
+| Par de indicadores | ρ |
+|---|---|
+| Distancia a subestación de 220 kV – distancia a salida de autovía | 0,41 |
+| Cobertura de 1 Gbps – población | 0,40 |
+| Población – distancia a salida de autovía | −0,38 |
+| Grados-día de refrigeración – población | 0,36 |
+| Distancia a subestación de 220 kV – población | −0,33 |
+| Grados-día de refrigeración – estrés hídrico | 0,32 |
+
+Las redundancias fuertes están **dentro** de cada dimensión (cobertura FTTH y de 1 Gbps; estrés hídrico actual y 2050), donde se reparte el peso. La comparación de los municipios con CPD frente al resto está en la sección 4.13 (SHAP y contraste).
 
 ## 4.12 Modelo de costes M2: CAPEX y OPEX por municipio
 
@@ -456,7 +486,18 @@ Ajustes por municipio: el **PUE** y el **WUE** reales dependen de los grados-dí
 
 ### Resultados
 
-<!-- CIFRA PENDIENTE: CAPEX y OPEX medianos y rangos por preset (models/costes/resumen.json): dependen del clima (PUE) y aún no se ha ejecutado `python -m cpd costes` -->
+Medianas de los 8.132 municipios (todos con datos completos), con el precio previsto por Mario (`models/costes/resumen.json`, 30-11-2026):
+
+| Preset | CAPEX central (rango bajo – alto) | OPEX del año 1 | PUE real (mediana) | Avisos más frecuentes |
+|---|---|---|---|---|
+| edge (1 MW) | 8,3 M€ (7,3 – 9,6) | 1,2 M€ | 1,49 | Refuerzo sísmico (131 municipios) |
+| empresa (10 MW) | 99,1 M€ (86,5 – 116,0) | 13,3 M€ | 1,49 | Refuerzo sísmico (131) |
+| hyperscale (100 MW) | 870,1 M€ (745,5 – 1.034,9) | 128,5 M€ | 1,24 | Riesgo hídrico (3.358), subestación de 400 kV lejana (2.310), conexión costosa (1.621) |
+
+- La **energía** es la partida dominante del OPEX (unos 97 M€ de los 128 M€ del hyperscale) y el **edificio** la del CAPEX (824 M€ de 870 M€).
+- El CAPEX varía por municipio sobre todo por la **conexión eléctrica** (empresa: de 84 a 233 M€, con el máximo en Haría, Lanzarote) y por la pendiente y la sismicidad.
+- El **escenario de crisis** (2022) sube el OPEX del año 1 alrededor de un 50 % en los tres tamaños.
+- **Calibración del clima**: el PUE se corrige con los grados-día de refrigeración de Mario. La equivalencia se ajustó con los 8.132 municipios: 77 °C·día por cada °C de temperatura media (r = 0,88) y 334 °C·día a 15 °C, la temperatura de referencia del PUE base.
 
 Comprobación de orden de magnitud: el CAPEX central de un hyperscale de 100 MW debe caer entre 600 y 1.200 M€, el rango que suele citarse para proyectos anunciados en España. `python -m cpd costes` lo comprueba y devuelve un código de error si no se cumple.
 
@@ -479,7 +520,9 @@ Complementa la validación por percentiles de 4.9 con un modelo de aprendizaje a
 |---|---|---|
 | Regresión logística | Sí | Modelo lineal de referencia, interpretable y estable con pocos positivos |
 | Random Forest | Sí | Captura no linealidades sin escalar; hojas de al menos 5 muestras |
-| Gradient boosting (HGB) | Sí, por criterio fijado de antemano (mejor PR-AUC espacial agrupado) | Admite SHAP exacto |
+| Gradient boosting (HGB) | Sí | Alternativa de árboles potenciados |
+
+El modelo de referencia se elige con un criterio fijado de antemano: el **mejor PR-AUC espacial agrupado**. Para SHAP se usa el mejor modelo de **árboles** (admite `TreeExplainer` exacto).
 | `DummyClassifier` (prevalencia) | Sí, como suelo | Fija el nivel de «no saber nada» |
 | Redes neuronales | No | Con tan pocos positivos sobreajustarían y serían opacas |
 | Búsqueda de hiperparámetros | No | Con pocos positivos elegirlos por validación cruzada sobreajusta; se fijan de antemano |
@@ -492,15 +535,44 @@ Complementa la validación por percentiles de 4.9 con un modelo de aprendizaje a
 
 **Sensibilidad**: se repite la validación espacial sin `poblacion_50km` ni `dist_ixp_km` (variables que codifican «ser gran ciudad») para ver si el modelo solo aprende que los CPD están en las ciudades.
 
-**Explicabilidad**: SHAP (`TreeExplainer`) sobre el HGB reentrenado con todos los municipios, en log-odds, comprobando la aditividad.
+**Explicabilidad**: SHAP (`TreeExplainer`) sobre el mejor modelo de árboles reentrenado con todos los municipios, sobre la probabilidad de CPD, comprobando la aditividad.
 
 **Contraste con la puntuación**: la nota 0-100 se usa como si fuera la probabilidad de un clasificador y se mide con las mismas métricas. Es un contraste **optimista**, porque los pesos por defecto se ajustaron mirando estos mismos CPD.
 
 ### Resultados
 
-<!-- CIFRA PENDIENTE: métricas de la validación espacial y aleatoria, sensibilidad, SHAP y contraste con la puntuación (models/validacion/metricas.json y docs/figuras/13_validacion_*.png): pendientes de ejecutar `python -m cpd validar` con el clima descargado -->
+Ejecución del 30-11-2026 (`models/validacion/metricas.json`): 69 instalaciones de PeeringDB, todas asignadas por contorno, en **34 municipios positivos de 8.132** (prevalencia del 0,42 %). Medias de 5 repeticiones, métricas agrupadas sobre las predicciones fuera de muestra:
 
-En la versión original de Arnau (33 municipios positivos de 8.131) la lectura fue que hay señal por encima de la prevalencia con validación espacial pero la precisión absoluta es baja, que ignorar la geografía infla las métricas y que el modelo reconstruye «gran ciudad» con otras variables aunque se excluyan la población y el IXP. Esas conclusiones cualitativas hay que **confirmarlas** con la ejecución actual antes de darlas por válidas.
+| Modelo | ROC-AUC espacial | **PR-AUC espacial** | Recall en el top 100 (espacial) | PR-AUC aleatoria |
+|---|---|---|---|---|
+| Referencia (prevalencia) | 0,31 | 0,003 | 0,6 % | 0,004 |
+| **Regresión logística (elegida)** | 0,91 | **0,27** | 40 % | 0,36 |
+| Random Forest | 0,97 | 0,25 | 57 % | 0,30 |
+| Gradient boosting (HGB) | 0,93 | 0,17 | 46 % | 0,22 |
+
+![Validación cruzada espacial frente a aleatoria](figuras/13_validacion_cv.png)
+
+- **Hay señal muy por encima del azar** aun prediciendo comunidades que el modelo no ha visto: un PR-AUC de 0,27 es unas 64 veces la prevalencia (0,0042). Pero la precisión absoluta es baja: entre los 100 municipios más probables, solo unos 14 tienen CPD.
+- **Ignorar la geografía infla las métricas**: la partición aleatoria da un PR-AUC de 0,36 frente a 0,27 de la espacial.
+- **Sensibilidad sin «gran ciudad»** (sin población a 50 km ni distancia al IXP): el PR-AUC espacial casi no cambia (0,28 la logística, 0,25 el Random Forest). El modelo reconstruye la señal urbana con otras variables (densidad, aeropuerto, suelo industrial), así que aprende sobre todo **dónde está hoy el mercado**.
+- **SHAP** (Random Forest): las variables que más pesan son la distancia al aeropuerto (15 % de la importancia; menos distancia, más CPD), la densidad (11 %), el % de suelo industrial (11 %), la población (10 %) y la distancia a la subestación de 220 kV (5,5 %).
+
+![SHAP del mejor modelo de árboles](figuras/13_validacion_shap.png)
+
+**Contraste con la puntuación 0-100**:
+
+| Medida | Valor | Referencia |
+|---|---|---|
+| ROC-AUC de la puntuación como clasificador | 0,90 | 0,5 |
+| Recall en sus 100 primeros municipios | 27 % | 1,2 % al azar |
+| Puntuación media de los municipios con CPD / sin CPD | 64,7 / 46,1 | — |
+| Spearman entre puntuación y probabilidad del modelo | 0,67 | — |
+| Municipios en común entre ambos top 100 | 22 | — |
+| ROC-AUC solo entre los 1.292 candidatos | 0,75 | 0,5 |
+
+Por dimensión, las que mejor separan los municipios con CPD son transporte (ROC-AUC 0,96), suelo (0,93), talento (0,89) y conectividad (0,85). **Clima (0,31) y agua (0,39) van al revés**: los CPD reales están en Madrid y Barcelona, más cálidas y con más estrés hídrico que el norte. No es un error: la puntuación valora lo que conviene a un CPD nuevo (refrigeración y agua más baratas), mientras que el mercado actual se ha instalado cerca de los clientes. Es la diferencia entre **idoneidad del sitio** y **ubicación del mercado**, y conviene explicarla en la defensa.
+
+![Contraste con la puntuación](figuras/13_validacion_contraste.png)
 
 ### Limitaciones
 

@@ -1,0 +1,335 @@
+{
+  "modelo": "M2 CAPEX y OPEX paramétrico",
+  "municipios": 8132,
+  "precio_electrico": {
+    "fuente": "models/precio/prevision_mensual.csv (Mario)",
+    "escenarios": {
+      "central": "prediccion",
+      "bajo": "inferior",
+      "alto": "superior"
+    },
+    "meses": 120,
+    "primer_mes": "2026-11-01",
+    "ultimo_mes": "2036-10-01",
+    "mas_alla_de_la_prevision": "se mantiene el ultimo nivel anual",
+    "precio_central_por_anio_eur_mwh": [
+      93.49,
+      63.4,
+      60.02,
+      59.53,
+      59.46,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45
+    ]
+  },
+  "presets": {
+    "edge": {
+      "parametros": {
+        "potencia_it_mw": 1,
+        "pue": 1.5,
+        "factor_carga": 0.6,
+        "tier": "II",
+        "refrigeracion": "aire",
+        "terreno": "compra",
+        "vida_util_anios": 15,
+        "fv_mwp": 0.0,
+        "ingreso_eur_kw_mes": null,
+        "escenario_crisis": false
+      },
+      "derivados": {
+        "parcela_m2": 2500,
+        "edificio_m2": 1000,
+        "racks": 125,
+        "servidores": 2000,
+        "fte": 2
+      },
+      "municipios_con_datos_completos": 8132,
+      "capex_total": {
+        "minimo": 7956712.5,
+        "mediana": 8268187.5,
+        "maximo": 10143975.0
+      },
+      "capex_total_bajo": {
+        "minimo": 6996712.5,
+        "mediana": 7283862.5,
+        "maximo": 8899815.0
+      },
+      "capex_total_alto": {
+        "minimo": 9236712.5,
+        "mediana": 9586587.5,
+        "maximo": 11802855.0
+      },
+      "opex_anio1": {
+        "minimo": 1118679.1075498895,
+        "mediana": 1172273.1336196442,
+        "maximo": 1269677.373052646
+      },
+      "coste_total_vida_util": {
+        "minimo": 21215939.72208573,
+        "mediana": 22207582.05967963,
+        "maximo": 25210892.673696045
+      },
+      "co2_t_anio": {
+        "minimo": 508.6033587535763,
+        "mediana": 790.5474168317969,
+        "maximo": 1453.2921321664878
+      },
+      "pue_real": {
+        "minimo": 1.434935064935065,
+        "mediana": 1.4885527019741207,
+        "maximo": 1.6349154125983505
+      },
+      "extremos": {
+        "capex_minimo": {
+          "codigo_ine": "24002",
+          "nombre": "Algadefe",
+          "capex_total": 7956712.5,
+          "opex_anio1": 1130465.420088362
+        },
+        "capex_maximo": {
+          "codigo_ine": "29002",
+          "nombre": "Alcaucín",
+          "capex_total": 10143975.0,
+          "opex_anio1": 1267212.89004669
+        }
+      },
+      "desglose_capex_mediano": {
+        "edificio": 6592000.0,
+        "conexion": 1500000.0,
+        "suelo": 138712.5,
+        "ti": 0.0,
+        "fv": 0.0
+      },
+      "desglose_opex_anio1_mediano": {
+        "energia": 872267.3720929634,
+        "agua": 0.0,
+        "personal": 69108.0192,
+        "mantenimiento": 131840.0,
+        "otros": 82681.875,
+        "alquiler": 0.0
+      },
+      "municipios_con_aviso": {
+        "refuerzo sísmico": 131
+      },
+      "efecto_crisis": {
+        "precio_crisis_eur_mwh": 167.5,
+        "anios_crisis": 2,
+        "opex_anio1_mediano": 1172273.1336196442,
+        "opex_anio1_crisis_mediano": 1750232.002844451,
+        "incremento_pct": 49.302406806870614
+      }
+    },
+    "empresa": {
+      "parametros": {
+        "potencia_it_mw": 10,
+        "pue": 1.5,
+        "factor_carga": 0.7,
+        "tier": "III",
+        "refrigeracion": "aire",
+        "terreno": "compra",
+        "vida_util_anios": 15,
+        "fv_mwp": 0.0,
+        "ingreso_eur_kw_mes": null,
+        "escenario_crisis": false
+      },
+      "derivados": {
+        "parcela_m2": 25000,
+        "edificio_m2": 10000,
+        "racks": 1250,
+        "servidores": 20000,
+        "fte": 10.0
+      },
+      "municipios_con_datos_completos": 8132,
+      "capex_total": {
+        "minimo": 83973059.89042196,
+        "mediana": 99115480.94095726,
+        "maximo": 232888082.611201
+      },
+      "capex_total_bajo": {
+        "minimo": 71973059.89042196,
+        "mediana": 86476692.4956888,
+        "maximo": 219313682.611201
+      },
+      "capex_total_alto": {
+        "minimo": 99973059.89042196,
+        "mediana": 115976335.51204598,
+        "maximo": 250987282.611201
+      },
+      "opex_anio1": {
+        "minimo": 12656569.262025757,
+        "mediana": 13294535.766332805,
+        "maximo": 14938942.207405679
+      },
+      "coste_total_vida_util": {
+        "minimo": 233053843.36095065,
+        "mediana": 255287592.8144636,
+        "maximo": 409321575.22130597
+      },
+      "co2_t_anio": {
+        "minimo": 5933.7058521250565,
+        "mediana": 9223.053196370964,
+        "maximo": 16955.074875275688
+      },
+      "pue_real": {
+        "minimo": 1.434935064935065,
+        "mediana": 1.4885527019741207,
+        "maximo": 1.6349154125983505
+      },
+      "extremos": {
+        "capex_minimo": {
+          "codigo_ine": "49056",
+          "nombre": "Cubillos",
+          "capex_total": 83973059.89042196,
+          "opex_anio1": 13055326.200723035
+        },
+        "capex_maximo": {
+          "codigo_ine": "35010",
+          "nombre": "Haría",
+          "capex_total": 232888082.611201,
+          "opex_anio1": 14629311.40301481
+        }
+      },
+      "desglose_capex_mediano": {
+        "edificio": 82400000.0,
+        "conexion": 12671005.86452341,
+        "suelo": 1387125.0,
+        "ti": 0.0,
+        "fv": 0.0
+      },
+      "desglose_opex_anio1_mediano": {
+        "energia": 10176452.674417906,
+        "agua": 0.0,
+        "personal": 345540.096,
+        "mantenimiento": 1648000.0,
+        "otros": 991154.8094095726,
+        "alquiler": 0.0
+      },
+      "municipios_con_aviso": {
+        "refuerzo sísmico": 131
+      },
+      "efecto_crisis": {
+        "precio_crisis_eur_mwh": 167.5,
+        "anios_crisis": 2,
+        "opex_anio1_mediano": 13294535.766332805,
+        "opex_anio1_crisis_mediano": 20035193.308524955,
+        "incremento_pct": 50.702466492002294
+      }
+    },
+    "hyperscale": {
+      "parametros": {
+        "potencia_it_mw": 100,
+        "pue": 1.25,
+        "factor_carga": 0.8,
+        "tier": "III",
+        "refrigeracion": "evaporativa",
+        "terreno": "compra",
+        "vida_util_anios": 15,
+        "fv_mwp": 0.0,
+        "ingreso_eur_kw_mes": null,
+        "escenario_crisis": false
+      },
+      "derivados": {
+        "parcela_m2": 250000,
+        "edificio_m2": 100000,
+        "racks": 10000,
+        "servidores": 160000,
+        "fte": 100.0
+      },
+      "municipios_con_datos_completos": 8132,
+      "capex_total": {
+        "minimo": 809954739.3494723,
+        "mediana": 870065641.9480405,
+        "maximo": 1125450259.0664167
+      },
+      "capex_total_bajo": {
+        "minimo": 689954739.3494723,
+        "mediana": 745461159.5644388,
+        "maximo": 969930259.0664167
+      },
+      "capex_total_alto": {
+        "minimo": 969954739.3494723,
+        "mediana": 1034888563.1046863,
+        "maximo": 1332810259.0664167
+      },
+      "opex_anio1": {
+        "minimo": 124237186.92041914,
+        "mediana": 128517821.50168991,
+        "maximo": 138568663.57504314
+      },
+      "coste_total_vida_util": {
+        "minimo": 2270801058.710396,
+        "mediana": 2381309882.3664923,
+        "maximo": 2769182620.0762806
+      },
+      "co2_t_anio": {
+        "minimo": 57415.40451175252,
+        "mediana": 87184.21881563948,
+        "maximo": 160075.05781185473
+      },
+      "pue_real": {
+        "minimo": 1.2152987012987013,
+        "mediana": 1.2438947743861977,
+        "maximo": 1.3219548867191202
+      },
+      "extremos": {
+        "capex_minimo": {
+          "codigo_ine": "24160",
+          "nombre": "Santas Martas",
+          "capex_total": 809954739.3494723,
+          "opex_anio1": 124802905.13734274
+        },
+        "capex_maximo": {
+          "codigo_ine": "29053",
+          "nombre": "Frigiliana",
+          "capex_total": 1125450259.0664167,
+          "opex_anio1": 136886631.36403516
+        }
+      },
+      "desglose_capex_mediano": {
+        "edificio": 824000000.0,
+        "conexion": 14646443.990723245,
+        "suelo": 13871250.0,
+        "ti": 0.0,
+        "fv": 0.0
+      },
+      "desglose_opex_anio1_mediano": {
+        "energia": 97186914.02506413,
+        "agua": 1374969.6,
+        "personal": 3455400.96,
+        "mantenimiento": 16480000.0,
+        "otros": 8700656.419480406,
+        "alquiler": 0.0
+      },
+      "municipios_con_aviso": {
+        "conexión eléctrica costosa": 1621,
+        "refuerzo sísmico": 131,
+        "riesgo hídrico": 3358,
+        "subestación de 400 kV lejana": 2310
+      },
+      "efecto_crisis": {
+        "precio_crisis_eur_mwh": 167.5,
+        "anios_crisis": 2,
+        "opex_anio1_mediano": 128517821.50168991,
+        "opex_anio1_crisis_mediano": 193067113.76078624,
+        "incremento_pct": 50.22594649120127
+      }
+    }
+  },
+  "validacion_hyperscale": {
+    "rango_plausible_meur": [
+      600,
+      1200
+    ],
+    "mediana_en_rango": true,
+    "minimo_en_rango": true,
+    "maximo_en_rango": true
+  }
+}

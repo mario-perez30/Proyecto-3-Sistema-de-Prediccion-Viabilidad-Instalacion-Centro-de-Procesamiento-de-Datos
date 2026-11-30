@@ -12,23 +12,22 @@
     "provincias": []
   },
   "dimensiones_usadas": {
-    "clima": 0.267,
-    "energia": 0.133,
-    "talento": 0.333,
-    "suelo": 0.067,
-    "transporte": 0.2
+    "clima": 0.2,
+    "energia": 0.1,
+    "talento": 0.25,
+    "suelo": 0.05,
+    "transporte": 0.15,
+    "conectividad": 0.2,
+    "agua": 0.05
   },
-  "dimensiones_pendientes": {
-    "conectividad": "Arnau Higueras",
-    "agua": "por asignar"
-  },
+  "dimensiones_pendientes": {},
   "municipios": 8132,
   "excluidos": 6840,
   "validacion_cpd_existentes": {
     "cpd": 69,
     "municipios_con_cpd": 37,
-    "percentil_mediano": 81.3,
-    "pct_en_el_25_superior": 59.4,
-    "pct_en_el_10_superior": 21.7
+    "percentil_mediano": 90.5,
+    "pct_en_el_25_superior": 75.4,
+    "pct_en_el_10_superior": 52.2
   }
 }

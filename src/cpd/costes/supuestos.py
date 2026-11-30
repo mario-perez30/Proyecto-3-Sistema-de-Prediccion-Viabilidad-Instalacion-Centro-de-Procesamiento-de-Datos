@@ -69,10 +69,11 @@ class SupuestosCostes:
     # refrigeración al año (suma anual de max(0, tmed - 21 °C), variable de Mario), lo que
     # equivale a una temperatura media anual de unos 15 °C. Cada ``grados_dia_por_grado_c``
     # °C·día de más o de menos equivalen a 1 °C de temperatura media, y a eso se aplican las
-    # sensibilidades por °C. Ambas cifras son una regresión aproximada sobre climas españoles
-    # (Burgos ~10 °C: decenas de °C·día; Madrid ~15 °C: ~300; Sevilla ~19 °C: más de 800).
-    grados_dia_referencia: float = 300.0  # °C·día/año ~
-    grados_dia_por_grado_c: float = 100.0  # °C·día por °C de temperatura media ~
+    # sensibilidades por °C. Ambas cifras salen de la recta grados-día ~ temperatura media de
+    # los 8.132 municipios (clima_municipios.parquet de AEMET, 30-11-2026): pendiente 76,8
+    # °C·día/°C, r = 0,88; a 15 °C (referencia de Arnau, mediana municipal) da 334 °C·día.
+    grados_dia_referencia: float = 334.0  # °C·día/año a 15 °C de media
+    grados_dia_por_grado_c: float = 77.0  # °C·día por °C de temperatura media
     pue_minimo: float = 1.05  # límite práctico (inmersión y free cooling en climas fríos)
     pue_maximo: float = 2.0  # techo razonable de refrigeración por aire en climas cálidos
     tipos_refrigeracion: dict[Refrigeracion, TipoRefrigeracion] = field(

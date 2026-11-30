@@ -52,6 +52,9 @@ EXCLUIR_OTRAS = {
     "lon": "Coordenada: dejaría al modelo memorizar dónde están las ciudades.",
     "lat": "Coordenada: dejaría al modelo memorizar dónde están las ciudades.",
     "dist_estacion_km": "Artefacto de medida del clima (distancia a la estación), no territorio.",
+    # Nombres de las mismas medidas en clima_municipios de Mario (cpd.etl.clima_municipal).
+    "distancia_km": "Artefacto de medida del clima (distancia a la estación), no territorio.",
+    "altitud_estacion": "Altitud de la estación de AEMET, no del municipio.",
     "estres_hidrico_cat": "Código categórico de la misma medida que estres_hidrico_score.",
     "peso_cpd_red_ccaa_pct": "Depende del CPD hipotético que se evalúa, no del territorio.",
     "demanda_ccaa_mwh": "Constante por comunidad: identifica la comunidad, no el municipio.",

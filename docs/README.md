@@ -30,6 +30,6 @@ y queda en `docs/entrega/Proyecto3_Documentacion.docx`.
 | Documento | Estado |
 |---|---|
 | 1, 2, 3, 7, 9 | Redactados e integrados con el trabajo de Arnau Higueras (territorio, costes, validación y mapa). |
-| 4 | Resultados reales de consumo y precio. Las secciones 4.11 a 4.13 (indicadores territoriales, costes y validación) llevan cifras comprobadas de `data/processed`; las que dependen del clima de AEMET están marcadas como `CIFRA PENDIENTE` hasta descargarlo y recalcular. |
+| 4 | Resultados reales de consumo y precio. Las secciones 4.11 a 4.13 (indicadores territoriales, costes y validación) llevan cifras comprobadas de `data/processed`; todas las cifras se recalcularon el 30-11-2026 con el clima de AEMET. |
 | 5, 6, 8 | Redactados con el dashboard, incluida la pestaña «Mapa». |
 | 10 | Anexo íntegro de la bitácora de Arnau; sus rutas y módulos son los de su repositorio original. |
