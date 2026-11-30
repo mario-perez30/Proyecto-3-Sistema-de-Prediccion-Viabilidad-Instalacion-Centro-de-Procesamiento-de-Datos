@@ -1,0 +1,243 @@
+"""Lógica pura del mapa clicable y de la ficha del municipio (sin streamlit).
+
+Recibe la tabla que devuelve :func:`cpd.viabilidad.puntuar` (una fila por municipio, con
+``codigo_ine``, ``puntuacion`` 0-100, ``excluido``, ``ranking``, ``nota_<dimension>``…) y
+prepara: los colores de cada polígono, el buscador por nombre, la lectura del clic y los datos
+de la ficha. La parte de pantalla está en :mod:`cpd.dashboard_mapa`.
+"""
+
+from __future__ import annotations
+
+import json
+import unicodedata
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from cpd.formatos import SIN_DATO, fmt_num
+
+CLAVE = "codigo_ine"
+#: Texto de cada dimensión de la puntuación (las de ``viabilidad.PESOS_DIMENSION``).
+ETIQUETA_DIMENSION: dict[str, str] = {
+    "clima": "Clima",
+    "energia": "Energía",
+    "conectividad": "Conectividad",
+    "talento": "Talento",
+    "transporte": "Transporte",
+    "suelo": "Suelo",
+    "agua": "Agua",
+}
+NOTA_MIN = 0.0
+NOTA_MAX = 100.0
+ALFA_POLIGONO = 215
+COLOR_SIN_DATO = (200, 200, 200, 160)
+#: Rampa de un solo tono (claro -> oscuro): más oscuro = mejor nota.
+RAMPA_NOTA: tuple[tuple[int, int, int], ...] = ((235, 243, 251), (107, 174, 214), (8, 48, 107))
+#: Vistas del mapa: (latitud, longitud, zoom).
+VISTAS_MAPA: dict[str, tuple[float, float, float]] = {
+    "Península y Baleares": (39.9, -3.5, 4.9),
+    "Canarias": (28.3, -15.9, 6.4),
+    "España completa": (35.5, -9.0, 4.0),
+}
+MAX_RESULTADOS_BUSQUEDA = 25
+ESCALA_MINIMA = 1e-9
+TEXTO_EXCLUIDO = "Excluido"
+
+
+def etiqueta_dimension(dimension: str) -> str:
+    """Nombre legible de una dimensión (la propia clave si no está en la lista)."""
+    return ETIQUETA_DIMENSION.get(dimension, dimension.capitalize())
+
+
+def dimensiones_con_nota(tabla: pd.DataFrame) -> list[str]:
+    """Dimensiones que tienen columna ``nota_<dimension>`` en la tabla."""
+    return [d for d in ETIQUETA_DIMENSION if f"nota_{d}" in tabla.columns]
+
+
+def leer_geometrias(ruta: Path) -> list[dict[str, Any]]:
+    """Features del GeoJSON del mapa (``cpd.etl.geometrias``) con la propiedad ``codigo_ine``.
+
+    Raises:
+        FileNotFoundError: si el fichero no existe.
+    """
+    if not ruta.is_file():
+        raise FileNotFoundError(f"Falta {ruta.name}: lo genera cpd.etl.geometrias")
+    with ruta.open(encoding="utf-8") as fichero:
+        return json.load(fichero)["features"]
+
+
+# --------------------------------------------------------------------------- color
+@dataclass(frozen=True)
+class CapaMapa:
+    """Valores a pintar (serie por ``codigo_ine``) y su etiqueta; NaN = sin color."""
+
+    valores: pd.Series
+    etiqueta: str
+
+
+def definir_capa(tabla: pd.DataFrame, dimension: str | None = None) -> CapaMapa:
+    """Puntuación global o nota de una dimensión; los municipios excluidos quedan sin valor."""
+    columna, etiqueta = (
+        ("puntuacion", "Puntuación")
+        if dimension is None
+        else (f"nota_{dimension}", f"Nota de {etiqueta_dimension(dimension).lower()}")
+    )
+    if columna not in tabla.columns:
+        raise KeyError(f"La tabla no tiene la columna {columna}")
+    valores = tabla[columna].astype(float).where(~tabla["excluido"])
+    return CapaMapa(pd.Series(valores.to_numpy(), index=tabla[CLAVE].to_numpy()), etiqueta)
+
+
+def colores_rgba(
+    valores: np.ndarray,
+    rampa: Sequence[tuple[int, int, int]] = RAMPA_NOTA,
+    minimo: float = NOTA_MIN,
+    maximo: float = NOTA_MAX,
+) -> np.ndarray:
+    """Colores RGBA ``(n, 4)`` ``uint8`` por interpolación lineal en la rampa; NaN -> gris."""
+    escala = np.nan_to_num(
+        np.clip((valores - minimo) / max(maximo - minimo, ESCALA_MINIMA), 0.0, 1.0)
+    )
+    posiciones = np.linspace(0.0, 1.0, len(rampa))
+    canales = [np.interp(escala, posiciones, [color[c] for color in rampa]) for c in range(3)]
+    rgba = np.empty((len(valores), 4), dtype=np.uint8)
+    rgba[:, :3] = np.column_stack(canales).round().astype(np.uint8)
+    rgba[:, 3] = ALFA_POLIGONO
+    rgba[np.isnan(valores)] = COLOR_SIN_DATO
+    return rgba
+
+
+def texto_valor(valor: float, etiqueta: str, motivo: str = "") -> str:
+    """Texto del tooltip: ``Puntuación: 63,2`` o el motivo de exclusión."""
+    if np.isnan(valor):
+        return f"{TEXTO_EXCLUIDO}: {motivo}" if motivo else f"{etiqueta}: {SIN_DATO}"
+    return f"{etiqueta}: {fmt_num(valor, 1)}"
+
+
+def construir_features(
+    geometrias: Sequence[Mapping[str, Any]], tabla: pd.DataFrame, capa: CapaMapa
+) -> list[dict[str, Any]]:
+    """Features con ``color`` y ``texto`` por municipio (reutiliza las geometrías sin copiarlas)."""
+    codigos = [f["properties"][CLAVE] for f in geometrias]
+    indexada = tabla.set_index(CLAVE)
+    valores = capa.valores.reindex(codigos).to_numpy(dtype=float)
+    motivos = indexada["motivo_exclusion"].reindex(codigos).fillna("").tolist()
+    nombres = indexada["nombre"].reindex(codigos).fillna("").tolist()
+    colores = colores_rgba(valores).tolist()
+    return [
+        {
+            "type": "Feature",
+            "geometry": f["geometry"],
+            "properties": {
+                CLAVE: codigo,
+                "nombre": nombre or f["properties"].get("nombre", ""),
+                "texto": texto_valor(valor, capa.etiqueta, motivo),
+                "color": color,
+            },
+        }
+        for f, codigo, nombre, valor, motivo, color in zip(
+            geometrias, codigos, nombres, valores, motivos, colores, strict=True
+        )
+    ]
+
+
+# --------------------------------------------------------------------------- clic y búsqueda
+def codigo_de_seleccion(seleccion: Any) -> str | None:
+    """``codigo_ine`` del municipio elegido con clic (estado de ``st.pydeck_chart``)."""
+    objetos = getattr(seleccion, "objects", None)
+    if objetos is None and isinstance(seleccion, Mapping):
+        objetos = seleccion.get("objects")
+    if not objetos:
+        return None
+    for elegidos in objetos.values():
+        for objeto in elegidos:
+            propiedades = objeto.get("properties", objeto)
+            if CLAVE in propiedades:
+                return str(propiedades[CLAVE])
+    return None
+
+
+def _sin_acentos(texto: str) -> str:
+    normal = unicodedata.normalize("NFKD", texto.strip().lower())
+    return "".join(c for c in normal if not unicodedata.combining(c))
+
+
+def buscar_municipios(
+    tabla: pd.DataFrame, texto: str, maximo: int = MAX_RESULTADOS_BUSQUEDA
+) -> pd.DataFrame:
+    """Municipios cuyo nombre contiene ``texto`` (sin mayúsculas ni acentos).
+
+    Primero los que empiezan por el texto y luego por ranking (los excluidos, al final).
+    """
+    clave = _sin_acentos(texto)
+    if not clave:
+        return tabla.iloc[0:0]
+    nombres = tabla["nombre"].map(_sin_acentos)
+    coincide = nombres.str.contains(clave, regex=False)
+    candidatos = tabla[coincide].assign(
+        _empieza=nombres[coincide].str.startswith(clave),
+        _puesto=tabla.loc[coincide, "ranking"].astype(float).fillna(np.inf),
+    )
+    ordenados = candidatos.sort_values(["_empieza", "_puesto"], ascending=[False, True])
+    return ordenados.drop(columns=["_empieza", "_puesto"]).head(maximo)
+
+
+# --------------------------------------------------------------------------- ficha
+@dataclass(frozen=True)
+class FichaMunicipio:
+    """Lo que la ficha muestra de un municipio (los costes están en ``cpd.ficha_costes``)."""
+
+    codigo_ine: str
+    nombre: str
+    provincia: str
+    ccaa: str
+    poblacion: float | None
+    puntuacion: float | None
+    ranking: int | None
+    total_candidatos: int
+    excluido: bool
+    motivo_exclusion: str
+    notas: dict[str, float]
+    punto_fuerte: str | None
+    punto_debil: str | None
+
+
+def _numero(valor: Any) -> float | None:
+    return None if valor is None or pd.isna(valor) else float(valor)
+
+
+def _texto_o_none(valor: Any) -> str | None:
+    return None if valor is None or pd.isna(valor) else str(valor)
+
+
+def construir_ficha(tabla: pd.DataFrame, codigo_ine: str) -> FichaMunicipio | None:
+    """Ficha de ``codigo_ine`` o ``None`` si no está en la tabla."""
+    filas = tabla.loc[tabla[CLAVE] == codigo_ine]
+    if filas.empty:
+        return None
+    fila = filas.iloc[0]
+    ranking = _numero(fila.get("ranking"))
+    notas = {
+        d: float(fila[f"nota_{d}"])
+        for d in dimensiones_con_nota(tabla)
+        if pd.notna(fila[f"nota_{d}"])
+    }
+    return FichaMunicipio(
+        codigo_ine=codigo_ine,
+        nombre=str(fila["nombre"]),
+        provincia=str(fila.get("provincia", "")),
+        ccaa=str(fila.get("ccaa", "")),
+        poblacion=_numero(fila.get("poblacion")),
+        puntuacion=_numero(fila.get("puntuacion")),
+        ranking=None if ranking is None else int(ranking),
+        total_candidatos=int((~tabla["excluido"]).sum()),
+        excluido=bool(fila["excluido"]),
+        motivo_exclusion=str(fila.get("motivo_exclusion", "")),
+        notas=notas,
+        punto_fuerte=_texto_o_none(fila.get("punto_fuerte")),
+        punto_debil=_texto_o_none(fila.get("punto_debil")),
+    )

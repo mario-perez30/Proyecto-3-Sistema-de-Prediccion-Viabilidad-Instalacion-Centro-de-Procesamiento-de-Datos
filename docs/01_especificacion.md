@@ -25,8 +25,8 @@ Siguiendo la guía *Cómo abordar un proyecto en IA*:
 | 3 | Limpiar, transformar y validar | Normalización de fechas y zonas horarias, agregaciones, informe de calidad |
 | 4 | Data Lake y Data Warehouse | Zonas `raw` y `processed` + DuckDB en estrella ([informe 3](03_almacenamiento.md)) |
 | 5 | Análisis exploratorio | [Informe 4](04_analisis_datos.md) |
-| 6 | Correlaciones territoriales | Informe 4 (se amplía al integrar los módulos territoriales) |
-| 7 | Modelos de Machine Learning | Gradient boosting para el corto plazo |
+| 6 | Correlaciones territoriales | Informe 4 (indicadores territoriales en 4.11) |
+| 7 | Modelos de Machine Learning | Gradient boosting para el corto plazo y clasificador de validación con CPD reales (4.13) |
 | 8 | Simulador de escenarios | Parámetros del CPD → consumo, coste y peso sobre la red |
 | 9 | Dashboards | [Informes 5 y 6](05_visualizacion.md) |
 | 10 | Series temporales | Holt-Winters (consumo) y AR(1) con reversión a la media (precio) a 10 años, con intervalos |
@@ -40,7 +40,10 @@ El proyecto se divide en módulos con responsable propio que se integran en un �
 | **Consumo eléctrico** | ¿Cómo evolucionará la demanda eléctrica en los próximos 10 años? ¿Qué impacto tendrá el CPD sobre los recursos locales? | Mario Pérez |
 | **Precio de la electricidad** | ¿Cuál será el coste operativo esperado? (la energía es entre el 40 % y el 60 % del OPEX de un CPD) | Mario Pérez |
 | **Conectividad** | ¿Hay fibra, puntos neutros y baja latencia? | Arnau Higueras |
-| Agua, clima, suelo, demografía | ¿Existe riesgo hídrico? ¿Qué zonas tienen menor riesgo ambiental? | Pendiente de asignar |
+| **Red eléctrica, relieve, sismicidad y agua** | ¿Hay subestación cerca? ¿Terreno llano y sin riesgo sísmico? ¿Existe riesgo hídrico? | Arnau Higueras |
+| **Costes CAPEX y OPEX** | ¿Cuánto cuesta construir y operar un CPD en cada municipio? | Arnau Higueras |
+| **Validación con CPD reales** | ¿Explican los indicadores dónde está el mercado? | Arnau Higueras |
+| Suelo disponible y demografía | ¿Qué zonas tienen menor riesgo ambiental y más personal? | Pendiente de asignar |
 | Puntuación, simulador y dashboard | ¿Qué municipios son los más adecuados? ¿Cuál será el retorno de la inversión? | Común |
 
 ## 1.5 Requisitos funcionales
@@ -65,13 +68,18 @@ El proyecto se divide en módulos con responsable propio que se integran en un �
 | RF-19 | Usar la temperatura (observada y prevista) como variable del modelo de consumo diario | Alta | Hecho |
 | RF-20 | Descargar la demanda peninsular cada 5 minutos (desde 2019) y obtener la demanda horaria, la punta y la previsión oficial de REE | Alta | Hecho |
 | RF-21 | Predecir la potencia punta diaria (30 días) y mensual (10 años), compararla con la previsión de REE y calcular el peso de un CPD sobre la punta | Alta | Hecho |
-| RF-15 | Puntuación de viabilidad 0-100 por municipio | Alta | Hecho (clima, energía, talento, transporte y suelo; faltan conectividad y agua) |
+| RF-15 | Puntuación de viabilidad 0-100 por municipio | Alta | Hecho (siete dimensiones: clima, energía, conectividad, talento, transporte, suelo y agua) |
 | RF-22 | Integrar los 8.132 municipios del INE con población, superficie y coordenadas | Alta | Hecho |
 | RF-23 | Calcular el clima reciente de cada municipio con todas las estaciones de AEMET | Alta | Hecho |
 | RF-24 | Excluir municipios por condiciones mínimas y explicar el punto fuerte y el débil de cada uno | Media | Hecho |
 | RF-25 | Validar la puntuación con los CPD existentes (PeeringDB) | Media | Hecho |
 | RF-26 | Tener en cuenta la accesibilidad por transporte (autovía y aeropuerto) como factor de la puntuación, sin modelo predictivo | Alta | Hecho |
 | RF-27 | Buscar la mejor ubicación dentro de una zona elegida (comunidades o provincias) | Alta | Hecho |
+| RF-28 | Medir por municipio la cobertura de fibra y la distancia al punto neutro más cercano | Alta | Hecho |
+| RF-29 | Medir la distancia a subestaciones de 220 y 400 kV y a puertos, el suelo industrial, el relieve, la sismicidad y el estrés hídrico de cada municipio | Alta | Hecho |
+| RF-30 | Calcular el CAPEX y el OPEX de un CPD en cada municipio, con rango bajo-central-alto y avisos de encaje | Alta | Hecho |
+| RF-31 | Validar con un clasificador de ML (validación espacial y SHAP) si los indicadores explican dónde hay CPD | Media | Hecho (ejecución con el clima pendiente) |
+| RF-32 | Mapa de municipios clicable con ficha de puntuación y costes | Alta | Hecho |
 | RF-16 | Dashboard interactivo con simulador de escenarios | Alta | Pendiente (integración) |
 | RF-17 | Estimación del retorno de la inversión | Media | Pendiente (integración) |
 
@@ -98,7 +106,8 @@ El proyecto se divide en módulos con responsable propio que se integran en un �
 | CU-02 | Analista de datos | Reentrenar los modelos | Ejecuta `python -m cpd entrenar consumo` / `precio`; obtiene las métricas frente a los modelos de referencia y las previsiones nuevas. |
 | CU-03 | Responsable de expansión | Conocer la evolución de la demanda | Consulta la previsión a 10 años con su intervalo. |
 | CU-04 | Responsable de expansión | Estimar el coste eléctrico de un CPD de X MW | Introduce potencia TI, PUE y factor de carga y obtiene el coste anual en tres escenarios. |
-| CU-05 | Responsable de expansión | Comparar municipios | Ordena los municipios por puntuación de viabilidad (pendiente de integración). |
+| CU-05 | Responsable de expansión | Comparar municipios | Ordena los municipios por puntuación de viabilidad. |
+| CU-06 | Responsable de expansión | Consultar un municipio en el mapa | Hace clic y ve su puntuación, el desglose por dimensión y el CAPEX y OPEX del CPD configurado. |
 
 ## 1.8 Arquitectura
 

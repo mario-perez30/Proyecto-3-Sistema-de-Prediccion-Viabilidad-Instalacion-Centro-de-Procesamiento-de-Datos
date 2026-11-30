@@ -22,7 +22,8 @@ Se lanza con `streamlit run app.py`. La lógica de cálculo está en módulos te
 |---|---|
 | CPD a instalar | Potencia TI (MW), PUE, factor de carga y peajes y cargos (€/MWh) |
 | Filtros | Habitantes mínimos del municipio; solo sistema peninsular; zona de búsqueda (comunidades y provincias) |
-| Pesos | Clima, energía, talento, transporte y suelo. Las dimensiones pendientes (conectividad y agua) se indican y su peso se reparte entre el resto |
+| Pesos | Las siete dimensiones: clima, energía, conectividad, talento, transporte, suelo y agua. Si alguna no tiene datos, se indica y su peso se reparte entre el resto |
+| Costes (CAPEX y OPEX) | Tamaño de referencia (edge, empresa o hyperscale, que rellena potencia, carga, tier y refrigeración), nivel Tier, refrigeración (aire, evaporativa, adiabática o inmersión), suelo comprado o alquilado, vida útil (5-30 años) y escenario de crisis eléctrica |
 
 Cualquier cambio recalcula al momento la puntuación de los 8.132 municipios.
 
@@ -30,13 +31,13 @@ Cualquier cambio recalcula al momento la puntuación de los 8.132 municipios.
 
 | Pestaña | Contenido | Datos |
 |---|---|---|
+| 📍 Mapa | Mapa de municipios clicable (coloreado por la puntuación o por la nota de una dimensión), buscador por nombre y ficha del municipio: puntuación, puesto, radar de dimensiones, CAPEX y OPEX con rango bajo-central-alto, desglose por partidas, OPEX año a año y avisos de encaje | `cpd.mapa`, `cpd.ficha_costes`, `cpd.costes`, `data/processed/mapa_municipios.geojson` |
 | 🗺️ Ranking | Indicadores (candidatos, mejor municipio y validación con los CPD reales), mapa (centrado en la zona elegida), tabla del ranking con notas por dimensión y descarga en CSV | `cpd.viabilidad`, PeeringDB |
 | 🧮 Simulador | Municipio elegido: puntuación y puesto, consumo anual, coste de la energía (central y rango), huella de carbono, peso en la demanda de su comunidad y en la punta, clima, distancia a la autovía y al aeropuerto, notas por dimensión y comparación con otros municipios | `cpd.simulador`, `models/precio`, `models/punta` |
 | ⚡ Energía | Previsiones de demanda (90 días y 10 años), de punta (10 años) y de precio (10 años) con intervalo del 90 % | `models/consumo`, `models/punta`, `models/precio` |
 | ✅ Calidad de los modelos | Métricas de backtesting de consumo, punta y precio frente a los modelos de referencia, y comparación de la punta con REE | `models/*/metricas.json` |
-| Conectividad | Pendiente | Módulo de Arnau Higueras |
 
-> **Hueco reservado para el módulo de conectividad (Arnau Higueras).** Se completará cuando el módulo esté integrado en `desarrollo`.
+La conectividad no tiene pestaña propia: es una dimensión de la puntuación y se ve en el mapa (coloreando por esa dimensión), en el radar de la ficha y en la tabla del ranking.
 
 ### Indicadores clave (KPI)
 
@@ -51,10 +52,13 @@ Cualquier cambio recalcula al momento la puntuación de los 8.132 municipios.
 | Acceso por transporte (km) | Distancia en línea recta desde el centroide a la salida de autovía y al aeropuerto con vuelos regulares más cercanos | Simulador |
 | Validación del ranking | Percentil mediano de los municipios con CPD reales y porcentaje en el 25 % superior; solo cuentan los CPD a 25 km o menos de un candidato | Ranking |
 | Error de cada modelo | MAE, RMSE, MAPE y MASE del backtesting | Calidad de los modelos |
-| Conectividad | Pendiente | — |
+| CAPEX (M€) | Suma de edificio, conexión eléctrica, suelo y, si se piden, equipos TI y fotovoltaica (sección 4.12) | Mapa |
+| OPEX anual (M€) | Energía con el precio previsto por Mario, agua, personal, mantenimiento y otros; con rango bajo-alto | Mapa |
+| Coste total en la vida útil y CO₂ | CAPEX más la suma del OPEX de cada año; CO₂ con el factor nacional corregido por la cuota renovable de la comunidad | Mapa |
+| Avisos de encaje | Conexión costosa, subestación de 400 kV lejana, riesgo hídrico y refuerzo sísmico | Mapa |
 
 ## 6.4 Estado
 
-Implementado y fusionado en `desarrollo` (PR #15; transporte y zona de búsqueda, PR #18). Se ha probado sin navegador con `streamlit.testing.AppTest` (las cuatro pestañas, sin excepciones) y revisado en el navegador. Si faltan datos, el dashboard indica qué comando ejecutar (`python -m cpd descargar`).
+Implementado y fusionado en `desarrollo` (PR #15; transporte y zona de búsqueda, PR #18); la pestaña «Mapa» y la sección de costes se añaden en la integración del trabajo de Arnau Higueras. Se ha probado sin navegador con `streamlit.testing.AppTest` (las pestañas, sin excepciones) y revisado en el navegador. Si faltan datos, el dashboard indica qué comando ejecutar (`python -m cpd descargar`).
 
-Queda pendiente la **conectividad** (módulo de Arnau Higueras), que entrará como dimensión de la puntuación y, si aporta visualizaciones propias, como pestaña adicional.
+La conectividad y el agua ya son dimensiones de la puntuación. El mapa carga el GeoJSON una sola vez y lo guarda en caché por combinación de colores, de modo que un clic no vuelve a construir los 8.000 polígonos. Pendiente: revisar el dashboard en el navegador con el clima descargado, porque hoy la dimensión de clima queda sin datos.

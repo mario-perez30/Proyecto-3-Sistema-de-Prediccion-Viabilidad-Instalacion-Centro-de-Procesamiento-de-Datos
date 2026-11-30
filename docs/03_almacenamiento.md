@@ -115,3 +115,68 @@ consultar("""
 - La zona bruta es la fuente de verdad local: basta con copiarla para reconstruir todo lo demás sin conexión.
 - Si la zona bruta se pierde, se vuelve a descargar con `python -m cpd descargar`.
 - Actualización recomendada: ejecutar `descargar`, `warehouse` y `entrenar` una vez por semana (se puede programar con el Programador de tareas de Windows o con `cron`).
+
+## 3.7 Indicadores territoriales (integración del módulo de Arnau Higueras)
+
+Los ETL de `cpd.etl` (conectividad, infraestructura, relieve, sismicidad, agua, renovables y socioeconomía) escriben una tabla Parquet por fuente en `data/processed/`, con la misma clave `codigo_ine` que `municipios.parquet` y una fila por cada uno de sus 8.132 municipios (sin fila, el dato es nulo y, si se imputa, hay una columna `<x>_imputado`). Los datos por comunidad (`codigo_ccaa`) y provincia (`cpro`) tienen su propia tabla.
+
+```mermaid
+flowchart LR
+    A[data/raw] --> B[cpd.etl.*]
+    B --> C[data/processed/*.parquet]
+    C --> D[cpd.territorio.cargar_indicadores]
+    C --> E[cpd.warehouse.construir]
+    D --> F[viabilidad, costes, validacion, dashboard]
+    E --> G[(cpd.duckdb)]
+```
+
+`cpd.territorio.cargar_indicadores()` une todas las tablas en una sola por `codigo_ine`. Es la única entrada de la puntuación, los costes, la validación y el dashboard, de modo que los cuatro ven los mismos datos. Si una tabla aún no se ha generado, se omite con un aviso y sus criterios quedan pendientes.
+
+### Tablas nuevas en `data/processed/`
+
+| Fichero | Clave | Columnas |
+|---|---|---|
+| `conectividad_municipios.parquet` | `codigo_ine` | `cobertura_ftth`, `cobertura_100mbps`, `cobertura_1gbps`, `anio_cobertura`, `dist_ixp_km`, `ixp_cercano` |
+| `infraestructura_municipios.parquet` | `codigo_ine` | `dist_subestacion_220kv_km`, `dist_subestacion_400kv_km`, `dist_puerto_km`, `pct_suelo_industrial` |
+| `relieve_municipios.parquet` | `codigo_ine` | `pendiente_media_pct`, `pct_terreno_llano` |
+| `sismicidad_municipios.parquet` | `codigo_ine` | `sismicidad_ab_g`, `sismicidad_listado` |
+| `agua_municipios.parquet` | `codigo_ine` | `estres_hidrico_score`, `estres_hidrico_2050`, `estres_hidrico_cat`, `estres_hidrico_imputado` |
+| `renovables_ccaa.parquet` | `codigo_ccaa` | `anio`, `pct_renovable` (fracción 0-1) |
+| `socioeconomia_ccaa.parquet` | `codigo_ccaa` | `salario_medio_eur`, `salario_medio_imputado`, `pct_estudios_superiores` |
+| `precio_suelo_provincia.parquet` | `cpro` | `provincia`, `precio_suelo_urbano_eur_m2`, `precio_suelo_imputado` |
+| `precio_agua.parquet` | `anio` | `precio_agua_eur_m3` (nacional) |
+| `mapa_municipios.geojson` | `codigo_ine` | Polígonos simplificados para el mapa |
+
+### Hechos nuevos en el almacén
+
+| Tabla | Grano | Medidas | Filas |
+|---|---|---|---|
+| `fact_conectividad_municipio` | Municipio | Coberturas FTTH, 100 Mbps y 1 Gbps, año, distancia al IXP y nombre del IXP | 8.132 |
+| `fact_infraestructura_municipio` | Municipio | Distancia a subestaciones de 220 y 400 kV y al puerto; % de suelo industrial | 8.132 |
+| `fact_relieve_municipio` | Municipio | Pendiente media y % de terreno llano | 8.132 |
+| `fact_sismicidad_municipio` | Municipio | Aceleración sísmica básica y si figura en el anejo 1 | 8.132 |
+| `fact_agua_municipio` | Municipio | Estrés hídrico actual, a 2050, categoría y marca de imputación | 8.132 |
+| `fact_renovables_ccaa` | Año × comunidad | `pct_renovable` | 18 |
+
+Las cinco primeras tienen como clave primaria `codigo_ine` con clave foránea a `dim_municipio`; `fact_renovables_ccaa` apunta a `dim_territorio`. Tiene 18 filas y no 19 porque `dim_territorio` no incluye Melilla. Las demás tablas del módulo (salario, estudios, precio del suelo y del agua) no se cargan en el almacén: las usan los costes y la puntuación desde `data/processed`.
+
+La carga sigue siendo idempotente y las tablas que falten en `data/processed` se omiten.
+
+```python
+from cpd.warehouse import consultar
+
+# Municipios con mejor cobertura de 1 Gbps y cerca de un punto neutro
+consultar("""
+    SELECT m.nombre, c.cobertura_1gbps, c.dist_ixp_km, c.ixp_cercano
+    FROM fact_conectividad_municipio c JOIN dim_municipio m USING (codigo_ine)
+    WHERE c.cobertura_1gbps >= 0.99 ORDER BY c.dist_ixp_km LIMIT 10
+""")
+```
+
+### Salidas de modelos nuevas
+
+| Carpeta | Contenido | Se genera con |
+|---|---|---|
+| `models/costes/` | `costes_<preset>.csv` (una fila por municipio) y `resumen.json` | `python -m cpd costes` |
+| `models/validacion/` | `metricas.json` de la validación con CPD reales | `python -m cpd validar` |
+

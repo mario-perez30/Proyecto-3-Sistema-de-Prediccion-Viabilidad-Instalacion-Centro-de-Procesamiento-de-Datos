@@ -11,7 +11,8 @@ Plataforma Big Data que analiza y predice la **viabilidad de instalar un Centro 
 
 | Módulo | Estado | Responsable |
 |---|---|---|
-| Conectividad (cobertura, puntos neutros, calidad de internet) | Datos descargados | Arnau Higueras |
+| Conectividad, red eléctrica, relieve, sismicidad y agua | Integrado (ETL y puntuación) | Arnau Higueras |
+| Costes CAPEX/OPEX y validación con CPD reales | Integrado (`python -m cpd costes` y `python -m cpd validar`) | Arnau Higueras |
 | Predicción del consumo eléctrico | En desarrollo | Mario Pérez |
 | Predicción del precio de la electricidad | En desarrollo | Mario Pérez |
 | Agua, clima, suelo, demografía | Pendiente | — |
@@ -44,6 +45,12 @@ python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
+
+python -m cpd descargar        # datos (añade --sin-territorio para omitir los indicadores territoriales)
+python -m cpd puntuar          # puntuación de viabilidad
+python -m cpd costes           # CAPEX y OPEX por municipio
+python -m cpd validar          # validación con CPD reales
+streamlit run app.py           # dashboard con la pestaña Mapa
 ```
 
 El manual completo de instalación y uso está en [`docs/`](docs/).

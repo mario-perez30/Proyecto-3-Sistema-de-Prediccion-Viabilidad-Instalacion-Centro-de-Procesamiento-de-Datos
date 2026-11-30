@@ -150,3 +150,26 @@ def test_construir_incluye_municipios_enlazados_a_su_comunidad(cliente_falso, tm
         ruta,
     )
     assert fila.loc[0, "codigo"] == "AN"
+
+
+def test_cargar_territorio_crea_las_tablas_que_existen(tmp_path):
+    import duckdb
+
+    from cpd import warehouse
+
+    pd.DataFrame(
+        {"codigo_ine": ["28079"], "sismicidad_ab_g": [0.04], "sismicidad_listado": [True]}
+    ).to_parquet(tmp_path / "sismicidad_municipios.parquet")
+    pd.DataFrame(
+        {"codigo_ccaa": ["MD", "XX"], "anio": [2025, 2025], "pct_renovable": [0.1, 0.5]}
+    ).to_parquet(tmp_path / "renovables_ccaa.parquet")
+    with duckdb.connect() as con:
+        con.execute("CREATE TABLE dim_territorio (territorio_id INTEGER PRIMARY KEY)")
+        con.execute("INSERT INTO dim_territorio VALUES (1)")
+        con.execute("CREATE TABLE dim_municipio (codigo_ine VARCHAR PRIMARY KEY)")
+        con.execute("INSERT INTO dim_municipio VALUES ('28079')")
+        warehouse._cargar_territorio(con, tmp_path, {"MD": 1})
+        tablas = {t for (t,) in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+        assert {"fact_sismicidad_municipio", "fact_renovables_ccaa"} <= tablas
+        assert "fact_agua_municipio" not in tablas  # sin parquet, no se crea
+        assert con.execute("SELECT count(*) FROM fact_renovables_ccaa").fetchone()[0] == 1

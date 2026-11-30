@@ -269,6 +269,7 @@ La amplitud entre escenarios (de 10 a 65 M€ al año) muestra que **el precio d
 | Clima municipal | AEMET, datos diarios 2023-2025 de todas las estaciones | 831 estaciones válidas (≥ 80 % de días) de 926. Cada municipio recibe la más cercana: 12 km de media, 41 km como máximo. Ejemplos: Córdoba tiene 84 días al año ≥ 35 °C y 841 grados-día; Lugo, 5 días y 83 grados-día |
 | Transporte | OpenStreetMap + OurAirports | 9.968 salidas de autovía y 42 aeropuertos. Mediana de los 8.132 municipios: 9,1 km a la salida y 55,2 km al aeropuerto; entre los candidatos, 2,9 km y 32 km |
 | CPD existentes | PeeringDB | 69 CPD con coordenadas (21 en Madrid capital, 6 en Barcelona…), usados solo para **validar** |
+| Conectividad, red eléctrica, relieve, sismicidad, agua y datos por comunidad | SETID, PeeringDB, OpenStreetMap, Copernicus, BOE, WRI Aqueduct, REE, INE y MIVAU | Variables nuevas de cada dimensión (tabla siguiente y secciones 4.11 a 4.13); origen en el [informe 2](02_origen_datos.md) |
 
 ### Método: análisis multicriterio
 
@@ -278,15 +279,19 @@ La amplitud entre escenarios (de 10 a 65 M€ al año) muestra que **el precio d
 3. Cada variable se normaliza de 0 a 100 entre los candidatos (min-max recortado a los percentiles 2 y 98). Con una zona elegida, la escala se calcula solo dentro de ella: la nota responde a "¿cuál es el mejor municipio de esta zona?" y **no se puede comparar con la de otra zona**.
 4. Las variables se agregan en dimensiones y las dimensiones, con sus pesos, en la puntuación global. Las dimensiones sin datos se excluyen y se reescalan las demás.
 
-| Dimensión | Variables (peso interno) | Peso | Peso efectivo hoy |
-|---|---|---|---|
-| Clima | Grados-día de refrigeración (50 %), días ≥ 35 °C (30 %), máxima absoluta (20 %) | 20 % | 27 % |
-| Energía | Consumo del CPD sobre la demanda de su comunidad (60 %), sistema peninsular (40 %) | 10 % | 13 % |
-| Conectividad | Pendiente (Arnau Higueras) | 20 % | — |
-| Talento | Población a 50 km, en escala logarítmica (70 %); crecimiento a 10 años (30 %) | 25 % | 33 % |
-| Transporte | Distancia a la salida de autovía, en escala logarítmica (60 %); distancia al aeropuerto con vuelos regulares (40 %) | 15 % | 20 % |
-| Suelo | Cercanía a una densidad periurbana de 1.000 hab/km² | 5 % | 7 % |
-| Agua | Pendiente | 5 % | — |
+| Dimensión | Variables (peso interno) | Peso |
+|---|---|---|
+| Clima | Grados-día de refrigeración (50 %), días ≥ 35 °C (30 %), máxima absoluta (20 %) | 20 % |
+| Energía | Consumo del CPD sobre la demanda de su comunidad (24 %), sistema peninsular (16 %), distancia a subestación de 220 kV (25 %) y de 400 kV (15 %), ambas en escala logarítmica, y % renovable de la comunidad (20 %) | 10 % |
+| Conectividad | Distancia al punto neutro, en escala logarítmica (50 %); cobertura de 1 Gbps (30 %); cobertura de fibra FTTH (20 %) | 20 % |
+| Talento | Población a 50 km, en escala logarítmica (58 %); crecimiento a 10 años (25 %); % con estudios superiores de la comunidad (17 %) | 25 % |
+| Transporte | Distancia a la salida de autovía, en escala logarítmica (52 %); al aeropuerto con vuelos regulares (35 %); al puerto, en escala logarítmica (13 %) | 15 % |
+| Suelo | Cercanía a una densidad periurbana de 1.000 hab/km² (40 %); % de terreno llano (30 %); sismicidad NCSR-02 (20 %); % de suelo industrial (10 %) | 5 % |
+| Agua | Estrés hídrico actual (70 %) y a 2050 (30 %), WRI Aqueduct | 5 % |
+
+Los pesos entre dimensiones son los de Mario y no cambian: las variables de Arnau entran **como criterios dentro de sus dimensiones** (`CRITERIOS` en `src/cpd/viabilidad.py`). En energía y suelo, las variables de Mario conservan su proporción y pasan a pesar el 40 % de la dimensión. Si una tabla territorial aún no se ha generado, sus criterios se ignoran y la dimensión se calcula con el resto; si una dimensión entera no tiene datos, se excluye y se reescalan las demás.
+
+<!-- CIFRA PENDIENTE: peso efectivo de cada dimensión, porque el clima (AEMET) aún no está descargado en esta copia -->
 
 ### Accesibilidad por transporte
 
@@ -300,7 +305,7 @@ Limitaciones:
 - Las distancias son **en línea recta** desde el **centroide** del municipio: no son kilómetros por carretera ni tiempo de viaje. En municipios muy extensos, el centroide puede quedar lejos del casco urbano y de sus accesos.
 - En las islas, Ceuta y Melilla, el punto más cercano puede estar al otro lado del mar (Melilla, a 162 km de una salida).
 - Solo cuentan los enlaces etiquetados como `motorway_junction` en OpenStreetMap; puede faltar alguno.
-- No se incluyen el ferrocarril ni los puertos.
+- No se incluye el ferrocarril. El puerto más cercano entra con un 13 % de la dimensión (sección 4.11).
 
 ### Validación con los CPD existentes
 
@@ -323,11 +328,15 @@ Los cambios entre la primera versión y la segunda tienen sentido por sí mismos
 
 **Cómo leer esta mejora.** Los pesos actuales se eligieron comparando siete combinaciones con transporte sobre **los mismos 69 CPD** con los que se valida, así que no es una prueba independiente: las cifras pueden ser optimistas. Además, los 69 CPD se reparten en solo 37 municipios, y los que comparten municipio cuentan varias veces. No se eligió la combinación con el percentil mediano más alto (84,1), porque dejaba la energía en solo un 5 %. Los pesos se presentan como configurables, no como verdad.
 
-**Dentro de una zona, la validación puede ser más débil.** Al elegir solo la Comunidad de Madrid (31 CPD), el percentil mediano baja a 57,8 y solo el 35,5 % está en el 25 % superior: la puntuación distingue peor entre municipios de una misma área metropolitana. Ahí pueden pesar factores que aún no están, como la conectividad, el suelo disponible y la capacidad de la red. En Cataluña (12 CPD) el percentil es 81,5 y en Andalucía (4 CPD), 80,3, pero son muy pocos casos para sacar conclusiones.
+**Dentro de una zona, la validación puede ser más débil.** Al elegir solo la Comunidad de Madrid (31 CPD), el percentil mediano baja a 57,8 y solo el 35,5 % está en el 25 % superior: la puntuación distingue peor entre municipios de una misma área metropolitana. Ahí pueden pesar factores que la puntuación no recoge, como el suelo realmente disponible y la capacidad de la red en los nudos. En Cataluña (12 CPD) el percentil es 81,5 y en Andalucía (4 CPD), 80,3, pero son muy pocos casos para sacar conclusiones.
 
 ![Mapa de viabilidad](figuras/12_mapa_viabilidad.png)
 
-### Resultado (CPD de 50 MW)
+### Resultado (CPD de 50 MW, versión anterior a la integración)
+
+La tabla siguiente es la de la versión de Mario, **sin conectividad, agua ni las variables nuevas**. Se conserva como referencia histórica y se sustituirá cuando se descargue el clima y se recalcule con todas las dimensiones.
+
+<!-- CIFRA PENDIENTE: ranking de los diez primeros municipios y percentiles de validación con las siete dimensiones y el clima descargado -->
 
 | Puesto | Municipio | Provincia | Puntuación |
 |---|---|---|---|
@@ -344,7 +353,7 @@ Los cambios entre la primera versión y la segunda tienen sentido por sí mismos
 
 Los mejores municipios están en el **norte de Madrid** y en el **entorno de Barcelona**. El transporte y los nuevos pesos cambian el orden. **Tres Cantos**, uno de los polos reales de CPD de Madrid, pasa del puesto 10.º al 1.º: está a 0,2 km de una salida de autovía y a 18 km de Barajas. Algunos municipios de la sierra bajan: Becerril de la Sierra (a 10,3 km de una salida) pasa del 1.º al 8.º, y Cercedilla, del 3.º al 47.º. Las grandes ciudades tienen buen transporte, pero siguen lejos de los primeros puestos: Barcelona, 175.ª; Madrid capital, 242.ª; y Sevilla, 935.ª, con una nota de clima de 0,6 sobre 100.
 
-**Limitación principal:** falta la **conectividad**, que es lo que más pesa en las decisiones reales (puntos neutros, fibra y latencia con los clientes) y puede explicar en parte que cuatro de cada diez CPD reales aún no estén en el 25 % superior. Cuando Arnau integre su módulo entrará con un 20 % de peso, sin cambiar el resto.
+**Cambio tras la integración:** la **conectividad** (puntos neutros, fibra y latencia con los clientes) entra ya con un 20 % de peso y el **agua** con un 5 %, sin cambiar los pesos entre dimensiones. Se esperaba que mejorase la posición de los CPD reales que quedaban fuera del 25 % superior; esa comprobación depende de recalcular con el clima y está pendiente.
 
 ## 4.10 Conclusiones y limitaciones
 
@@ -366,3 +375,137 @@ Los mejores municipios están en el **norte de Madrid** y en el **entorno de Bar
 - Probar previsiones meteorológicas a más de 7 días (AEMET publica tendencias) para acercarse al 2,32 % del máximo teórico.
 - Bajar al nivel municipal: la demanda por municipio no es pública en abierto. Se usará la demanda autonómica y la capacidad de acceso de la red en los nudos (REE) para el factor energético de la puntuación de viabilidad.
 - Incluir peajes, cargos e impuestos de la tarifa de acceso de alta tensión en el coste (`cargos_eur_mwh`).
+
+## 4.11 Indicadores territoriales de la integración
+
+Variables nuevas por municipio (8.132, sin nulos) que alimentan las dimensiones de la puntuación y los costes. Las cifras salen de `data/processed/*.parquet`.
+
+| Dimensión | Variable | Mediana | Mínimo | Máximo | Lectura |
+|---|---|---|---|---|---|
+| Conectividad | Cobertura FTTH (fracción) | 0,92 | 0 | 1 | 877 municipios con menos de la mitad de hogares con fibra: son rurales |
+| Conectividad | Cobertura de 1 Gbps (fracción) | 0,90 | 0 | 1 | La mitad de los municipios supera el 90 % |
+| Conectividad | Distancia al IXP (km) | 180,4 | 0,5 | 1.929 | 683 municipios a menos de 50 km de un punto neutro; los máximos son Canarias |
+| Energía | Distancia a subestación de ≥ 220 kV (km) | 16,1 | 0,04 | 226,9 | 2.445 municipios a menos de 10 km |
+| Energía | Distancia a subestación de ≥ 400 kV (km) | 27,0 | 0,2 | 1.483 | 5.822 municipios a menos de 40 km |
+| Transporte | Distancia al puerto (km) | 141,9 | 2,0 | 377,7 | Solo cuenta si el CPD depende de cables o logística marítima |
+| Suelo | Suelo industrial (% del término) | 0 | 0 | 53,9 | 3.998 municipios con algo de suelo industrial en OpenStreetMap |
+| Suelo | Pendiente media (%) | 7,6 | 0,07 | 53,4 | 1.817 municipios con al menos el 80 % del terreno llano (< 5 %) |
+| Suelo | Aceleración sísmica básica (g) | 0 | 0 | 0,25 | 2.608 municipios figuran en el anejo 1 de la NCSR-02; 5.524 valen 0 g |
+| Agua | Estrés hídrico actual (0-5) | 3,7 | 0 | 5 | 3.358 municipios en la categoría más alta |
+| Agua | Estrés hídrico en 2050 (0-5) | 4,6 | 0 | 5 | Sube en el escenario *business as usual* |
+
+Puntos a tener en cuenta al interpretarlos:
+
+- **Canarias distorsiona las distancias a la infraestructura peninsular** (punto neutro, subestación de 400 kV): sus municipios están a más de 1.000 km. La puntuación usa escala logarítmica y límites por percentiles para que no aplasten al resto, pero cualquier correlación sin separar las islas es engañosa.
+- **Variables por comunidad** (renovables, salario, estudios superiores): solo tienen 19 valores distintos, así que identifican la región más que el municipio. Se usan en la puntuación, pero conviene no sobreinterpretarlas.
+- **Redundancias**: el estrés hídrico actual y el de 2050, y las coberturas FTTH y de 1 Gbps, miden casi lo mismo. Cuentan dos veces la misma señal dentro de su dimensión; por eso el segundo criterio tiene menos peso.
+- **Sismicidad**: la mayoría de municipios vale 0 g (no figuran en el anejo), por lo que la variable distingue sobre todo entre «listado» y «no listado».
+- Las distancias son en línea recta desde el centroide del municipio.
+
+Cada ETL se ha verificado con tests sintéticos (`tests/etl/test_<módulo>.py`). El análisis exploratorio del trabajo de Arnau (distribuciones, correlaciones de Pearson, Spearman y Kendall y comparación de los municipios con CPD frente al resto) se hizo sobre su versión de los datos; no se reproduce aquí porque las cifras hay que recalcularlas con las tablas actuales.
+
+<!-- CIFRA PENDIENTE: correlaciones entre indicadores y comparación de municipios con CPD frente al resto, recalculadas con data/processed (incluido el clima) -->
+
+## 4.12 Modelo de costes M2: CAPEX y OPEX por municipio
+
+### Objetivo y decisión
+
+Estimar para cada municipio cuánto costaría **construir (CAPEX)** y **operar (OPEX)** un CPD, con un rango bajo, central y alto. Código: `src/cpd/costes/`; salidas en `models/costes/`; se lanza con `python -m cpd costes`.
+
+| Alternativa | ¿Elegida? | Motivo |
+|---|---|---|
+| ML supervisado para predecir el coste | No | No hay datos públicos de costes reales de CPD con los que entrenar; con pocos proyectos anunciados, sin desglose ni año homogéneo, un modelo aprendería ruido |
+| **Modelo paramétrico *bottom-up*** | **Sí** | Cada partida es una fórmula explícita a partir de la potencia, la refrigeración y los indicadores del municipio: es transparente y explica *por qué* un municipio cuesta más |
+| Coste fijo por MW | No | Daría el mismo precio en todos los municipios y no usaría ningún indicador territorial. Se conserva como base del CAPEX sobre la que actúan los factores |
+
+No hay entrenamiento: los supuestos son constantes con nombre en `src/cpd/costes/supuestos.py`, cada una con su unidad y tipo de fuente. Son **órdenes de magnitud** de tipos de fuente (índices de consultoras, Uptime Institute, regulación de red) y no cifras de un documento concreto, así que deben contrastarse antes de usarlos en una decisión real.
+
+### Datos y fórmulas
+
+Entradas: los indicadores de `cpd.territorio` (grados-día de refrigeración, pendiente, sismicidad, distancias a subestaciones, precio del suelo y del agua, salario, % renovable) y la **previsión mensual del precio de Mario** (`models/precio/prevision_mensual.csv`, con sus escenarios central, inferior y superior). Cada año de operación es un bloque de 12 meses y su precio es la media de ellos; si la vida útil supera la previsión se mantiene el último nivel anual. La previsión de precio de Arnau se descartó (ver la sección 9.7).
+
+| Partida de CAPEX | Fórmula |
+|---|---|
+| Edificio e instalaciones | `P · coste_mw_base · f_tier · f_pendiente · f_sísmico` |
+| Conexión eléctrica | Por debajo de 10 MW, coste fijo de distribución. Desde 10 MW: posición + `distancia a 220 kV · coste/km`; con P ≥ 100 MW y sin subestación de 400 kV a menos de 40 km se suma una subestación de transformación |
+| Suelo (si se compra) | `m² de parcela · precio del suelo urbano · factor industrial` |
+| Equipos TI (opcional) | Servidores y racks |
+| Fotovoltaica propia (opcional) | `MWp · coste/MWp` |
+
+| Partida de OPEX anual | Fórmula |
+|---|---|
+| Energía | `P · uso · PUE · 8.760 · (precio del año + peajes) − energía fotovoltaica · precio` |
+| Agua | `P · uso · 8.760 · WUE · precio del agua` |
+| Personal | `plantilla · salario medio de la comunidad · factor de coste de empresa` |
+| Mantenimiento y otros | Porcentajes del CAPEX de edificio y total |
+| Alquiler (si se alquila) | `m² · precio del suelo · rentabilidad · (1 + IPC)^(t−1)` |
+
+Ajustes por municipio: el **PUE** y el **WUE** reales dependen de los grados-día de refrigeración (la variable de clima de Mario: más calor, más PUE), con el PUE acotado entre 1,05 y 2,0; el factor de pendiente va de 1,00 a 1,20 (tramos de 0, 5, 10, 15 y 25 %) y el sísmico de 1,00 a 1,08 (tramos de 0, 0,04, 0,08, 0,12 y 0,16 g, los de la NCSR-02). El **rango** bajo usa el precio inferior de Mario y un coste por MW de ×0,85; el alto, el precio superior y ×1,20. Además se calculan el CO₂ (factor nacional corregido por la cuota renovable de la comunidad), el coste total en la vida útil (con y sin descuento) y, si se indica un ingreso por kW y mes, el ROI y el plazo de recuperación.
+
+**Escenario de crisis**: sustituye los dos primeros años de la serie de precios por 167,5 €/MWh (media anual del spot de 2022) en los tres escenarios. El CAPEX no cambia.
+
+**Avisos de encaje** por municipio: conexión eléctrica costosa (P ≥ 50 MW y subestación de 220 kV a más de 30 km), subestación de 400 kV lejana (P ≥ 50 MW y a más de 40 km), riesgo hídrico (refrigeración evaporativa o adiabática y estrés ≥ 4) y refuerzo sísmico (≥ 0,16 g).
+
+### Tamaños de ejemplo
+
+| Preset | Potencia TI | Tier | Refrigeración | Uso |
+|---|---|---|---|---|
+| edge | 1 MW | II | aire | 60 % |
+| empresa | 10 MW | III | aire | 70 % |
+| hyperscale | 100 MW | III | evaporativa | 80 % |
+
+### Resultados
+
+<!-- CIFRA PENDIENTE: CAPEX y OPEX medianos y rangos por preset (models/costes/resumen.json): dependen del clima (PUE) y aún no se ha ejecutado `python -m cpd costes` -->
+
+Comprobación de orden de magnitud: el CAPEX central de un hyperscale de 100 MW debe caer entre 600 y 1.200 M€, el rango que suele citarse para proyectos anunciados en España. `python -m cpd costes` lo comprueba y devuelve un código de error si no se cumple.
+
+### Limitaciones
+
+- La mayoría de supuestos son órdenes de magnitud; el rango bajo-alto solo cubre la incertidumbre del coste por MW y del precio eléctrico, no la de los demás supuestos.
+- Sin economías de escala: el coste por MW es el mismo para 1 MW que para 100 MW.
+- El salto de 10 MW en la conexión es discontinuo: con 9,9 MW se paga la conexión de distribución y con 10 MW, la posición y la línea.
+- Los salarios, el agua y los peajes se mantienen constantes (solo el alquiler sube con el IPC) y el agua tiene un único precio nacional, así que el estrés hídrico se refleja en los avisos y en la puntuación, no en el OPEX.
+- La fotovoltaica usa unas horas equivalentes únicas para toda España y no vende excedentes.
+- El suelo industrial no tiene fuente abierta: se usa el precio del suelo urbano con un factor de 0,5.
+
+## 4.13 Validación con CPD reales: clasificador y SHAP (M4)
+
+Complementa la validación por percentiles de 4.9 con un modelo de aprendizaje automático. Código: `src/cpd/validacion/`; métricas en `models/validacion/metricas.json` y figuras `docs/figuras/13_validacion_*.png`; se lanza con `python -m cpd validar`.
+
+**No es el modelo que da la puntuación ni los costes**: es una validación externa con dos preguntas: (1) ¿permiten los indicadores territoriales distinguir los municipios que ya tienen un CPD de los que no, incluso en una comunidad que el modelo no ha visto?; (2) ¿puntúa más alto la nota 0-100 de la plataforma en los municipios donde ya hay CPD?
+
+| Alternativa | ¿Elegida? | Motivo |
+|---|---|---|
+| Regresión logística | Sí | Modelo lineal de referencia, interpretable y estable con pocos positivos |
+| Random Forest | Sí | Captura no linealidades sin escalar; hojas de al menos 5 muestras |
+| Gradient boosting (HGB) | Sí, por criterio fijado de antemano (mejor PR-AUC espacial agrupado) | Admite SHAP exacto |
+| `DummyClassifier` (prevalencia) | Sí, como suelo | Fija el nivel de «no saber nada» |
+| Redes neuronales | No | Con tan pocos positivos sobreajustarían y serían opacas |
+| Búsqueda de hiperparámetros | No | Con pocos positivos elegirlos por validación cruzada sobreajusta; se fijan de antemano |
+
+**Etiqueta**: `hay_cpd`, si el municipio contiene al menos una instalación de PeeringDB. Cada instalación se asigna al municipio cuyo contorno la contiene y, si cae fuera de todos (costa, límite simplificado), al de centroide más cercano a menos de 10 km; si no, queda sin asignar.
+
+**Variables**: los indicadores numéricos de `cpd.territorio` (distancias, coberturas, clima, estrés hídrico, sismicidad, relieve, población, renovables, estudios, salario y precio del suelo). Se excluyen, con su motivo registrado en el JSON, las que filtran la etiqueta (`n_cpd_existentes`, `hay_cpd`, `dist_cpd_km`), las coordenadas, las marcas de imputación, las que dependen del CPD hipotético (`peso_cpd_red_ccaa_pct`) y las salidas de la puntuación.
+
+**Validación**: `GroupKFold` de 5 particiones agrupando por comunidad autónoma, de modo que ninguna comunidad esté a la vez en entrenamiento y prueba y no se filtren vecinos. Se repite 5 veces con semillas distintas (42 más la repetición) y se compara con una partición aleatoria estratificada, que mide cuánto infla las métricas ignorar la geografía. Todo va dentro de un `Pipeline` (imputación por mediana, escalado solo en la logística) que se reajusta en cada partición. Métricas: ROC-AUC, **PR-AUC** (la principal; su referencia es la prevalencia y no 0,5) y recall entre los 100 municipios con más probabilidad.
+
+**Sensibilidad**: se repite la validación espacial sin `poblacion_50km` ni `dist_ixp_km` (variables que codifican «ser gran ciudad») para ver si el modelo solo aprende que los CPD están en las ciudades.
+
+**Explicabilidad**: SHAP (`TreeExplainer`) sobre el HGB reentrenado con todos los municipios, en log-odds, comprobando la aditividad.
+
+**Contraste con la puntuación**: la nota 0-100 se usa como si fuera la probabilidad de un clasificador y se mide con las mismas métricas. Es un contraste **optimista**, porque los pesos por defecto se ajustaron mirando estos mismos CPD.
+
+### Resultados
+
+<!-- CIFRA PENDIENTE: métricas de la validación espacial y aleatoria, sensibilidad, SHAP y contraste con la puntuación (models/validacion/metricas.json y docs/figuras/13_validacion_*.png): pendientes de ejecutar `python -m cpd validar` con el clima descargado -->
+
+En la versión original de Arnau (33 municipios positivos de 8.131) la lectura fue que hay señal por encima de la prevalencia con validación espacial pero la precisión absoluta es baja, que ignorar la geografía infla las métricas y que el modelo reconstruye «gran ciudad» con otras variables aunque se excluyan la población y el IXP. Esas conclusiones cualitativas hay que **confirmarlas** con la ejecución actual antes de darlas por válidas.
+
+### Limitaciones
+
+- **Pocos positivos** (menos de 40 municipios): todas las métricas tienen mucha varianza y un solo municipio mueve el recall varios puntos. No hay conjunto de prueba aparte.
+- **Etiqueta incompleta**: PeeringDB lista voluntariamente 72 instalaciones, muchas menos que las reales, así que parte de los «falsos positivos» pueden ser CPD sin registrar.
+- **Sesgo urbano**: los positivos se concentran en pocas áreas metropolitanas; el modelo aprende la geografía del mercado actual, no la idoneidad del sitio.
+- Las variables por comunidad no varían dentro de ella y sirven en parte para identificarla; con la partición por comunidad no pueden memorizarse, pero tampoco aportan información municipal.
+- **Correlación no es causalidad**: que el modelo asocie cercanía a un aeropuerto con «hay CPD» no demuestra que el aeropuerto atraiga CPD.

@@ -80,9 +80,9 @@ def test_puntuar_excluye_ordena_y_explica():
     assert resultado.loc["A", "puntuacion"] > resultado.loc["B", "puntuacion"]  # más fresco
     assert resultado.loc["B", "punto_debil"] == "clima"
     assert resultado.attrs["dimensiones_pendientes"] == {
-        "conectividad": "Arnau Higueras",
+        "conectividad": v.PENDIENTES["conectividad"],
         "transporte": "sin datos",  # sin tabla de transporte, la dimensión queda pendiente
-        "agua": "por asignar",
+        "agua": v.PENDIENTES["agua"],
     }
     assert "nota_transporte" not in resultado.columns
     assert sum(resultado.attrs["dimensiones_usadas"].values()) == pytest.approx(1)

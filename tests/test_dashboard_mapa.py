@@ -1,0 +1,60 @@
+"""Test de la barra lateral de costes y de los gráficos de la ficha (sin datos reales)."""
+
+from __future__ import annotations
+
+import pandas as pd
+from streamlit.testing.v1 import AppTest
+
+from cpd import graficos_ficha
+
+
+def _app() -> None:
+    import streamlit as st
+
+    from cpd import dashboard_mapa
+
+    st.session_state.setdefault(dashboard_mapa.CLAVE_POTENCIA, 50.0)
+    st.session_state.setdefault(dashboard_mapa.CLAVE_CARGA, 0.75)
+    st.sidebar.number_input("Potencia", 1.0, 1000.0, step=5.0, key=dashboard_mapa.CLAVE_POTENCIA)
+    st.sidebar.slider("Carga", 0.3, 1.0, step=0.05, key=dashboard_mapa.CLAVE_CARGA)
+    ajustes = dashboard_mapa.seccion_costes()
+    st.write(ajustes)
+
+
+def test_la_seccion_de_costes_arranca_sin_excepciones_y_con_valores_iniciales():
+    at = AppTest.from_function(_app).run()
+
+    assert not at.exception
+    assert at.sidebar.selectbox(key="costes_tier").value == "III"
+    assert at.sidebar.selectbox(key="costes_refrigeracion").value == "aire"
+
+
+def test_el_preset_rellena_potencia_carga_tier_y_refrigeracion():
+    at = AppTest.from_function(_app).run()
+
+    at.sidebar.selectbox(key="costes_preset").select("hyperscale").run()
+
+    assert not at.exception
+    assert at.sidebar.number_input(key="potencia").value == 100.0
+    assert at.sidebar.slider(key="carga").value == 0.8
+    assert at.sidebar.selectbox(key="costes_tier").value == "III"
+    assert at.sidebar.selectbox(key="costes_refrigeracion").value == "evaporativa"
+
+
+def test_graficos_de_la_ficha_se_construyen():
+    serie = pd.DataFrame(
+        {
+            "anio": [2027, 2028],
+            "opex_total": [2e6, 2.1e6],
+            "opex_bajo": [1.5e6, 1.6e6],
+            "opex_alto": [2.5e6, 2.7e6],
+        }
+    )
+
+    radar = graficos_ficha.grafico_radar({"clima": 50.0, "energia": 70.0, "agua": 20.0})
+    barras = graficos_ficha.grafico_partidas({"energia": 2e6, "agua": 1e5})
+    linea = graficos_ficha.grafico_opex(serie)
+
+    assert len(radar.data[0].r) == 4  # se cierra el polígono
+    assert list(barras.data[0].y) == ["Agua", "Energía"]  # de menor a mayor
+    assert len(linea.data) == 3

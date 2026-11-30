@@ -2,6 +2,8 @@
 
 Se lanza con ``streamlit run app.py`` desde la raíz del proyecto. Pestañas:
 
+0. **Mapa**: mapa de municipios clicable (puntuación o nota por dimensión) y ficha con la nota,
+   el ranking, el radar de dimensiones y el CAPEX/OPEX del CPD (:mod:`cpd.dashboard_mapa`).
 1. **Ranking**: mapa y tabla de la puntuación de viabilidad, recalculada al momento con los
    parámetros del CPD, los filtros y los pesos de la barra lateral.
 2. **Simulador**: indicadores del CPD en el municipio elegido (coste, peso en la red, clima…)
@@ -22,23 +24,16 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from cpd import config, simulador, viabilidad
+from cpd import config, dashboard_mapa, mapa, simulador, territorio, viabilidad
 
 AZUL, NARANJA = "#1F4E79", "#E07B39"
-NOMBRES = {
-    "clima": "Clima",
-    "energia": "Energía",
-    "talento": "Talento",
-    "transporte": "Transporte",
-    "suelo": "Suelo",
-}
+NOMBRES = mapa.ETIQUETA_DIMENSION  # las dimensiones de la puntuación, con su texto en español
 
 
 @st.cache_data(show_spinner="Cargando datos del Data Lake…")
-def cargar_base() -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.DataFrame | None]:
-    municipios = pd.read_parquet(config.PROCESSED_DIR / "municipios.parquet")
-    clima = pd.read_parquet(config.PROCESSED_DIR / "clima_municipios.parquet")
-    return municipios, clima, viabilidad.demanda_anual_ccaa(), viabilidad.cargar_transporte()
+def cargar_base() -> tuple[pd.DataFrame, pd.Series]:
+    """Indicadores de todos los municipios (clima, transporte y territoriales) y demanda."""
+    return territorio.cargar_indicadores(), viabilidad.demanda_anual_ccaa()
 
 
 @st.cache_data(show_spinner="Calculando la puntuación…")
@@ -52,7 +47,7 @@ def calcular(
     comunidades: tuple = (),
     provincias: tuple = (),
 ) -> pd.DataFrame:
-    municipios, clima, demanda, transporte = cargar_base()
+    indicadores, demanda = cargar_base()
     cpd = viabilidad.ParametrosCPD(potencia, pue, carga)
     filtros = viabilidad.Filtros(
         poblacion_municipio_minima=poblacion_minima,
@@ -61,7 +56,7 @@ def calcular(
         provincias=provincias,
     )
     tabla = viabilidad.puntuar(
-        viabilidad.variables(municipios, clima, demanda, cpd, transporte), dict(pesos), filtros
+        viabilidad.variables(indicadores, None, demanda, cpd), dict(pesos), filtros
     )
     return tabla
 
@@ -115,14 +110,21 @@ def grafico_prevision(
 
 def barra_lateral() -> dict:
     st.sidebar.header("CPD a instalar")
-    potencia = st.sidebar.number_input("Potencia TI (MW)", 1.0, 1000.0, 50.0, step=5.0)
+    # Potencia y carga llevan clave para que el «tamaño de referencia» de Costes las rellene.
+    st.session_state.setdefault(dashboard_mapa.CLAVE_POTENCIA, 50.0)
+    st.session_state.setdefault(dashboard_mapa.CLAVE_CARGA, 0.75)
+    potencia = st.sidebar.number_input(
+        "Potencia TI (MW)", 1.0, 1000.0, step=5.0, key=dashboard_mapa.CLAVE_POTENCIA
+    )
     pue = st.sidebar.slider(
         "PUE", 1.05, 2.0, 1.3, 0.05, help="Energía total / energía de los equipos TI"
     )
     carga = st.sidebar.slider(
-        "Factor de carga", 0.3, 1.0, 0.75, 0.05, help="Uso medio de la potencia TI"
-    )
+        "Factor de carga", 0.3, 1.0, step=0.05,
+        help="Uso medio de la potencia TI", key=dashboard_mapa.CLAVE_CARGA,
+    )  # fmt: skip
     cargos = st.sidebar.number_input("Peajes y cargos (€/MWh)", 0.0, 200.0, 0.0, step=5.0)
+    ajustes_costes = dashboard_mapa.seccion_costes()
     st.sidebar.header("Filtros")
     poblacion = st.sidebar.number_input(
         "Habitantes mínimos del municipio", 0, 100_000, 5_000, step=1_000
@@ -144,8 +146,9 @@ def barra_lateral() -> dict:
         d: st.sidebar.slider(NOMBRES[d], 0.0, 1.0, viabilidad.PESOS_DIMENSION[d], 0.05)
         for d in NOMBRES
     }
-    sin_datos = dict(viabilidad.PENDIENTES)
-    if cargar_base()[3] is None:
+    con_datos = {c.dimension for c in viabilidad.CRITERIOS if c.variable in municipios.columns}
+    sin_datos = {d: r for d, r in viabilidad.PENDIENTES.items() if d not in con_datos}
+    if "dist_salida_autovia_km" not in municipios.columns:
         sin_datos["transporte"] = "ejecuta python -m cpd descargar"
     pendientes = ", ".join(f"{d} ({r})" for d, r in sin_datos.items())
     st.sidebar.caption(f"Pendientes de datos: {pendientes}. Sus pesos se reparten entre el resto.")
@@ -154,6 +157,7 @@ def barra_lateral() -> dict:
         "pue": pue,
         "carga": carga,
         "cargos": cargos,
+        "costes": ajustes_costes,
         "poblacion": poblacion,
         "sin_islas": sin_islas,
         "comunidades": tuple(nombres_ccaa[c] for c in elegidas),
@@ -422,9 +426,15 @@ def main() -> None:
         parametros["comunidades"],
         parametros["provincias"],
     )
-    ranking, simular, energia, modelos = st.tabs(
-        ["🗺️ Ranking", "🧮 Simulador", "⚡ Energía", "✅ Calidad de los modelos"]
+    # «Mapa» va primero: es la entrada principal (clic en un municipio -> ficha con costes).
+    mapa_tab, ranking, simular, energia, modelos = st.tabs(
+        ["📍 Mapa", "🗺️ Ranking", "🧮 Simulador", "⚡ Energía", "✅ Calidad de los modelos"]
     )
+    with mapa_tab:
+        cpd = viabilidad.ParametrosCPD(
+            parametros["potencia"], parametros["pue"], parametros["carga"]
+        )
+        dashboard_mapa.pestana_mapa(tabla, cpd, parametros["costes"])
     with ranking:
         pestana_ranking(tabla)
     with simular:

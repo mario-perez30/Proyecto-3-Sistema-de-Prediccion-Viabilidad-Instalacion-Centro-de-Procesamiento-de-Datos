@@ -47,6 +47,17 @@ El dashboard (`streamlit run app.py`) usa **Plotly**, que es interactivo: zoom, 
 | Nota por dimensión | Barras horizontales 0-100 | ¿En qué falla el municipio elegido? | Escala fija de 0 a 100 para que dos municipios sean comparables |
 | Previsiones de energía | Línea con banda sombreada | ¿Cómo evolucionarán la demanda, la punta y el precio? | La banda del 90 % se dibuja siempre: una previsión sin intervalo transmite una falsa seguridad |
 | Calidad de los modelos | Tablas de métricas | ¿Es fiable cada modelo? | Cada modelo junto a sus modelos de referencia ingenuos y, para la punta, junto a la previsión de REE |
-| Conectividad | — | — | Pendiente |
+| Conectividad | Notas por dimensión en el radar y en la ficha del mapa | ¿Hay fibra y punto neutro cerca? | La conectividad es una dimensión más de la puntuación (20 %); se ve en el mapa coloreado por esa nota y en el radar de la ficha (sección 5.5) |
 
-> **Hueco reservado para el módulo de conectividad (Arnau Higueras).** Se completará cuando el módulo esté integrado en `desarrollo`.
+## 5.5 Mapa de municipios y ficha de costes
+
+La pestaña «Mapa» incorpora tres visualizaciones del módulo de Arnau Higueras. El mapa usa **pydeck** (`GeoJsonLayer`) y no Plotly o Folium porque dibuja los 8.132 polígonos con WebGL y permite seleccionar un municipio con un clic.
+
+| Visualización | Tipo | Pregunta que responde | Decisión de diseño |
+|---|---|---|---|
+| Mapa de municipios | Mapa coroplético (polígonos) | ¿Dónde está cada municipio y qué nota tiene? | Más oscuro es mejor nota; los excluidos por los filtros, en gris. Se colorea por la puntuación global o por la nota de una dimensión, y hay tres vistas (Península y Baleares, Canarias y España completa) El GeoJSON se simplifica (300 m) para que cargue en pocos segundos |
+| Radar de dimensiones | Gráfico de radar | ¿En qué es bueno o malo el municipio elegido? | Siete ejes con escala fija 0-100 para comparar municipios; una sola forma por municipio |
+| Desglose de CAPEX y OPEX | Barras por partida | ¿En qué se va el dinero? | Las partidas se ordenan por tamaño y el importe va en M€ |
+| OPEX año a año | Línea con banda | ¿Cómo evoluciona el coste de operar y con qué incertidumbre? | La banda es el rango entre el precio eléctrico inferior y superior de la previsión de Mario: la incertidumbre del precio es la que domina el OPEX |
+
+Los colores siguen los criterios de 5.1 (azul para el dato principal, gris para lo excluido). El mapa no es la única forma de llegar a un municipio: el buscador por nombre da el mismo resultado para quien no pueda manejar el ratón.

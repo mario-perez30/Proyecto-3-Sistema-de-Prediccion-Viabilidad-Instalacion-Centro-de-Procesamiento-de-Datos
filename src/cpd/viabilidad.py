@@ -72,13 +72,30 @@ CRITERIOS: tuple[Criterio, ...] = (
     Criterio("grados_dia_refrigeracion", "clima", "menor", 0.5, descripcion="Calor que obliga a refrigerar (°C·día/año)"),
     Criterio("dias_calor_35", "clima", "menor", 0.3, descripcion="Días al año con máxima ≥ 35 °C"),
     Criterio("tmax_absoluta", "clima", "menor", 0.2, descripcion="Máxima absoluta reciente (°C)"),
-    Criterio("peso_cpd_red_ccaa_pct", "energia", "menor", 0.6, descripcion="Consumo del CPD sobre la demanda de su comunidad (%)"),
-    Criterio("sistema_peninsular", "energia", "mayor", 0.4, descripcion="1 = sistema peninsular; 0 = islas, Ceuta o Melilla"),
+    Criterio("peso_cpd_red_ccaa_pct", "energia", "menor", 0.24, descripcion="Consumo del CPD sobre la demanda de su comunidad (%)"),
+    Criterio("sistema_peninsular", "energia", "mayor", 0.16, descripcion="1 = sistema peninsular; 0 = islas, Ceuta o Melilla"),
     Criterio("poblacion_50km", "talento", "mayor", 0.7, log=True, descripcion="Habitantes a menos de 50 km (personal técnico y servicios)"),
     Criterio("crecimiento_10a_pct", "talento", "mayor", 0.3, descripcion="Crecimiento de la población en 10 años (%)"),
-    Criterio("densidad_desvio", "suelo", "menor", 1.0, descripcion="Distancia (en órdenes de magnitud) a una densidad periurbana de 1.000 hab/km²"),
+    Criterio("densidad_desvio", "suelo", "menor", 0.4, descripcion="Distancia (en órdenes de magnitud) a una densidad periurbana de 1.000 hab/km²"),
     Criterio("dist_salida_autovia_km", "transporte", "menor", 0.6, log=True, descripcion="Distancia a la salida de autovía más cercana (km)"),
     Criterio("dist_aeropuerto_km", "transporte", "menor", 0.4, descripcion="Distancia al aeropuerto con vuelos regulares más cercano (km)"),
+    # Variables territoriales de Arnau (cpd.etl.*): entran dentro de las dimensiones de arriba
+    # sin cambiar PESOS_DIMENSION. En energía y suelo, las variables de Mario conservan su
+    # proporción (0,6/0,4 y 1) y pasan a pesar el 40 % de la dimensión. Si una tabla aún no
+    # se ha generado, sus criterios se ignoran y la dimensión se calcula con el resto.
+    Criterio("dist_subestacion_220kv_km", "energia", "menor", 0.25, log=True, descripcion="Distancia a la subestación de 220 kV o más (km): coste y plazo de la conexión"),
+    Criterio("dist_subestacion_400kv_km", "energia", "menor", 0.15, log=True, descripcion="Distancia a la subestación de 400 kV (km): potencias de hiperescala"),
+    Criterio("pct_renovable", "energia", "mayor", 0.20, descripcion="Generación renovable de la comunidad (fracción): energía verde y CO₂"),
+    Criterio("dist_ixp_km", "conectividad", "menor", 0.5, log=True, descripcion="Distancia al punto neutro (IXP) más cercano (km): latencia"),
+    Criterio("cobertura_1gbps", "conectividad", "mayor", 0.3, descripcion="Hogares con cobertura de 1 Gbps (fracción): fibra desplegada"),
+    Criterio("cobertura_ftth", "conectividad", "mayor", 0.2, descripcion="Hogares con fibra hasta el hogar (fracción)"),
+    Criterio("estres_hidrico_score", "agua", "menor", 0.7, descripcion="Estrés hídrico actual de la subcuenca (WRI Aqueduct, 0-5)"),
+    Criterio("estres_hidrico_2050", "agua", "menor", 0.3, descripcion="Estrés hídrico previsto en 2050 (WRI Aqueduct, 0-5)"),
+    Criterio("pct_terreno_llano", "suelo", "mayor", 0.3, descripcion="Superficie con pendiente baja (fracción): parcelas edificables"),
+    Criterio("pct_suelo_industrial", "suelo", "mayor", 0.1, descripcion="Superficie de suelo industrial (OSM, % del municipio)"),
+    Criterio("sismicidad_ab_g", "suelo", "menor", 0.2, descripcion="Aceleración sísmica básica (g, NCSR-02)"),
+    Criterio("dist_puerto_km", "transporte", "menor", 0.15, log=True, descripcion="Distancia al puerto comercial más cercano (km)"),
+    Criterio("pct_estudios_superiores", "talento", "mayor", 0.2, descripcion="Población con estudios superiores en la comunidad (%)"),
 )  # fmt: skip
 
 #: Peso de cada dimensión del enunciado en la puntuación global. Se ajustaron comprobando
@@ -99,7 +116,10 @@ PESOS_DIMENSION: dict[str, float] = {
 #: Densidad típica de un municipio periurbano con suelo industrial (hab/km²).
 DENSIDAD_OBJETIVO = 1_000
 #: Dimensiones sin datos todavía y su responsable.
-PENDIENTES = {"conectividad": "Arnau Higueras", "agua": "por asignar"}
+PENDIENTES = {
+    "conectividad": "falta conectividad_municipios.parquet (cpd.etl.conectividad)",
+    "agua": "falta agua_municipios.parquet (cpd.etl.agua)",
+}
 
 
 @dataclass
@@ -149,7 +169,7 @@ def demanda_anual_ccaa(ruta: Path | None = None) -> pd.Series:
 
 def variables(
     municipios: pd.DataFrame,
-    clima: pd.DataFrame,
+    clima: pd.DataFrame | None,
     demanda_ccaa_mwh: pd.Series,
     cpd: ParametrosCPD,
     transporte: pd.DataFrame | None = None,
@@ -157,12 +177,17 @@ def variables(
     """Tabla de variables por municipio para un CPD concreto.
 
     Args:
-        transporte: distancias a la autovía y al aeropuerto (``cpd.etl.transporte``). Si no se
-            pasa, la dimensión de transporte queda como pendiente de datos.
+        municipios: tabla de municipios; puede ser ya la de indicadores territoriales
+            (``cpd.territorio.cargar_indicadores``), que incluye clima, transporte y el resto.
+        clima, transporte: tablas que se unen por ``codigo_ine`` (solo las columnas que aún no
+            estén). Si falta el transporte, su dimensión queda como pendiente de datos.
     """
-    tabla = municipios.merge(clima, on="codigo_ine", how="left")
-    if transporte is not None:
-        tabla = tabla.merge(transporte, on="codigo_ine", how="left")
+    tabla = municipios
+    for otra in (clima, transporte):
+        if otra is not None:
+            nuevas = [c for c in otra.columns if c == "codigo_ine" or c not in tabla.columns]
+            tabla = tabla.merge(otra[nuevas], on="codigo_ine", how="left")
+    tabla = tabla.copy()
     tabla["poblacion_50km"] = poblacion_en_radio(tabla)
     tabla["demanda_ccaa_mwh"] = tabla["codigo_ccaa"].map(demanda_ccaa_mwh)
     tabla["peso_cpd_red_ccaa_pct"] = 100 * cpd.consumo_anual_mwh / tabla["demanda_ccaa_mwh"]
@@ -346,12 +371,11 @@ def ejecutar(
 ) -> ResultadoViabilidad:
     """Calcula la puntuación de todos los municipios y guarda el resultado en ``models/viabilidad``."""
     cpd = cpd or ParametrosCPD()
-    municipios = pd.read_parquet(config.PROCESSED_DIR / "municipios.parquet")
-    clima = pd.read_parquet(config.PROCESSED_DIR / "clima_municipios.parquet")
-    transporte = cargar_transporte()
-    tabla = puntuar(
-        variables(municipios, clima, demanda_anual_ccaa(), cpd, transporte), pesos, filtros
-    )
+    from cpd import territorio
+
+    # Municipios con clima, transporte y los indicadores territoriales que estén generados.
+    indicadores = territorio.cargar_indicadores()
+    tabla = puntuar(variables(indicadores, None, demanda_anual_ccaa(), cpd), pesos, filtros)
     validacion = {}
     if validar:
         try:

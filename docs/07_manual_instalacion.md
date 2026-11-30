@@ -8,7 +8,7 @@
 | Python | 3.11, 3.12 o 3.13 | https://www.python.org/downloads/ (en Windows, marcar "Add python.exe to PATH") |
 | Git | 2.40 o superior | https://git-scm.com/ |
 | Conexión a internet | Solo para la descarga de datos | La API de REE es pública y no necesita clave |
-| Disco | ~500 MB | Entorno virtual (~400 MB) + datos de electricidad (~60 MB) |
+| Disco | ~2 GB | Entorno virtual (~400 MB), datos de electricidad (~60 MB) y, para el territorio, las teselas del terreno (~950 MB), el ZIP de WRI Aqueduct (~250 MB), OpenStreetMap (~40 MB) y la pendiente calculada (~230 MB) |
 
 ## 7.2 Instalación
 
@@ -51,13 +51,17 @@ El fichero `.env` está en `.gitignore`: la clave **nunca** se sube al repositor
 ## 7.4 Primera puesta en marcha (pipeline completo)
 
 ```bash
-python -m cpd -v descargar         # 1. ETL: REE, municipios, transporte y AEMET → data/raw → data/processed (10-20 min la primera vez)
+python -m cpd -v descargar         # 1. ETL: REE, municipios, transporte, AEMET y territorio → data/raw → data/processed (10-20 min la primera vez; el territorio añade OpenStreetMap, el relieve y el agua)
 python -m cpd warehouse            # 2. Carga del Data Warehouse DuckDB (segundos)
 python -m cpd entrenar consumo     # 3. Validación y entrenamiento de los modelos de demanda (~2-5 min)
 python -m cpd entrenar punta       #    Modelo de potencia punta y comparación con REE (~3-6 min)
 python -m cpd puntuar              # 5. Puntuación de viabilidad de cada municipio (segundos)
 python -m cpd entrenar precio      # 4. Validación y entrenamiento de los modelos de precio (~2-5 min)
+python -m cpd costes               # 6. CAPEX y OPEX de los tres CPD de ejemplo en cada municipio (segundos; necesita la previsión de precio del paso 4)
+python -m cpd validar              # 7. Validación con CPD reales: clasificador y SHAP (varios minutos)
 ```
+
+Los pasos 6 y 7 usan los resultados de los anteriores: ejecuta `entrenar precio` antes de `costes` y `puntuar` antes de `validar` si quieres que el contraste use la puntuación actual.
 
 La primera descarga es la más lenta: la API de REE tarda unos 15 s en servir cada año de demanda diaria. Las siguientes ejecuciones solo descargan los periodos nuevos.
 
@@ -69,6 +73,9 @@ data/processed/*.parquet                 tablas limpias
 data/processed/validacion_electricidad.json
 data/warehouse/cpd.duckdb                Data Warehouse
 models/consumo/  y  models/precio/       modelos, métricas y previsiones
+models/costes/                           CAPEX y OPEX por municipio y preset
+models/validacion/metricas.json          validación con CPD reales
+docs/figuras/13_validacion_*.png         figuras de la validación
 ```
 
 ## 7.5 Variables de entorno
@@ -107,3 +114,7 @@ Los tests no necesitan conexión: usan un cliente de REE simulado y series sint�
 | `AEMET intento ... HTTP 429` | Límite de peticiones por minuto de AEMET | No hacer nada: el cliente espera y reintenta solo |
 | `ModuleNotFoundError: No module named 'cpd'` | Entorno virtual no activado o paquete no instalado | Activar `.venv` y ejecutar `pip install -e .` |
 | `duckdb.IOException: Could not set lock` | El dashboard u otro proceso tiene abierto el warehouse | Cerrar el otro proceso y repetir |
+| `[REVISAR] infraestructura: ...` o `[REVISAR] agua: ...` | Overpass saturado o el servidor de WRI no responde | Volver a ejecutar `python -m cpd descargar`; lo ya descargado queda en caché |
+| `[AVISO] Sin municipios.parquet: se omiten los indicadores territoriales` | Se ejecutó la descarga sin los municipios (`--sin-municipios`) | Ejecutar `python -m cpd descargar` completo |
+| `Sin clima_municipios.parquet: sus indicadores quedan pendientes` | No se ha descargado AEMET (sin clave) | Seguir el apartado 7.3; mientras tanto el clima queda como dimensión pendiente y el PUE y el WUE de los costes (que dependen de los grados-día de refrigeración) no son definitivos |
+| `FileNotFoundError: ... prevision_mensual.csv` al ejecutar `costes` | Falta la previsión de precio | Ejecutar `python -m cpd entrenar precio` |

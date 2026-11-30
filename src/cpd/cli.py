@@ -43,7 +43,48 @@ def _descargar(args: argparse.Namespace) -> int:
         correcto = _descargar_transporte() and correcto
     if not args.sin_temperatura:
         correcto = _descargar_temperatura() and correcto
+    if not args.sin_territorio:
+        correcto = _descargar_territorio() and correcto
     return 0 if correcto else 1
+
+
+#: ETL de los indicadores territoriales (``cpd.etl.<módulo>``), en orden de ejecución.
+#: ``geometrias`` va primero: el relieve y el suelo industrial usan los contornos.
+ETL_TERRITORIO = (
+    "geometrias",
+    "conectividad",
+    "infraestructura",
+    "relieve",
+    "sismicidad",
+    "agua",
+    "renovables",
+    "socioeconomia",
+)
+
+
+def _descargar_territorio() -> bool:
+    """Conectividad, red eléctrica, relieve, sismicidad, agua y datos por comunidad."""
+    import importlib
+    from dataclasses import asdict, is_dataclass
+
+    from cpd import config
+
+    if not (config.PROCESSED_DIR / "municipios.parquet").exists():
+        print("[AVISO] Sin municipios.parquet: se omiten los indicadores territoriales")
+        return True
+    correcto = True
+    for nombre in ETL_TERRITORIO:
+        modulo = importlib.import_module(f"cpd.etl.{nombre}")
+        try:
+            resumen = modulo.ejecutar()
+        except Exception as error:  # una fuente caída no debe impedir las demás
+            logging.getLogger(__name__).exception("Fallo en %s", nombre)
+            print(f"[REVISAR] {nombre}: {error}")
+            correcto = False
+            continue
+        detalle = asdict(resumen) if is_dataclass(resumen) else resumen
+        print(f"[OK] {nombre}: {detalle}")
+    return correcto
 
 
 def _descargar_transporte() -> bool:
@@ -199,6 +240,11 @@ def crear_parser() -> argparse.ArgumentParser:
         help="omite la accesibilidad por transporte (OpenStreetMap y OurAirports)",
     )
     p.add_argument("--sin-temperatura", action="store_true", help="omite la temperatura de AEMET")
+    p.add_argument(
+        "--sin-territorio",
+        action="store_true",
+        help="omite conectividad, red eléctrica, relieve, sismicidad, agua y datos por comunidad",
+    )
     p.set_defaults(func=_descargar)
 
     p = sub.add_parser("warehouse", help="carga las tablas limpias en el Data Warehouse (DuckDB)")
@@ -230,7 +276,43 @@ def crear_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("entrenar", help="valida y entrena los modelos predictivos")
     p.add_argument("objetivo", choices=["consumo", "punta", "precio"], help="qué modelo entrenar")
     p.set_defaults(func=_entrenar)
+
+    p = sub.add_parser("costes", help="CAPEX y OPEX de los CPD de ejemplo en cada municipio")
+    p.set_defaults(func=_costes)
+
+    p = sub.add_parser("validar", help="validación con CPD reales: clasificador y SHAP")
+    p.set_defaults(func=_validar)
     return parser
+
+
+def _costes(_: argparse.Namespace) -> int:
+    """Calcula los tres CPD de ejemplo (edge, empresa, hyperscale) en todos los municipios."""
+    from cpd import costes, territorio
+
+    resumen = costes.ejecutar(territorio.cargar_indicadores())
+    print(f"{resumen.municipios} municipios → {resumen.carpeta}")
+    for preset, cifras in resumen.presets.items():
+        print(f"  {preset}: {cifras}")
+    estado = "OK" if resumen.hyperscale_en_rango else "REVISAR"
+    print(f"[{estado}] CAPEX hyperscale dentro del rango de referencia")
+    return 0 if resumen.hyperscale_en_rango else 1
+
+
+def _validar(_: argparse.Namespace) -> int:
+    """Clasificador de validación cruzada espacial frente a los CPD de PeeringDB."""
+    from cpd import territorio, validacion, viabilidad
+
+    tabla = viabilidad.puntuar(
+        viabilidad.variables(
+            territorio.cargar_indicadores(),
+            None,
+            viabilidad.demanda_anual_ccaa(),
+            viabilidad.ParametrosCPD(),
+        )
+    )
+    resultado = validacion.ejecutar(tabla, viabilidad.cpd_existentes())
+    print(resultado)
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

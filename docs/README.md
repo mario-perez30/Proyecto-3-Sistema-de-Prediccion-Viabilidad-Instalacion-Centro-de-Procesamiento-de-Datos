@@ -23,11 +23,13 @@ y queda en `docs/entrega/Proyecto3_Documentacion.docx`.
 | 7 | [Manual de instalación y despliegue](07_manual_instalacion.md) | Manual de instalación y despliegue | M4RA1, M4RA3 |
 | 8 | [Manual de usuario final](08_manual_usuario.md) | Manual de usuario final | M4RA2, M4RA4 |
 | 9 | [Gestión del proyecto y control de versiones](09_gestion_proyecto.md) | Código fuente en control de versiones | M4RA1-4 |
+| 10 | [Bitácora de decisiones de Arnau Higueras](10_bitacora_arnau.md) | Anexo: registro de decisiones del módulo territorial, de costes y de validación (D01-D181) | M4RA1-4 |
 
 ## Estado
 
 | Documento | Estado |
 |---|---|
-| 1, 2, 3, 7, 9 | Redactados para los módulos de electricidad. Se amplían al integrar el resto de módulos. |
-| 4 | Con los resultados reales de los modelos de consumo y precio. |
-| 5, 6, 8 | Redactados con el dashboard; con huecos reservados para la conectividad (Arnau Higueras). |
+| 1, 2, 3, 7, 9 | Redactados e integrados con el trabajo de Arnau Higueras (territorio, costes, validación y mapa). |
+| 4 | Resultados reales de consumo y precio. Las secciones 4.11 a 4.13 (indicadores territoriales, costes y validación) llevan cifras comprobadas de `data/processed`; las que dependen del clima de AEMET están marcadas como `CIFRA PENDIENTE` hasta descargarlo y recalcular. |
+| 5, 6, 8 | Redactados con el dashboard, incluida la pestaña «Mapa». |
+| 10 | Anexo íntegro de la bitácora de Arnau; sus rutas y módulos son los de su repositorio original. |

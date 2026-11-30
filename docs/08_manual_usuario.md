@@ -17,6 +17,9 @@ Todas las operaciones se lanzan con `python -m cpd <comando>` (o `cpd <comando>`
 | `python -m cpd descargar --sin-horaria` | Descarga sin la demanda cada 5 minutos (la más lenta la primera vez) | Actualizaciones rápidas |
 | `python -m cpd entrenar precio` | Lo mismo para el precio de la electricidad | Después de cada descarga |
 | `python -m cpd puntuar` | Puntuación de viabilidad de todos los municipios para un CPD (opciones: `--potencia-mw`, `--pue`, `--factor-carga`, `--poblacion-minima`, `--excluir-islas`, `--comunidad`, `--provincia`, `--top`). Guarda `models/viabilidad/puntuacion_municipios.csv` | Para comparar ubicaciones |
+| `python -m cpd descargar --sin-territorio` | Igual, sin los indicadores territoriales (conectividad, red eléctrica, relieve, sismicidad, agua, renovables y socioeconomía) | Actualizaciones rápidas o si OpenStreetMap o WRI no responden |
+| `python -m cpd costes` | CAPEX y OPEX de un CPD de 1, 10 y 100 MW (edge, empresa y hyperscale) en todos los municipios. Escribe `models/costes/costes_<preset>.csv` y `resumen.json` y comprueba que el CAPEX hyperscale cae en el rango de referencia | Después de `entrenar precio` o al cambiar un supuesto |
+| `python -m cpd validar` | Valida con los CPD de PeeringDB: clasificador con validación espacial, SHAP y contraste con la puntuación. Escribe `models/validacion/metricas.json` y las figuras `13_validacion_*.png` | Para comprobar si la puntuación y los indicadores explican dónde está el mercado |
 | `python -m cpd descargar --sin-municipios` | Descarga sin los municipios ni su clima | Actualizaciones rápidas |
 | `python -m cpd descargar --sin-transporte` | Igual, sin las distancias a la autovía y al aeropuerto | Si OpenStreetMap no responde |
 | `python -m cpd puntuar --comunidad MD --comunidad CT` | Busca solo en esas comunidades (por código). `--provincia Sevilla` hace lo mismo con provincias (nombre del INE); si se usan las dos opciones, el municipio debe cumplir ambas. Sustituye el último resultado guardado | Para elegir dentro de una zona |
@@ -80,6 +83,9 @@ El modelo bueno es el que tiene **menor MAE y MASE** que los modelos ingenuos.
 | `models/precio/prevision_mensual.csv` | Precio medio mensual de los próximos 10 años | `mes`, `prediccion`, `inferior`, `superior` (€/MWh) |
 | `models/precio/perfil_horario.csv` | Desvío de cada hora sobre la media del día | `mes`, `laborable`, `hora`, `desvio_eur_mwh` |
 | `models/*/metricas.json` | Métricas de validación de cada modelo | — |
+| `models/costes/costes_<preset>.csv` | CAPEX, OPEX, coste en la vida útil y CO₂ de cada municipio, con sufijos `_bajo` y `_alto` para el rango, y los avisos de encaje | `codigo_ine`, `capex_*`, `opex_*`, `coste_*`, `co2_*`, `avisos` (importes en €) |
+| `models/costes/resumen.json` | Estadísticos por preset, extremos, desglose y efecto del escenario de crisis | — |
+| `models/validacion/metricas.json` | Métricas del clasificador, sensibilidad, SHAP y contraste con la puntuación | — |
 
 `inferior` y `superior` delimitan el **intervalo del 90 %**: se espera que 9 de cada 10 valores reales caigan dentro.
 
@@ -148,8 +154,14 @@ Se abre en el navegador en `http://localhost:8501`. Para cerrarlo, pulsa Ctrl+C 
 - Las distancias de **transporte** son en línea recta desde el centroide del municipio, no por carretera. Conviene comprobar el acceso real de la parcela.
 - Un municipio **excluido** no aparece en el ranking; en el simulador se indica el motivo.
 - El **coste** es solo de la energía. No incluye la inversión, el personal ni el agua.
-- Mientras falte la conectividad, la puntuación no tiene en cuenta la fibra ni los puntos neutros.
+- La puntuación ya tiene en cuenta la fibra, el punto neutro, la subestación, el relieve, la sismicidad y el estrés hídrico. Mientras no se descargue AEMET, la dimensión de clima queda sin datos y su peso se reparte entre las demás.
+- Los **costes** son estimaciones con supuestos aproximados: sirven para comparar municipios entre sí, no como presupuesto.
 
-### Conectividad
+### Mapa y costes
 
-> **Hueco reservado para el módulo de conectividad (Arnau Higueras).** Se completará cuando el módulo esté integrado en `desarrollo`.
+La pestaña **📍 Mapa** es la entrada principal.
+
+1. En la barra lateral, apartado **Costes (CAPEX y OPEX)**, elige un *tamaño de referencia* (edge de 1 MW, empresa de 10 MW o hyperscale de 100 MW): rellena la potencia, el factor de carga, el nivel Tier y la refrigeración. Puedes cambiar cada uno después. Elige si el suelo se **compra** (entra en el CAPEX) o se **alquila** (entra en el OPEX), la vida útil y, si quieres ver el efecto de una crisis de precios, marca el escenario tipo 2022.
+2. En el mapa elige cómo colorear (puntuación global o la nota de una dimensión, por ejemplo conectividad) y la vista (Península y Baleares, Canarias o España completa). Más oscuro es mejor nota; gris es un municipio excluido por los filtros.
+3. Haz **clic en un municipio** o búscalo por nombre. A la derecha aparece su ficha: nota y puesto, el radar de dimensiones, el CAPEX y el OPEX anual con su rango (de optimista a pesimista), el desglose por partidas y el OPEX año a año.
+4. Lee los **avisos de encaje**: indican, por ejemplo, que la subestación de 400 kV está lejos para un CPD grande o que hay riesgo hídrico con refrigeración evaporativa.

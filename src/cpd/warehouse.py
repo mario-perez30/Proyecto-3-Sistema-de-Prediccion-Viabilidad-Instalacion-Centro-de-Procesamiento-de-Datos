@@ -204,6 +204,7 @@ def construir(
                 con.execute(
                     "INSERT INTO fact_transporte_municipio SELECT * FROM transporte_municipio_df"
                 )
+            _cargar_territorio(con, origen, id_territorio)
         horaria = _hechos_demanda_horaria(origen, dim_fecha)
         if horaria is not None:
             con.execute(ESQUEMA_DEMANDA_HORARIA)
@@ -298,6 +299,92 @@ def _transporte_municipio(origen: Path) -> pd.DataFrame | None:
     """Accesibilidad por carretera y avión de cada municipio."""
     ruta = origen / "transporte_municipios.parquet"
     return pd.read_parquet(ruta) if ruta.exists() else None
+
+
+#: Indicadores territoriales de cada municipio (``cpd.etl``: conectividad, infraestructura,
+#: relieve, sismicidad y agua). Una tabla de hechos por fuente, con la misma clave.
+ESQUEMAS_TERRITORIO: dict[str, tuple[str, str]] = {
+    "fact_conectividad_municipio": (
+        "conectividad_municipios",
+        """
+        codigo_ine        VARCHAR PRIMARY KEY REFERENCES dim_municipio (codigo_ine),
+        cobertura_ftth    DOUBLE,   -- fracción de hogares (SETID)
+        cobertura_100mbps DOUBLE,
+        cobertura_1gbps   DOUBLE,
+        anio_cobertura    INTEGER,
+        dist_ixp_km       DOUBLE,   -- punto neutro más cercano (PeeringDB)
+        ixp_cercano       VARCHAR
+        """,
+    ),
+    "fact_infraestructura_municipio": (
+        "infraestructura_municipios",
+        """
+        codigo_ine                VARCHAR PRIMARY KEY REFERENCES dim_municipio (codigo_ine),
+        dist_subestacion_220kv_km DOUBLE,   -- OpenStreetMap
+        dist_subestacion_400kv_km DOUBLE,
+        dist_puerto_km            DOUBLE,
+        pct_suelo_industrial      DOUBLE    -- % de la superficie municipal (0-100)
+        """,
+    ),
+    "fact_relieve_municipio": (
+        "relieve_municipios",
+        """
+        codigo_ine          VARCHAR PRIMARY KEY REFERENCES dim_municipio (codigo_ine),
+        pendiente_media_pct DOUBLE,   -- Copernicus DEM GLO-90
+        pct_terreno_llano   DOUBLE
+        """,
+    ),
+    "fact_sismicidad_municipio": (
+        "sismicidad_municipios",
+        """
+        codigo_ine         VARCHAR PRIMARY KEY REFERENCES dim_municipio (codigo_ine),
+        sismicidad_ab_g    DOUBLE,    -- aceleración sísmica básica (NCSR-02)
+        sismicidad_listado BOOLEAN    -- figura en el anejo 1 (ab >= 0,04 g)
+        """,
+    ),
+    "fact_agua_municipio": (
+        "agua_municipios",
+        """
+        codigo_ine              VARCHAR PRIMARY KEY REFERENCES dim_municipio (codigo_ine),
+        estres_hidrico_score    DOUBLE,   -- WRI Aqueduct 4.0, 0-5
+        estres_hidrico_2050     DOUBLE,
+        estres_hidrico_cat      INTEGER,
+        estres_hidrico_imputado BOOLEAN
+        """,
+    ),
+}
+
+
+def _cargar_territorio(
+    con: duckdb.DuckDBPyConnection, origen: Path, id_territorio: dict[str, int]
+) -> None:
+    """Carga las tablas territoriales que existan y las renovables por comunidad."""
+    for tabla, (fichero, columnas) in ESQUEMAS_TERRITORIO.items():
+        ruta = origen / f"{fichero}.parquet"
+        if not ruta.exists():
+            continue
+        nombres = [linea.split()[0] for linea in columnas.strip().splitlines()]
+        datos = pd.read_parquet(ruta)[nombres]
+        con.execute(f"CREATE TABLE {tabla} ({columnas})")
+        con.register(f"{tabla}_df", datos)
+        con.execute(f"INSERT INTO {tabla} SELECT * FROM {tabla}_df")
+    ruta = origen / "renovables_ccaa.parquet"
+    if ruta.exists():
+        renovables = pd.read_parquet(ruta)
+        datos = pd.DataFrame(
+            {
+                "territorio_id": renovables["codigo_ccaa"].map(id_territorio).astype("Int64"),
+                "anio": renovables["anio"].astype(int),
+                "pct_renovable": renovables["pct_renovable"],
+            }
+        ).dropna(subset=["territorio_id"])
+        con.execute(
+            "CREATE TABLE fact_renovables_ccaa ("
+            "territorio_id INTEGER NOT NULL REFERENCES dim_territorio (territorio_id), "
+            "anio INTEGER NOT NULL, pct_renovable DOUBLE, PRIMARY KEY (territorio_id, anio))"
+        )
+        con.register("renovables_df", datos)
+        con.execute("INSERT INTO fact_renovables_ccaa SELECT * FROM renovables_df")
 
 
 ESQUEMA_DEMANDA_HORARIA = """

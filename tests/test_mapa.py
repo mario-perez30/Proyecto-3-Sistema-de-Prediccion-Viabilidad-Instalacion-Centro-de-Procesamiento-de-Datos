@@ -1,0 +1,173 @@
+"""Tests de la lógica pura del mapa y la ficha (colores, búsqueda, clic, ficha)."""
+
+from __future__ import annotations
+
+import json
+from types import SimpleNamespace
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from cpd import mapa
+
+
+@pytest.fixture
+def tabla() -> pd.DataFrame:
+    """Salida sintética de ``viabilidad.puntuar``: 4 municipios, el último excluido."""
+    return pd.DataFrame(
+        {
+            "codigo_ine": ["28079", "08019", "41091", "01001"],
+            "nombre": ["Madrid", "Barcelona", "Sevilla", "Álava Pequeña"],
+            "provincia": ["Madrid", "Barcelona", "Sevilla", "Álava"],
+            "ccaa": ["Madrid", "Cataluña", "Andalucía", "País Vasco"],
+            "poblacion": [3_300_000, 1_600_000, 680_000, 300],
+            "puntuacion": [80.0, 60.0, 40.0, 90.0],
+            "nota_clima": [70.0, 50.0, 30.0, 95.0],
+            "nota_energia": [90.0, 70.0, 50.0, 85.0],
+            "nota_agua": [60.0, 55.0, 20.0, 99.0],
+            "excluido": [False, False, False, True],
+            "motivo_exclusion": ["", "", "", "municipio más pequeño que el mínimo"],
+            "ranking": pd.array([1, 2, 3, pd.NA], dtype="Int64"),
+            "punto_fuerte": ["energia", "energia", "energia", "agua"],
+            "punto_debil": ["agua", "clima", "agua", "energia"],
+        }
+    )
+
+
+def _geometrias(codigos: list[str]) -> list[dict]:
+    cuadrado = [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]
+    return [
+        {
+            "type": "Feature",
+            "properties": {"codigo_ine": c, "nombre": f"nombre {c}"},
+            "geometry": {"type": "Polygon", "coordinates": cuadrado},
+        }
+        for c in codigos
+    ]
+
+
+def test_colores_extremos_de_la_rampa_y_nan_en_gris():
+    valores = np.array([0.0, 100.0, np.nan])
+
+    rgba = mapa.colores_rgba(valores)
+
+    assert tuple(rgba[0, :3]) == mapa.RAMPA_NOTA[0]
+    assert tuple(rgba[1, :3]) == mapa.RAMPA_NOTA[-1]
+    assert tuple(rgba[2]) == mapa.COLOR_SIN_DATO
+    assert rgba.dtype == np.uint8
+
+
+def test_colores_fuera_de_escala_se_recortan():
+    rgba = mapa.colores_rgba(np.array([-50.0, 500.0]))
+
+    assert tuple(rgba[0, :3]) == mapa.RAMPA_NOTA[0]
+    assert tuple(rgba[1, :3]) == mapa.RAMPA_NOTA[-1]
+
+
+def test_capa_de_puntuacion_deja_sin_valor_a_los_excluidos(tabla):
+    capa = mapa.definir_capa(tabla)
+
+    assert capa.etiqueta == "Puntuación"
+    assert capa.valores["28079"] == 80.0
+    assert np.isnan(capa.valores["01001"])
+
+
+def test_capa_de_dimension_usa_la_nota_de_esa_dimension(tabla):
+    capa = mapa.definir_capa(tabla, "agua")
+
+    assert capa.valores["41091"] == 20.0
+    assert "agua" in capa.etiqueta
+
+
+def test_capa_de_dimension_inexistente_falla_con_claridad(tabla):
+    with pytest.raises(KeyError, match="nota_talento"):
+        mapa.definir_capa(tabla, "talento")
+
+
+def test_features_llevan_color_texto_y_conservan_la_geometria(tabla):
+    geometrias = _geometrias(["28079", "01001", "99999"])
+
+    features = mapa.construir_features(geometrias, tabla, mapa.definir_capa(tabla))
+
+    assert [f["properties"]["codigo_ine"] for f in features] == ["28079", "01001", "99999"]
+    assert features[0]["properties"]["texto"] == "Puntuación: 80,0"
+    assert features[0]["properties"]["nombre"] == "Madrid"
+    assert features[1]["properties"]["texto"].startswith("Excluido: municipio más pequeño")
+    assert features[1]["properties"]["color"] == list(mapa.COLOR_SIN_DATO)
+    assert features[2]["properties"]["nombre"] == "nombre 99999"  # sin fila en la tabla
+    assert features[0]["geometry"] is geometrias[0]["geometry"]
+    json.dumps(features)  # serializable
+
+
+def test_clic_devuelve_el_codigo_ine_del_municipio():
+    seleccion = SimpleNamespace(
+        objects={"municipios": [{"properties": {"codigo_ine": "28079", "nombre": "Madrid"}}]}
+    )
+
+    assert mapa.codigo_de_seleccion(seleccion) == "28079"
+    assert mapa.codigo_de_seleccion({"objects": {"municipios": [{"codigo_ine": "08019"}]}}) == (
+        "08019"
+    )
+
+
+@pytest.mark.parametrize("seleccion", [None, {}, {"objects": {}}, SimpleNamespace(objects={})])
+def test_sin_clic_no_hay_codigo(seleccion):
+    assert mapa.codigo_de_seleccion(seleccion) is None
+
+
+def test_buscador_ignora_mayusculas_y_acentos(tabla):
+    assert mapa.buscar_municipios(tabla, "ALAVA")["codigo_ine"].tolist() == ["01001"]
+    assert mapa.buscar_municipios(tabla, "  sevilla ")["codigo_ine"].tolist() == ["41091"]
+
+
+def test_buscador_pone_primero_los_que_empiezan_por_el_texto(tabla):
+    # «a» está en todos; empiezan por «a»: «Álava Pequeña» (excluido, sin ranking)
+    resultado = mapa.buscar_municipios(tabla, "a")["codigo_ine"].tolist()
+
+    assert resultado[0] == "01001"
+    assert resultado[1:] == ["28079", "08019", "41091"]  # luego por ranking
+
+
+def test_buscador_vacio_o_sin_coincidencias_devuelve_tabla_vacia(tabla):
+    assert mapa.buscar_municipios(tabla, "").empty
+    assert mapa.buscar_municipios(tabla, "zzz").empty
+
+
+def test_ficha_de_un_candidato(tabla):
+    ficha = mapa.construir_ficha(tabla, "08019")
+
+    assert ficha is not None
+    assert (ficha.nombre, ficha.puntuacion, ficha.ranking) == ("Barcelona", 60.0, 2)
+    assert ficha.total_candidatos == 3
+    assert ficha.notas == {"clima": 50.0, "energia": 70.0, "agua": 55.0}
+    assert (ficha.punto_fuerte, ficha.punto_debil) == ("energia", "clima")
+    assert not ficha.excluido
+
+
+def test_ficha_de_un_excluido_conserva_el_motivo_y_no_tiene_ranking(tabla):
+    ficha = mapa.construir_ficha(tabla, "01001")
+
+    assert ficha is not None
+    assert ficha.excluido
+    assert ficha.ranking is None
+    assert "más pequeño" in ficha.motivo_exclusion
+
+
+def test_ficha_de_codigo_desconocido_es_none(tabla):
+    assert mapa.construir_ficha(tabla, "00000") is None
+
+
+def test_leer_geometrias_lee_el_geojson(tmp_path):
+    ruta = tmp_path / "mapa.geojson"
+    ruta.write_text(
+        json.dumps({"type": "FeatureCollection", "features": _geometrias(["28079"])}),
+        encoding="utf-8",
+    )
+
+    assert mapa.leer_geometrias(ruta)[0]["properties"]["codigo_ine"] == "28079"
+
+
+def test_leer_geometrias_sin_fichero_lanza_filenotfound(tmp_path):
+    with pytest.raises(FileNotFoundError, match="mapa.geojson"):
+        mapa.leer_geometrias(tmp_path / "mapa.geojson")
