@@ -62,7 +62,7 @@ Andalucía 4 · Aragón 5 · Cantabria 6 · Castilla-La Mancha 7 · Castilla y L
 
 Estaciones usadas: Sevilla Aeropuerto (AN), Zaragoza Aeropuerto (AR), Santander Aeropuerto (CB), Toledo (CM), Valladolid (CL), Barcelona Aeropuerto (CT), Bilbao Aeropuerto (PV), Asturias Aeropuerto (AS), Ceuta (CE), Madrid Retiro (MD), Pamplona Aeropuerto (NC), València (VC), Badajoz Aeropuerto (EX), Santiago de Compostela Aeropuerto (GA), Palma de Mallorca Aeropuerto (IB), Gran Canaria Aeropuerto (CN), Logroño Aeropuerto (RI) y Murcia (MC).
 
-## 2.3 Territorio: INE, Eurostat GISCO, AEMET (todas las estaciones) y PeeringDB
+## 2.3 Territorio: INE, Eurostat GISCO, AEMET (todas las estaciones), transporte y PeeringDB
 
 | Fuente | Fichero o recurso | Uso | Licencia |
 |---|---|---|---|
@@ -71,8 +71,12 @@ Estaciones usadas: Sevilla Aeropuerto (AN), Zaragoza Aeropuerto (AR), Santander 
 | Eurostat GISCO | `LAU_RG_01M_2024_4326.geojson` (150 MB, se descarga una vez) | Superficie y centroide del polígono principal de cada municipio | © EuroGeographics, con cita |
 | AEMET | Inventario y datos diarios de las 926 estaciones (2023-2025), en lotes de 25 | Clima reciente de cada municipio (estación más cercana) | © AEMET |
 | PeeringDB | `api/fac?country=ES` | 69 CPD existentes con coordenadas, solo para validar la puntuación | Reutilización con cita |
+| OpenStreetMap (API Overpass) | Nodos `highway=motorway_junction` de España | 9.968 salidas de autopista y autovía: distancia a la más cercana | ODbL, © colaboradores de OpenStreetMap |
+| OurAirports | `airports.csv` | 42 aeropuertos españoles grandes o medianos con vuelos regulares: distancia al más cercano | Dominio público |
 
 Los Excel del INE cambian la fila de la cabecera según el año; el lector la detecta buscando la columna `CPRO`.
+
+Los servidores públicos de Overpass se saturan a menudo. El ETL reintenta con esperas crecientes y, si hace falta, usa un segundo servidor. Solo los consulta la primera vez: después lee la copia de `data/raw/osm`.
 
 ## 2.4 Conectividad (módulo de Arnau Higueras)
 

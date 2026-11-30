@@ -51,7 +51,7 @@ El fichero `.env` está en `.gitignore`: la clave **nunca** se sube al repositor
 ## 7.4 Primera puesta en marcha (pipeline completo)
 
 ```bash
-python -m cpd -v descargar         # 1. ETL: REE y AEMET → data/raw → data/processed (10-20 min la primera vez)
+python -m cpd -v descargar         # 1. ETL: REE, municipios, transporte y AEMET → data/raw → data/processed (10-20 min la primera vez)
 python -m cpd warehouse            # 2. Carga del Data Warehouse DuckDB (segundos)
 python -m cpd entrenar consumo     # 3. Validación y entrenamiento de los modelos de demanda (~2-5 min)
 python -m cpd entrenar punta       #    Modelo de potencia punta y comparación con REE (~3-6 min)
@@ -100,6 +100,7 @@ Los tests no necesitan conexión: usan un cliente de REE simulado y series sint�
 | Síntoma | Causa probable | Solución |
 |---|---|---|
 | `REEError: No se pudo descargar ...` | La API de REE no responde o está saturada | Volver a ejecutar más tarde; lo ya descargado queda en caché |
+| `[REVISAR] transporte: OpenStreetMap no responde` | Los servidores públicos de Overpass están saturados | Volver a ejecutar más tarde; mientras tanto, si nunca se ha descargado, el transporte queda como dimensión pendiente |
 | `FileNotFoundError: ... demanda_diaria.parquet` al entrenar | No se ha ejecutado la descarga | Ejecutar `python -m cpd descargar` |
 | `[AVISO] Sin AEMET_API_KEY en .env` | No hay clave de AEMET | Seguir el apartado 7.3 |
 | `AEMETError: ... 401 ... API key invalido` | Clave mal copiada (espacios, comillas o incompleta) | Volver a pegarla en `.env`, en una sola línea |

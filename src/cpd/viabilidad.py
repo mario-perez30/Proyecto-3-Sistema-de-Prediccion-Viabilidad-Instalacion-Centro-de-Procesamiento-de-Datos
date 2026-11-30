@@ -84,8 +84,9 @@ CRITERIOS: tuple[Criterio, ...] = (
 #: Peso de cada dimensión del enunciado en la puntuación global. Se ajustaron comprobando
 #: que los municipios con CPD reales (PeeringDB) salieran bien puntuados (ver ``docs/04``):
 #: la energía pesa poco porque apenas distingue entre municipios peninsulares y el talento
-#: (población a 50 km) pesa más porque mide la cercanía a un área metropolitana. Añadir el
-#: transporte subió el percentil mediano de los CPD reales de 77 a 81.
+#: (población a 50 km) pesa más porque mide la cercanía a un área metropolitana. Añadir solo
+#: el transporte sube el percentil mediano de los CPD reales de 77 a 80; con los pesos
+#: revisados llega a 81. Se eligieron con esos mismos CPD: no es una validación independiente.
 PESOS_DIMENSION: dict[str, float] = {
     "clima": 0.20,
     "energia": 0.10,

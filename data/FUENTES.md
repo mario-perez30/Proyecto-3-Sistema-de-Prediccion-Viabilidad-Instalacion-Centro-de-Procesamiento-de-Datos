@@ -52,3 +52,5 @@ Descargado el 15 de noviembre de 2026.
 - CNMC: Creative Commons Atribución-CompartirIgual 4.0.
 - Ookla: Creative Commons Atribución-NoComercial-CompartirIgual 4.0.
 - INE, ministerio, Eurostat, PeeringDB y TeleGeography: reutilización con cita de la fuente; las condiciones exactas de cada uno están pendientes de revisar antes de la entrega.
+- OpenStreetMap (salidas de autovía, `data/raw/osm`): © colaboradores de OpenStreetMap, licencia ODbL (https://www.openstreetmap.org/copyright).
+- OurAirports (aeropuertos, `data/raw/ourairports`): dominio público.
