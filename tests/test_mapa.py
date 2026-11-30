@@ -171,3 +171,16 @@ def test_leer_geometrias_lee_el_geojson(tmp_path):
 def test_leer_geometrias_sin_fichero_lanza_filenotfound(tmp_path):
     with pytest.raises(FileNotFoundError, match="mapa.geojson"):
         mapa.leer_geometrias(tmp_path / "mapa.geojson")
+
+
+def test_la_frontera_es_el_relleno_oscurecido_y_opaco():
+    import numpy as np
+
+    from cpd import mapa as m
+
+    rellenos = np.array([[200, 100, 50, 215]], dtype=np.uint8)
+
+    borde = m.colores_borde(rellenos)
+
+    assert borde.tolist() == [[110, 55, 28, 255]]
+    assert rellenos.tolist() == [[200, 100, 50, 215]]  # no modifica el relleno

@@ -35,6 +35,10 @@ NOTA_MIN = 0.0
 NOTA_MAX = 100.0
 ALFA_POLIGONO = 215
 COLOR_SIN_DATO = (200, 200, 200, 160)
+#: La frontera de cada municipio es su propio color oscurecido: de lejos se funde con el
+#: relleno (el mapa conserva la escala) y de cerca perfila cada término municipal.
+FACTOR_OSCURECER_BORDE = 0.55
+ALFA_BORDE = 255
 #: Rampa de un solo tono (claro -> oscuro): más oscuro = mejor nota.
 RAMPA_NOTA: tuple[tuple[int, int, int], ...] = ((235, 243, 251), (107, 174, 214), (8, 48, 107))
 #: Vistas del mapa: (latitud, longitud, zoom).
@@ -111,6 +115,14 @@ def colores_rgba(
     return rgba
 
 
+def colores_borde(rellenos: np.ndarray) -> np.ndarray:
+    """Color de frontera ``(n, 4)`` ``uint8``: el del relleno oscurecido y opaco."""
+    bordes = rellenos.copy()
+    bordes[:, :3] = (rellenos[:, :3] * FACTOR_OSCURECER_BORDE).round().astype(np.uint8)
+    bordes[:, 3] = ALFA_BORDE
+    return bordes
+
+
 def texto_valor(valor: float, etiqueta: str, motivo: str = "") -> str:
     """Texto del tooltip: ``Puntuación: 63,2`` o el motivo de exclusión."""
     if np.isnan(valor):
@@ -127,7 +139,9 @@ def construir_features(
     valores = capa.valores.reindex(codigos).to_numpy(dtype=float)
     motivos = indexada["motivo_exclusion"].reindex(codigos).fillna("").tolist()
     nombres = indexada["nombre"].reindex(codigos).fillna("").tolist()
-    colores = colores_rgba(valores).tolist()
+    rellenos = colores_rgba(valores)
+    colores = rellenos.tolist()
+    bordes = colores_borde(rellenos).tolist()
     return [
         {
             "type": "Feature",
@@ -137,10 +151,11 @@ def construir_features(
                 "nombre": nombre or f["properties"].get("nombre", ""),
                 "texto": texto_valor(valor, capa.etiqueta, motivo),
                 "color": color,
+                "borde": borde,
             },
         }
-        for f, codigo, nombre, valor, motivo, color in zip(
-            geometrias, codigos, nombres, valores, motivos, colores, strict=True
+        for f, codigo, nombre, valor, motivo, color, borde in zip(
+            geometrias, codigos, nombres, valores, motivos, colores, bordes, strict=True
         )
     ]
 

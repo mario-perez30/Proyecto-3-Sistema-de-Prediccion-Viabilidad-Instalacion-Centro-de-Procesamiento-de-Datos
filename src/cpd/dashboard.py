@@ -26,7 +26,7 @@ import streamlit as st
 
 from cpd import config, dashboard_mapa, mapa, simulador, territorio, viabilidad
 
-AZUL, NARANJA = "#1F4E79", "#E07B39"
+AZUL = "#1F4E79"
 NOMBRES = mapa.ETIQUETA_DIMENSION  # las dimensiones de la puntuación, con su texto en español
 
 
@@ -195,27 +195,24 @@ def pestana_ranking(tabla: pd.DataFrame) -> None:
             "CPD reales en el 25 % superior", f"{validacion['pct_en_el_25_superior']:.0f} %"
         )
 
-    # Con una zona elegida, el mapa se centra en ella.
+    # Municipios pintados con la misma escala que la pestaña «Mapa»; con una zona elegida, el
+    # mapa se centra en ella.
     zona = bool((tabla["motivo_exclusion"] == "fuera de la zona elegida").any())
-    centro = (
-        {"lat": candidatos["lat"].median(), "lon": candidatos["lon"].median()}
+    vista = (
+        (candidatos["lat"].median(), candidatos["lon"].median(), dashboard_mapa.ZOOM_ZONA)
         if zona
-        else {"lat": 40.2, "lon": -3.7}
+        else mapa.VISTAS_MAPA["Península y Baleares"]
     )
-    mapa = px.scatter_map(
-        candidatos, lat="lat", lon="lon", color="puntuacion", color_continuous_scale="Viridis",
-        hover_name="nombre", hover_data={"provincia": True, "ranking": True, "puntuacion": ":.1f", "lat": False, "lon": False},
-        zoom=6.5 if zona else 4.6, center=centro, height=520, map_style="carto-positron",
-    )  # fmt: skip
-    if len(existentes):
-        mapa.add_trace(
-            go.Scattermap(
-                lat=existentes["lat"], lon=existentes["lon"], mode="markers", text=existentes["nombre"],
-                marker={"size": 8, "color": NARANJA}, name="CPD existente",
-            )
-        )  # fmt: skip
-    mapa.update_layout(margin={"t": 0, "b": 0, "l": 0, "r": 0}, legend={"x": 0, "y": 1})
-    st.plotly_chart(mapa, width="stretch")
+    if dashboard_mapa.dibujar_mapa_ranking(tabla, existentes, vista):
+        st.caption(
+            "Color según la puntuación (0-100): más oscuro = mejor; gris = excluido. "
+            "Puntos naranjas: CPD existentes (PeeringDB)."
+        )
+    else:
+        st.warning(
+            "No se encuentra `mapa_municipios.geojson` en `data/processed`: ejecuta "
+            "`python -m cpd descargar` para generar los contornos de los municipios."
+        )
 
     numero = st.slider("Municipios en la tabla", 10, 200, 25, 5)
     vista = candidatos.head(numero)[

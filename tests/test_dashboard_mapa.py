@@ -58,3 +58,57 @@ def test_graficos_de_la_ficha_se_construyen():
     assert len(radar.data[0].r) == 4  # se cierra el polígono
     assert list(barras.data[0].y) == ["Agua", "Energía"]  # de menor a mayor
     assert len(linea.data) == 3
+
+
+def _feature(codigo: str) -> dict:
+    return {
+        "type": "Feature",
+        "geometry": {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 0]]]},
+        "properties": {"codigo_ine": codigo, "nombre": "X", "texto": "", "color": [1, 2, 3, 4]},
+    }
+
+
+def test_el_mapa_dibuja_la_frontera_de_cada_municipio():
+    import json
+
+    from cpd import dashboard_mapa
+
+    capas = json.loads(dashboard_mapa.especificacion_json([_feature("28079")], "Canarias"))[
+        "layers"
+    ]
+
+    assert len(capas) == 1
+    assert capas[0]["stroked"] is True
+    assert "properties.borde" in capas[0]["getLineColor"]
+
+
+def test_el_mapa_del_ranking_anade_los_cpd_existentes_y_acepta_una_vista_propia():
+    import json
+
+    from cpd import dashboard_mapa
+
+    existentes = pd.DataFrame(
+        {"nombre": ["A", "sin coordenadas"], "lat": [40.4, None], "lon": [-3.7, None]}
+    )
+    puntos = dashboard_mapa.puntos_cpd_existentes(existentes)
+    especificacion = json.loads(
+        dashboard_mapa.especificacion_json([_feature("28079")], (40.0, -3.0, 6.5), puntos)
+    )
+
+    assert [p["nombre"] for p in puntos] == ["A"]
+    assert [c["id"] for c in especificacion["layers"]] == ["municipios", "cpd_existentes"]
+    assert especificacion["initialViewState"]["zoom"] == 6.5
+
+
+def test_ninguna_capa_usa_unidades_en_texto():
+    # pydeck convierte los textos en expresiones ("@@=pixels"); deck.gl las ignoraría.
+    import json
+
+    from cpd import dashboard_mapa
+
+    puntos = [{"lat": 40.0, "lon": -3.0, "nombre": "A", "texto": "t"}]
+    especificacion = dashboard_mapa.especificacion_json([_feature("28079")], "Canarias", puntos)
+
+    assert "@@=pixels" not in especificacion
+    assert "@@=meters" not in especificacion
+    assert json.loads(especificacion)["layers"][1]["radiusMaxPixels"] == 8

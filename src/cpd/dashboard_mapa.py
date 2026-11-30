@@ -38,6 +38,25 @@ CLAVE_BUSQUEDA = "mapa_resultado_busqueda"
 #: Claves de los widgets de Mario que rellena el preset (ver ``dashboard.barra_lateral``).
 CLAVE_POTENCIA = "potencia"
 CLAVE_CARGA = "carga"
+#: Frontera entre municipios: el color de cada polígono oscurecido (``properties.borde``, de
+#: :func:`cpd.mapa.colores_borde`). El ancho va en metros para que crezca con el zoom: a
+#: escala de España (8.132 municipios) un ancho fijo en píxeles tapa el color; al acercarse a
+#: una provincia la frontera se ve nítida, hasta un máximo de 1,5 px.
+COLOR_FRONTERA = "properties.borde"
+ANCHO_FRONTERA_M = 150
+ANCHO_FRONTERA_MAX_PX = 1.5
+#: CPD existentes (PeeringDB) en el mapa del ranking: el naranja de Mario con borde blanco.
+COLOR_CPD_EXISTENTE = [224, 123, 57, 235]
+COLOR_BORDE_PUNTO = [255, 255, 255, 220]
+#: Radio en metros con límites en píxeles (pydeck convierte un texto como ``"pixels"`` en
+#: una expresión, así que no se puede fijar la unidad con ``radius_units``).
+RADIO_PUNTO_M = 2_000
+RADIO_PUNTO_MIN_PX = 4
+RADIO_PUNTO_MAX_PX = 8
+TEXTO_CPD_EXISTENTE = "CPD existente (PeeringDB)"
+ALTURA_MAPA_RANKING_PX = 520
+#: Zoom cuando el ranking se limita a una zona (comunidades o provincias), como hacía Mario.
+ZOOM_ZONA = 6.5
 
 
 # ------------------------------------------------------------------ barra lateral
@@ -121,21 +140,53 @@ class DeckSerializado:
         return self._json
 
 
-def especificacion_json(features: list[dict[str, Any]], vista: str) -> str:
-    """JSON compacto del mapa de municipios para una vista de ``mapa.VISTAS_MAPA``."""
-    latitud, longitud, zoom = mapa.VISTAS_MAPA[vista]
-    capa = pdk.Layer(
-        "GeoJsonLayer",
-        features,
-        id="municipios",
-        pickable=True,
-        stroked=False,
-        filled=True,
-        get_fill_color="properties.color",
-        auto_highlight=True,
-    )
+def especificacion_json(
+    features: list[dict[str, Any]],
+    vista: str | tuple[float, float, float],
+    puntos: list[dict[str, Any]] | None = None,
+) -> str:
+    """JSON compacto del mapa de municipios, con su frontera dibujada.
+
+    Args:
+        vista: nombre de ``mapa.VISTAS_MAPA`` o ``(latitud, longitud, zoom)``.
+        puntos: marcadores opcionales (``lat``, ``lon``, ``nombre``, ``texto``) que se pintan
+            encima de los municipios, p. ej. los CPD existentes.
+    """
+    latitud, longitud, zoom = mapa.VISTAS_MAPA[vista] if isinstance(vista, str) else vista
+    capas = [
+        pdk.Layer(
+            "GeoJsonLayer",
+            features,
+            id="municipios",
+            pickable=True,
+            stroked=True,
+            filled=True,
+            get_fill_color="properties.color",
+            get_line_color=COLOR_FRONTERA,
+            get_line_width=ANCHO_FRONTERA_M,  # metros: unidad por defecto de deck.gl
+            line_width_max_pixels=ANCHO_FRONTERA_MAX_PX,
+            auto_highlight=True,
+        )
+    ]
+    if puntos:
+        capas.append(
+            pdk.Layer(
+                "ScatterplotLayer",
+                puntos,
+                id="cpd_existentes",
+                pickable=True,
+                get_position=["lon", "lat"],
+                get_fill_color=COLOR_CPD_EXISTENTE,
+                get_line_color=COLOR_BORDE_PUNTO,
+                stroked=True,
+                get_radius=RADIO_PUNTO_M,
+                radius_min_pixels=RADIO_PUNTO_MIN_PX,
+                radius_max_pixels=RADIO_PUNTO_MAX_PX,
+                line_width_min_pixels=1,
+            )
+        )
     deck = pdk.Deck(
-        layers=[capa],
+        layers=capas,
         initial_view_state=pdk.ViewState(latitude=latitud, longitude=longitud, zoom=zoom),
         map_style=None,
     )
@@ -176,6 +227,46 @@ def dibujar_mapa(
         deck, on_select="rerun", selection_mode="single-object", key=f"mapa_{vista}",
         height=ALTURA_MAPA_PX,
     )  # fmt: skip
+
+
+def puntos_cpd_existentes(existentes: pd.DataFrame) -> list[dict[str, Any]]:
+    """Marcadores de los CPD existentes para :func:`especificacion_json`."""
+    return [
+        {"lat": float(f.lat), "lon": float(f.lon), "nombre": str(f.nombre), "texto": TEXTO_CPD_EXISTENTE}
+        for f in existentes.dropna(subset=["lat", "lon"]).itertuples()
+    ]  # fmt: skip
+
+
+@st.cache_resource(max_entries=MAX_MAPAS_EN_CACHE, show_spinner="Pintando el mapa…")
+def _mapa_ranking_cacheado(
+    _geometrias: list[dict[str, Any]],
+    _tabla: pd.DataFrame,
+    _puntos: list[dict[str, Any]],
+    vista: tuple[float, float, float],
+    firma: int,
+) -> DeckSerializado:
+    capa = mapa.definir_capa(_tabla, None)
+    features = mapa.construir_features(_geometrias, _tabla, capa)
+    return DeckSerializado(especificacion_json(features, vista, _puntos))
+
+
+def dibujar_mapa_ranking(
+    tabla: pd.DataFrame, existentes: pd.DataFrame, vista: tuple[float, float, float]
+) -> bool:
+    """Municipios pintados según su puntuación y CPD existentes encima (sin clic).
+
+    Returns:
+        ``False`` si aún no está el GeoJSON de los municipios (no se dibuja nada).
+    """
+    geometrias = cargar_geometrias()
+    if geometrias is None:
+        return False
+    puntos = puntos_cpd_existentes(existentes) if len(existentes) else []
+    valores = mapa.definir_capa(tabla, None).valores
+    firma = int(pd.util.hash_pandas_object(valores).sum()) + len(puntos)
+    deck = _mapa_ranking_cacheado(geometrias, tabla, puntos, vista, firma)
+    st.pydeck_chart(deck, height=ALTURA_MAPA_RANKING_PX, key="mapa_ranking")
+    return True
 
 
 # ------------------------------------------------------------------ selección y búsqueda
