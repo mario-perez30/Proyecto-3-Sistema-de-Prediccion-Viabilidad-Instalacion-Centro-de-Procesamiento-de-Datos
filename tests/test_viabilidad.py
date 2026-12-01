@@ -194,3 +194,45 @@ def test_el_motivo_de_exclusion_dice_que_minimo_no_se_cumple():
 
     assert resultado.loc["B", "motivo_exclusion"] == "menos de 120.000 habitantes a 50 km"
     assert not resultado.loc["A", "excluido"]
+
+
+def test_una_variable_sin_dato_puntua_neutra_y_no_excluye():
+    # Regresión: los municipios creados hace menos de 10 años (sin crecimiento) y Melilla (sin
+    # demanda de REE) quedaban excluidos por «datos incompletos».
+    demanda = pd.Series({"MD": 25e6, "AN": 40e6, "IB": 6e6})
+    tabla = v.variables(_municipios(), _clima(), demanda, v.ParametrosCPD())
+    tabla.loc[tabla["codigo_ine"] == "B", "crecimiento_10a_pct"] = float("nan")
+    filtros = v.Filtros(poblacion_50km_minima=0)
+
+    resultado = v.puntuar(tabla, filtros=filtros).set_index("codigo_ine")
+
+    assert not resultado.loc["B", "excluido"]
+    assert resultado.loc["B", "variables_sin_dato"] == "crecimiento_10a_pct"
+    assert resultado.loc["A", "variables_sin_dato"] == ""
+    assert pd.notna(resultado.loc["B", "puntuacion"])
+
+
+def test_la_nota_neutra_es_el_centro_de_la_escala():
+    criterio = (v.Criterio("x", "talento", "mayor"),)
+    tabla = pd.DataFrame(
+        {
+            "x": [0.0, 10.0, float("nan")],
+            "poblacion": [10_000] * 3,
+            "poblacion_50km": [500_000] * 3,
+        }
+    )
+
+    resultado = v.puntuar(tabla, criterios=criterio).sort_values("x")
+
+    # x = 0 -> peor (0), x = 10 -> mejor (100), sin dato -> centro de la escala
+    assert resultado["nota_talento"].tolist() == [0.0, 100.0, v.NOTA_NEUTRA]
+
+
+def test_sin_poblacion_si_se_excluye_por_datos_incompletos():
+    demanda = pd.Series({"MD": 25e6, "AN": 40e6, "IB": 6e6})
+    tabla = v.variables(_municipios(), _clima(), demanda, v.ParametrosCPD())
+    tabla.loc[tabla["codigo_ine"] == "B", "poblacion_50km"] = float("nan")
+
+    resultado = v.puntuar(tabla, filtros=v.Filtros(poblacion_50km_minima=0)).set_index("codigo_ine")
+
+    assert resultado.loc["B", "motivo_exclusion"] == "datos incompletos"

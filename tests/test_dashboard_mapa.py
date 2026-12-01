@@ -145,3 +145,15 @@ def test_el_interruptor_de_la_barra_lateral_cambia_la_escala_de_los_mapas():
     at.sidebar.toggle[0].set_value(True).run()
 
     assert at.markdown[0].value == "viridis"
+
+
+def test_las_variables_sin_dato_se_muestran_con_su_descripcion():
+    from cpd import dashboard_mapa
+
+    texto = dashboard_mapa.texto_variables_sin_dato("crecimiento_10a_pct, peso_cpd_red_ccaa_pct")
+
+    assert texto == (
+        "crecimiento de la población en 10 años (%); "
+        "consumo del cpd sobre la demanda de su comunidad (%)"
+    )
+    assert dashboard_mapa.texto_variables_sin_dato("desconocida") == "desconocida"

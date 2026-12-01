@@ -19,7 +19,7 @@ from cpd.costes import cargar_prevision
 from cpd.ficha_costes import AjustesCostes, Rango
 from cpd.formatos import fmt_meur, fmt_num
 from cpd.mapa import FichaMunicipio
-from cpd.viabilidad import ParametrosCPD
+from cpd.viabilidad import CRITERIOS, ParametrosCPD
 
 NOMBRE_GEOJSON = "mapa_municipios.geojson"
 ALTURA_MAPA_PX = 560
@@ -251,6 +251,13 @@ def dibujar_mapa(
     )  # fmt: skip
 
 
+def texto_variables_sin_dato(variables: str) -> str:
+    """Descripción legible de las variables sin dato (``crecimiento_10a_pct`` -> su texto)."""
+    descripciones = {c.variable: c.descripcion for c in CRITERIOS}
+    nombres = [v.strip() for v in variables.split(",") if v.strip()]
+    return "; ".join(descripciones.get(v, v).lower() for v in nombres)
+
+
 def puntos_cpd_existentes(existentes: pd.DataFrame) -> list[dict[str, Any]]:
     """Marcadores de los CPD existentes para :func:`especificacion_json`."""
     return [
@@ -405,6 +412,11 @@ def mostrar_ficha(
     st.subheader(f"{ficha.nombre} ({ficha.provincia})")
     if ficha.excluido:
         st.warning(f"Municipio excluido del ranking: {ficha.motivo_exclusion}")
+    if ficha.variables_sin_dato:
+        st.info(
+            f"Sin dato: {texto_variables_sin_dato(ficha.variables_sin_dato)}. Puntúa con la nota "
+            "neutra (50 sobre 100), que no premia ni penaliza."
+        )
     c1, c2 = st.columns(2)
     c1.metric("Puntuación (0-100)", fmt_num(ficha.puntuacion, 1))
     puesto = "—" if ficha.ranking is None else f"{fmt_num(ficha.ranking)}º"

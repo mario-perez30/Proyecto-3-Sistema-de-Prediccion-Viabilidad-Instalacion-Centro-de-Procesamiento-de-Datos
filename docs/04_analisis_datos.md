@@ -274,7 +274,8 @@ La amplitud entre escenarios (de 10 a 65 M€ al año) muestra que **el precio d
 ### Método: análisis multicriterio
 
 1. Para cada municipio se calculan las variables según el CPD que se quiere instalar (por defecto, 50 MW TI, PUE 1,3 y carga del 75 %).
-2. **Exclusiones**: municipios con menos de 5.000 habitantes (sin suelo industrial, servicios ni accesos para un CPD grande), con menos de 100.000 habitantes a 50 km (sin personal técnico) o sin datos. Opcionalmente, islas, Ceuta y Melilla. Quedan **1.292 candidatos**.
+2. **Exclusiones**: municipios con menos de 5.000 habitantes (sin suelo industrial, servicios ni accesos para un CPD grande) o con menos de 100.000 habitantes a 50 km (sin personal técnico). Son dos filtros distintos y los dos se pueden cambiar en el dashboard (a 0 se desactivan); el motivo de exclusión dice cuál no se cumple. Opcionalmente, islas, Ceuta y Melilla. Quedan **1.293 candidatos**.
+   **Datos ausentes**: una variable sin dato no excluye el municipio, sino que puntúa con la **nota neutra de 50** (el centro de la escala, ni premia ni penaliza), y la columna `variables_sin_dato` lo registra. Afecta a 16 municipios: 15 creados hace menos de 10 años, sin crecimiento de población, y Melilla, cuya demanda no publica REE. Antes quedaban excluidos por «datos incompletos»; ahora solo se excluye si falta la población, sin la que no se pueden aplicar los filtros.
    Si se elige una **zona** (comunidades o provincias), también se excluyen los municipios de fuera.
 3. Cada variable se normaliza de 0 a 100 entre los candidatos (min-max recortado a los percentiles 2 y 98). Con una zona elegida, la escala se calcula solo dentro de ella: la nota responde a "¿cuál es el mejor municipio de esta zona?" y **no se puede comparar con la de otra zona**.
 4. Las variables se agregan en dimensiones y las dimensiones, con sus pesos, en la puntuación global. Las dimensiones sin datos se excluyen y se reescalan las demás.
@@ -547,7 +548,7 @@ Ejecución del 30-11-2026 (`models/validacion/metricas.json`): 69 instalaciones 
 |---|---|---|---|---|
 | Referencia (prevalencia) | 0,31 | 0,003 | 0,6 % | 0,004 |
 | **Regresión logística (elegida)** | 0,91 | **0,27** | 40 % | 0,36 |
-| Random Forest | 0,97 | 0,25 | 57 % | 0,30 |
+| Random Forest | 0,97 | 0,26 | 55 % | 0,31 |
 | Gradient boosting (HGB) | 0,93 | 0,17 | 46 % | 0,22 |
 
 ![Validación cruzada espacial frente a aleatoria](figuras/13_validacion_cv.png)
@@ -555,7 +556,7 @@ Ejecución del 30-11-2026 (`models/validacion/metricas.json`): 69 instalaciones 
 - **Hay señal muy por encima del azar** aun prediciendo comunidades que el modelo no ha visto: un PR-AUC de 0,27 es unas 64 veces la prevalencia (0,0042). Pero la precisión absoluta es baja: entre los 100 municipios más probables, solo unos 14 tienen CPD.
 - **Ignorar la geografía infla las métricas**: la partición aleatoria da un PR-AUC de 0,36 frente a 0,27 de la espacial.
 - **Sensibilidad sin «gran ciudad»** (sin población a 50 km ni distancia al IXP): el PR-AUC espacial casi no cambia (0,28 la logística, 0,25 el Random Forest). El modelo reconstruye la señal urbana con otras variables (densidad, aeropuerto, suelo industrial), así que aprende sobre todo **dónde está hoy el mercado**.
-- **SHAP** (Random Forest): las variables que más pesan son la distancia al aeropuerto (15 % de la importancia; menos distancia, más CPD), la densidad (11 %), el % de suelo industrial (11 %), la población (10 %) y la distancia a la subestación de 220 kV (5,5 %).
+- **SHAP** (Random Forest): las variables que más pesan son la distancia al aeropuerto (14 % de la importancia; menos distancia, más CPD), la densidad (10 %), el % de suelo industrial (10 %), la población (10 %) y la distancia a la subestación de 220 kV (6 %).
 
 ![SHAP del mejor modelo de árboles](figuras/13_validacion_shap.png)
 
@@ -568,7 +569,7 @@ Ejecución del 30-11-2026 (`models/validacion/metricas.json`): 69 instalaciones 
 | Puntuación media de los municipios con CPD / sin CPD | 64,7 / 46,1 | — |
 | Spearman entre puntuación y probabilidad del modelo | 0,67 | — |
 | Municipios en común entre ambos top 100 | 22 | — |
-| ROC-AUC solo entre los 1.292 candidatos | 0,75 | 0,5 |
+| ROC-AUC solo entre los 1.293 candidatos | 0,75 | 0,5 |
 
 Por dimensión, las que mejor separan los municipios con CPD son transporte (ROC-AUC 0,96), suelo (0,93), talento (0,89) y conectividad (0,85). **Clima (0,31) y agua (0,39) van al revés**: los CPD reales están en Madrid y Barcelona, más cálidas y con más estrés hídrico que el norte. No es un error: la puntuación valora lo que conviene a un CPD nuevo (refrigeración y agua más baratas), mientras que el mercado actual se ha instalado cerca de los clientes. Es la diferencia entre **idoneidad del sitio** y **ubicación del mercado**, y conviene explicarla en la defensa.
 

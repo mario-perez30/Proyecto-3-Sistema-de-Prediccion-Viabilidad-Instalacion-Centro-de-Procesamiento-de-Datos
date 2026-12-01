@@ -115,6 +115,12 @@ PESOS_DIMENSION: dict[str, float] = {
 }
 #: Densidad típica de un municipio periurbano con suelo industrial (hab/km²).
 DENSIDAD_OBJETIVO = 1_000
+#: Nota (0-100) de una variable sin dato: el centro de la escala, para que no premie ni
+#: penalice. Afecta, por ejemplo, al crecimiento de los municipios creados hace menos de 10
+#: años y al peso en la demanda de Melilla, que REE no publica.
+NOTA_NEUTRA = 50.0
+#: Variables sin las que no se pueden aplicar los filtros: si faltan, el municipio se excluye.
+VARIABLES_FILTRO = ("poblacion", "poblacion_50km")
 #: Dimensiones sin datos todavía y su responsable.
 PENDIENTES = {
     "conectividad": "falta conectividad_municipios.parquet (cpd.etl.conectividad)",
@@ -262,7 +268,9 @@ def puntuar(
     )
     if filtros.excluir_extrapeninsulares:
         motivo[resultado["sistema_peninsular"] == 0] = "sistema eléctrico extrapeninsular"
-    motivo[resultado[[c.variable for c in criterios]].isna().any(axis=1)] = "datos incompletos"
+    # Solo se excluye por falta de datos si no se pueden aplicar los filtros de población. Una
+    # variable de un criterio sin dato no excluye: recibe la nota neutra (paso 2).
+    motivo[resultado[list(VARIABLES_FILTRO)].isna().any(axis=1)] = "datos incompletos"
     if filtros.comunidades:
         motivo[~resultado["codigo_ccaa"].isin(filtros.comunidades)] = "fuera de la zona elegida"
     if filtros.provincias:
@@ -273,12 +281,19 @@ def puntuar(
     if not candidatos.any():
         raise ValueError("Ningún municipio pasa los filtros de exclusión (o la zona elegida)")
 
-    # 2. Nota de cada dimensión y puntuación global.
+    # 2. Nota de cada dimensión y puntuación global. Una variable sin dato recibe la nota
+    # neutra (ni premia ni penaliza) y queda anotada en ``variables_sin_dato``.
+    variables = [c.variable for c in criterios]
+    sin_dato = resultado[variables].isna()
+    resultado["variables_sin_dato"] = sin_dato.apply(
+        lambda fila: ", ".join(fila.index[fila]), axis=1
+    )
     notas: dict[str, pd.Series] = {}
     for dimension in dict.fromkeys(c.dimension for c in criterios):
         propios = [c for c in criterios if c.dimension == dimension]
         suma = sum(
-            normalizar(resultado[c.variable], c.sentido, c.log, candidatos) * c.peso
+            normalizar(resultado[c.variable], c.sentido, c.log, candidatos).fillna(NOTA_NEUTRA)
+            * c.peso
             for c in propios
         )
         notas[dimension] = suma / sum(c.peso for c in propios)
@@ -396,7 +411,7 @@ def ejecutar(
     columnas = [
         "ranking", "codigo_ine", "nombre", "provincia", "ccaa", "puntuacion",
         *[c for c in tabla.columns if c.startswith("nota_")], "punto_fuerte", "punto_debil",
-        "excluido", "motivo_exclusion", "poblacion", "poblacion_50km", "estacion",
+        "excluido", "motivo_exclusion", "variables_sin_dato", "poblacion", "poblacion_50km", "estacion",
         "grados_dia_refrigeracion", "dias_calor_35", "peso_cpd_red_ccaa_pct",
         "dist_salida_autovia_km", "aeropuerto", "dist_aeropuerto_km", "lat", "lon",
     ]  # fmt: skip

@@ -22,12 +22,12 @@
   },
   "dimensiones_pendientes": {},
   "municipios": 8132,
-  "excluidos": 6840,
+  "excluidos": 6839,
   "validacion_cpd_existentes": {
     "cpd": 69,
     "municipios_con_cpd": 37,
     "percentil_mediano": 90.5,
     "pct_en_el_25_superior": 75.4,
-    "pct_en_el_10_superior": 52.2
+    "pct_en_el_10_superior": 55.1
   }
 }

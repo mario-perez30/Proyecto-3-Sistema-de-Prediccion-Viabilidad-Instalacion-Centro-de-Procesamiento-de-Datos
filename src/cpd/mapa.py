@@ -265,6 +265,8 @@ class FichaMunicipio:
     notas: dict[str, float]
     punto_fuerte: str | None
     punto_debil: str | None
+    #: Variables sin dato que puntúan con la nota neutra (``None`` si no falta ninguna).
+    variables_sin_dato: str | None = None
 
 
 def _numero(valor: Any) -> float | None:
@@ -301,4 +303,5 @@ def construir_ficha(tabla: pd.DataFrame, codigo_ine: str) -> FichaMunicipio | No
         notas=notas,
         punto_fuerte=_texto_o_none(fila.get("punto_fuerte")),
         punto_debil=_texto_o_none(fila.get("punto_debil")),
+        variables_sin_dato=_texto_o_none(fila.get("variables_sin_dato")),
     )
