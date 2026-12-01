@@ -187,6 +187,7 @@ def _puntuar(args: argparse.Namespace) -> int:
     cpd = viabilidad.ParametrosCPD(args.potencia_mw, args.pue, args.factor_carga)
     filtros = viabilidad.Filtros(
         poblacion_municipio_minima=args.poblacion_minima,
+        poblacion_50km_minima=args.poblacion_50km_minima,
         excluir_extrapeninsulares=args.excluir_islas,
         comunidades=tuple(args.comunidad),
         provincias=tuple(args.provincia),
@@ -254,7 +255,15 @@ def crear_parser() -> argparse.ArgumentParser:
     p.add_argument("--potencia-mw", type=float, default=50.0, help="potencia TI del CPD (MW)")
     p.add_argument("--pue", type=float, default=1.3, help="PUE del CPD")
     p.add_argument("--factor-carga", type=float, default=0.75, help="uso medio de la potencia")
-    p.add_argument("--poblacion-minima", type=float, default=5000, help="habitantes mínimos")
+    p.add_argument(
+        "--poblacion-minima", type=float, default=5000, help="habitantes mínimos del municipio"
+    )
+    p.add_argument(
+        "--poblacion-50km-minima",
+        type=float,
+        default=100_000,
+        help="habitantes mínimos a menos de 50 km (0 = sin este filtro)",
+    )
     p.add_argument("--excluir-islas", action="store_true", help="solo sistema peninsular")
     p.add_argument(
         "--comunidad",

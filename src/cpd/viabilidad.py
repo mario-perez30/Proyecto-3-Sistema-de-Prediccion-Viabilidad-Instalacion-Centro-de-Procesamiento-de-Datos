@@ -126,6 +126,8 @@ PENDIENTES = {
 class Filtros:
     """Condiciones de exclusión."""
 
+    #: Mercado de personal técnico y servicios: habitantes de todos los municipios cuyo
+    #: centroide está a menos de 50 km. Es independiente del mínimo del propio municipio.
     poblacion_50km_minima: float = 100_000
     #: Un CPD grande necesita suelo industrial, servicios municipales y accesos.
     poblacion_municipio_minima: float = 5_000
@@ -204,6 +206,11 @@ def variables(
 # ---------------------------------------------------------------------------
 
 
+def _miles(valor: float) -> str:
+    """Entero con punto de miles, como en el resto de la interfaz (``100.000``)."""
+    return f"{valor:,.0f}".replace(",", ".")
+
+
 def normalizar(
     serie: pd.Series, sentido: str, log: bool = False, referencia: pd.Series | None = None
 ) -> pd.Series:
@@ -244,12 +251,14 @@ def puntuar(
     criterios = tuple(c for c in criterios if c.variable in resultado.columns)
 
     # 1. Exclusiones (antes de puntuar, para normalizar solo entre candidatos).
+    # Los motivos llevan la cifra del filtro: hay dos mínimos de población distintos (del
+    # municipio y a 50 km) y con un texto genérico se confundían.
     motivo = pd.Series("", index=resultado.index)
     motivo[resultado["poblacion"] < filtros.poblacion_municipio_minima] = (
-        "municipio más pequeño que el mínimo"
+        f"menos de {_miles(filtros.poblacion_municipio_minima)} habitantes en el municipio"
     )
     motivo[resultado["poblacion_50km"] < filtros.poblacion_50km_minima] = (
-        "menos de la población mínima a 50 km"
+        f"menos de {_miles(filtros.poblacion_50km_minima)} habitantes a 50 km"
     )
     if filtros.excluir_extrapeninsulares:
         motivo[resultado["sistema_peninsular"] == 0] = "sistema eléctrico extrapeninsular"

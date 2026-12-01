@@ -46,10 +46,12 @@ def calcular(
     pesos: tuple,
     comunidades: tuple = (),
     provincias: tuple = (),
+    poblacion_50km_minima: float = viabilidad.Filtros.poblacion_50km_minima,
 ) -> pd.DataFrame:
     indicadores, demanda = cargar_base()
     cpd = viabilidad.ParametrosCPD(potencia, pue, carga)
     filtros = viabilidad.Filtros(
+        poblacion_50km_minima=poblacion_50km_minima,
         poblacion_municipio_minima=poblacion_minima,
         excluir_extrapeninsulares=sin_islas,
         comunidades=comunidades,
@@ -128,8 +130,15 @@ def barra_lateral() -> dict:
     ajustes_costes = dashboard_mapa.seccion_costes()
     st.sidebar.header("Filtros")
     poblacion = st.sidebar.number_input(
-        "Habitantes mínimos del municipio", 0, 100_000, 5_000, step=1_000
-    )
+        "Habitantes mínimos del municipio", 0, 100_000, 5_000, step=1_000,
+        help="Un CPD grande necesita suelo industrial, servicios municipales y accesos",
+    )  # fmt: skip
+    poblacion_50km = st.sidebar.number_input(
+        "Habitantes mínimos a 50 km", 0, 5_000_000,
+        int(viabilidad.Filtros.poblacion_50km_minima), step=50_000,
+        help="Suma de los municipios a menos de 50 km: personal técnico y servicios. "
+        "Es un filtro distinto del mínimo del propio municipio; ponlo a 0 para desactivarlo",
+    )  # fmt: skip
     sin_islas = st.sidebar.checkbox("Solo sistema peninsular")
     municipios = cargar_base()[0]
     nombres_ccaa = dict(municipios[["ccaa", "codigo_ccaa"]].drop_duplicates().to_numpy())
@@ -160,6 +169,7 @@ def barra_lateral() -> dict:
         "cargos": cargos,
         "costes": ajustes_costes,
         "poblacion": poblacion,
+        "poblacion_50km": poblacion_50km,
         "sin_islas": sin_islas,
         "comunidades": tuple(nombres_ccaa[c] for c in elegidas),
         "provincias": tuple(provincias),
@@ -422,6 +432,7 @@ def main() -> None:
         tuple(parametros["pesos"].items()),
         parametros["comunidades"],
         parametros["provincias"],
+        parametros["poblacion_50km"],
     )
     # «Mapa» va primero: es la entrada principal (clic en un municipio -> ficha con costes).
     mapa_tab, ranking, simular, energia, modelos = st.tabs(

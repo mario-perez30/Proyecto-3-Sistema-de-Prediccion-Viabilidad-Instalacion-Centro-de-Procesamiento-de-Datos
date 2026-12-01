@@ -75,7 +75,7 @@ def test_puntuar_excluye_ordena_y_explica():
     tabla = v.variables(_municipios(), _clima(), demanda, v.ParametrosCPD())
     resultado = v.puntuar(tabla, filtros=v.Filtros(poblacion_50km_minima=0)).set_index("codigo_ine")
     assert resultado.loc["D", "excluido"]
-    assert resultado.loc["D", "motivo_exclusion"] == "municipio más pequeño que el mínimo"
+    assert resultado.loc["D", "motivo_exclusion"] == "menos de 5.000 habitantes en el municipio"
     assert pd.isna(resultado.loc["D", "ranking"])
     assert resultado.loc["A", "puntuacion"] > resultado.loc["B", "puntuacion"]  # más fresco
     assert resultado.loc["B", "punto_debil"] == "clima"
@@ -170,3 +170,27 @@ def test_cpd_existentes_lee_la_cache(tmp_path):
     ruta.write_text(json.dumps({"data": datos}), encoding="utf-8")
     tabla = v.cpd_existentes(ruta)
     assert list(tabla["nombre"]) == ["CPD 1"]
+
+
+def test_con_los_dos_minimos_a_cero_nadie_queda_excluido_por_poblacion():
+    # Regresión: con el mínimo del municipio a 0 seguían excluidos los municipios con menos
+    # de 100.000 habitantes a 50 km (un segundo filtro que no se podía cambiar).
+    demanda = pd.Series({"MD": 25e6, "AN": 40e6, "IB": 6e6})
+    tabla = v.variables(_municipios(), _clima(), demanda, v.ParametrosCPD())
+    filtros = v.Filtros(poblacion_municipio_minima=0, poblacion_50km_minima=0)
+
+    resultado = v.puntuar(tabla, filtros=filtros)
+
+    assert not resultado["motivo_exclusion"].str.contains("habitantes").any()
+
+
+def test_el_motivo_de_exclusion_dice_que_minimo_no_se_cumple():
+    demanda = pd.Series({"MD": 25e6, "AN": 40e6, "IB": 6e6})
+    tabla = v.variables(_municipios(), _clima(), demanda, v.ParametrosCPD())
+    tabla.loc[tabla["codigo_ine"] == "B", "poblacion_50km"] = 10  # solo B queda por debajo
+    filtros = v.Filtros(poblacion_municipio_minima=0, poblacion_50km_minima=120_000)
+
+    resultado = v.puntuar(tabla, filtros=filtros).set_index("codigo_ine")
+
+    assert resultado.loc["B", "motivo_exclusion"] == "menos de 120.000 habitantes a 50 km"
+    assert not resultado.loc["A", "excluido"]
