@@ -203,10 +203,15 @@ def pestana_ranking(tabla: pd.DataFrame) -> None:
         if zona
         else mapa.VISTAS_MAPA["Península y Baleares"]
     )
-    if dashboard_mapa.dibujar_mapa_ranking(tabla, existentes, vista):
+    daltonico = st.toggle(
+        "Modo daltónico",
+        key="ranking_daltonico",
+        help="Cambia la escala rojo → verde por viridis (morado → amarillo), que se distingue "
+        "con cualquier tipo de daltonismo y también en escala de grises.",
+    )
+    if dashboard_mapa.dibujar_mapa_ranking(tabla, existentes, vista, daltonico):
         st.caption(
-            "Color según la puntuación (0-100): más oscuro = mejor; gris = excluido. "
-            "Puntos naranjas: CPD existentes (PeeringDB)."
+            "Gris = municipio excluido por los filtros. Puntos negros: CPD existentes (PeeringDB)."
         )
     else:
         st.warning(

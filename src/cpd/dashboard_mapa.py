@@ -45,9 +45,10 @@ CLAVE_CARGA = "carga"
 COLOR_FRONTERA = "properties.borde"
 ANCHO_FRONTERA_M = 150
 ANCHO_FRONTERA_MAX_PX = 1.5
-#: CPD existentes (PeeringDB) en el mapa del ranking: el naranja de Mario con borde blanco.
-COLOR_CPD_EXISTENTE = [224, 123, 57, 235]
-COLOR_BORDE_PUNTO = [255, 255, 255, 220]
+#: CPD existentes (PeeringDB) en el mapa del ranking: negro con borde blanco, que se distingue
+#: sobre las dos escalas (el naranja se confundía con los tonos medios del semáforo).
+COLOR_CPD_EXISTENTE = [20, 20, 20, 240]
+COLOR_BORDE_PUNTO = [255, 255, 255, 240]
 #: Radio en metros con límites en píxeles (pydeck convierte un texto como ``"pixels"`` en
 #: una expresión, así que no se puede fijar la unidad con ``radius_units``).
 RADIO_PUNTO_M = 2_000
@@ -243,17 +244,39 @@ def _mapa_ranking_cacheado(
     _tabla: pd.DataFrame,
     _puntos: list[dict[str, Any]],
     vista: tuple[float, float, float],
+    rampa: mapa.Rampa,
     firma: int,
 ) -> DeckSerializado:
     capa = mapa.definir_capa(_tabla, None)
-    features = mapa.construir_features(_geometrias, _tabla, capa)
+    features = mapa.construir_features(
+        _geometrias, _tabla, capa, rampa, mapa.rango_de_valores(capa)
+    )
     return DeckSerializado(especificacion_json(features, vista, _puntos))
 
 
+def rampa_ranking(daltonico: bool) -> mapa.Rampa:
+    """Escala del ranking: semáforo (rojo → verde) o viridis en el modo daltónico."""
+    return mapa.RAMPA_DALTONICO if daltonico else mapa.RAMPA_SEMAFORO
+
+
+def leyenda_html(rampa: mapa.Rampa, rango: tuple[float, float]) -> str:
+    """Barra de color «menos viable → más viable» con la puntuación de cada extremo."""
+    minimo, maximo = (fmt_num(v, 1) for v in rango)
+    return (
+        '<div style="margin:0.25rem 0 0.5rem">'
+        f'<div style="height:12px;border-radius:6px;background:{mapa.degradado_css(rampa)}"></div>'
+        '<div style="display:flex;justify-content:space-between;font-size:0.8rem;opacity:0.8">'
+        f"<span>Menos viable ({minimo})</span><span>Más viable ({maximo})</span></div></div>"
+    )  # fmt: skip
+
+
 def dibujar_mapa_ranking(
-    tabla: pd.DataFrame, existentes: pd.DataFrame, vista: tuple[float, float, float]
+    tabla: pd.DataFrame,
+    existentes: pd.DataFrame,
+    vista: tuple[float, float, float],
+    daltonico: bool = False,
 ) -> bool:
-    """Municipios pintados según su puntuación y CPD existentes encima (sin clic).
+    """Municipios pintados según su puntuación, con leyenda, y CPD existentes encima (sin clic).
 
     Returns:
         ``False`` si aún no está el GeoJSON de los municipios (no se dibuja nada).
@@ -261,10 +284,12 @@ def dibujar_mapa_ranking(
     geometrias = cargar_geometrias()
     if geometrias is None:
         return False
+    rampa = rampa_ranking(daltonico)
     puntos = puntos_cpd_existentes(existentes) if len(existentes) else []
-    valores = mapa.definir_capa(tabla, None).valores
-    firma = int(pd.util.hash_pandas_object(valores).sum()) + len(puntos)
-    deck = _mapa_ranking_cacheado(geometrias, tabla, puntos, vista, firma)
+    capa = mapa.definir_capa(tabla, None)
+    firma = int(pd.util.hash_pandas_object(capa.valores).sum()) + len(puntos)
+    deck = _mapa_ranking_cacheado(geometrias, tabla, puntos, vista, rampa, firma)
+    st.markdown(leyenda_html(rampa, mapa.rango_de_valores(capa)), unsafe_allow_html=True)
     st.pydeck_chart(deck, height=ALTURA_MAPA_RANKING_PX, key="mapa_ranking")
     return True
 

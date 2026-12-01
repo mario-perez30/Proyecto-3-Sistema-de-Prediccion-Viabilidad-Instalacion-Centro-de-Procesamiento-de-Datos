@@ -39,8 +39,27 @@ COLOR_SIN_DATO = (200, 200, 200, 160)
 #: relleno (el mapa conserva la escala) y de cerca perfila cada término municipal.
 FACTOR_OSCURECER_BORDE = 0.55
 ALFA_BORDE = 255
+Rampa = tuple[tuple[int, int, int], ...]
 #: Rampa de un solo tono (claro -> oscuro): más oscuro = mejor nota.
-RAMPA_NOTA: tuple[tuple[int, int, int], ...] = ((235, 243, 251), (107, 174, 214), (8, 48, 107))
+RAMPA_NOTA: Rampa = ((235, 243, 251), (107, 174, 214), (8, 48, 107))
+#: Escala de color de menos a más viable para el ranking (de rojo a verde, «semáforo»;
+#: paleta RdYlGn de ColorBrewer, 5 clases).
+RAMPA_SEMAFORO: Rampa = (
+    (215, 48, 39),
+    (252, 141, 89),
+    (254, 224, 139),
+    (145, 207, 96),
+    (26, 152, 80),
+)
+#: Modo daltónico: viridis (de morado oscuro a amarillo). Es perceptualmente uniforme y se
+#: distingue con protanopía, deuteranopía y tritanopía, y también en escala de grises.
+RAMPA_DALTONICO: Rampa = (
+    (68, 1, 84),
+    (59, 82, 139),
+    (33, 145, 140),
+    (94, 201, 98),
+    (253, 231, 37),
+)
 #: Vistas del mapa: (latitud, longitud, zoom).
 VISTAS_MAPA: dict[str, tuple[float, float, float]] = {
     "Península y Baleares": (39.9, -3.5, 4.9),
@@ -115,6 +134,23 @@ def colores_rgba(
     return rgba
 
 
+def rango_de_valores(capa: CapaMapa) -> tuple[float, float]:
+    """Mínimo y máximo de los valores pintados (sin excluidos), para estirar la escala.
+
+    Si no hay valores o son todos iguales, devuelve la escala completa (0, 100).
+    """
+    valores = capa.valores.dropna()
+    if valores.empty or valores.min() == valores.max():
+        return NOTA_MIN, NOTA_MAX
+    return float(valores.min()), float(valores.max())
+
+
+def degradado_css(rampa: Rampa) -> str:
+    """``linear-gradient`` CSS de izquierda (nota baja) a derecha (nota alta) para la leyenda."""
+    paradas = ", ".join(f"rgb({r}, {g}, {b})" for r, g, b in rampa)
+    return f"linear-gradient(to right, {paradas})"
+
+
 def colores_borde(rellenos: np.ndarray) -> np.ndarray:
     """Color de frontera ``(n, 4)`` ``uint8``: el del relleno oscurecido y opaco."""
     bordes = rellenos.copy()
@@ -131,15 +167,25 @@ def texto_valor(valor: float, etiqueta: str, motivo: str = "") -> str:
 
 
 def construir_features(
-    geometrias: Sequence[Mapping[str, Any]], tabla: pd.DataFrame, capa: CapaMapa
+    geometrias: Sequence[Mapping[str, Any]],
+    tabla: pd.DataFrame,
+    capa: CapaMapa,
+    rampa: Rampa = RAMPA_NOTA,
+    rango: tuple[float, float] | None = None,
 ) -> list[dict[str, Any]]:
-    """Features con ``color`` y ``texto`` por municipio (reutiliza las geometrías sin copiarlas)."""
+    """Features con ``color`` y ``texto`` por municipio (reutiliza las geometrías sin copiarlas).
+
+    Args:
+        rampa: escala de color de la nota más baja a la más alta.
+        rango: valores que corresponden al primer y al último color (por defecto, 0 y 100).
+    """
     codigos = [f["properties"][CLAVE] for f in geometrias]
     indexada = tabla.set_index(CLAVE)
     valores = capa.valores.reindex(codigos).to_numpy(dtype=float)
     motivos = indexada["motivo_exclusion"].reindex(codigos).fillna("").tolist()
     nombres = indexada["nombre"].reindex(codigos).fillna("").tolist()
-    rellenos = colores_rgba(valores)
+    minimo, maximo = rango if rango is not None else (NOTA_MIN, NOTA_MAX)
+    rellenos = colores_rgba(valores, rampa, minimo, maximo)
     colores = rellenos.tolist()
     bordes = colores_borde(rellenos).tolist()
     return [

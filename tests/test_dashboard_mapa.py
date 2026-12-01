@@ -112,3 +112,13 @@ def test_ninguna_capa_usa_unidades_en_texto():
     assert "@@=pixels" not in especificacion
     assert "@@=meters" not in especificacion
     assert json.loads(especificacion)["layers"][1]["radiusMaxPixels"] == 8
+
+
+def test_el_modo_daltonico_cambia_a_viridis_y_la_leyenda_lo_refleja():
+    from cpd import dashboard_mapa, mapa
+
+    assert dashboard_mapa.rampa_ranking(False) == mapa.RAMPA_SEMAFORO
+    assert dashboard_mapa.rampa_ranking(True) == mapa.RAMPA_DALTONICO
+    leyenda = dashboard_mapa.leyenda_html(mapa.RAMPA_DALTONICO, (22.8, 80.4))
+    assert "rgb(68, 1, 84)" in leyenda
+    assert "Menos viable (22,8)" in leyenda and "Más viable (80,4)" in leyenda

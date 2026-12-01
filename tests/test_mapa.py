@@ -184,3 +184,65 @@ def test_la_frontera_es_el_relleno_oscurecido_y_opaco():
 
     assert borde.tolist() == [[110, 55, 28, 255]]
     assert rellenos.tolist() == [[200, 100, 50, 215]]  # no modifica el relleno
+
+
+def test_las_escalas_del_ranking_van_de_menos_a_mas_viable():
+    import numpy as np
+
+    from cpd import mapa as m
+
+    for rampa in (m.RAMPA_SEMAFORO, m.RAMPA_DALTONICO):
+        colores = m.colores_rgba(np.array([0.0, 100.0]), rampa)
+        assert tuple(colores[0, :3]) == rampa[0]  # nota 0 -> primer color (menos viable)
+        assert tuple(colores[1, :3]) == rampa[-1]  # nota 100 -> último color (más viable)
+    # Viridis sube de luminosidad de forma monótona: se lee también en escala de grises.
+    luminosidad = [0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b in m.RAMPA_DALTONICO]
+    assert luminosidad == sorted(luminosidad)
+
+
+def test_construir_features_usa_la_escala_pedida():
+    import pandas as pd
+
+    from cpd import mapa as m
+
+    tabla = pd.DataFrame(
+        {
+            "codigo_ine": ["28079"],
+            "nombre": ["Madrid"],
+            "puntuacion": [100.0],
+            "excluido": [False],
+            "motivo_exclusion": [""],
+        }
+    )
+    geometrias = [{"geometry": None, "properties": {"codigo_ine": "28079"}}]
+
+    feature = m.construir_features(geometrias, tabla, m.definir_capa(tabla), m.RAMPA_SEMAFORO)[0]
+
+    assert feature["properties"]["color"][:3] == list(m.RAMPA_SEMAFORO[-1])
+
+
+def test_degradado_css_recorre_la_rampa_en_orden():
+    from cpd import mapa as m
+
+    css = m.degradado_css(((1, 2, 3), (4, 5, 6)))
+
+    assert css == "linear-gradient(to right, rgb(1, 2, 3), rgb(4, 5, 6))"
+
+
+def test_la_escala_se_estira_entre_el_peor_y_el_mejor_candidato():
+    import pandas as pd
+
+    from cpd import mapa as m
+
+    tabla = pd.DataFrame(
+        {
+            "codigo_ine": ["00001", "00002", "00003"],
+            "puntuacion": [20.0, 80.0, 99.0],
+            "excluido": [False, False, True],  # el excluido no cuenta para el rango
+        }
+    )
+    capa = m.definir_capa(tabla)
+
+    assert m.rango_de_valores(capa) == (20.0, 80.0)
+    vacia = m.definir_capa(tabla.assign(excluido=True))
+    assert m.rango_de_valores(vacia) == (m.NOTA_MIN, m.NOTA_MAX)
