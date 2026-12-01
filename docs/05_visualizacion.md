@@ -41,7 +41,7 @@ El dashboard (`streamlit run app.py`) usa **Plotly**, que es interactivo: zoom, 
 
 | Visualización | Tipo | Pregunta que responde | Decisión de diseño |
 |---|---|---|---|
-| Mapa de viabilidad | Mapa de puntos sobre cartografía (OpenStreetMap / CARTO) | ¿Dónde están los mejores municipios? | Color continuo *viridis* (legible para daltónicos y en blanco y negro); los CPD existentes, en naranja, para contrastar con el mercado real; los excluidos no se dibujan para no saturar el mapa |
+| Mapa de viabilidad (pestaña Ranking) | Mapa coroplético de los 8.132 municipios (pydeck) | ¿Dónde están los mejores municipios? | Cada municipio se pinta con la escala de color de la sección 5.5 (rojo → verde, o *viridis* en modo daltónico) con su frontera; los CPD existentes, como puntos negros con borde blanco, para contrastar con el mercado real; los excluidos, en gris |
 | Tabla del ranking | Tabla con barras de progreso por dimensión | ¿Por qué un municipio puntúa alto o bajo? | Cada nota de 0 a 100 se ve como una barra, así se comparan dimensiones de un vistazo; punto fuerte y punto débil en texto |
 | Indicadores del simulador | Tarjetas (KPI) | ¿Cuánto consumirá y costará el CPD? ¿Cuánto pesa en la red? | El valor central en grande y el rango optimista-pesimista en la etiqueta, para que la incertidumbre esté siempre a la vista |
 | Nota por dimensión | Barras horizontales 0-100 | ¿En qué falla el municipio elegido? | Escala fija de 0 a 100 para que dos municipios sean comparables |
@@ -55,9 +55,17 @@ La pestaña «Mapa» incorpora tres visualizaciones del módulo de Arnau Higuera
 
 | Visualización | Tipo | Pregunta que responde | Decisión de diseño |
 |---|---|---|---|
-| Mapa de municipios | Mapa coroplético (polígonos) | ¿Dónde está cada municipio y qué nota tiene? | Más oscuro es mejor nota; los excluidos por los filtros, en gris. Se colorea por la puntuación global o por la nota de una dimensión, y hay tres vistas (Península y Baleares, Canarias y España completa) El GeoJSON se simplifica (300 m) para que cargue en pocos segundos |
+| Mapa de municipios | Mapa coroplético (polígonos con frontera) | ¿Dónde está cada municipio y qué nota tiene? | Escala de color de menos a más viable con leyenda; los excluidos por los filtros, en gris. Se colorea por la puntuación global o por la nota de una dimensión, y hay tres vistas (Península y Baleares, Canarias y España completa). El GeoJSON se simplifica (300 m) para que cargue en pocos segundos |
 | Radar de dimensiones | Gráfico de radar | ¿En qué es bueno o malo el municipio elegido? | Siete ejes con escala fija 0-100 para comparar municipios; una sola forma por municipio |
 | Desglose de CAPEX y OPEX | Barras por partida | ¿En qué se va el dinero? | Las partidas se ordenan por tamaño y el importe va en M€ |
 | OPEX año a año | Línea con banda | ¿Cómo evoluciona el coste de operar y con qué incertidumbre? | La banda es el rango entre el precio eléctrico inferior y superior de la previsión de Mario: la incertidumbre del precio es la que domina el OPEX |
 
-Los colores siguen los criterios de 5.1 (azul para el dato principal, gris para lo excluido). El mapa no es la única forma de llegar a un municipio: el buscador por nombre da el mismo resultado para quien no pueda manejar el ratón.
+**Escala de color de los dos mapas (Mapa y Ranking)**:
+
+- Por defecto, **rojo → amarillo → verde** (paleta RdYlGn de ColorBrewer), porque se lee sin leyenda como «menos viable → más viable».
+- La escala se **estira entre el candidato menos viable y el más viable** (hoy, de 22,8 a 80,4), y la leyenda muestra esos dos valores: con una escala fija de 0 a 100, ningún candidato llegaría a los colores de los extremos.
+- **Modo daltónico** (interruptor al principio de la barra lateral, afecta a los dos mapas): cambia a *viridis* (morado → amarillo), perceptualmente uniforme y legible con protanopía, deuteranopía y tritanopía y en escala de grises. El rojo-verde por defecto no lo es, por eso existe el interruptor.
+- **Fronteras**: cada municipio se perfila con su propio color oscurecido; el ancho crece con el zoom (máximo 1,5 px) para que, a escala de España, las 8.132 fronteras no tapen la escala.
+- Gris para lo excluido, como en 5.1.
+
+El mapa no es la única forma de llegar a un municipio: el buscador por nombre da el mismo resultado para quien no pueda manejar el ratón.

@@ -35,6 +35,7 @@ TERRENO_INICIAL = "compra"
 CLAVE_SELECCION = "mapa_codigo_ine"
 CLAVE_ULTIMO_CLIC = "mapa_ultimo_clic"
 CLAVE_BUSQUEDA = "mapa_resultado_busqueda"
+CLAVE_DALTONICO = "modo_daltonico"
 #: Claves de los widgets de Mario que rellena el preset (ver ``dashboard.barra_lateral``).
 CLAVE_POTENCIA = "potencia"
 CLAVE_CARGA = "carga"
@@ -203,27 +204,47 @@ def cargar_geometrias() -> list[dict[str, Any]] | None:
         return None
 
 
+def selector_daltonico() -> None:
+    """Interruptor de la barra lateral que cambia la escala de los dos mapas."""
+    st.sidebar.toggle(
+        "Modo daltónico",
+        key=CLAVE_DALTONICO,
+        help="Cambia la escala rojo → verde de los mapas por viridis (morado → amarillo), que "
+        "se distingue con cualquier tipo de daltonismo y también en escala de grises.",
+    )
+
+
+def rampa_actual() -> mapa.Rampa:
+    """Escala elegida en la barra lateral (semáforo por defecto)."""
+    return rampa_escala(bool(st.session_state.get(CLAVE_DALTONICO, False)))
+
+
 @st.cache_resource(max_entries=MAX_MAPAS_EN_CACHE, show_spinner="Pintando el mapa…")
 def _mapa_cacheado(
     _geometrias: list[dict[str, Any]],
     _tabla: pd.DataFrame,
     dimension: str | None,
     vista: str,
+    rampa: mapa.Rampa,
     firma: int,
 ) -> DeckSerializado:
     """Mapa serializado; ``firma`` resume los valores pintados (la tabla no se hashea)."""
     capa = mapa.definir_capa(_tabla, dimension)
-    features = mapa.construir_features(_geometrias, _tabla, capa)
+    features = mapa.construir_features(
+        _geometrias, _tabla, capa, rampa, mapa.rango_de_valores(capa)
+    )
     return DeckSerializado(especificacion_json(features, vista))
 
 
 def dibujar_mapa(
     geometrias: list[dict[str, Any]], tabla: pd.DataFrame, dimension: str | None, vista: str
 ) -> Any:
-    """Mapa por municipios (en caché); devuelve el estado de selección por clic."""
-    valores = mapa.definir_capa(tabla, dimension).valores
-    firma = int(pd.util.hash_pandas_object(valores).sum())
-    deck = _mapa_cacheado(geometrias, tabla, dimension, vista, firma)
+    """Mapa por municipios (en caché) con su leyenda; devuelve el estado de selección por clic."""
+    capa = mapa.definir_capa(tabla, dimension)
+    rampa = rampa_actual()
+    firma = int(pd.util.hash_pandas_object(capa.valores).sum())
+    deck = _mapa_cacheado(geometrias, tabla, dimension, vista, rampa, firma)
+    st.markdown(leyenda_html(rampa, mapa.rango_de_valores(capa)), unsafe_allow_html=True)
     return st.pydeck_chart(
         deck, on_select="rerun", selection_mode="single-object", key=f"mapa_{vista}",
         height=ALTURA_MAPA_PX,
@@ -254,8 +275,8 @@ def _mapa_ranking_cacheado(
     return DeckSerializado(especificacion_json(features, vista, _puntos))
 
 
-def rampa_ranking(daltonico: bool) -> mapa.Rampa:
-    """Escala del ranking: semáforo (rojo → verde) o viridis en el modo daltónico."""
+def rampa_escala(daltonico: bool) -> mapa.Rampa:
+    """Escala de los mapas: semáforo (rojo → verde) o viridis en el modo daltónico."""
     return mapa.RAMPA_DALTONICO if daltonico else mapa.RAMPA_SEMAFORO
 
 
@@ -271,10 +292,7 @@ def leyenda_html(rampa: mapa.Rampa, rango: tuple[float, float]) -> str:
 
 
 def dibujar_mapa_ranking(
-    tabla: pd.DataFrame,
-    existentes: pd.DataFrame,
-    vista: tuple[float, float, float],
-    daltonico: bool = False,
+    tabla: pd.DataFrame, existentes: pd.DataFrame, vista: tuple[float, float, float]
 ) -> bool:
     """Municipios pintados según su puntuación, con leyenda, y CPD existentes encima (sin clic).
 
@@ -284,7 +302,7 @@ def dibujar_mapa_ranking(
     geometrias = cargar_geometrias()
     if geometrias is None:
         return False
-    rampa = rampa_ranking(daltonico)
+    rampa = rampa_actual()
     puntos = puntos_cpd_existentes(existentes) if len(existentes) else []
     capa = mapa.definir_capa(tabla, None)
     firma = int(pd.util.hash_pandas_object(capa.valores).sum()) + len(puntos)
@@ -447,7 +465,7 @@ def pestana_mapa(tabla: pd.DataFrame, cpd: ParametrosCPD, ajustes: AjustesCostes
             if clic is not None and clic != st.session_state.get(CLAVE_ULTIMO_CLIC):
                 _elegir(clic)
             st.session_state[CLAVE_ULTIMO_CLIC] = clic
-            st.caption("Más oscuro = mejor nota; gris = excluido por los filtros.")
+            st.caption("Gris = municipio excluido por los filtros.")
     with derecha:
         ficha = None
         codigo = st.session_state.get(CLAVE_SELECCION)

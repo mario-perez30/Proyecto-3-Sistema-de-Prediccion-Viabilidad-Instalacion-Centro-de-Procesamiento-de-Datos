@@ -109,6 +109,7 @@ def grafico_prevision(
 
 
 def barra_lateral() -> dict:
+    dashboard_mapa.selector_daltonico()
     st.sidebar.header("CPD a instalar")
     # Potencia y carga llevan clave para que el «tamaño de referencia» de Costes las rellene.
     st.session_state.setdefault(dashboard_mapa.CLAVE_POTENCIA, 50.0)
@@ -203,13 +204,7 @@ def pestana_ranking(tabla: pd.DataFrame) -> None:
         if zona
         else mapa.VISTAS_MAPA["Península y Baleares"]
     )
-    daltonico = st.toggle(
-        "Modo daltónico",
-        key="ranking_daltonico",
-        help="Cambia la escala rojo → verde por viridis (morado → amarillo), que se distingue "
-        "con cualquier tipo de daltonismo y también en escala de grises.",
-    )
-    if dashboard_mapa.dibujar_mapa_ranking(tabla, existentes, vista, daltonico):
+    if dashboard_mapa.dibujar_mapa_ranking(tabla, existentes, vista):
         st.caption(
             "Gris = municipio excluido por los filtros. Puntos negros: CPD existentes (PeeringDB)."
         )

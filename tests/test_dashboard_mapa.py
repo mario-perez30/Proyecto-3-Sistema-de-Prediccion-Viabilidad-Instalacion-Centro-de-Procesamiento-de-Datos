@@ -117,8 +117,31 @@ def test_ninguna_capa_usa_unidades_en_texto():
 def test_el_modo_daltonico_cambia_a_viridis_y_la_leyenda_lo_refleja():
     from cpd import dashboard_mapa, mapa
 
-    assert dashboard_mapa.rampa_ranking(False) == mapa.RAMPA_SEMAFORO
-    assert dashboard_mapa.rampa_ranking(True) == mapa.RAMPA_DALTONICO
+    assert dashboard_mapa.rampa_escala(False) == mapa.RAMPA_SEMAFORO
+    assert dashboard_mapa.rampa_escala(True) == mapa.RAMPA_DALTONICO
     leyenda = dashboard_mapa.leyenda_html(mapa.RAMPA_DALTONICO, (22.8, 80.4))
     assert "rgb(68, 1, 84)" in leyenda
     assert "Menos viable (22,8)" in leyenda and "Más viable (80,4)" in leyenda
+
+
+def _app_daltonico() -> None:
+    import streamlit as st
+
+    from cpd import dashboard_mapa
+
+    dashboard_mapa.selector_daltonico()
+    st.markdown(
+        "viridis"
+        if dashboard_mapa.rampa_actual() == dashboard_mapa.mapa.RAMPA_DALTONICO
+        else "semaforo"
+    )
+
+
+def test_el_interruptor_de_la_barra_lateral_cambia_la_escala_de_los_mapas():
+    at = AppTest.from_function(_app_daltonico).run()
+    assert not at.exception
+    assert at.markdown[0].value == "semaforo"  # por defecto
+
+    at.sidebar.toggle[0].set_value(True).run()
+
+    assert at.markdown[0].value == "viridis"
