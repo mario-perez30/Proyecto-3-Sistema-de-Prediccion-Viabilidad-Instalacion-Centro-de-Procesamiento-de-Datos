@@ -41,7 +41,7 @@ El dashboard (`streamlit run app.py`) usa **Plotly**, que es interactivo: zoom, 
 
 | Visualización | Tipo | Pregunta que responde | Decisión de diseño |
 |---|---|---|---|
-| Mapa de viabilidad (pestaña Ranking) | Mapa coroplético de los 8.132 municipios (pydeck) | ¿Dónde están los mejores municipios? | Cada municipio se pinta con la escala de color de la sección 5.5 (rojo → verde, o *viridis* en modo daltónico) con su frontera; los CPD existentes, como puntos negros con borde blanco, para contrastar con el mercado real; los excluidos, en gris |
+| Mapa de viabilidad (sección 01 · Explora el mapa) | Mapa coroplético de los 8.132 municipios (pydeck) | ¿Dónde están los mejores municipios? | Cada municipio se pinta con la escala de color de la sección 5.5 (rojo → verde, o *viridis* en modo daltónico) con su frontera; con el interruptor «Ver CPD reales», los CPD existentes aparecen como puntos negros con borde blanco para contrastar con el mercado real; los excluidos, en gris |
 | Tabla del ranking | Tabla con barras de progreso por dimensión | ¿Por qué un municipio puntúa alto o bajo? ¿Cuánto cambiaría su puesto con otros pesos? | Cada nota de 0 a 100 se ve como una barra, así se comparan dimensiones de un vistazo; punto fuerte y punto débil en texto |
 | Indicadores del simulador | Tarjetas (KPI) | ¿Cuánto consumirá y costará el CPD? ¿Cuánto pesa en la red? | El valor central en grande y el rango optimista-pesimista en la etiqueta, para que la incertidumbre esté siempre a la vista |
 | Nota por dimensión | Barras horizontales 0-100 | ¿En qué falla el municipio elegido? | Escala fija de 0 a 100 para que dos municipios sean comparables |
@@ -51,7 +51,7 @@ El dashboard (`streamlit run app.py`) usa **Plotly**, que es interactivo: zoom, 
 
 ## 5.5 Mapa de municipios y ficha de costes
 
-La pestaña «Mapa» incorpora tres visualizaciones del módulo de Arnau Higueras. El mapa usa **pydeck** (`GeoJsonLayer`) y no Plotly o Folium porque dibuja los 8.132 polígonos con WebGL y permite seleccionar un municipio con un clic.
+La sección «01 · Explora el mapa» incorpora tres visualizaciones del módulo de Arnau Higueras. El mapa usa **pydeck** (`GeoJsonLayer`) y no Plotly o Folium porque dibuja los 8.132 polígonos con WebGL y permite seleccionar un municipio con un clic.
 
 | Visualización | Tipo | Pregunta que responde | Decisión de diseño |
 |---|---|---|---|

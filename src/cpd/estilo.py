@@ -55,11 +55,14 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
 }}
 [data-testid="stSidebar"] h2 {{ color: {VIOLETA}; letter-spacing: .04em; }}
 
-/* Tarjetas de cristal */
+/* Tarjetas de cristal. Las secciones no llevan backdrop-filter ni transform: encerrarían la
+   pantalla completa de tablas, gráficos y mapa dentro de la tarjeta. */
 [data-testid="stMetric"], [class*="st-key-seccion_"] {{
   background: {CRISTAL};
   border: 1px solid {BORDE_CRISTAL};
   border-radius: 16px;
+}}
+[data-testid="stMetric"] {{
   backdrop-filter: blur(10px);
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }}
@@ -70,7 +73,7 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
   border-color: rgba(167, 139, 250, .45);
   box-shadow: 0 12px 30px -14px rgba(167, 139, 250, .55);
 }}
-[class*="st-key-seccion_"] {{ padding: 1.4rem 1.6rem; margin: 1.6rem 0; scroll-margin-top: 4.5rem; }}
+[class*="st-key-seccion_"] {{ padding: 1.4rem 1.6rem; margin: 1.6rem 0; }}
 [data-testid="stMetricValue"] {{
   background: linear-gradient(135deg, {VIOLETA}, {CIAN});
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -99,9 +102,11 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
 .portada > *:nth-child(3) {{ animation-delay: .2s; }}
 .portada > *:nth-child(4) {{ animation-delay: .3s; }}
 
-/* Aparición de cada sección al llegar a ella (Chrome y Edge; el resto la ve sin animar) */
+/* Aparición de la cabecera de cada sección al llegar a ella (Chrome y Edge; el resto la ve sin
+   animar). Se anima la cabecera y no la tarjeta: una animación en la tarjeta crea un contexto
+   de apilamiento que deja la pantalla completa de tablas y gráficos debajo de la página. */
 @supports (animation-timeline: view()) {{
-  [class*="st-key-seccion_"] {{
+  .cabecera-seccion {{
     animation: subir linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 25%;

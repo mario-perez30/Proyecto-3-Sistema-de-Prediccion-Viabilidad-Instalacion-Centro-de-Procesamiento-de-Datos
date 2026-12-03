@@ -73,9 +73,7 @@ def test_las_variables_animadas_llegan_al_pseudoelemento_que_pinta_la_cifra():
 
 
 def test_al_saltar_a_una_seccion_la_barra_fija_no_tapa_su_titulo():
-    css = estilo.css()
-    regla = css[css.index(".cabecera-seccion {") :].split("}", 1)[0]
-    assert "scroll-margin-top" in regla
+    assert any("scroll-margin-top" in c for c in _reglas(estilo.css(), ".cabecera-seccion"))
 
 
 def test_tema_plotly_deja_el_fondo_transparente_y_el_texto_claro():
@@ -93,3 +91,23 @@ def test_la_barra_fija_queda_debajo_de_la_cabecera_de_streamlit():
     css = estilo.css()
     regla = css[css.index(":has(.nav-aurora) {") :].split("}", 1)[0]
     assert f"top: {estilo.ALTURA_CABECERA_STREAMLIT}" in regla
+
+
+def _reglas(css: str, selector: str) -> list[str]:
+    """Cuerpos de las reglas más internas cuyo selector contiene ``selector`` (también dentro
+    de ``@supports`` o ``@media``)."""
+    return [m.group(2) for m in re.finditer(r"([^{}]*)\{([^{}]*)\}", css) if selector in m.group(1)]
+
+
+def test_las_secciones_no_rompen_la_pantalla_completa_de_tablas_y_graficos():
+    # backdrop-filter o transform en un ancestro encierran los elementos fijos de la pantalla
+    # completa de Streamlit dentro de la tarjeta (comprobado: el marco quedaba en 968x419), y
+    # una animación crea un contexto de apilamiento que deja la barra y otras secciones encima.
+    for cuerpo in _reglas(estilo.css(), "st-key-seccion_"):
+        for propiedad in ("backdrop-filter", "transform", "animation"):
+            assert propiedad not in cuerpo
+
+
+def test_las_cabeceras_de_seccion_aparecen_al_hacer_scroll():
+    cuerpos = _reglas(estilo.css(), ".cabecera-seccion")
+    assert any("animation-timeline: view()" in c for c in cuerpos)
