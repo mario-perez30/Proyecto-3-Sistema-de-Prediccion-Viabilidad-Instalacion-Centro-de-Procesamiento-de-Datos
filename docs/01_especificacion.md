@@ -12,7 +12,7 @@ Siguiendo la guía *Cómo abordar un proyecto en IA*:
 
 | Elemento | Definición |
 |---|---|
-| **Objetivo del sistema** | Dar a cada municipio español una puntuación de viabilidad (0-100) para un CPD con unas características dadas, y prever cómo evolucionarán a corto y medio plazo los factores que determinan su sostenibilidad operativa (demanda eléctrica, precio de la energía, recursos). |
+| **Objetivo del sistema** | Dar a cada municipio español una nota de viabilidad de 1 a 10 (calculada desde una puntuación 0-100) para un CPD con unas características dadas, y prever cómo evolucionarán a corto y medio plazo los factores que determinan su sostenibilidad operativa (demanda eléctrica, precio de la energía, recursos). |
 | **Condiciones iniciales** | Características del CPD (potencia TI, PUE, refrigeración, tráfico, inversión…) y datos territoriales heterogéneos repartidos en decenas de fuentes públicas con formatos, granularidades y periodos distintos. |
 | **Condiciones finales** | El usuario obtiene: un ranking de municipios con su puntuación y su justificación por factor; previsiones a 10 años de demanda y precio eléctrico con intervalos de confianza; y el coste operativo y el retorno de la inversión estimados para el escenario elegido. |
 
@@ -68,7 +68,7 @@ El proyecto se divide en módulos con responsable propio que se integran en un �
 | RF-19 | Usar la temperatura (observada y prevista) como variable del modelo de consumo diario | Alta | Hecho |
 | RF-20 | Descargar la demanda peninsular cada 5 minutos (desde 2019) y obtener la demanda horaria, la punta y la previsión oficial de REE | Alta | Hecho |
 | RF-21 | Predecir la potencia punta diaria (30 días) y mensual (10 años), compararla con la previsión de REE y calcular el peso de un CPD sobre la punta | Alta | Hecho |
-| RF-15 | Puntuación de viabilidad 0-100 por municipio | Alta | Hecho (siete dimensiones: clima, energía, conectividad, talento, transporte, suelo y agua) |
+| RF-15 | Nota de viabilidad 1-10 por municipio (desde una puntuación 0-100) | Alta | Hecho (siete dimensiones: clima, energía, conectividad, talento, transporte, suelo y agua; nota en medios puntos y rango de puestos si cambian los pesos) |
 | RF-22 | Integrar los 8.132 municipios del INE con población, superficie y coordenadas | Alta | Hecho |
 | RF-23 | Calcular el clima reciente de cada municipio con todas las estaciones de AEMET | Alta | Hecho |
 | RF-24 | Excluir municipios por condiciones mínimas y explicar el punto fuerte y el débil de cada uno | Media | Hecho |

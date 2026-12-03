@@ -298,3 +298,17 @@ def test_validar_con_cpd_existentes_cuenta_cada_municipio_una_vez():
     assert resultado["cpd"] == 4
     assert resultado["municipios_con_cpd"] == 2
     assert resultado["percentil_mediano"] == pytest.approx((100.0 + 25.0) / 2)
+
+
+def test_calificacion_pasa_de_0_100_a_1_10_en_medios_puntos():
+    puntuacion = pd.Series([0.0, 50.0, 100.0, 72.4, 73.0, np.nan])
+    resultado = v.calificacion(puntuacion)
+    assert resultado.iloc[:5].tolist() == [1.0, 5.5, 10.0, 7.5, 7.5]
+    assert np.isnan(resultado.iloc[5])
+
+
+def test_puntuar_anade_la_calificacion():
+    demanda = pd.Series({"MD": 25e6, "AN": 40e6, "IB": 6e6})
+    tabla = v.variables(_municipios(), _clima(), demanda, v.ParametrosCPD())
+    resultado = v.puntuar(tabla, filtros=v.Filtros(poblacion_50km_minima=0))
+    assert (resultado["calificacion"] == v.calificacion(resultado["puntuacion"])).all()

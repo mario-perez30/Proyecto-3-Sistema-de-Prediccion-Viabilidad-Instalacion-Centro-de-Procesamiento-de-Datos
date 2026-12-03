@@ -203,7 +203,7 @@ def _puntuar(args: argparse.Namespace) -> int:
     print(f"Dimensiones usadas: {usadas}")
     print(f"Pendientes: {pendientes}")
     print(f"Candidatos: {(~tabla['excluido']).sum()} de {len(tabla)} municipios\n")
-    columnas = ["ranking", "nombre", "provincia", "puntuacion"] + [
+    columnas = ["ranking", "nombre", "provincia", "calificacion", "puntuacion"] + [
         c for c in tabla.columns if c.startswith("nota_")
     ]
     print(tabla.head(args.top)[columnas].to_string(index=False))

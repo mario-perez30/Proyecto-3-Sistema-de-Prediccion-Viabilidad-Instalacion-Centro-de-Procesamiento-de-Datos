@@ -104,11 +104,12 @@ class CapaMapa:
 
 def definir_capa(tabla: pd.DataFrame, dimension: str | None = None) -> CapaMapa:
     """Puntuación global o nota de una dimensión; los municipios excluidos quedan sin valor."""
-    columna, etiqueta = (
-        ("puntuacion", "Puntuación")
-        if dimension is None
-        else (f"nota_{dimension}", f"Nota de {etiqueta_dimension(dimension).lower()}")
-    )
+    if dimension is not None:
+        columna, etiqueta = f"nota_{dimension}", f"Nota de {etiqueta_dimension(dimension).lower()}"
+    elif "calificacion" in tabla.columns:  # nota final de 1 a 10 (viabilidad.calificacion)
+        columna, etiqueta = "calificacion", "Nota (1-10)"
+    else:
+        columna, etiqueta = "puntuacion", "Puntuación"
     if columna not in tabla.columns:
         raise KeyError(f"La tabla no tiene la columna {columna}")
     valores = tabla[columna].astype(float).where(~tabla["excluido"])
@@ -267,10 +268,19 @@ class FichaMunicipio:
     punto_debil: str | None
     #: Variables sin dato que puntúan con la nota neutra (``None`` si no falta ninguna).
     variables_sin_dato: str | None = None
+    #: Nota de 1 a 10 y puestos p05-p95 si cambian los pesos (``None`` si la tabla no los trae).
+    calificacion: float | None = None
+    puesto_p05: int | None = None
+    puesto_p95: int | None = None
 
 
 def _numero(valor: Any) -> float | None:
     return None if valor is None or pd.isna(valor) else float(valor)
+
+
+def _entero_o_none(valor: Any) -> int | None:
+    numero = _numero(valor)
+    return None if numero is None else round(numero)
 
 
 def _texto_o_none(valor: Any) -> str | None:
@@ -304,4 +314,7 @@ def construir_ficha(tabla: pd.DataFrame, codigo_ine: str) -> FichaMunicipio | No
         punto_fuerte=_texto_o_none(fila.get("punto_fuerte")),
         punto_debil=_texto_o_none(fila.get("punto_debil")),
         variables_sin_dato=_texto_o_none(fila.get("variables_sin_dato")),
+        calificacion=_numero(fila.get("calificacion")),
+        puesto_p05=_entero_o_none(fila.get("puesto_p05")),
+        puesto_p95=_entero_o_none(fila.get("puesto_p95")),
     )

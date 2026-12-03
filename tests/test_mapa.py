@@ -246,3 +246,25 @@ def test_la_escala_se_estira_entre_el_peor_y_el_mejor_candidato():
     assert m.rango_de_valores(capa) == (20.0, 80.0)
     vacia = m.definir_capa(tabla.assign(excluido=True))
     assert m.rango_de_valores(vacia) == (m.NOTA_MIN, m.NOTA_MAX)
+
+
+def test_la_capa_global_usa_la_calificacion_1_10_si_existe(tabla):
+    con_nota = tabla.assign(calificacion=[8.0, 6.5, 4.5, 9.0])
+    capa = mapa.definir_capa(con_nota)
+    assert capa.etiqueta == "Nota (1-10)"
+    assert capa.valores.tolist()[:3] == [8.0, 6.5, 4.5]
+    features = mapa.construir_features(_geometrias(["28079"]), con_nota, capa)
+    assert features[0]["properties"]["texto"] == "Nota (1-10): 8,0"
+
+
+def test_la_ficha_lleva_calificacion_y_rango_de_puestos(tabla):
+    con_nota = tabla.assign(
+        calificacion=[8.0, 6.5, 4.5, 9.0],
+        puesto_p05=[1.0, 2.0, 2.0, np.nan],
+        puesto_p95=[2.0, 3.0, 3.0, np.nan],
+    )
+    ficha = mapa.construir_ficha(con_nota, "08019")
+    assert ficha.calificacion == 6.5
+    assert (ficha.puesto_p05, ficha.puesto_p95) == (2, 3)
+    excluido = mapa.construir_ficha(con_nota, "01001")
+    assert excluido.puesto_p05 is None and excluido.puesto_p95 is None

@@ -736,7 +736,7 @@ Entre los 1.293 candidatos y contando cada municipio una vez, se mide el **ROC-A
 
 ### Limitaciones que siguen abiertas
 
-- **Resolución**: entre el puesto 10 y el 50 hay solo 3,8 puntos. Un decimal da una precisión que la nota no tiene; el rango de puestos de `estabilidad_ranking.csv` es más honesto que el puesto.
+- **Resolución**: entre el puesto 10 y el 50 hay solo 3,8 puntos. Por eso el dashboard muestra la **nota de 1 a 10 en medios puntos** (`viabilidad.calificacion`: 1 + 9 · puntuación / 100, redondeada a 0,5) y, junto al puesto, su **rango p05-p95** si cambian los pesos (decisión I11). La puntuación 0-100 se conserva para los cálculos y la validación.
 - **Variables por comunidad**: el 23 % del peso está en variables casi constantes dentro de cada comunidad (distancia al IXP, renovables, estudios superiores, peso en la red). La comunidad explica el 61 % de la variación de la nota.
 - **Escala relativa**: la nota compara candidatos entre sí, así que cambia con los filtros. Sevilla saca 51,6 por defecto y 41,7 si se exige un millón de habitantes a 50 km.
 - **Variables que faltan**: la capacidad de acceso a la red eléctrica por nudo, el principal cuello de botella real, y el precio del suelo municipal.

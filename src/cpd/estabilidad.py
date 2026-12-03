@@ -83,6 +83,25 @@ def estabilidad(
     return resultado.sort_values("ranking").reset_index(drop=True)
 
 
+COLUMNAS_TABLA = ("puesto_p05", "puesto_p95", "prob_top10")
+
+
+def anadir_a_tabla(
+    tabla: pd.DataFrame,
+    pesos: dict[str, float],
+    simulaciones: int = SIMULACIONES,
+    concentracion: float = CONCENTRACION,
+    semilla: int = SEMILLA,
+) -> pd.DataFrame:
+    """Copia de ``tabla`` con el rango de puestos (p05-p95) y la probabilidad de top 10.
+
+    Los excluidos quedan sin valor. Es lo que muestra el dashboard junto al puesto: con pesos
+    discutibles, el rango es más honesto que un único puesto.
+    """
+    estab = estabilidad(tabla, pesos, simulaciones, concentracion, semilla)
+    return tabla.merge(estab[["codigo_ine", *COLUMNAS_TABLA]], on="codigo_ine", how="left")
+
+
 def resumir(estab: pd.DataFrame, top: int = TOPS[0]) -> dict:
     """Cifras para el informe: cuántos del top oficial siguen arriba al mover los pesos."""
     oficiales = estab[estab["ranking"] <= top]

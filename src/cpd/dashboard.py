@@ -25,6 +25,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from cpd import config, dashboard_mapa, estabilidad, mapa, simulador, territorio, viabilidad
+from cpd.formatos import fmt_num
 
 AZUL = "#1F4E79"
 NOMBRES = mapa.ETIQUETA_DIMENSION  # las dimensiones de la puntuación, con su texto en español
@@ -60,7 +61,8 @@ def calcular(
     tabla = viabilidad.puntuar(
         viabilidad.variables(indicadores, None, demanda, cpd), dict(pesos), filtros
     )
-    return tabla
+    # Rango de puestos si cambian los pesos (cpd.estabilidad): lo usan el ranking y la ficha.
+    return estabilidad.anadir_a_tabla(tabla, {**viabilidad.PESOS_DIMENSION, **dict(pesos)})
 
 
 @st.cache_data
@@ -192,7 +194,7 @@ def pestana_ranking(tabla: pd.DataFrame, pesos: dict[str, float] | None = None) 
         help="Municipios que pasan los filtros de exclusión",
     )
     columnas[1].metric(
-        f"Mejor municipio ({candidatos.iloc[0]['puntuacion']:.1f} puntos)",
+        f"Mejor municipio (nota {fmt_num(candidatos.iloc[0]['calificacion'], 1)})",
         candidatos.iloc[0]["nombre"],
     )
     validacion = viabilidad.validar_con_cpd_existentes(tabla, existentes) if len(existentes) else {}
@@ -226,21 +228,18 @@ def pestana_ranking(tabla: pd.DataFrame, pesos: dict[str, float] | None = None) 
 
     numero = st.slider("Municipios en la tabla", 10, 200, 25, 5)
     # Estabilidad ante los pesos: rango de puestos y probabilidad de top 10 si los pesos se
-    # mueven alrededor de los elegidos (cpd.estabilidad).
-    estab = estabilidad.estabilidad(tabla, pesos or viabilidad.PESOS_DIMENSION)
-    estab["puestos_p05_p95"] = (
-        estab["puesto_p05"].round().astype(int).astype(str)
+    # mueven alrededor de los elegidos (columnas de cpd.estabilidad.anadir_a_tabla).
+    con_estab = candidatos.assign(
+        puestos_p05_p95=candidatos["puesto_p05"].round().astype(int).astype(str)
         + "–"
-        + estab["puesto_p95"].round().astype(int).astype(str)
-    )
-    con_estab = candidatos.merge(
-        estab[["codigo_ine", "puestos_p05_p95", "prob_top10"]], on="codigo_ine", how="left"
+        + candidatos["puesto_p95"].round().astype(int).astype(str)
     )
     vista = con_estab.head(numero)[
         [
             "ranking",
             "nombre",
             "provincia",
+            "calificacion",
             "puntuacion",
             "puestos_p05_p95",
             "prob_top10",
@@ -255,7 +254,12 @@ def pestana_ranking(tabla: pd.DataFrame, pesos: dict[str, float] | None = None) 
         )
         for d in dimensiones(tabla)
     }
-    configuracion["puntuacion"] = st.column_config.NumberColumn("Puntuación", format="%.1f")
+    configuracion["calificacion"] = st.column_config.NumberColumn(
+        "Nota (1-10)",
+        format="%.1f",
+        help="Puntuación 0-100 pasada a 1-10 en medios puntos: diferencias menores no son significativas",
+    )
+    configuracion["puntuacion"] = st.column_config.NumberColumn("Puntuación (0-100)", format="%.1f")
     configuracion["puestos_p05_p95"] = st.column_config.TextColumn(
         "Puestos si cambian los pesos",
         help="Del 5 % al 95 % de 500 combinaciones de pesos sorteadas alrededor de las elegidas",
@@ -287,8 +291,13 @@ def pestana_simulador(tabla: pd.DataFrame, parametros: dict) -> None:
         st.warning(f"Municipio excluido: {resultado.motivo_exclusion}")
     columnas = st.columns(4)
     columnas[0].metric(
-        "Puntuación" if resultado.ranking is None else f"Puntuación (puesto {resultado.ranking})",
-        "—" if resultado.puntuacion is None else f"{resultado.puntuacion:.1f}",
+        "Nota (1-10)" if resultado.ranking is None else f"Nota (1-10, puesto {resultado.ranking})",
+        "—"
+        if resultado.puntuacion is None
+        else fmt_num(float(viabilidad.calificacion(pd.Series([resultado.puntuacion])).iloc[0]), 1),
+        help=None
+        if resultado.puntuacion is None
+        else f"Puntuación 0-100: {fmt_num(resultado.puntuacion, 1)}",
     )
     columnas[1].metric(
         f"Consumo anual ({resultado.potencia_maxima_mw:.0f} MW máx.)",

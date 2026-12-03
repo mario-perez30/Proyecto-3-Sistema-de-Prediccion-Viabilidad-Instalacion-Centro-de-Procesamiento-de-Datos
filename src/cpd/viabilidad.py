@@ -136,6 +136,12 @@ DENSIDAD_OBJETIVO = 1_000
 #: penalice. Afecta, por ejemplo, al crecimiento de los municipios creados hace menos de 10
 #: años y al peso en la demanda de Melilla, que REE no publica.
 NOTA_NEUTRA = 50.0
+#: Nota final de 1 a 10 que pide el enunciado, en pasos de medio punto: entre el puesto 10 y
+#: el 50 hay menos de 4 puntos sobre 100, así que un decimal daría una precisión que la nota no
+#: tiene. Se calcula lineal desde la puntuación 0-100 (0 -> 1, 100 -> 10).
+CALIFICACION_MINIMA = 1.0
+CALIFICACION_MAXIMA = 10.0
+PASO_CALIFICACION = 0.5
 #: Variables sin las que no se pueden aplicar los filtros: si faltan, el municipio se excluye.
 VARIABLES_FILTRO = ("poblacion", "poblacion_50km")
 #: Dimensiones sin datos todavía y su responsable.
@@ -266,6 +272,13 @@ def normalizar(
     return nota if sentido == "mayor" else 100 - nota
 
 
+def calificacion(puntuacion: pd.Series) -> pd.Series:
+    """Puntuación 0-100 a nota de 1 a 10 redondeada a medio punto (NaN se mantiene)."""
+    rango = CALIFICACION_MAXIMA - CALIFICACION_MINIMA
+    continua = CALIFICACION_MINIMA + rango * puntuacion.astype(float).clip(0, 100) / 100
+    return (continua / PASO_CALIFICACION).round() * PASO_CALIFICACION
+
+
 def puntuar(
     tabla: pd.DataFrame,
     pesos: dict[str, float] | None = None,
@@ -335,6 +348,7 @@ def puntuar(
         raise ValueError("Ninguna dimensión con datos tiene peso mayor que 0")
     total = sum(notas[d] * p for d, p in activas.items()) / sum(activas.values())
     resultado["puntuacion"] = total.round(1)
+    resultado["calificacion"] = calificacion(resultado["puntuacion"])
     resultado["ranking"] = (
         resultado["puntuacion"]
         .where(candidatos)
@@ -452,7 +466,7 @@ def ejecutar(
     carpeta = carpeta or config.MODELS_DIR / CARPETA
     carpeta.mkdir(parents=True, exist_ok=True)
     columnas = [
-        "ranking", "codigo_ine", "nombre", "provincia", "ccaa", "puntuacion",
+        "ranking", "codigo_ine", "nombre", "provincia", "ccaa", "calificacion", "puntuacion",
         *[c for c in tabla.columns if c.startswith("nota_")], "punto_fuerte", "punto_debil",
         "excluido", "motivo_exclusion", "variables_sin_dato", "poblacion", "poblacion_50km", "estacion",
         "grados_dia_refrigeracion", "dias_calor_35", "peso_cpd_red_ccaa_pct",

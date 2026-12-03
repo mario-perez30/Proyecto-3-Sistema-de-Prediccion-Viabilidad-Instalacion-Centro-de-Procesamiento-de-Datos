@@ -149,7 +149,8 @@ Se abre en el navegador en `http://localhost:8501`. Para cerrarlo, pulsa Ctrl+C 
 
 ### Cómo interpretar los resultados
 
-- La **puntuación** (0-100) es relativa: compara cada municipio con el resto de candidatos, no es una probabilidad de éxito.
+- La **nota** va de 1 a 10 en medios puntos y sale de una puntuación 0-100 (visible en la tabla del ranking y al pasar el ratón por la nota de la ficha). Es relativa: compara cada municipio con el resto de candidatos, no es una probabilidad de éxito.
+- Mira el **rango de puestos** además del puesto: «entre el 458º y el 641º» indica dónde quedaría el municipio si los pesos cambiaran un poco. Dos municipios con la misma nota o con rangos que se solapan no se distinguen de verdad.
 - Si eliges una **zona**, la nota se recalcula solo con sus municipios: un 85 en Andalucía y un 85 en Madrid no significan lo mismo.
 - Las distancias de **transporte** son en línea recta desde el centroide del municipio, no por carretera. Conviene comprobar el acceso real de la parcela.
 - Un municipio **excluido** no aparece en el ranking; en el simulador se indica el motivo.
@@ -162,6 +163,6 @@ Se abre en el navegador en `http://localhost:8501`. Para cerrarlo, pulsa Ctrl+C 
 La pestaña **📍 Mapa** es la entrada principal.
 
 1. En la barra lateral, apartado **Costes (CAPEX y OPEX)**, elige un *tamaño de referencia* (edge de 1 MW, empresa de 10 MW o hyperscale de 100 MW): rellena la potencia, el factor de carga, el nivel Tier y la refrigeración. Puedes cambiar cada uno después. Elige si el suelo se **compra** (entra en el CAPEX) o se **alquila** (entra en el OPEX), la vida útil y, si quieres ver el efecto de una crisis de precios, marca el escenario tipo 2022.
-2. En el mapa elige cómo colorear (puntuación global o la nota de una dimensión, por ejemplo conectividad) y la vista (Península y Baleares, Canarias o España completa). El color va de rojo (menos viable) a verde (más viable), con la leyenda encima del mapa; gris es un municipio excluido por los filtros. Si distingues mal el rojo y el verde, activa **Modo daltónico** al principio de la barra lateral: los dos mapas pasan a una escala de morado a amarillo.
-3. Haz **clic en un municipio** o búscalo por nombre. A la derecha aparece su ficha: nota y puesto, el radar de dimensiones, el CAPEX y el OPEX anual con su rango (de optimista a pesimista), el desglose por partidas y el OPEX año a año.
+2. En el mapa elige cómo colorear (nota global de 1 a 10 o la nota 0-100 de una dimensión, por ejemplo conectividad) y la vista (Península y Baleares, Canarias o España completa). El color va de rojo (menos viable) a verde (más viable), con la leyenda encima del mapa; gris es un municipio excluido por los filtros. Si distingues mal el rojo y el verde, activa **Modo daltónico** al principio de la barra lateral: los dos mapas pasan a una escala de morado a amarillo.
+3. Haz **clic en un municipio** o búscalo por nombre. A la derecha aparece su ficha: nota de 1 a 10, puesto y rango de puestos si cambian los pesos, el radar de dimensiones, el CAPEX y el OPEX anual con su rango (de optimista a pesimista), el desglose por partidas y el OPEX año a año.
 4. Lee los **avisos de encaje**: indican, por ejemplo, que la subestación de 400 kV está lejos para un CPD grande o que hay riesgo hídrico con refrigeración evaporativa.

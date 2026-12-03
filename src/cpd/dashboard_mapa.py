@@ -420,13 +420,23 @@ def mostrar_ficha(
             "neutra (50 sobre 100), que no premia ni penaliza."
         )
     c1, c2 = st.columns(2)
-    c1.metric("Puntuación (0-100)", fmt_num(ficha.puntuacion, 1))
+    c1.metric(
+        "Nota (1-10)",
+        fmt_num(ficha.calificacion, 1),
+        help=f"Puntuación 0-100: {fmt_num(ficha.puntuacion, 1)}. Se redondea a medio punto: "
+        "diferencias menores no son significativas.",
+    )
     puesto = "—" if ficha.ranking is None else f"{fmt_num(ficha.ranking)}º"
     c2.metric(
         f"Puesto (de {fmt_num(ficha.total_candidatos)})",
         puesto,
         help="Ranking entre los municipios que pasan los filtros",
     )
+    if ficha.puesto_p05 is not None and ficha.puesto_p95 is not None:
+        c2.caption(
+            f"Entre el {fmt_num(ficha.puesto_p05)}º y el {fmt_num(ficha.puesto_p95)}º si cambian "
+            "los pesos (90 % de 500 combinaciones sorteadas)"
+        )
     st.markdown(
         f"**Punto fuerte:** {_nombre_dimension(ficha.punto_fuerte)} · "
         f"**punto débil:** {_nombre_dimension(ficha.punto_debil)}"
@@ -452,9 +462,9 @@ def mostrar_ficha(
 # ------------------------------------------------------------------ pestaña
 def _controles_mapa(dimensiones: list[str]) -> tuple[str | None, str]:
     f1, f2, f3 = st.columns(3)
-    colorear = f1.selectbox("Colorear por", ["Puntuación global", "Nota de una dimensión"])
+    colorear = f1.selectbox("Colorear por", ["Nota global (1-10)", "Nota de una dimensión"])
     dimension = None
-    if colorear != "Puntuación global":
+    if colorear != "Nota global (1-10)":
         dimension = f2.selectbox("Dimensión", dimensiones, format_func=mapa.etiqueta_dimension)
     vista = f3.selectbox("Vista", list(mapa.VISTAS_MAPA))
     return dimension, vista
