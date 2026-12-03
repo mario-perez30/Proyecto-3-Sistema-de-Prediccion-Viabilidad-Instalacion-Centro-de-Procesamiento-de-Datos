@@ -59,6 +59,8 @@ TEXTO_CPD_EXISTENTE = "CPD existente (PeeringDB)"
 ALTURA_MAPA_RANKING_PX = 520
 #: Zoom cuando el ranking se limita a una zona (comunidades o provincias), como hacía Mario.
 ZOOM_ZONA = 6.5
+#: El rango de costes son los percentiles 5 y 95 de la simulación (cpd.costes.incertidumbre).
+TEXTO_INTERVALO = "Intervalo del 90 % (P5-P95)"
 
 
 # ------------------------------------------------------------------ barra lateral
@@ -382,9 +384,9 @@ def mostrar_costes(costes: ficha_costes.CostesMunicipio) -> None:
         st.info("Faltan datos de este municipio: algunas cifras de costes no se pueden calcular.")
     c1, c2 = st.columns(2)
     c1.metric("CAPEX", fmt_meur(costes.capex.central), help="Inversión inicial")
-    c1.caption(f"Rango bajo-alto: {_texto_rango(costes.capex)}")
+    c1.caption(f"{TEXTO_INTERVALO}: {_texto_rango(costes.capex)}")
     c2.metric("OPEX del año 1", fmt_meur(costes.opex_anio1.central))
-    c2.caption(f"Rango bajo-alto: {_texto_rango(costes.opex_anio1)}")
+    c2.caption(f"{TEXTO_INTERVALO}: {_texto_rango(costes.opex_anio1)}")
     st.markdown("**CAPEX por partidas**")
     st.plotly_chart(graficos_ficha.grafico_partidas(costes.capex_partidas), width="stretch")
     st.markdown("**OPEX del año 1 por partidas**")
@@ -393,7 +395,7 @@ def mostrar_costes(costes: ficha_costes.CostesMunicipio) -> None:
     st.plotly_chart(graficos_ficha.grafico_opex(costes.serie_opex), width="stretch")
     m1, m2 = st.columns(2)
     m1.metric("Coste total de vida útil", fmt_meur(costes.coste_vida_util.central))
-    m1.caption(f"Rango: {_texto_rango(costes.coste_vida_util)}")
+    m1.caption(f"{TEXTO_INTERVALO}: {_texto_rango(costes.coste_vida_util)}")
     m2.metric("CO₂ al año", f"{fmt_num(costes.co2_t_anio)} t")
 
 
