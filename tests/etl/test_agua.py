@@ -18,7 +18,11 @@ def _subcuencas() -> gpd.GeoDataFrame:
             "gid_0": ["ESP", "ESP", "ESP", "PRT"],
             "pfaf_id": [1, -9999, 3, 4],
             "bws_score": [2.0, -9999.0, 4.5, 1.0],
+            "bws_raw": [0.2, -9999.0, 3.2, 0.1],
             "bws_cat": [1.0, -9999.0, 3.0, 0.0],
+            "drr_score": [2.0, -9999.0, 3.5, 1.0],
+            "iav_score": [1.5, -9999.0, 2.5, 1.0],
+            "sev_score": [1.0, -9999.0, 1.8, 1.0],
             "bws_label": ["Low - Medium", None, "High", "Low"],
         },
         geometry=[box(-4, 40, -3, 41), box(-3, 40, -2, 41), box(-2, 40, -1, 41), box(0, 40, 1, 41)],
@@ -27,7 +31,9 @@ def _subcuencas() -> gpd.GeoDataFrame:
 
 
 def _futuro() -> pd.DataFrame:
-    return pd.DataFrame({"pfaf_id": [1.0, 3.0], "bau50_ws_x_s": [2.5, 4.9]})
+    return pd.DataFrame(
+        {"pfaf_id": [1.0, 3.0], "bau50_ws_x_s": [2.5, 4.9], "bau50_ws_x_r": [0.3, 6.4]}
+    )
 
 
 def _puntos() -> gpd.GeoSeries:
@@ -93,6 +99,13 @@ def test_resultado_tiene_las_columnas_del_contrato_y_categoria_entera():
         "estres_hidrico_2050",
         "estres_hidrico_cat",
         "estres_hidrico_imputado",
+        "estres_hidrico_ratio",
+        "estres_hidrico_indice",
+        "estres_hidrico_2050_ratio",
+        "estres_hidrico_2050_indice",
+        "riesgo_sequia",
+        "variabilidad_interanual",
+        "variabilidad_estacional",
     ]
     assert str(tabla["estres_hidrico_cat"].dtype) == "Int64"
 
@@ -142,3 +155,26 @@ def test_ejecutar_usa_lat_lon_de_municipios_y_escribe_una_fila_por_municipio(tmp
     assert resumen.municipios == 3
     assert resumen.imputados == 1
     assert resumen.correcto
+
+
+def test_indice_de_estres_sigue_la_escala_de_aqueduct_sin_tope():
+    ratios = pd.Series([0.01, 0.05, 0.1, 0.8, 1.6, 3.2, 12.8, float("nan")])
+
+    indice = agua.indice_estres(ratios)
+
+    # 5 % o menos -> 0; 10 % -> 1; 80 % -> 4; 160 % -> 5 (donde Aqueduct se satura); sigue subiendo
+    assert indice.iloc[:7].round(6).tolist() == [0.0, 0.0, 1.0, 4.0, 5.0, 6.0, 8.0]
+    assert pd.isna(indice.iloc[7])
+
+
+def test_salen_el_ratio_sin_tope_y_los_indicadores_de_riesgo():
+    tabla = agua.calcular_estres_hidrico(_puntos(), _subcuencas(), _futuro()).set_index(
+        "codigo_ine"
+    )
+    primero = tabla.iloc[0]  # punto (-3.5, 40.5): subcuenca 1
+
+    assert primero["estres_hidrico_ratio"] == pytest.approx(0.2)
+    assert primero["estres_hidrico_indice"] == pytest.approx(2.0)
+    assert primero["estres_hidrico_2050_indice"] == pytest.approx(1 + 1.584963, rel=1e-5)
+    assert primero["riesgo_sequia"] == 2.0
+    assert primero["variabilidad_estacional"] == 1.0

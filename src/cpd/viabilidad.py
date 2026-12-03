@@ -66,6 +66,11 @@ class Criterio:
     peso: float = 1.0  # peso dentro de su dimensión
     log: bool = False  # escala logarítmica (variables muy asimétricas, como la población)
     descripcion: str = ""
+    #: Escala **absoluta** ``(mejor posible, peor posible)`` en las unidades de la variable. Por
+    #: defecto (``None``) la nota es relativa: min-max entre los candidatos (percentiles 2-98),
+    #: así que el peor candidato siempre saca 0. Con una escala absoluta, 0 solo lo saca un
+    #: valor tan malo como el extremo de la escala, aunque muchos candidatos empaten.
+    escala: tuple[float, float] | None = None
 
 
 CRITERIOS: tuple[Criterio, ...] = (
@@ -89,8 +94,14 @@ CRITERIOS: tuple[Criterio, ...] = (
     Criterio("dist_ixp_km", "conectividad", "menor", 0.5, log=True, descripcion="Distancia al punto neutro (IXP) más cercano (km): latencia"),
     Criterio("cobertura_1gbps", "conectividad", "mayor", 0.3, descripcion="Hogares con cobertura de 1 Gbps (fracción): fibra desplegada"),
     Criterio("cobertura_ftth", "conectividad", "mayor", 0.2, descripcion="Hogares con fibra hasta el hogar (fracción)"),
-    Criterio("estres_hidrico_score", "agua", "menor", 0.7, descripcion="Estrés hídrico actual de la subcuenca (WRI Aqueduct, 0-5)"),
-    Criterio("estres_hidrico_2050", "agua", "menor", 0.3, descripcion="Estrés hídrico previsto en 2050 (WRI Aqueduct, 0-5)"),
+    # Agua: escalas absolutas de WRI Aqueduct (ver docs/04, 4.11). El estrés usa el índice sin
+    # tope (1 = 10 % del recurso extraído, +1 cada vez que se duplica; 8 = 1.280 %): con el
+    # bws_score saturado en 5 y la escala relativa, un tercio de los candidatos sacaba un 0.
+    Criterio("estres_hidrico_indice", "agua", "menor", 0.35, escala=(0.0, 8.0), descripcion="Estrés hídrico actual de la subcuenca (índice de Aqueduct sin tope)"),
+    Criterio("estres_hidrico_2050_indice", "agua", "menor", 0.15, escala=(0.0, 8.0), descripcion="Estrés hídrico previsto en 2050 (índice de Aqueduct sin tope)"),
+    Criterio("riesgo_sequia", "agua", "menor", 0.30, escala=(0.0, 5.0), descripcion="Riesgo de sequía (WRI Aqueduct, 0-5)"),
+    Criterio("variabilidad_interanual", "agua", "menor", 0.10, escala=(0.0, 5.0), descripcion="Variabilidad del recurso entre años (WRI Aqueduct, 0-5)"),
+    Criterio("variabilidad_estacional", "agua", "menor", 0.10, escala=(0.0, 5.0), descripcion="Variabilidad del recurso dentro del año (WRI Aqueduct, 0-5)"),
     Criterio("pct_terreno_llano", "suelo", "mayor", 0.3, descripcion="Superficie con pendiente baja (fracción): parcelas edificables"),
     Criterio("pct_suelo_industrial", "suelo", "mayor", 0.1, descripcion="Superficie de suelo industrial (OSM, % del municipio)"),
     Criterio("sismicidad_ab_g", "suelo", "menor", 0.2, descripcion="Aceleración sísmica básica (g, NCSR-02)"),
@@ -218,7 +229,11 @@ def _miles(valor: float) -> str:
 
 
 def normalizar(
-    serie: pd.Series, sentido: str, log: bool = False, referencia: pd.Series | None = None
+    serie: pd.Series,
+    sentido: str,
+    log: bool = False,
+    referencia: pd.Series | None = None,
+    escala: tuple[float, float] | None = None,
 ) -> pd.Series:
     """Escala 0-100 (100 = mejor) con min-max recortado a los percentiles 2 y 98.
 
@@ -226,7 +241,16 @@ def normalizar(
         referencia: máscara de las filas con las que se calculan los percentiles (los
             municipios candidatos). Así la escala compara candidatos entre sí y no la deforman
             los municipios ya descartados.
+        escala: ``(mejor, peor)`` absolutos en las unidades de ``serie``. Si se da, se usan en
+            vez de los percentiles y ``sentido``/``log`` se ignoran: 100 en ``mejor``, 0 en
+            ``peor`` y lineal entre ambos.
     """
+    if escala is not None:
+        mejor, peor = escala
+        if mejor == peor:
+            raise ValueError("La escala absoluta necesita dos extremos distintos")
+        fraccion = (serie.astype(float) - peor) / (mejor - peor)
+        return 100 * fraccion.clip(0.0, 1.0)
     valores = np.log1p(serie.clip(lower=0)) if log else serie.astype(float)
     base = valores[referencia] if referencia is not None else valores
     bajo, alto = base.quantile(0.02), base.quantile(0.98)
@@ -292,7 +316,9 @@ def puntuar(
     for dimension in dict.fromkeys(c.dimension for c in criterios):
         propios = [c for c in criterios if c.dimension == dimension]
         suma = sum(
-            normalizar(resultado[c.variable], c.sentido, c.log, candidatos).fillna(NOTA_NEUTRA)
+            normalizar(resultado[c.variable], c.sentido, c.log, candidatos, c.escala).fillna(
+                NOTA_NEUTRA
+            )
             * c.peso
             for c in propios
         )

@@ -236,3 +236,27 @@ def test_sin_poblacion_si_se_excluye_por_datos_incompletos():
     resultado = v.puntuar(tabla, filtros=v.Filtros(poblacion_50km_minima=0)).set_index("codigo_ine")
 
     assert resultado.loc["B", "motivo_exclusion"] == "datos incompletos"
+
+
+def test_escala_absoluta_no_da_cero_a_todos_los_empatados_en_el_peor_valor():
+    # Regresión del agua: con la escala relativa, los municipios empatados en el máximo de
+    # estrés sacaban un 0 aunque su valor no fuera el peor posible.
+    serie = pd.Series([2.0, 6.0, 6.0, 6.0])
+
+    relativa = v.normalizar(serie, "menor")
+    absoluta = v.normalizar(serie, "menor", escala=(0.0, 8.0))
+
+    assert relativa.tolist() == [100.0, 0.0, 0.0, 0.0]
+    assert absoluta.tolist() == [75.0, 25.0, 25.0, 25.0]
+
+
+def test_escala_absoluta_se_recorta_y_rechaza_extremos_iguales():
+    assert v.normalizar(pd.Series([-1.0, 9.0]), "menor", escala=(0.0, 8.0)).tolist() == [100, 0]
+    with pytest.raises(ValueError):
+        v.normalizar(pd.Series([1.0]), "menor", escala=(1.0, 1.0))
+
+
+def test_los_criterios_de_agua_usan_escala_absoluta():
+    agua = [c for c in v.CRITERIOS if c.dimension == "agua"]
+    assert agua and all(c.escala is not None for c in agua)
+    assert sum(c.peso for c in agua) == pytest.approx(1.0)

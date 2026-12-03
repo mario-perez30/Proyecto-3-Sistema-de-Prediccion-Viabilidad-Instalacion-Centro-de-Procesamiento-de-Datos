@@ -349,7 +349,14 @@ ESQUEMAS_TERRITORIO: dict[str, tuple[str, str]] = {
         estres_hidrico_score    DOUBLE,   -- WRI Aqueduct 4.0, 0-5
         estres_hidrico_2050     DOUBLE,
         estres_hidrico_cat      INTEGER,
-        estres_hidrico_imputado BOOLEAN
+        estres_hidrico_imputado BOOLEAN,
+        estres_hidrico_ratio    DOUBLE,   -- extracciones / recurso renovable (sin tope)
+        estres_hidrico_indice   DOUBLE,   -- 1 + log2(ratio / 0,1): escala de Aqueduct sin tope
+        estres_hidrico_2050_ratio  DOUBLE,
+        estres_hidrico_2050_indice DOUBLE,
+        riesgo_sequia           DOUBLE,   -- 0-5
+        variabilidad_interanual DOUBLE,   -- 0-5
+        variabilidad_estacional DOUBLE    -- 0-5
         """,
     ),
 }
