@@ -441,7 +441,7 @@ def _controles_mapa(dimensiones: list[str], hay_cpd: bool) -> tuple[str | None, 
         dimension = f2.selectbox("Dimensión", dimensiones, format_func=mapa.etiqueta_dimension)
     vista = f3.selectbox("Vista", list(mapa.VISTAS_MAPA))
     mostrar_cpd = f4.toggle(
-        "Mostrar CPD existentes",
+        "Ver CPD reales",
         key=CLAVE_MOSTRAR_CPD,
         disabled=not hay_cpd,
         help="Puntos negros: CPD de PeeringDB. Sin conexión ni caché, no hay puntos que mostrar.",

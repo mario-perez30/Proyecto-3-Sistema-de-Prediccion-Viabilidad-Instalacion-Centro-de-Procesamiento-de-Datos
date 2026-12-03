@@ -174,3 +174,12 @@ def test_el_mapa_con_puntos_lleva_la_capa_de_cpd():
 def test_el_interruptor_de_cpd_existentes_esta_en_el_mapa():
     assert dashboard_mapa.CLAVE_MOSTRAR_CPD == "mapa_mostrar_cpd"
     assert not hasattr(dashboard_mapa, "dibujar_mapa_ranking")
+
+
+def test_los_graficos_de_la_ficha_usan_el_tema_aurora():
+    from cpd import estilo
+
+    radar = graficos_ficha.grafico_radar({"clima": 50.0, "energia": 70.0, "agua": 20.0})
+    barras = graficos_ficha.grafico_partidas({"energia": 2e6})
+    for figura in (radar, barras):
+        assert figura.layout.paper_bgcolor == estilo.TRANSPARENTE

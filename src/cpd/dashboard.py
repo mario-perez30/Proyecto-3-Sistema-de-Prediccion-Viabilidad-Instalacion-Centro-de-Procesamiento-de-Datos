@@ -111,7 +111,7 @@ def grafico_prevision(
         margin={"t": 40, "b": 10},
         hovermode="x unified",
     )
-    return figura
+    return estilo.tema_plotly(figura)
 
 
 def barra_lateral() -> dict:
@@ -186,9 +186,25 @@ def dimensiones(tabla: pd.DataFrame) -> list[str]:
     return [d for d in NOMBRES if f"nota_{d}" in tabla.columns]
 
 
-def pestana_ranking(tabla: pd.DataFrame, pesos: dict[str, float] | None = None) -> None:
+def cifras_portada(tabla: pd.DataFrame, validacion: dict) -> list[estilo.Cifra]:
+    """Cifras clave de la portada, calculadas con los filtros aplicados."""
     candidatos = tabla[~tabla["excluido"]]
+    mejor = candidatos["calificacion"].max() if len(candidatos) else None
+    return [
+        estilo.Cifra("Candidatos", len(candidatos)),
+        estilo.Cifra("Mejor nota", None if pd.isna(mejor) else float(mejor), decimales=1),
+        estilo.Cifra("Municipios con CPD", validacion.get("municipios_con_cpd")),
+    ]
+
+
+def validacion_actual(tabla: pd.DataFrame) -> dict:
+    """Validación con los CPD existentes (vacía si no hay CPD cargados)."""
     existentes = cargar_cpd_existentes()
+    return viabilidad.validar_con_cpd_existentes(tabla, existentes) if len(existentes) else {}
+
+
+def pestana_ranking(tabla: pd.DataFrame, validacion: dict) -> None:
+    candidatos = tabla[~tabla["excluido"]]
     columnas = st.columns(4)
     columnas[0].metric(
         f"Candidatos (de {len(tabla):,})".replace(",", "."),
@@ -199,7 +215,6 @@ def pestana_ranking(tabla: pd.DataFrame, pesos: dict[str, float] | None = None) 
         f"Mejor municipio (nota {fmt_num(candidatos.iloc[0]['calificacion'], 1)})",
         candidatos.iloc[0]["nombre"],
     )
-    validacion = viabilidad.validar_con_cpd_existentes(tabla, existentes) if len(existentes) else {}
     if validacion:
         columnas[2].metric(
             f"{validacion['municipios_con_cpd']} municipios con CPD: percentil mediano",
@@ -327,15 +342,17 @@ def pestana_simulador(tabla: pd.DataFrame, parametros: dict) -> None:
         }
     )
     st.plotly_chart(
-        px.bar(
-            notas,
-            x="Nota",
-            y="Dimensión",
-            orientation="h",
-            range_x=[0, 100],
-            color_discrete_sequence=[estilo.VIOLETA],
-            height=260,
-            title="Nota por dimensión",
+        estilo.tema_plotly(
+            px.bar(
+                notas,
+                x="Nota",
+                y="Dimensión",
+                orientation="h",
+                range_x=[0, 100],
+                color_discrete_sequence=[estilo.VIOLETA],
+                height=260,
+                title="Nota por dimensión",
+            )
         ),
         width="stretch",
     )
@@ -428,7 +445,7 @@ def pestana_modelos() -> None:
 
 def main() -> None:
     st.set_page_config(page_title="Viabilidad CPD", page_icon="🏭", layout="wide")
-    st.title("Viabilidad de un Centro de Procesamiento de Datos en España")
+    st.markdown(estilo.css(), unsafe_allow_html=True)  # st.html descarta un bloque solo de <style>
     faltan = [
         f
         for f in ("municipios.parquet", "clima_municipios.parquet", "demanda_ccaa_mensual.parquet")
@@ -451,20 +468,21 @@ def main() -> None:
         parametros["provincias"],
         parametros["poblacion_50km"],
     )
+    validacion = validacion_actual(tabla)
+    cpd = viabilidad.ParametrosCPD(parametros["potencia"], parametros["pue"], parametros["carga"])
+    st.html(estilo.portada_html(cifras_portada(tabla, validacion)))
+    st.html(estilo.navegacion_html())
     # «Mapa» va primero: es la entrada principal (clic en un municipio -> ficha con costes).
-    mapa_tab, ranking, simular, energia, modelos = st.tabs(
-        ["📍 Mapa", "🗺️ Ranking", "🧮 Simulador", "⚡ Energía", "✅ Calidad de los modelos"]
-    )
-    with mapa_tab:
-        cpd = viabilidad.ParametrosCPD(
-            parametros["potencia"], parametros["pue"], parametros["carga"]
-        )
-        dashboard_mapa.pestana_mapa(tabla, cpd, parametros["costes"], cargar_cpd_existentes())
-    with ranking:
-        pestana_ranking(tabla, parametros["pesos"])
-    with simular:
-        pestana_simulador(tabla, parametros)
-    with energia:
-        pestana_energia()
-    with modelos:
-        pestana_modelos()
+    contenido = {
+        "mapa": lambda: dashboard_mapa.pestana_mapa(
+            tabla, cpd, parametros["costes"], cargar_cpd_existentes()
+        ),
+        "ranking": lambda: pestana_ranking(tabla, validacion),
+        "simulador": lambda: pestana_simulador(tabla, parametros),
+        "energia": pestana_energia,
+        "modelos": pestana_modelos,
+    }
+    for numero, seccion in enumerate(estilo.SECCIONES, start=1):
+        with st.container(key=f"seccion_{seccion.ancla}"):
+            st.html(estilo.cabecera_seccion_html(numero, seccion))
+            contenido[seccion.ancla]()

@@ -11,6 +11,8 @@ import html
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+import plotly.graph_objects as go
+
 from cpd.formatos import SIN_DATO, fmt_num
 
 FONDO = "#0b0b18"
@@ -24,6 +26,11 @@ TEXTO = "#ecebff"
 BANDA = "rgba(167, 139, 250, 0.18)"
 CRISTAL = "rgba(255, 255, 255, 0.06)"
 BORDE_CRISTAL = "rgba(255, 255, 255, 0.12)"
+TRANSPARENTE = "rgba(0, 0, 0, 0)"
+REJILLA = "rgba(255, 255, 255, 0.12)"
+#: Alto de la cabecera fija de Streamlit (menú y «Deploy»): la barra de navegación se pega
+#: justo debajo para no quedar tapada.
+ALTURA_CABECERA_STREAMLIT = "3.75rem"
 TIPOGRAFIA = '"Inter", "Segoe UI", system-ui, sans-serif'
 #: Ninguna animación que retrase contenido dura esto o más (el bucle decorativo del título va
 #: aparte, en ``--ciclo-titulo``).
@@ -56,7 +63,8 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
   backdrop-filter: blur(10px);
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }}
-[data-testid="stMetric"] {{ padding: .8rem 1rem; }}
+[data-testid="stMetric"] {{ padding: .7rem .8rem; }}
+[data-testid="stMetricValue"] {{ font-size: 1.75rem; }}
 [data-testid="stMetric"]:hover {{
   transform: translateY(-2px);
   border-color: rgba(167, 139, 250, .45);
@@ -115,7 +123,7 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
   background: linear-gradient(135deg, {VIOLETA}, {CIAN});
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }}
-[data-testid="stElementContainer"]:has(.nav-aurora) {{ position: sticky; top: 0; z-index: 50; }}
+[data-testid="stElementContainer"]:has(.nav-aurora) {{ position: sticky; top: {ALTURA_CABECERA_STREAMLIT}; z-index: 50; }}
 .nav-aurora {{
   display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; padding: .55rem;
   background: rgba(11, 11, 24, .7); backdrop-filter: blur(12px);
@@ -127,15 +135,15 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
 }}
 .nav-aurora a:hover {{ background: linear-gradient(90deg, rgba(124, 58, 237, .55), rgba(8, 145, 178, .55)); }}
 .nav-aurora a span, .cabecera-seccion .numero {{ color: {CIAN}; font-weight: 700; }}
-.cabecera-seccion {{ margin-bottom: .8rem; }}
+.cabecera-seccion {{ margin-bottom: .8rem; scroll-margin-top: 8.5rem; }}
 .cabecera-seccion .numero {{ font-size: .8rem; letter-spacing: .2em; }}
 .cabecera-seccion h2 {{ margin: .1rem 0 .2rem; font-size: 1.7rem; font-weight: 800; padding: 0; }}
 .cabecera-seccion p {{ opacity: .7; margin: 0; }}
 
 /* Cifras que cuentan hacia arriba (CSS: @property + counter) */
-@property --n {{ syntax: "<integer>"; inherits: false; initial-value: 0; }}
-@property --a {{ syntax: "<integer>"; inherits: false; initial-value: 0; }}
-@property --b {{ syntax: "<integer>"; inherits: false; initial-value: 0; }}
+@property --n {{ syntax: "<integer>"; inherits: true; initial-value: 0; }}
+@property --a {{ syntax: "<integer>"; inherits: true; initial-value: 0; }}
+@property --b {{ syntax: "<integer>"; inherits: true; initial-value: 0; }}
 @counter-style tres {{ system: extends decimal; pad: 3 "0"; }}
 @keyframes contar {{ from {{ --n: 0; --a: 0; --b: 0; }} }}
 .cifra-valor {{ --n: var(--fin); --a: var(--fin-a); --b: var(--fin-b); animation: contar .9s ease-out both; }}
@@ -244,3 +252,21 @@ def cabecera_seccion_html(numero: int, seccion: Seccion) -> str:
         f'<span class="numero">{numero:02d}</span><h2>{html.escape(seccion.titulo)}</h2>'
         f"<p>{html.escape(seccion.subtitulo)}</p></div>"
     )
+
+
+def tema_plotly(figura: go.Figure) -> go.Figure:
+    """Fondo transparente, texto claro y rejilla suave (para que el gráfico encaje en Aurora)."""
+    ejes = {"gridcolor": REJILLA, "zerolinecolor": REJILLA}
+    figura.update_layout(
+        paper_bgcolor=TRANSPARENTE,
+        plot_bgcolor=TRANSPARENTE,
+        font={"color": TEXTO, "family": TIPOGRAFIA},
+        polar={
+            "bgcolor": TRANSPARENTE,
+            "radialaxis": {"gridcolor": REJILLA, "linecolor": REJILLA},
+            "angularaxis": {"gridcolor": REJILLA, "linecolor": REJILLA},
+        },
+    )
+    figura.update_xaxes(**ejes)
+    figura.update_yaxes(**ejes)
+    return figura

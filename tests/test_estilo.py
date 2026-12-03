@@ -62,3 +62,34 @@ def test_cabecera_de_seccion_numerada_con_ancla():
 def test_portada_escapa_el_texto():
     html = estilo.portada_html([estilo.Cifra("<b>x</b>", 1)])
     assert "<b>x</b>" not in html
+
+
+def test_las_variables_animadas_llegan_al_pseudoelemento_que_pinta_la_cifra():
+    # El número se pinta en ::after; si --n, --a y --b no se heredan, se queda en 0.
+    css = estilo.css()
+    for variable in ("--n", "--a", "--b"):
+        registro = css[css.index(f"@property {variable} ") :].split("}", 1)[0]
+        assert "inherits: true" in registro
+
+
+def test_al_saltar_a_una_seccion_la_barra_fija_no_tapa_su_titulo():
+    css = estilo.css()
+    regla = css[css.index(".cabecera-seccion {") :].split("}", 1)[0]
+    assert "scroll-margin-top" in regla
+
+
+def test_tema_plotly_deja_el_fondo_transparente_y_el_texto_claro():
+    import plotly.graph_objects as go
+
+    figura = estilo.tema_plotly(go.Figure(go.Scatterpolar(r=[1, 2], theta=["a", "b"])))
+    assert figura.layout.paper_bgcolor == estilo.TRANSPARENTE
+    assert figura.layout.plot_bgcolor == estilo.TRANSPARENTE
+    assert figura.layout.polar.bgcolor == estilo.TRANSPARENTE
+    assert figura.layout.font.color == estilo.TEXTO
+
+
+def test_la_barra_fija_queda_debajo_de_la_cabecera_de_streamlit():
+    # Con top: 0 la cabecera de Streamlit (z-index mayor) tapa la barra y no recibe clics.
+    css = estilo.css()
+    regla = css[css.index(":has(.nav-aurora) {") :].split("}", 1)[0]
+    assert f"top: {estilo.ALTURA_CABECERA_STREAMLIT}" in regla

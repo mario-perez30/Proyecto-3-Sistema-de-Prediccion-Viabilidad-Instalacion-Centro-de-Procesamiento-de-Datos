@@ -34,7 +34,7 @@ def grafico_radar(notas: dict[str, float]) -> go.Figure:
         polar={"radialaxis": {"range": [mapa.NOTA_MIN, mapa.NOTA_MAX]}},
         showlegend=False,
     )
-    return figura
+    return estilo.tema_plotly(figura)
 
 
 def grafico_partidas(partidas: dict[str, float]) -> go.Figure:
@@ -51,7 +51,7 @@ def grafico_partidas(partidas: dict[str, float]) -> go.Figure:
     )
     figura.update_layout(height=ALTURA_BARRAS_PX, margin={"l": 0, "r": 0, "t": 0, "b": 0})
     figura.update_xaxes(title="M€")
-    return figura
+    return estilo.tema_plotly(figura)
 
 
 def grafico_opex(serie: pd.DataFrame) -> go.Figure:
@@ -79,4 +79,4 @@ def grafico_opex(serie: pd.DataFrame) -> go.Figure:
         legend={"orientation": "h"},
         hovermode="x unified",
     )
-    return figura
+    return estilo.tema_plotly(figura)
