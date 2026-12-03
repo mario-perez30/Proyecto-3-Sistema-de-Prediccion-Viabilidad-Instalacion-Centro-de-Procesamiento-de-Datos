@@ -26,9 +26,77 @@
   "validacion_cpd_existentes": {
     "cpd": 69,
     "municipios_con_cpd": 37,
-    "percentil_mediano": 91.0,
-    "pct_en_el_25_superior": 75.4,
-    "pct_en_el_10_superior": 65.2
+    "percentil_mediano": 88.7,
+    "pct_en_el_25_superior": 64.9,
+    "pct_en_el_10_superior": 48.6
+  },
+  "validacion_por_municipio": {
+    "municipios_con_cpd_excluidos": 2,
+    "conjuntos": {
+      "todos": {
+        "n_candidatos": 1293,
+        "n_municipios_con_cpd": 49,
+        "nota": {
+          "auc": 0.703,
+          "ic95": [
+            0.627,
+            0.781
+          ],
+          "n_positivos": 49
+        },
+        "referencia_poblacion": {
+          "auc": 0.875,
+          "ic95": [
+            0.814,
+            0.926
+          ],
+          "n_positivos": 49
+        },
+        "diferencia_auc": -0.172
+      },
+      "grandes_operadores": {
+        "n_candidatos": 1293,
+        "n_municipios_con_cpd": 15,
+        "nota": {
+          "auc": 0.899,
+          "ic95": [
+            0.81,
+            0.959
+          ],
+          "n_positivos": 15
+        },
+        "referencia_poblacion": {
+          "auc": 0.891,
+          "ic95": [
+            0.809,
+            0.958
+          ],
+          "n_positivos": 15
+        },
+        "diferencia_auc": 0.008
+      },
+      "osm_no_vistos": {
+        "n_candidatos": 1260,
+        "n_municipios_con_cpd": 16,
+        "nota": {
+          "auc": 0.597,
+          "ic95": [
+            0.454,
+            0.731
+          ],
+          "n_positivos": 16
+        },
+        "referencia_poblacion": {
+          "auc": 0.775,
+          "ic95": [
+            0.63,
+            0.892
+          ],
+          "n_positivos": 16
+        },
+        "diferencia_auc": -0.178
+      }
+    }
   },
   "estabilidad_ranking": {
     "simulaciones": 500,

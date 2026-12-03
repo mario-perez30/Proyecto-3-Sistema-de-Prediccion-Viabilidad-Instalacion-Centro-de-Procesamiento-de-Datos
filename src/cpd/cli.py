@@ -210,8 +210,9 @@ def _puntuar(args: argparse.Namespace) -> int:
     if resultado.validacion:
         v = resultado.validacion
         print(
-            f"\nValidación con {v['cpd']} CPD existentes (PeeringDB): percentil mediano "
-            f"{v['percentil_mediano']}; {v['pct_en_el_25_superior']} % en el 25 % superior"
+            f"\nValidación con {v['cpd']} CPD existentes (PeeringDB) en "
+            f"{v['municipios_con_cpd']} municipios: percentil mediano {v['percentil_mediano']}; "
+            f"{v['pct_en_el_25_superior']} % en el 25 % superior"
         )
     return 0
 

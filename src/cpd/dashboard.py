@@ -198,12 +198,12 @@ def pestana_ranking(tabla: pd.DataFrame, pesos: dict[str, float] | None = None) 
     validacion = viabilidad.validar_con_cpd_existentes(tabla, existentes) if len(existentes) else {}
     if validacion:
         columnas[2].metric(
-            f"{validacion['cpd']} CPD reales: percentil mediano",
+            f"{validacion['municipios_con_cpd']} municipios con CPD: percentil mediano",
             f"{validacion['percentil_mediano']:.0f}",
-            help="Municipios con CPD existentes (PeeringDB) a menos de 25 km de un candidato",
+            help="Cada municipio cuenta una vez. CPD de PeeringDB a menos de 25 km de un candidato; optimista: los pesos se revisaron con ellos",
         )
         columnas[3].metric(
-            "CPD reales en el 25 % superior", f"{validacion['pct_en_el_25_superior']:.0f} %"
+            "Municipios con CPD en el 25 % superior", f"{validacion['pct_en_el_25_superior']:.0f} %"
         )
 
     # Municipios pintados con la misma escala que la pestaña «Mapa»; con una zona elegida, el

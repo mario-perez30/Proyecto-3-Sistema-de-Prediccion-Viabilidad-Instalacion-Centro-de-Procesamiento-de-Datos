@@ -280,3 +280,21 @@ def test_un_cpd_mas_potente_baja_la_nota_de_energia():
 def test_el_peso_en_la_red_usa_escala_absoluta():
     (criterio,) = [c for c in v.CRITERIOS if c.variable == "peso_cpd_red_ccaa_pct"]
     assert criterio.escala == (0.0, v.PESO_RED_MAXIMO_PCT)
+
+
+def test_validar_con_cpd_existentes_cuenta_cada_municipio_una_vez():
+    # Tres CPD en el mejor municipio y uno en el peor: por CPD la mediana sería el mejor; por
+    # municipio, la media de los dos. Antes Madrid pesaba tantas veces como CPD tenía.
+    puntuacion = pd.DataFrame(
+        {
+            "excluido": False,
+            "puntuacion": [90.0, 50.0, 10.0, 70.0],
+            "lat": [40.0, 41.0, 42.0, 43.0],
+            "lon": [-3.0] * 4,
+        }
+    )
+    existentes = pd.DataFrame({"lat": [40.0, 40.01, 40.02, 42.0], "lon": [-3.0] * 4})
+    resultado = v.validar_con_cpd_existentes(puntuacion, existentes)
+    assert resultado["cpd"] == 4
+    assert resultado["municipios_con_cpd"] == 2
+    assert resultado["percentil_mediano"] == pytest.approx((100.0 + 25.0) / 2)

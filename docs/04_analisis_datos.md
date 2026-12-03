@@ -350,7 +350,7 @@ Con las siete dimensiones, las variables nuevas, la nota de agua con escala abso
 | 9 | Sant Joan Despí | Barcelona | 77,6 | 61,7 | 99,2 | 58,7 | 48,4 % |
 | 9 | Viladecans | Barcelona | 77,6 | 68,5 | 97,1 | 40,2 | 46,4 % |
 
-**Validación con los 69 CPD de PeeringDB** (mismo método que antes; `models/viabilidad/resumen.json`): percentil mediano **91,0** (antes 81,3), **75,4 %** en el 25 % superior (antes 59,4 %) y **65,2 %** en el 10 % superior (antes 21,7 %). La conectividad (distancia al punto neutro y fibra) es la que más acerca la puntuación a los CPD reales: los municipios del Llobregat, junto al punto neutro de Barcelona, suben a los primeros puestos. **No es una validación independiente**: los pesos entre dimensiones se eligieron con estos mismos CPD y los pesos internos de las variables nuevas son de criterio propio; la validación independiente es la de la sección 4.13.
+**Validación con los 69 CPD de PeeringDB** (`models/viabilidad/resumen.json`): contados por CPD, el percentil mediano era **91,0** (antes 81,3), con un **75,4 %** en el 25 % superior. Desde el 03-12-2026 se cuenta **cada municipio una vez** (37 municipios), porque por CPD Madrid pesaba tantas veces como CPD tiene: percentil mediano **88,7**, **64,9 %** en el 25 % superior y **48,6 %** en el 10 % superior. La validación con intervalo y referencia de población está en la sección 4.15. La conectividad (distancia al punto neutro y fibra) es la que más acerca la puntuación a los CPD reales: los municipios del Llobregat, junto al punto neutro de Barcelona, suben a los primeros puestos. **No es una validación independiente**: los pesos entre dimensiones se eligieron con estos mismos CPD y los pesos internos de las variables nuevas son de criterio propio; la validación independiente es la de la sección 4.13.
 
 Otros municipios: Colmenar Viejo 8.º, Guadarrama 12.º, Barcelona 35.ª, Alcobendas 46.º, Madrid 90.ª y Sevilla 836.ª. El agua penaliza al centro peninsular (Madrid y Tres Cantos, 34,2 sobre 100), pero ya no lo hunde a 0 y solo pesa un 5 %.
 
@@ -384,14 +384,14 @@ Versión de Mario, **sin conectividad, agua ni las variables nuevas**; se conser
 
 Los mejores municipios están en el **norte de Madrid** y en el **entorno de Barcelona**. El transporte y los nuevos pesos cambian el orden. **Tres Cantos**, uno de los polos reales de CPD de Madrid, pasa del puesto 10.º al 1.º: está a 0,2 km de una salida de autovía y a 18 km de Barajas. Algunos municipios de la sierra bajan: Becerril de la Sierra (a 10,3 km de una salida) pasa del 1.º al 8.º, y Cercedilla, del 3.º al 47.º. Las grandes ciudades tienen buen transporte, pero siguen lejos de los primeros puestos: Barcelona, 175.ª; Madrid capital, 242.ª; y Sevilla, 935.ª, con una nota de clima de 0,6 sobre 100.
 
-**Cambio tras la integración:** la **conectividad** (puntos neutros, fibra y latencia con los clientes) entra ya con un 20 % de peso y el **agua** con un 5 %, sin cambiar los pesos entre dimensiones. Como se esperaba, mejora la posición de los CPD reales: el percentil mediano pasa de 81,3 a 91,0 (apartado anterior).
+**Cambio tras la integración:** la **conectividad** (puntos neutros, fibra y latencia con los clientes) entra ya con un 20 % de peso y el **agua** con un 5 %, sin cambiar los pesos entre dimensiones. Como se esperaba, mejora la posición de los CPD reales: el percentil mediano, contado por CPD, pasa de 81,3 a 91,0 (apartado anterior).
 
 ## 4.10 Conclusiones y limitaciones
 
 | Conclusión | Evidencia |
 |---|---|
 | La demanda es muy predecible a corto plazo | MAPE del 2,94 % a 30 días (1,82 % en la primera semana), un 48 % mejor que el modelo ingenuo |
-| Con los factores disponibles, las mejores ubicaciones para un CPD grande están en la periferia bien comunicada de Madrid y Barcelona | Puntuación multicriterio contrastada con los CPD reales (percentil mediano 91,0 tras añadir conectividad y agua; los pesos entre dimensiones se ajustaron sobre esos mismos CPD) |
+| Con los factores disponibles, las mejores ubicaciones para un CPD grande están en la periferia bien comunicada de Madrid y Barcelona | Puntuación multicriterio contrastada con los CPD reales (percentil mediano 88,7 por municipio; los pesos entre dimensiones se ajustaron sobre esos mismos CPD). Con los CPD no usados para ajustar no supera a la población del municipio (sección 4.15) |
 | La punta del sistema ya es de verano y está creciendo | Récord de 45.772 MW el 23-07-2026 a las 14 h; en 2026 la punta de verano supera a la de invierno |
 | La punta es predecible a 1 semana pero difícil a 30 días | MAPE de 2,78 % en los días 1-7 y de 5,92 % en los días 8-30; a 1 día, REE es el referente (0,78 %) |
 | La temperatura es el principal factor externo de la demanda | Forma de U con mínimo a 18 °C; +24 % a 28 °C; −19 % de error al incluirla |
@@ -705,3 +705,39 @@ Los modelos de previsión de Mario (consumo, punta y precio) son el estándar de
 ### Qué no se ha imitado y por qué
 
 El **backtesting temporal** no aplica a M2, porque no hay una serie de costes reales de CPD con la que comparar, ni a M4, que es un corte transversal (un municipio, una etiqueta) y no una serie. El equivalente en M4 es la validación cruzada espacial por comunidad autónoma (sección 4.13), que cumple el mismo papel: medir el modelo con datos que no ha visto.
+
+## 4.15 Fiabilidad de la nota municipal
+
+Auditoría del 03-12-2026 de la puntuación 0-100 de `cpd.viabilidad`. Código de la validación: `src/cpd/fiabilidad.py`; cifras en `models/viabilidad/resumen.json` (`validacion_por_municipio`); se lanza con `python -m cpd puntuar`.
+
+### Validación por municipio con referencia ingenua
+
+Entre los 1.293 candidatos y contando cada municipio una vez, se mide el **ROC-AUC** de la nota: la probabilidad de que un municipio con CPD puntúe más que uno sin él (0,5 = azar). El intervalo del 95 % sale de 1.000 réplicas bootstrap estratificadas (semilla 42). Se compara con una **referencia ingenua**: ordenar los municipios solo por su población.
+
+| Conjunto de CPD | Municipios con CPD | AUC de la nota | AUC solo con la población |
+|---|---|---|---|
+| **Grandes operadores** de colocation e hiperescala (principal) | 15 | **0,90** [0,81-0,96] | 0,89 [0,81-0,96] |
+| Todos (PeeringDB y OpenStreetMap) | 49 | 0,70 [0,63-0,78] | 0,88 [0,81-0,93] |
+| Solo OpenStreetMap, **no usados para ajustar** | 16 | 0,60 [0,45-0,73] | 0,78 [0,63-0,89] |
+
+- **Conjunto principal**: los grandes operadores (Equinix, Digital Realty, Data4, NTT, Microsoft, Amazon…, lista en `OPERADORES_GRANDES`) son los comparables a un CPD grande como el que evalúa la plataforma. La nota los separa muy bien, pero **igual que la población**.
+- **Muestra no vista**: los CPD que solo están en OpenStreetMap no se usaron para revisar los pesos (los municipios de PeeringDB se quitan también de los negativos). Ahí la nota **no se distingue del azar** (el intervalo incluye 0,5). Muchos son CPD de gobiernos y bancos, que se ubican donde está la organización y no por idoneidad del sitio. **Esta muestra no debe usarse para reajustar los pesos**: es la única independiente.
+- Comparando municipios de tamaño parecido (cuartiles de población) la nota sigue separando (AUC 0,65-0,69), y en una regresión logística aporta información más allá de la población (p = 0,007). La nota no es solo «ciudad grande», pero tampoco predice mejor que ella dónde está hoy el mercado.
+
+### Robustez interna
+
+| Prueba | Resultado |
+|---|---|
+| Normalización min-max p2-p98 frente a rangos percentiles | Spearman 0,98; 41 de los 50 primeros coinciden |
+| Variables sin dato (nota neutra 50) frente a 0 o 100 | 55 candidatos afectados (casi todos por `riesgo_sequia`), ninguno del top 50; cambio máximo 6,3 puntos |
+| Pesos sorteados (Dirichlet) con concentración 40 / 10 / 3 | 8 / 7 / 1 de los 10 primeros siguen arriba; amplitud p05-p95 del puesto en el top 50: 43 / 134 / 372 puestos |
+| Compensación entre dimensiones | Ningún municipio del top 50 tiene una dimensión por debajo de 25 |
+| Potencia del CPD (5, 50 y 300 MW) | Antes, ranking idéntico; con la escala absoluta del peso en la red (decisión I09), hasta 2 puntos de cambio y el mismo top 10 |
+
+### Limitaciones que siguen abiertas
+
+- **Resolución**: entre el puesto 10 y el 50 hay solo 3,8 puntos. Un decimal da una precisión que la nota no tiene; el rango de puestos de `estabilidad_ranking.csv` es más honesto que el puesto.
+- **Variables por comunidad**: el 23 % del peso está en variables casi constantes dentro de cada comunidad (distancia al IXP, renovables, estudios superiores, peso en la red). La comunidad explica el 61 % de la variación de la nota.
+- **Escala relativa**: la nota compara candidatos entre sí, así que cambia con los filtros. Sevilla saca 51,6 por defecto y 41,7 si se exige un millón de habitantes a 50 km.
+- **Variables que faltan**: la capacidad de acceso a la red eléctrica por nudo, el principal cuello de botella real, y el precio del suelo municipal.
+- **Clima y agua** están correlacionadas (Spearman 0,63): en parte cuentan dos veces lo mismo.

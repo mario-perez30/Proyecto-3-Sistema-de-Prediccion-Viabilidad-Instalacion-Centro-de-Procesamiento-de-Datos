@@ -386,8 +386,10 @@ def validar_con_cpd_existentes(
     """¿Están bien puntuados los municipios donde el mercado ya ha instalado CPD?
 
     Cada CPD se asigna al municipio no excluido más cercano y se mira en qué percentil de
-    puntuación cae ese municipio. Si la puntuación tiene sentido, los CPD reales deberían
-    concentrarse en percentiles altos. Los CPD a más de ``distancia_maxima_km`` de cualquier
+    puntuación cae ese municipio, **contando cada municipio una vez**. Si la puntuación tiene
+    sentido, los municipios con CPD deberían concentrarse en percentiles altos. Es optimista:
+    los pesos se revisaron con estos CPD. La validación completa, con intervalo y referencia de
+    población, es ``cpd.fiabilidad.validar_por_municipio``. Los CPD a más de ``distancia_maxima_km`` de cualquier
     candidato no cuentan (p. ej. los que quedan fuera de la zona elegida).
     """
     validos = puntuacion[~puntuacion["excluido"]].reset_index(drop=True)
@@ -397,10 +399,12 @@ def validar_con_cpd_existentes(
     if len(indice) == 0:
         return {}
     percentil = validos["puntuacion"].rank(pct=True) * 100
-    de_cpd = percentil.iloc[indice]
+    # Cada municipio cuenta una vez: contando CPD, Madrid pesaba tantas veces como CPD tiene.
+    municipios = pd.unique(indice)
+    de_cpd = percentil.iloc[municipios]
     return {
         "cpd": len(indice),
-        "municipios_con_cpd": int(pd.Index(indice).nunique()),
+        "municipios_con_cpd": len(municipios),
         "percentil_mediano": round(float(de_cpd.median()), 1),
         "pct_en_el_25_superior": round(float((de_cpd >= 75).mean() * 100), 1),
         "pct_en_el_10_superior": round(float((de_cpd >= 90).mean() * 100), 1),
@@ -432,12 +436,19 @@ def ejecutar(
     # Municipios con clima, transporte y los indicadores territoriales que estén generados.
     indicadores = territorio.cargar_indicadores()
     tabla = puntuar(variables(indicadores, None, demanda_anual_ccaa(), cpd), pesos, filtros)
-    validacion = {}
+    validacion: dict = {}
+    validacion_municipios: dict = {}
     if validar:
         try:
             validacion = validar_con_cpd_existentes(tabla, cpd_existentes())
         except requests.RequestException as error:
             log.warning("Sin validación con PeeringDB: %s", error)
+        from cpd import fiabilidad  # importación diferida: carga contornos y CPD de OSM
+
+        try:
+            validacion_municipios = fiabilidad.ejecutar(tabla)
+        except (OSError, requests.RequestException) as error:
+            log.warning("Sin validación por municipio: %s", error)
     carpeta = carpeta or config.MODELS_DIR / CARPETA
     carpeta.mkdir(parents=True, exist_ok=True)
     columnas = [
@@ -464,6 +475,7 @@ def ejecutar(
         "municipios": len(tabla),
         "excluidos": int(tabla["excluido"].sum()),
         "validacion_cpd_existentes": validacion,
+        "validacion_por_municipio": validacion_municipios,
         "estabilidad_ranking": estabilidad.resumir(estab),
     }
     (carpeta / "resumen.json").write_text(
