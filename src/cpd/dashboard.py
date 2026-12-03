@@ -24,10 +24,9 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from cpd import config, dashboard_mapa, estabilidad, mapa, simulador, territorio, viabilidad
+from cpd import config, dashboard_mapa, estabilidad, estilo, mapa, simulador, territorio, viabilidad
 from cpd.formatos import fmt_num
 
-AZUL = "#1F4E79"
 NOMBRES = mapa.ETIQUETA_DIMENSION  # las dimensiones de la puntuación, con su texto en español
 
 
@@ -94,12 +93,15 @@ def grafico_prevision(
     figura.add_trace(
         go.Scatter(
             x=tabla[fecha], y=tabla["inferior"] / escala, fill="tonexty", line={"width": 0},
-            fillcolor="rgba(31,78,121,0.2)", name="Intervalo 90 %",
+            fillcolor=estilo.BANDA, name="Intervalo 90 %",
         )
     )  # fmt: skip
     figura.add_trace(
         go.Scatter(
-            x=tabla[fecha], y=tabla["prediccion"] / escala, line={"color": AZUL}, name="Previsión"
+            x=tabla[fecha],
+            y=tabla["prediccion"] / escala,
+            line={"color": estilo.VIOLETA},
+            name="Previsión",
         )
     )
     figura.update_layout(
@@ -349,7 +351,7 @@ def pestana_simulador(tabla: pd.DataFrame, parametros: dict) -> None:
             y="Dimensión",
             orientation="h",
             range_x=[0, 100],
-            color_discrete_sequence=[AZUL],
+            color_discrete_sequence=[estilo.VIOLETA],
             height=260,
             title="Nota por dimensión",
         ),

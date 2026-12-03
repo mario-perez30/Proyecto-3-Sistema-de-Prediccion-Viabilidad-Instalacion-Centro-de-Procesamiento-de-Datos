@@ -1,0 +1,8 @@
+# Tema base del dashboard (estilo «Aurora»); el resto del estilo está en src/cpd/estilo.py.
+[theme]
+base = "dark"
+primaryColor = "#a78bfa"
+backgroundColor = "#0b0b18"
+secondaryBackgroundColor = "#14142a"
+textColor = "#ecebff"
+font = "sans serif"

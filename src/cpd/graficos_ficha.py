@@ -5,10 +5,10 @@ from __future__ import annotations
 import pandas as pd
 import plotly.graph_objects as go
 
-from cpd import ficha_costes, mapa
+from cpd import estilo, ficha_costes, mapa
 
-COLOR_PRINCIPAL = "#1F4E79"
-COLOR_BANDA = "rgba(31, 78, 121, 0.18)"
+COLOR_PRINCIPAL = estilo.VIOLETA
+COLOR_BANDA = estilo.BANDA
 ALTURA_RADAR_PX = 300
 ALTURA_BARRAS_PX = 230
 ALTURA_SERIE_PX = 260
