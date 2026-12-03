@@ -41,6 +41,12 @@ RADIO_TIERRA_KM = 6371.0
 EXTRAPENINSULARES = {"IB", "CN", "CE", "ML"}
 URL_PEERINGDB = "https://www.peeringdb.com/api/fac?country=ES"
 CARPETA = "viabilidad"
+#: Consumo del CPD, en % de la demanda anual de su comunidad, a partir del cual la nota de esa
+#: variable es 0. Es un umbral razonado, no medido: una carga nueva equivalente a la cuarta
+#: parte de la demanda regional exigiría refuerzos de red de varios años. Con escala absoluta,
+#: la potencia del CPD sí mueve la nota (con min-max, multiplicar el consumo por una constante
+#: no cambiaba ninguna).
+PESO_RED_MAXIMO_PCT = 25.0
 
 
 @dataclass
@@ -77,7 +83,7 @@ CRITERIOS: tuple[Criterio, ...] = (
     Criterio("grados_dia_refrigeracion", "clima", "menor", 0.5, descripcion="Calor que obliga a refrigerar (°C·día/año)"),
     Criterio("dias_calor_35", "clima", "menor", 0.3, descripcion="Días al año con máxima ≥ 35 °C"),
     Criterio("tmax_absoluta", "clima", "menor", 0.2, descripcion="Máxima absoluta reciente (°C)"),
-    Criterio("peso_cpd_red_ccaa_pct", "energia", "menor", 0.24, descripcion="Consumo del CPD sobre la demanda de su comunidad (%)"),
+    Criterio("peso_cpd_red_ccaa_pct", "energia", "menor", 0.24, escala=(0.0, PESO_RED_MAXIMO_PCT), descripcion="Consumo del CPD sobre la demanda de su comunidad (%)"),
     Criterio("sistema_peninsular", "energia", "mayor", 0.16, descripcion="1 = sistema peninsular; 0 = islas, Ceuta o Melilla"),
     Criterio("poblacion_50km", "talento", "mayor", 0.7, log=True, descripcion="Habitantes a menos de 50 km (personal técnico y servicios)"),
     Criterio("crecimiento_10a_pct", "talento", "mayor", 0.3, descripcion="Crecimiento de la población en 10 años (%)"),

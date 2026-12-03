@@ -260,3 +260,23 @@ def test_los_criterios_de_agua_usan_escala_absoluta():
     agua = [c for c in v.CRITERIOS if c.dimension == "agua"]
     assert agua and all(c.escala is not None for c in agua)
     assert sum(c.peso for c in agua) == pytest.approx(1.0)
+
+
+def _nota_energia(potencia_it_mw: float) -> pd.Series:
+    demanda = pd.Series({"MD": 25e6, "AN": 40e6, "IB": 6e6})
+    cpd = v.ParametrosCPD(potencia_it_mw=potencia_it_mw)
+    tabla = v.variables(_municipios(), _clima(), demanda, cpd)
+    resultado = v.puntuar(tabla, filtros=v.Filtros(poblacion_50km_minima=0))
+    return resultado.set_index("codigo_ine")["nota_energia"]
+
+
+def test_un_cpd_mas_potente_baja_la_nota_de_energia():
+    # Regresión: con min-max, multiplicar el consumo por una constante no cambiaba ninguna
+    # nota y la potencia configurada en el panel no influía en la puntuación.
+    pequeno, grande = _nota_energia(5), _nota_energia(300)
+    assert (grande[["A", "B", "C"]] < pequeno[["A", "B", "C"]]).all()
+
+
+def test_el_peso_en_la_red_usa_escala_absoluta():
+    (criterio,) = [c for c in v.CRITERIOS if c.variable == "peso_cpd_red_ccaa_pct"]
+    assert criterio.escala == (0.0, v.PESO_RED_MAXIMO_PCT)

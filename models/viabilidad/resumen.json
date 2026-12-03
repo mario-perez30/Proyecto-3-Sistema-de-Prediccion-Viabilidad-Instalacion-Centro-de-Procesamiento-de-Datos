@@ -26,7 +26,7 @@
   "validacion_cpd_existentes": {
     "cpd": 69,
     "municipios_con_cpd": 37,
-    "percentil_mediano": 91.1,
+    "percentil_mediano": 91.0,
     "pct_en_el_25_superior": 75.4,
     "pct_en_el_10_superior": 65.2
   },
@@ -35,7 +35,7 @@
     "concentracion": 40.0,
     "top10_oficial": 10,
     "top10_con_prob_mayor_50": 8,
-    "prob_top10_media_del_top10_oficial": 0.777,
-    "mediana_amplitud_p05_p95_top50": 42.0
+    "prob_top10_media_del_top10_oficial": 0.775,
+    "mediana_amplitud_p05_p95_top50": 43.049999999999976
   }
 }

@@ -181,6 +181,7 @@ flowchart LR
 | I06 | Melilla no tiene fila en `fact_renovables_ccaa` | `dim_territorio` de Mario no la incluye; se deja como mejora |
 | I07 | Las cifras de puntuación, costes y validación no son definitivas hasta descargar el clima (AEMET) | El PUE de los costes y una dimensión entera de la puntuación dependen de él |
 | I08 | La bitácora de Arnau se conserva íntegra en `docs/10_bitacora_arnau.md` | Trazabilidad de decisiones; no se reescribe para no perder el motivo original |
+| I09 | El consumo del CPD sobre la demanda de su comunidad se puntúa con escala absoluta: 100 con 0 % y 0 con un 25 % o más (`PESO_RED_MAXIMO_PCT`) | Con min-max, multiplicar el consumo por una constante no cambiaba ninguna nota: la potencia del panel no influía en la puntuación (ranking idéntico con 5, 50 y 300 MW). Ahora sí influye, aunque poco porque la variable pesa el 2,4 % del total (50 → 300 MW: −1,0 puntos de media, −2 como máximo; el top 10 no cambia). El 25 % es un umbral razonado, no medido. Descartado: escala logarítmica o subir el peso de la variable sin validarlo |
 
 ### Decisiones de la bitácora de Arnau que siguen vigentes
 
