@@ -268,3 +268,10 @@ def test_la_ficha_lleva_calificacion_y_rango_de_puestos(tabla):
     assert (ficha.puesto_p05, ficha.puesto_p95) == (2, 3)
     excluido = mapa.construir_ficha(con_nota, "01001")
     assert excluido.puesto_p05 is None and excluido.puesto_p95 is None
+
+
+def test_un_clic_en_un_cpd_existente_no_elige_municipio():
+    seleccion = {
+        "objects": {"cpd_existentes": [{"lat": 40.4, "lon": -3.7, "nombre": "Equinix MD2"}]}
+    }
+    assert mapa.codigo_de_seleccion(seleccion) is None

@@ -5,7 +5,7 @@ from __future__ import annotations
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
-from cpd import graficos_ficha
+from cpd import dashboard_mapa, graficos_ficha
 
 
 def _app() -> None:
@@ -157,3 +157,20 @@ def test_las_variables_sin_dato_se_muestran_con_su_descripcion():
         "consumo del cpd sobre la demanda de su comunidad (%)"
     )
     assert dashboard_mapa.texto_variables_sin_dato("desconocida") == "desconocida"
+
+
+def test_sin_cpd_existentes_no_hay_puntos():
+    vacia = pd.DataFrame(columns=["nombre", "ciudad", "lat", "lon"])
+    assert dashboard_mapa.puntos_cpd_existentes(vacia) == []
+
+
+def test_el_mapa_con_puntos_lleva_la_capa_de_cpd():
+    features = [{"type": "Feature", "geometry": None, "properties": {"codigo_ine": "1"}}]
+    puntos = [{"lat": 40.0, "lon": -3.0, "nombre": "X", "texto": "CPD"}]
+    especificacion = dashboard_mapa.especificacion_json(features, "Península y Baleares", puntos)
+    assert '"cpd_existentes"' in especificacion
+
+
+def test_el_interruptor_de_cpd_existentes_esta_en_el_mapa():
+    assert dashboard_mapa.CLAVE_MOSTRAR_CPD == "mapa_mostrar_cpd"
+    assert not hasattr(dashboard_mapa, "dibujar_mapa_ranking")

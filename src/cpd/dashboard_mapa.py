@@ -46,7 +46,7 @@ CLAVE_CARGA = "carga"
 COLOR_FRONTERA = "properties.borde"
 ANCHO_FRONTERA_M = 150
 ANCHO_FRONTERA_MAX_PX = 1.5
-#: CPD existentes (PeeringDB) en el mapa del ranking: negro con borde blanco, que se distingue
+#: CPD existentes (PeeringDB) en el mapa: negro con borde blanco, que se distingue
 #: sobre las dos escalas (el naranja se confundía con los tonos medios del semáforo).
 COLOR_CPD_EXISTENTE = [20, 20, 20, 240]
 COLOR_BORDE_PUNTO = [255, 255, 255, 240]
@@ -56,9 +56,8 @@ RADIO_PUNTO_M = 2_000
 RADIO_PUNTO_MIN_PX = 4
 RADIO_PUNTO_MAX_PX = 8
 TEXTO_CPD_EXISTENTE = "CPD existente (PeeringDB)"
-ALTURA_MAPA_RANKING_PX = 520
-#: Zoom cuando el ranking se limita a una zona (comunidades o provincias), como hacía Mario.
-ZOOM_ZONA = 6.5
+#: Interruptor del mapa que añade los CPD existentes encima de los municipios.
+CLAVE_MOSTRAR_CPD = "mapa_mostrar_cpd"
 #: El rango de costes son los percentiles 5 y 95 de la simulación (cpd.costes.incertidumbre).
 TEXTO_INTERVALO = "Intervalo del 90 % (P5-P95)"
 
@@ -229,23 +228,34 @@ def _mapa_cacheado(
     vista: str,
     rampa: mapa.Rampa,
     firma: int,
+    _puntos: list[dict[str, Any]] | None = None,
 ) -> DeckSerializado:
-    """Mapa serializado; ``firma`` resume los valores pintados (la tabla no se hashea)."""
+    """Mapa serializado; ``firma`` resume los valores pintados y los puntos (no se hashean)."""
     capa = mapa.definir_capa(_tabla, dimension)
     features = mapa.construir_features(
         _geometrias, _tabla, capa, rampa, mapa.rango_de_valores(capa)
     )
-    return DeckSerializado(especificacion_json(features, vista))
+    return DeckSerializado(especificacion_json(features, vista, _puntos))
 
 
 def dibujar_mapa(
-    geometrias: list[dict[str, Any]], tabla: pd.DataFrame, dimension: str | None, vista: str
+    geometrias: list[dict[str, Any]],
+    tabla: pd.DataFrame,
+    dimension: str | None,
+    vista: str,
+    puntos: list[dict[str, Any]] | None = None,
 ) -> Any:
-    """Mapa por municipios (en caché) con su leyenda; devuelve el estado de selección por clic."""
+    """Mapa por municipios (en caché) con su leyenda; devuelve el estado de selección por clic.
+
+    Args:
+        puntos: CPD existentes que se pintan encima (:func:`puntos_cpd_existentes`). Un clic en
+            ellos no elige municipio: :func:`cpd.mapa.codigo_de_seleccion` solo lee polígonos.
+    """
     capa = mapa.definir_capa(tabla, dimension)
     rampa = rampa_actual()
-    firma = int(pd.util.hash_pandas_object(capa.valores).sum())
-    deck = _mapa_cacheado(geometrias, tabla, dimension, vista, rampa, firma)
+    puntos = puntos or []
+    firma = int(pd.util.hash_pandas_object(capa.valores).sum()) + len(puntos)
+    deck = _mapa_cacheado(geometrias, tabla, dimension, vista, rampa, firma, puntos)
     st.markdown(leyenda_html(rampa, mapa.rango_de_valores(capa)), unsafe_allow_html=True)
     return st.pydeck_chart(
         deck, on_select="rerun", selection_mode="single-object", key=f"mapa_{vista}",
@@ -268,22 +278,6 @@ def puntos_cpd_existentes(existentes: pd.DataFrame) -> list[dict[str, Any]]:
     ]  # fmt: skip
 
 
-@st.cache_resource(max_entries=MAX_MAPAS_EN_CACHE, show_spinner="Pintando el mapa…")
-def _mapa_ranking_cacheado(
-    _geometrias: list[dict[str, Any]],
-    _tabla: pd.DataFrame,
-    _puntos: list[dict[str, Any]],
-    vista: tuple[float, float, float],
-    rampa: mapa.Rampa,
-    firma: int,
-) -> DeckSerializado:
-    capa = mapa.definir_capa(_tabla, None)
-    features = mapa.construir_features(
-        _geometrias, _tabla, capa, rampa, mapa.rango_de_valores(capa)
-    )
-    return DeckSerializado(especificacion_json(features, vista, _puntos))
-
-
 def rampa_escala(daltonico: bool) -> mapa.Rampa:
     """Escala de los mapas: semáforo (rojo → verde) o viridis en el modo daltónico."""
     return mapa.RAMPA_DALTONICO if daltonico else mapa.RAMPA_SEMAFORO
@@ -298,27 +292,6 @@ def leyenda_html(rampa: mapa.Rampa, rango: tuple[float, float]) -> str:
         '<div style="display:flex;justify-content:space-between;font-size:0.8rem;opacity:0.8">'
         f"<span>Menos viable ({minimo})</span><span>Más viable ({maximo})</span></div></div>"
     )  # fmt: skip
-
-
-def dibujar_mapa_ranking(
-    tabla: pd.DataFrame, existentes: pd.DataFrame, vista: tuple[float, float, float]
-) -> bool:
-    """Municipios pintados según su puntuación, con leyenda, y CPD existentes encima (sin clic).
-
-    Returns:
-        ``False`` si aún no está el GeoJSON de los municipios (no se dibuja nada).
-    """
-    geometrias = cargar_geometrias()
-    if geometrias is None:
-        return False
-    rampa = rampa_actual()
-    puntos = puntos_cpd_existentes(existentes) if len(existentes) else []
-    capa = mapa.definir_capa(tabla, None)
-    firma = int(pd.util.hash_pandas_object(capa.valores).sum()) + len(puntos)
-    deck = _mapa_ranking_cacheado(geometrias, tabla, puntos, vista, rampa, firma)
-    st.markdown(leyenda_html(rampa, mapa.rango_de_valores(capa)), unsafe_allow_html=True)
-    st.pydeck_chart(deck, height=ALTURA_MAPA_RANKING_PX, key="mapa_ranking")
-    return True
 
 
 # ------------------------------------------------------------------ selección y búsqueda
@@ -460,22 +433,32 @@ def mostrar_ficha(
 
 
 # ------------------------------------------------------------------ pestaña
-def _controles_mapa(dimensiones: list[str]) -> tuple[str | None, str]:
-    f1, f2, f3 = st.columns(3)
+def _controles_mapa(dimensiones: list[str], hay_cpd: bool) -> tuple[str | None, str, bool]:
+    f1, f2, f3, f4 = st.columns(4)
     colorear = f1.selectbox("Colorear por", ["Nota global (1-10)", "Nota de una dimensión"])
     dimension = None
     if colorear != "Nota global (1-10)":
         dimension = f2.selectbox("Dimensión", dimensiones, format_func=mapa.etiqueta_dimension)
     vista = f3.selectbox("Vista", list(mapa.VISTAS_MAPA))
-    return dimension, vista
+    mostrar_cpd = f4.toggle(
+        "Mostrar CPD existentes",
+        key=CLAVE_MOSTRAR_CPD,
+        disabled=not hay_cpd,
+        help="Puntos negros: CPD de PeeringDB. Sin conexión ni caché, no hay puntos que mostrar.",
+    )
+    return dimension, vista, mostrar_cpd and hay_cpd
 
 
-def pestana_mapa(tabla: pd.DataFrame, cpd: ParametrosCPD, ajustes: AjustesCostes) -> None:
+def pestana_mapa(
+    tabla: pd.DataFrame, cpd: ParametrosCPD, ajustes: AjustesCostes, existentes: pd.DataFrame
+) -> None:
     """Mapa clicable (izquierda) y ficha del municipio elegido (derecha)."""
     geometrias = cargar_geometrias()
     izquierda, derecha = st.columns([3, 2])
     with izquierda:
-        dimension, vista = _controles_mapa(mapa.dimensiones_con_nota(tabla))
+        dimension, vista, mostrar_cpd = _controles_mapa(
+            mapa.dimensiones_con_nota(tabla), not existentes.empty
+        )
         buscador(tabla)
         if geometrias is None:
             st.warning(
@@ -484,7 +467,8 @@ def pestana_mapa(tabla: pd.DataFrame, cpd: ParametrosCPD, ajustes: AjustesCostes
                 "municipios por nombre."
             )
         else:
-            evento = dibujar_mapa(geometrias, tabla, dimension, vista)
+            puntos = puntos_cpd_existentes(existentes) if mostrar_cpd else None
+            evento = dibujar_mapa(geometrias, tabla, dimension, vista, puntos)
             clic = mapa.codigo_de_seleccion(evento.selection)
             if clic is not None and clic != st.session_state.get(CLAVE_ULTIMO_CLIC):
                 _elegir(clic)

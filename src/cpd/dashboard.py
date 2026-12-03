@@ -210,24 +210,6 @@ def pestana_ranking(tabla: pd.DataFrame, pesos: dict[str, float] | None = None) 
             "Municipios con CPD en el 25 % superior", f"{validacion['pct_en_el_25_superior']:.0f} %"
         )
 
-    # Municipios pintados con la misma escala que la pestaña «Mapa»; con una zona elegida, el
-    # mapa se centra en ella.
-    zona = bool((tabla["motivo_exclusion"] == "fuera de la zona elegida").any())
-    vista = (
-        (candidatos["lat"].median(), candidatos["lon"].median(), dashboard_mapa.ZOOM_ZONA)
-        if zona
-        else mapa.VISTAS_MAPA["Península y Baleares"]
-    )
-    if dashboard_mapa.dibujar_mapa_ranking(tabla, existentes, vista):
-        st.caption(
-            "Gris = municipio excluido por los filtros. Puntos negros: CPD existentes (PeeringDB)."
-        )
-    else:
-        st.warning(
-            "No se encuentra `mapa_municipios.geojson` en `data/processed`: ejecuta "
-            "`python -m cpd descargar` para generar los contornos de los municipios."
-        )
-
     numero = st.slider("Municipios en la tabla", 10, 200, 25, 5)
     # Estabilidad ante los pesos: rango de puestos y probabilidad de top 10 si los pesos se
     # mueven alrededor de los elegidos (columnas de cpd.estabilidad.anadir_a_tabla).
@@ -477,7 +459,7 @@ def main() -> None:
         cpd = viabilidad.ParametrosCPD(
             parametros["potencia"], parametros["pue"], parametros["carga"]
         )
-        dashboard_mapa.pestana_mapa(tabla, cpd, parametros["costes"])
+        dashboard_mapa.pestana_mapa(tabla, cpd, parametros["costes"], cargar_cpd_existentes())
     with ranking:
         pestana_ranking(tabla, parametros["pesos"])
     with simular:
