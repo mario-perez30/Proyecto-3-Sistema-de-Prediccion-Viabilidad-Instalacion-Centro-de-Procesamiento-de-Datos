@@ -45,8 +45,6 @@ def supuestos_redondos() -> SupuestosCostes:
         factor_tier={Tier.I: 0.5, Tier.II: 0.75, Tier.III: 1.0, Tier.IV: 1.5},
         factor_pendiente=TramosFactor(desde=(0, 5, 10), factor=(1.0, 1.1, 1.2)),
         factor_sismico=TramosFactor(desde=(0.0, 0.04, 0.08), factor=(1.0, 1.5, 2.0)),
-        factor_optimista=0.8,
-        factor_pesimista=1.5,
         coste_posicion_eur=1_000_000,
         coste_linea_eur_km=100_000,
         sobrecoste_sin_400kv_eur=5_000_000,

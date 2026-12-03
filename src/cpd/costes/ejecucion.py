@@ -19,6 +19,7 @@ from typing import Any
 import pandas as pd
 
 from cpd import config
+from cpd.costes import incertidumbre
 from cpd.costes.avisos import avisos_encaje
 from cpd.costes.configuracion import ConfiguracionCPD, derivar
 from cpd.costes.modelo import PARTIDAS_CAPEX, PARTIDAS_OPEX, calcular_costes
@@ -170,6 +171,19 @@ def _descripcion_precio(prevision: pd.DataFrame, cfg: ConfiguracionCPD) -> dict[
     }
 
 
+def _sensibilidad(
+    indicadores: pd.DataFrame,
+    cfg: ConfiguracionCPD,
+    prevision: pd.DataFrame,
+    supuestos: SupuestosCostes,
+) -> list[dict[str, Any]]:
+    """Tornado del coste de vida útil (mediana municipal, M€) con cada supuesto en su extremo."""
+    tabla = incertidumbre.sensibilidad(indicadores, cfg, prevision, supuestos=supuestos)
+    columnas = ["extremo_bajo", "central", "extremo_alto", "oscilacion"]
+    tabla[columnas] = (tabla[columnas] / EUR_POR_MEUR).round(1)
+    return tabla.rename(columns={c: f"{c}_meur" for c in columnas}).to_dict(orient="records")
+
+
 def ejecutar(
     indicadores: pd.DataFrame,
     carpeta: Path | None = None,
@@ -189,6 +203,10 @@ def ejecutar(
 
     resumen: dict[str, Any] = {
         "modelo": "M2 CAPEX y OPEX paramétrico",
+        "rango": (
+            f"Percentiles 5 y 95 de {incertidumbre.SIMULACIONES} simulaciones de Monte Carlo "
+            f"(semilla {incertidumbre.SEMILLA}) sobre los supuestos inciertos y el precio"
+        ),
         "municipios": len(indicadores),
         "precio_electrico": None,
         "presets": {},
@@ -199,6 +217,9 @@ def ejecutar(
         _redondear(tabla).to_csv(carpeta / f"costes_{preset.value}.csv", index=False)
         datos = resumir_preset(tabla, indicadores, cfg, supuestos)
         datos["efecto_crisis"] = efecto_crisis(indicadores, cfg, prevision, supuestos)
+        datos["sensibilidad_coste_vida_util"] = _sensibilidad(
+            indicadores, cfg, prevision, supuestos
+        )
         resumen["presets"][preset.value] = datos
         resumen["precio_electrico"] = _descripcion_precio(prevision, cfg)
         log.info(

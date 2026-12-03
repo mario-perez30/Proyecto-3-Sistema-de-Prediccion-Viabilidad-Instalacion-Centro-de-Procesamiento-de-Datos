@@ -177,13 +177,32 @@ def test_co2_usa_consumo_de_red_y_factor_corregido_por_renovables(municipios, su
     assert verde["co2_t_anio"] == pytest.approx(7_500 * 0.1)
 
 
-def test_rango_bajo_central_alto_a_mano(municipios, supuestos, prevision):
+def test_el_rango_son_los_percentiles_5_y_95_de_la_simulacion(municipios, supuestos, prevision):
+    from cpd.costes import incertidumbre
+
+    datos = municipios(n=3, grados_dia_refrigeracion=[0.0, 300.0, 600.0])
+
+    r = calcular_costes(datos, _cfg(), prevision, supuestos)
+    p = incertidumbre.percentiles(datos, _cfg(), prevision, supuestos=supuestos)
+
+    for magnitud in incertidumbre.MAGNITUDES:
+        np.testing.assert_allclose(r[f"{magnitud}_bajo"], p[f"{magnitud}_p05"])
+        np.testing.assert_allclose(r[f"{magnitud}_alto"], p[f"{magnitud}_p95"])
+
+
+def test_sin_supuestos_inciertos_el_capex_no_tiene_rango(
+    municipios, supuestos, prevision, monkeypatch
+):
+    from cpd.costes import incertidumbre
+
+    monkeypatch.setattr(incertidumbre, "INCERTIDUMBRES", {})
+
     r = _calcular(municipios, supuestos, prevision).iloc[0]
 
-    assert r["capex_total_bajo"] == pytest.approx(83_500_000)  # edificio * 0,8
-    assert r["capex_total_alto"] == pytest.approx(153_500_000)  # edificio * 1,5
-    assert r["opex_anio1_bajo"] == pytest.approx(375_000 + 900_000 + 1_600_000 + 835_000)
-    assert r["opex_anio1_alto"] == pytest.approx(525_000 + 900_000 + 3_000_000 + 1_535_000)
+    assert r["capex_total_bajo"] == pytest.approx(r["capex_total"])
+    assert r["capex_total_alto"] == pytest.approx(r["capex_total"])
+    # El OPEX conserva el rango del precio eléctrico (bandas de la previsión de Mario).
+    assert r["opex_anio1_bajo"] < r["opex_anio1"] < r["opex_anio1_alto"]
 
 
 def test_el_rango_esta_ordenado_en_todas_las_magnitudes(municipios, supuestos, prevision):

@@ -97,9 +97,12 @@ def test_con_crisis_sube_el_opex_de_los_anios_1_y_2_y_no_los_demas(
 def test_la_crisis_afecta_a_los_tres_escenarios_y_al_coste_total(municipios, supuestos, prevision):
     r = calcular_costes(municipios(), _cfg(escenario_crisis=True), prevision, supuestos).iloc[0]
 
+    sin_crisis = calcular_costes(municipios(), _cfg(), prevision, supuestos).iloc[0]
+
     assert r["opex_anio1"] == pytest.approx(5_510_000)
-    assert r["opex_anio1_bajo"] == pytest.approx(1_575_000 + 900_000 + 1_600_000 + 835_000)
-    assert r["opex_anio1_alto"] == pytest.approx(1_575_000 + 900_000 + 3_000_000 + 1_535_000)
+    # Los primeros años valen el precio de crisis en todas las simulaciones: sube todo el rango.
+    assert r["opex_anio1_bajo"] > sin_crisis["opex_anio1_bajo"]
+    assert r["opex_anio1_alto"] > sin_crisis["opex_anio1_alto"]
     assert r["coste_total_vida_util"] == pytest.approx(103_500_000 + 2 * 5_510_000 + 4_535_000)
 
 

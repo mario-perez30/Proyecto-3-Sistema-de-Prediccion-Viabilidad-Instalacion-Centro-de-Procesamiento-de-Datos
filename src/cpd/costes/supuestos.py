@@ -88,8 +88,10 @@ class SupuestosCostes:
     )
 
     # --- CAPEX del edificio (~, 2024) -------------------------------------------------------
-    # Índices de coste de construcción de CPD de consultoras (orden de 7-12 M€/MW en Europa).
-    coste_mw_base_eur: float = 8_000_000  # €/MW de TI, Tier III, terreno llano, sin sismo
+    # Turner & Townsend, índice de coste de construcción de CPD 2025: Madrid 10,0 US$/W de TI
+    # (edificio e instalaciones, sin suelo ni equipos TI), unos 8,9 M€/MW con el cambio medio
+    # de 2025 (~1,12 US$/€). Antes se usaban 8,0 M€/MW, un 10 % por debajo de esa referencia.
+    coste_mw_base_eur: float = 8_900_000  # €/MW de TI, Tier III, terreno llano, sin sismo
     # Niveles Tier de Uptime Institute y comparativas de coste por redundancia (relación aprox.).
     factor_tier: dict[Tier, float] = field(
         default_factory=lambda: {Tier.I: 0.65, Tier.II: 0.80, Tier.III: 1.00, Tier.IV: 1.35}
@@ -102,9 +104,8 @@ class SupuestosCostes:
     factor_sismico: TramosFactor = TramosFactor(
         desde=(0.00, 0.04, 0.08, 0.12, 0.16), factor=(1.00, 1.01, 1.03, 1.05, 1.08)
     )
-    # Dispersión de los índices de coste de consultoras (escenarios bajo y alto).
-    factor_optimista: float = 0.85
-    factor_pesimista: float = 1.20
+    # El rango (bajo y alto) ya no es un factor fijo: son los percentiles 5 y 95 de una
+    # simulación de Monte Carlo (cpd.costes.incertidumbre).
 
     # --- Conexión eléctrica (costes unitarios de la regulación de transporte y distribución) -
     coste_posicion_eur: float = 3_000_000  # € por posición en la subestación ~

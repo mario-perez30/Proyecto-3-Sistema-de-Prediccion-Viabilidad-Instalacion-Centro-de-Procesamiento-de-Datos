@@ -266,23 +266,23 @@ def calcular_costes(
     config: ConfiguracionCPD,
     prevision: pd.DataFrame,
     supuestos: SupuestosCostes = SUPUESTOS,
+    simulaciones: int | None = None,
 ) -> pd.DataFrame:
     """CAPEX, OPEX, coste de vida útil, rango, CO2 y (si hay ingreso) ROI por municipio.
 
-    Una fila por fila de ``indicadores``, en el mismo orden y con ``codigo_ine``. El escenario
-    «bajo» usa el precio ``inferior`` de la previsión y el coste/MW optimista; el «alto», el
-    ``superior`` y el pesimista. No modifica ``indicadores``. ``datos_completos`` es False
-    donde faltaba algún dato necesario (esas magnitudes salen NaN).
+    Una fila por fila de ``indicadores``, en el mismo orden y con ``codigo_ine``. El valor
+    central usa los supuestos y el precio central. El rango («bajo» y «alto») son los
+    **percentiles 5 y 95** de una simulación de Monte Carlo sobre los supuestos inciertos y la
+    trayectoria del precio (``cpd.costes.incertidumbre``; ``simulaciones`` por defecto, 200,
+    con semilla fija). No modifica ``indicadores``. ``datos_completos`` es False donde faltaba
+    algún dato necesario (esas magnitudes salen NaN).
     """
+    from cpd.costes import incertidumbre  # importación diferida: incertidumbre usa este módulo
+
     _validar_indicadores(indicadores)
     m = _preparar_municipios(indicadores, config, supuestos)
     precios = _precios(prevision, config, supuestos)
-    escenarios = {
-        "central": _escenario(config, supuestos, m, 1.0, precios["central"]),
-        "bajo": _escenario(config, supuestos, m, supuestos.factor_optimista, precios["bajo"]),
-        "alto": _escenario(config, supuestos, m, supuestos.factor_pesimista, precios["alto"]),
-    }
-    central = escenarios["central"]
+    central = _escenario(config, supuestos, m, 1.0, precios["central"])
     descuento = (1 + supuestos.tasa_descuento) ** -np.arange(1, config.vida_util_anios + 1)
     consumo, fv = _consumo_y_fv_mwh(config, supuestos, m)
 
@@ -291,13 +291,18 @@ def calcular_costes(
     columnas["capex_total"] = central.capex_total
     columnas.update({f"opex_{p}": central.opex[p][:, 0] for p in PARTIDAS_OPEX})
     columnas["opex_anio1"] = central.opex_total[:, 0]
-    totales = {}
-    for nombre, esc in escenarios.items():
-        sufijo = "" if nombre == "central" else f"_{nombre}"
-        totales[nombre] = esc.capex_total + esc.opex_total.sum(axis=1)
-        columnas[f"capex_total{sufijo}"] = esc.capex_total
-        columnas[f"opex_anio1{sufijo}"] = esc.opex_total[:, 0]
-        columnas[f"coste_total_vida_util{sufijo}"] = totales[nombre]
+    totales = {"central": central.capex_total + central.opex_total.sum(axis=1)}
+    columnas["coste_total_vida_util"] = totales["central"]
+    rango = incertidumbre.percentiles(
+        indicadores,
+        config,
+        prevision,
+        simulaciones=simulaciones or incertidumbre.SIMULACIONES,
+        supuestos=supuestos,
+    )
+    for magnitud in incertidumbre.MAGNITUDES:
+        columnas[f"{magnitud}_bajo"] = rango[f"{magnitud}_p05"].to_numpy()
+        columnas[f"{magnitud}_alto"] = rango[f"{magnitud}_p95"].to_numpy()
     columnas["coste_total_vida_util_descontado"] = central.capex_total + (
         central.opex_total @ descuento
     )
