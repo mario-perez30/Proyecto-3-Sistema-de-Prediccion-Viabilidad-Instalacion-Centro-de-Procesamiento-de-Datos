@@ -29,3 +29,36 @@ def test_ninguna_animacion_dura_un_segundo_o_mas():
 
 def test_sin_recursos_remotos():
     assert "http" not in estilo.css() and "@import" not in estilo.css()
+
+
+def test_cifra_entera_lleva_el_valor_final_formateado_y_la_animacion():
+    html = estilo.cifra_html(estilo.Cifra("Candidatos", 1293))
+    assert 'aria-label="Candidatos: 1.293"' in html
+    assert "--fin: 1293" in html
+
+
+def test_cifra_con_decimales_cuenta_en_decimas_y_muestra_coma():
+    html = estilo.cifra_html(estilo.Cifra("Mejor nota", 8.5, decimales=1))
+    assert 'aria-label="Mejor nota: 8,5"' in html
+    assert "--fin: 85" in html
+
+
+def test_cifra_sin_valor_muestra_guion_sin_animacion():
+    html = estilo.cifra_html(estilo.Cifra("Municipios con CPD", None))
+    assert "—" in html and "--fin" not in html
+
+
+def test_navegacion_enlaza_las_cinco_secciones_en_orden():
+    html = estilo.navegacion_html()
+    posiciones = [html.index(f'href="#{s.ancla}"') for s in estilo.SECCIONES]
+    assert posiciones == sorted(posiciones) and len(posiciones) == 5
+
+
+def test_cabecera_de_seccion_numerada_con_ancla():
+    html = estilo.cabecera_seccion_html(1, estilo.SECCIONES[0])
+    assert 'id="mapa"' in html and "01" in html and "Explora el mapa" in html
+
+
+def test_portada_escapa_el_texto():
+    html = estilo.portada_html([estilo.Cifra("<b>x</b>", 1)])
+    assert "<b>x</b>" not in html
