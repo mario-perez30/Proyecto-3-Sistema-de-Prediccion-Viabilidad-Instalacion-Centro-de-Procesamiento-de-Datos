@@ -59,6 +59,7 @@ ETL_TERRITORIO = (
     "agua",
     "renovables",
     "socioeconomia",
+    "centros_datos",
 )
 
 
@@ -319,7 +320,10 @@ def _validar(_: argparse.Namespace) -> int:
             viabilidad.ParametrosCPD(),
         )
     )
-    resultado = validacion.ejecutar(tabla, viabilidad.cpd_existentes())
+    from cpd.etl import centros_datos
+
+    # PeeringDB más OpenStreetMap (cpd.etl.centros_datos); si no está, solo PeeringDB.
+    resultado = validacion.ejecutar(tabla, centros_datos.cargar())
     print(resultado)
     return 0
 
