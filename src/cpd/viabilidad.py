@@ -256,8 +256,8 @@ def normalizar(
     bajo, alto = base.quantile(0.02), base.quantile(0.98)
     if alto == bajo:
         return pd.Series(100.0, index=serie.index)
-    escala = 100 * (valores.clip(bajo, alto) - bajo) / (alto - bajo)
-    return escala if sentido == "mayor" else 100 - escala
+    nota = 100 * (valores.clip(bajo, alto) - bajo) / (alto - bajo)
+    return nota if sentido == "mayor" else 100 - nota
 
 
 def puntuar(
@@ -444,6 +444,12 @@ def ejecutar(
     tabla[[c for c in columnas if c in tabla]].to_csv(
         carpeta / "puntuacion_municipios.csv", index=False
     )
+    from cpd import estabilidad  # importación diferida: estabilidad no depende de este módulo
+
+    estab = estabilidad.estabilidad(tabla, {**PESOS_DIMENSION, **(pesos or {})})
+    estab.merge(tabla[["codigo_ine", "nombre", "provincia"]], on="codigo_ine").round(3).to_csv(
+        carpeta / "estabilidad_ranking.csv", index=False
+    )
     informe = {
         "cpd": asdict(cpd),
         "filtros": asdict(filtros or Filtros()),
@@ -452,6 +458,7 @@ def ejecutar(
         "municipios": len(tabla),
         "excluidos": int(tabla["excluido"].sum()),
         "validacion_cpd_existentes": validacion,
+        "estabilidad_ranking": estabilidad.resumir(estab),
     }
     (carpeta / "resumen.json").write_text(
         json.dumps(informe, indent=2, ensure_ascii=False), encoding="utf-8"

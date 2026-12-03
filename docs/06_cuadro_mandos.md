@@ -32,7 +32,7 @@ Cualquier cambio recalcula al momento la puntuación de los 8.132 municipios.
 | Pestaña | Contenido | Datos |
 |---|---|---|
 | 📍 Mapa | Mapa de municipios clicable (coloreado por la puntuación o por la nota de una dimensión), buscador por nombre y ficha del municipio: puntuación, puesto, radar de dimensiones, CAPEX y OPEX con rango bajo-central-alto, desglose por partidas, OPEX año a año y avisos de encaje | `cpd.mapa`, `cpd.ficha_costes`, `cpd.costes`, `data/processed/mapa_municipios.geojson` |
-| 🗺️ Ranking | Indicadores (candidatos, mejor municipio y validación con los CPD reales), mapa (centrado en la zona elegida), tabla del ranking con notas por dimensión y descarga en CSV | `cpd.viabilidad`, PeeringDB |
+| 🗺️ Ranking | Indicadores (candidatos, mejor municipio y validación con los CPD reales), mapa (centrado en la zona elegida), tabla del ranking con notas por dimensión, estabilidad ante los pesos («Puestos si cambian los pesos», P5-P95, y «Prob. top 10», de 500 combinaciones sorteadas; sección 4.9) y descarga en CSV | `cpd.viabilidad`, PeeringDB |
 | 🧮 Simulador | Municipio elegido: puntuación y puesto, consumo anual, coste de la energía (central y rango), huella de carbono, peso en la demanda de su comunidad y en la punta, clima, distancia a la autovía y al aeropuerto, notas por dimensión y comparación con otros municipios | `cpd.simulador`, `models/precio`, `models/punta` |
 | ⚡ Energía | Previsiones de demanda (90 días y 10 años), de punta (10 años) y de precio (10 años) con intervalo del 90 % | `models/consumo`, `models/punta`, `models/precio` |
 | ✅ Calidad de los modelos | Métricas de backtesting de consumo, punta y precio frente a los modelos de referencia, y comparación de la punta con REE | `models/*/metricas.json` |

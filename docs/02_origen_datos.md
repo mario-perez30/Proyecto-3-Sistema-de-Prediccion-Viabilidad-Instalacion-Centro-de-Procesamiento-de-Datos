@@ -70,7 +70,8 @@ Estaciones usadas: Sevilla Aeropuerto (AN), Zaragoza Aeropuerto (AR), Santander 
 | INE | `pobmun.zip` (padrón 1996-2025) | Población de 2025 y 2015 | Reutilización con cita |
 | Eurostat GISCO | `LAU_RG_01M_2024_4326.geojson` (150 MB, se descarga una vez) | Superficie y centroide del polígono principal de cada municipio | © EuroGeographics, con cita |
 | AEMET | Inventario y datos diarios de las 926 estaciones (2023-2025), en lotes de 25 | Clima reciente de cada municipio (estación más cercana) | © AEMET |
-| PeeringDB | `api/fac?country=ES` | 69 CPD existentes con coordenadas, solo para validar la puntuación | Reutilización con cita |
+| PeeringDB | `api/fac?country=ES` | 69 CPD existentes con coordenadas, para validar la puntuación | Reutilización con cita |
+| OpenStreetMap (API Overpass) | `telecom=data_center` y `building=data_center` (consulta del 03-12-2026) | 98 elementos; los 22 a menos de 500 m de uno de PeeringDB se descartan. Con los 69 de PeeringDB suman 145 centros, 99 en municipios españoles (51 municipios), para la validación M4 (`etl/centros_datos.py`) | ODbL, © colaboradores de OpenStreetMap |
 | OpenStreetMap (API Overpass) | Nodos `highway=motorway_junction` de España | 9.968 salidas de autopista y autovía: distancia a la más cercana | ODbL, © colaboradores de OpenStreetMap |
 | OurAirports | `airports.csv` | 42 aeropuertos españoles grandes o medianos con vuelos regulares: distancia al más cercano | Dominio público |
 
@@ -130,6 +131,18 @@ Código: `src/cpd/etl/sismicidad.py`. El anejo 1 de la Norma de Construcción Si
 ## 2.10 Estrés hídrico: WRI Aqueduct 4.0
 
 Código: `src/cpd/etl/agua.py`. El ZIP global de Aqueduct 4.0 (CC BY 4.0) trae las subcuencas del mundo. Se usan el estrés hídrico actual (`bws_score`, 0-5, y su categoría 0-4) y el escenario *business as usual* de 2050 (`bau50_ws_x_s`). Cada municipio recibe el valor de la subcuenca donde cae su centroide; si no hay dato o cae fuera, la subcuenca válida más cercana (`estres_hidrico_imputado`: 3 municipios). Resultado: mediana de 3,7 en 2025 y de 4,6 en 2050 (escala 0-5); 3.358 municipios en la categoría más alta (4).
+
+El `bws_score` **se satura en 5** (ratio extracciones/recurso de 1,6 o más) y empata a 1.783 municipios en el máximo. Por eso el ETL añade campos sin tope, de la misma tabla de Aqueduct:
+
+| Campo | Aqueduct | Contenido |
+|---|---|---|
+| `estres_hidrico_ratio` y `estres_hidrico_2050_ratio` | `bws_raw`, `bau50_ws_x_r` | Ratio extracciones/recurso renovable, actual y a 2050 |
+| `estres_hidrico_indice` y `estres_hidrico_2050_indice` | derivados | `1 + log2(ratio / 0,1)`: la escala logarítmica de Aqueduct sin tope (1 = 10 %, 4 = 80 %, 5 = 160 %; 0 por debajo del 5 %). En España va de 0 a 7,6, con mediana de 3,7 |
+| `riesgo_sequia` | `drr_score` | Riesgo de sequía, 0-5 |
+| `variabilidad_interanual` | `iav_score` | Variabilidad interanual del suministro, 0-5 |
+| `variabilidad_estacional` | `sev_score` | Variabilidad estacional, 0-5 |
+
+Aqueduct mide la subcuenca donde cae el municipio; las grandes ciudades se abastecen de embalses de otras subcuencas, así que el valor local puede exagerar su riesgo de suministro (sección 4.11 del [informe de análisis](04_analisis_datos.md)).
 
 ## 2.11 Datos por comunidad y provincia
 

@@ -140,7 +140,7 @@ flowchart LR
 | `infraestructura_municipios.parquet` | `codigo_ine` | `dist_subestacion_220kv_km`, `dist_subestacion_400kv_km`, `dist_puerto_km`, `pct_suelo_industrial` |
 | `relieve_municipios.parquet` | `codigo_ine` | `pendiente_media_pct`, `pct_terreno_llano` |
 | `sismicidad_municipios.parquet` | `codigo_ine` | `sismicidad_ab_g`, `sismicidad_listado` |
-| `agua_municipios.parquet` | `codigo_ine` | `estres_hidrico_score`, `estres_hidrico_2050`, `estres_hidrico_cat`, `estres_hidrico_imputado` |
+| `agua_municipios.parquet` | `codigo_ine` | `estres_hidrico_score`, `estres_hidrico_2050`, `estres_hidrico_cat`, `estres_hidrico_imputado`, `estres_hidrico_ratio`, `estres_hidrico_indice`, `estres_hidrico_2050_ratio`, `estres_hidrico_2050_indice`, `riesgo_sequia`, `variabilidad_interanual`, `variabilidad_estacional` |
 | `renovables_ccaa.parquet` | `codigo_ccaa` | `anio`, `pct_renovable` (fracción 0-1) |
 | `socioeconomia_ccaa.parquet` | `codigo_ccaa` | `salario_medio_eur`, `salario_medio_imputado`, `pct_estudios_superiores` |
 | `precio_suelo_provincia.parquet` | `cpro` | `provincia`, `precio_suelo_urbano_eur_m2`, `precio_suelo_imputado` |
@@ -155,7 +155,7 @@ flowchart LR
 | `fact_infraestructura_municipio` | Municipio | Distancia a subestaciones de 220 y 400 kV y al puerto; % de suelo industrial | 8.132 |
 | `fact_relieve_municipio` | Municipio | Pendiente media y % de terreno llano | 8.132 |
 | `fact_sismicidad_municipio` | Municipio | Aceleración sísmica básica y si figura en el anejo 1 | 8.132 |
-| `fact_agua_municipio` | Municipio | Estrés hídrico actual, a 2050, categoría y marca de imputación | 8.132 |
+| `fact_agua_municipio` | Municipio | Estrés hídrico actual, a 2050, categoría y marca de imputación; ratio extracciones/recurso e índice de estrés sin tope (actual y 2050); riesgo de sequía, variabilidad interanual y estacional | 8.132 |
 | `fact_renovables_ccaa` | Año × comunidad | `pct_renovable` | 18 |
 
 Las cinco primeras tienen como clave primaria `codigo_ine` con clave foránea a `dim_municipio`; `fact_renovables_ccaa` apunta a `dim_territorio`. Tiene 18 filas y no 19 porque `dim_territorio` no incluye Melilla. Las demás tablas del módulo (salario, estudios, precio del suelo y del agua) no se cargan en el almacén: las usan los costes y la puntuación desde `data/processed`.

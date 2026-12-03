@@ -14,10 +14,11 @@ Catálogo de las fuentes que usa la plataforma. La zona bruta está en `data/raw
 | SETID (Secretaría de Estado de Telecomunicaciones e Infraestructuras Digitales), cobertura de banda ancha | `cobertura/` | % de hogares con FTTH, 100 Mbps y 1 Gbps por municipio, junio de 2023 a 2025 | Datos abiertos de la AGE (datos.gob.es), reutilización con cita (Ley 37/2007) | `etl/conectividad.py` |
 | PeeringDB | `peeringdb/` | Puntos neutros (IXP), centros de datos (validación) | Reutilización con cita | `etl/conectividad.py`, `viabilidad.py` |
 | OpenStreetMap (Overpass) | `osm/` | Salidas de autovía, subestaciones, puertos y suelo industrial | ODbL 1.0, © colaboradores de OpenStreetMap | `etl/transporte.py`, `etl/infraestructura.py` |
+| OpenStreetMap (Overpass), centros de datos | `osm/` | Elementos `telecom=data_center` y `building=data_center` (98, consulta del 03-12-2026); se unen a PeeringDB descartando los de OSM a menos de 500 m (22): 145 centros, para la validación M4 | ODbL 1.0, © colaboradores de OpenStreetMap | `etl/centros_datos.py` |
 | OurAirports | `ourairports/` | Aeropuertos | Dominio público | `etl/transporte.py` |
 | Copernicus DEM GLO-90 (AWS Open Data) | `mdt/` | Modelo digital del terreno de 90 m, 408 teselas | Copernicus DEM: uso libre con atribución (© Unión Europea, Copernicus) | `etl/relieve.py` |
 | NCSR-02, anejo 1 (BOE-A-2002-19687) | `sismicidad/` | Aceleración sísmica básica `ab` por término municipal | Reutilización con cita del BOE (Ley 37/2007); aviso legal exacto pendiente de verificar | `etl/sismicidad.py` |
-| WRI Aqueduct 4.0 | `agua/` | Estrés hídrico actual y a 2050 por subcuenca | CC BY 4.0 (World Resources Institute) | `etl/agua.py` |
+| WRI Aqueduct 4.0 | `agua/` | Estrés hídrico actual y a 2050 por subcuenca; campos sin tope `bws_raw` y `bau50_ws_x_r` (ratio extracciones/recurso) e indicadores `drr_score` (sequía), `iav_score` (variabilidad interanual) y `sev_score` (estacional) | CC BY 4.0 (World Resources Institute) | `etl/agua.py` |
 | MIVAU, Boletín Estadístico | `suelo_precio/` | Precio medio del m² de suelo urbano por provincia (año 2023) | Reutilización de información del sector público, con cita del Ministerio de Vivienda y Agenda Urbana | `etl/socioeconomia.py` |
 
 Notas:
@@ -25,6 +26,14 @@ Notas:
 - La URL del MIVAU en `suelo_precio/_meta.json` es una captura de la Wayback Machine (septiembre de 2024) porque el portal oficial no sirve el XLS a clientes automáticos; el ETL prueba antes la URL oficial.
 - Los servidores públicos de Overpass se saturan: la primera descarga puede tardar y se reintenta con esperas crecientes.
 - No hay fuente abierta del precio del suelo industrial ni del precio local del agua: se usan el suelo urbano por provincia y el coste nacional del agua.
+
+## Referencias citadas y no descargadas
+
+| Referencia | Uso | Enlace |
+|---|---|---|
+| Turner & Townsend, *Data Centre Construction Cost Index 2025* | Calibración del coste por MW del modelo de costes M2: Madrid 10,0 US$/W, unos 8,9 M€/MW con ~1,12 US$/€; los mercados europeos van de unos 8 a 13 US$/W (base del rango del Monte Carlo) | <https://reports.turnerandtownsend.com/data-centre-construction-cost-index-2025/data-centre-cost-trends> |
+
+Solo se cita la cifra publicada; no hay descarga ni datos de la consultora en el repositorio.
 
 ## Fuentes descargadas por Arnau Higueras y no integradas
 

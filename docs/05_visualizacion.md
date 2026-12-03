@@ -42,7 +42,7 @@ El dashboard (`streamlit run app.py`) usa **Plotly**, que es interactivo: zoom, 
 | Visualización | Tipo | Pregunta que responde | Decisión de diseño |
 |---|---|---|---|
 | Mapa de viabilidad (pestaña Ranking) | Mapa coroplético de los 8.132 municipios (pydeck) | ¿Dónde están los mejores municipios? | Cada municipio se pinta con la escala de color de la sección 5.5 (rojo → verde, o *viridis* en modo daltónico) con su frontera; los CPD existentes, como puntos negros con borde blanco, para contrastar con el mercado real; los excluidos, en gris |
-| Tabla del ranking | Tabla con barras de progreso por dimensión | ¿Por qué un municipio puntúa alto o bajo? | Cada nota de 0 a 100 se ve como una barra, así se comparan dimensiones de un vistazo; punto fuerte y punto débil en texto |
+| Tabla del ranking | Tabla con barras de progreso por dimensión | ¿Por qué un municipio puntúa alto o bajo? ¿Cuánto cambiaría su puesto con otros pesos? | Cada nota de 0 a 100 se ve como una barra, así se comparan dimensiones de un vistazo; punto fuerte y punto débil en texto |
 | Indicadores del simulador | Tarjetas (KPI) | ¿Cuánto consumirá y costará el CPD? ¿Cuánto pesa en la red? | El valor central en grande y el rango optimista-pesimista en la etiqueta, para que la incertidumbre esté siempre a la vista |
 | Nota por dimensión | Barras horizontales 0-100 | ¿En qué falla el municipio elegido? | Escala fija de 0 a 100 para que dos municipios sean comparables |
 | Previsiones de energía | Línea con banda sombreada | ¿Cómo evolucionarán la demanda, la punta y el precio? | La banda del 90 % se dibuja siempre: una previsión sin intervalo transmite una falsa seguridad |

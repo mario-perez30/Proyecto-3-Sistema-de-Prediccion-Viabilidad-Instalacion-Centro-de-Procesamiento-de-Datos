@@ -17,7 +17,7 @@ y queda en `docs/entrega/Proyecto3_Documentacion.docx`.
 | 1 | [Especificación del proyecto](01_especificacion.md) | Documento de especificación | M4RA1-4 |
 | 2 | [Informe de origen de datos](02_origen_datos.md) | Informe de origen de datos | M4RA1 |
 | 3 | [Sistema de gestión y almacenamiento de datos](03_almacenamiento.md) | Documentación del sistema de gestión y almacenamiento | M4RA3 |
-| 4 | [Informe de análisis de los datos](04_analisis_datos.md) | Informe de análisis de los datos | M4RA2 |
+| 4 | [Informe de análisis de los datos](04_analisis_datos.md) (4.14: comparación con la estructura de los modelos de Mario) | Informe de análisis de los datos | M4RA2 |
 | 5 | [Informe de visualización de datos](05_visualizacion.md) | Informe de visualización | M4RA4 |
 | 6 | [Informe de cuadro de mandos](06_cuadro_mandos.md) | Informe de cuadro de mandos | M4RA2 |
 | 7 | [Manual de instalación y despliegue](07_manual_instalacion.md) | Manual de instalación y despliegue | M4RA1, M4RA3 |
@@ -30,6 +30,6 @@ y queda en `docs/entrega/Proyecto3_Documentacion.docx`.
 | Documento | Estado |
 |---|---|
 | 1, 2, 3, 7, 9 | Redactados e integrados con el trabajo de Arnau Higueras (territorio, costes, validación y mapa). |
-| 4 | Resultados reales de consumo y precio. Las secciones 4.11 a 4.13 (indicadores territoriales, costes y validación) llevan cifras comprobadas de `data/processed`; todas las cifras se recalcularon el 30-11-2026 con el clima de AEMET. |
+| 4 | Resultados reales de consumo y precio. Las secciones 4.11 a 4.14 (indicadores territoriales y agua con escala absoluta, costes con Monte Carlo y sensibilidad, validación ampliada con OpenStreetMap y comparación con los modelos de Mario) llevan cifras comprobadas de `models/` y `data/processed`; puntuación, costes y validación se recalcularon el 03-12-2026. |
 | 5, 6, 8 | Redactados con el dashboard, incluida la pestaña «Mapa». |
 | 10 | Anexo íntegro de la bitácora de Arnau; sus rutas y módulos son los de su repositorio original. |

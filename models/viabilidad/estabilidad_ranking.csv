@@ -1,0 +1,1294 @@
+codigo_ine,ranking,puesto_p05,puesto_p50,puesto_p95,prob_top10,prob_top50,nombre,provincia
+28903,1,1.0,1.0,3.0,0.99,1.0,Tres Cantos,Madrid
+08001,2,1.0,4.0,12.05,0.92,1.0,Abrera,Barcelona
+08194,3,2.0,3.0,10.05,0.95,1.0,Sant Adrià de Besòs,Barcelona
+08169,4,2.0,5.0,14.0,0.852,1.0,"Prat de Llobregat, El",Barcelona
+08200,5,3.0,6.0,15.0,0.858,1.0,Sant Boi de Llobregat,Barcelona
+08073,6,4.0,6.0,15.0,0.85,1.0,Cornellà de Llobregat,Barcelona
+08101,7,3.0,7.0,16.05,0.84,1.0,"Hospitalet de Llobregat, L'",Barcelona
+28045,8,2.0,10.0,25.05,0.564,0.998,Colmenar Viejo,Madrid
+08217,9,7.0,11.0,23.0,0.484,0.998,Sant Joan Despí,Barcelona
+08301,9,6.0,11.0,24.0,0.464,1.0,Viladecans,Barcelona
+08221,11,5.0,12.0,24.0,0.384,0.996,Sant Just Desvern,Barcelona
+28068,12,2.0,17.0,75.1,0.33,0.896,Guadarrama,Madrid
+08015,13,10.0,15.0,32.0,0.058,0.984,Badalona,Barcelona
+08077,13,7.0,15.0,40.05,0.23,0.976,Esplugues de Llobregat,Barcelona
+08076,15,8.0,17.0,45.0,0.15,0.962,Esparreguera,Barcelona
+08119,15,5.0,17.0,79.05,0.224,0.882,Masquefa,Barcelona
+08125,17,13.0,21.0,35.0,0.0,0.982,Montcada i Reixac,Barcelona
+08126,18,14.0,22.0,45.0,0.002,0.96,Montgat,Barcelona
+08244,18,14.0,21.0,37.05,0.0,0.992,Santa Coloma de Cervelló,Barcelona
+08245,18,12.0,21.0,65.15,0.002,0.906,Santa Coloma de Gramenet,Barcelona
+08105,21,11.0,22.0,46.05,0.034,0.958,"Llagosta, La",Barcelona
+08291,21,6.95,25.0,93.1,0.106,0.818,Vacarisses,Barcelona
+08211,23,15.95,28.0,55.0,0.0,0.93,Sant Feliu de Llobregat,Barcelona
+08161,24,11.0,32.0,100.05,0.042,0.738,Piera,Barcelona
+08147,25,14.0,32.5,89.0,0.008,0.746,Olesa de Montserrat,Barcelona
+08205,25,22.0,30.0,45.1,0.0,0.962,Sant Cugat del Vallès,Barcelona
+08180,27,21.0,30.0,53.05,0.0,0.934,Ripollet,Barcelona
+08300,28,15.0,34.0,102.05,0.012,0.724,Viladecavalls,Barcelona
+08089,29,24.0,34.0,59.0,0.0,0.88,Gavà,Barcelona
+08260,29,18.0,34.0,65.05,0.0,0.85,Santa Perpètua de Mogoda,Barcelona
+08124,31,21.0,35.0,67.0,0.0,0.842,Mollet del Vallès,Barcelona
+08056,32,23.0,38.0,74.1,0.0,0.788,Castelldefels,Barcelona
+28022,32,5.95,32.0,142.05,0.116,0.652,Boadilla del Monte,Madrid
+28148,32,14.0,32.0,110.1,0.018,0.714,Torrejón de Ardoz,Madrid
+08019,35,22.0,37.0,77.0,0.0,0.756,Barcelona,Barcelona
+08252,35,27.0,38.0,65.05,0.0,0.844,Barberà del Vallès,Barcelona
+08123,37,27.0,42.0,68.0,0.0,0.752,Molins de Rei,Barcelona
+28134,38,9.0,37.0,164.0,0.08,0.616,San Sebastián de los Reyes,Madrid
+28149,39,5.0,39.0,205.05,0.108,0.554,Torrejón de la Calzada,Madrid
+08157,40,32.0,47.0,75.1,0.0,0.6,Pallejà,Barcelona
+08282,40,36.0,47.0,76.0,0.0,0.632,Tiana,Barcelona
+08298,40,25.0,46.0,107.1,0.0,0.554,Vic,Barcelona
+08114,43,35.0,51.0,77.0,0.0,0.498,Martorell,Barcelona
+08184,43,33.95,50.0,76.05,0.0,0.512,Rubí,Barcelona
+43051,43,27.0,50.5,92.05,0.0,0.5,Cunit,Tarragona
+28006,46,13.95,45.0,192.0,0.02,0.552,Alcobendas,Madrid
+28018,46,5.0,62.5,246.0,0.106,0.446,Becerril de la Sierra,Madrid
+08263,48,35.0,55.0,95.0,0.0,0.398,Sant Vicenç dels Horts,Barcelona
+08904,48,30.0,52.0,105.0,0.0,0.464,Badia del Vallès,Barcelona
+08118,50,33.0,55.0,117.05,0.0,0.394,"Masnou, El",Barcelona
+28131,50,9.95,68.5,202.0,0.054,0.41,San Lorenzo de El Escorial,Madrid
+08068,52,29.95,59.0,110.0,0.0,0.37,Cervelló,Barcelona
+28104,52,15.0,53.0,194.35,0.026,0.48,Paracuellos de Jarama,Madrid
+08041,54,43.0,63.0,92.0,0.0,0.158,Canovelles,Barcelona
+08121,54,34.0,63.0,123.05,0.0,0.356,Mataró,Barcelona
+08266,54,41.0,60.0,94.05,0.0,0.234,Cerdanyola del Vallès,Barcelona
+08043,57,34.0,66.0,123.3,0.0,0.302,Canyelles,Barcelona
+08135,57,38.0,65.0,111.0,0.0,0.222,Montmeló,Barcelona
+08046,59,25.95,72.0,134.05,0.0,0.262,Cardedeu,Barcelona
+08054,59,47.0,68.0,93.0,0.0,0.08,Castellbisbal,Barcelona
+08279,59,48.0,69.0,94.0,0.0,0.07,Terrassa,Barcelona
+08281,59,53.95,67.0,104.05,0.0,0.018,Teià,Barcelona
+28108,59,26.95,70.0,168.65,0.002,0.3,Pedrezuela,Madrid
+08003,64,55.0,72.0,106.2,0.0,0.006,Alella,Barcelona
+08159,64,43.95,70.0,113.05,0.0,0.138,Parets del Vallès,Barcelona
+08196,64,46.0,72.0,113.0,0.0,0.128,Sant Andreu de la Barca,Barcelona
+08231,64,41.0,72.0,111.1,0.0,0.146,Sant Pere de Ribes,Barcelona
+28176,64,21.0,71.5,181.3,0.004,0.322,Villanueva de la Cañada,Madrid
+08091,69,45.0,71.5,123.05,0.0,0.112,Gelida,Barcelona
+08259,69,30.0,80.0,143.1,0.0,0.242,Santa Maria de Palautordera,Barcelona
+08074,71,47.0,75.0,116.05,0.0,0.074,Cubelles,Barcelona
+08096,71,65.0,77.0,101.0,0.0,0.0,Granollers,Barcelona
+08187,71,58.95,77.0,109.0,0.0,0.002,Sabadell,Barcelona
+46199,71,38.0,76.0,144.05,0.0,0.192,"Pobla de Farnals, la",Valencia/València
+08181,75,49.0,79.0,122.0,0.0,0.078,"Roca del Vallès, La",Barcelona
+08198,75,29.0,87.0,159.0,0.0,0.202,Sant Antoni de Vilamajor,Barcelona
+08235,75,37.95,78.0,144.0,0.0,0.156,Sant Pol de Mar,Barcelona
+46013,75,30.95,72.0,164.0,0.0,0.266,Alboraia/Alboraya,Valencia/València
+08035,79,43.0,83.5,153.05,0.0,0.128,Calella,Barcelona
+28130,79,23.0,77.0,179.5,0.002,0.292,San Fernando de Henares,Madrid
+28177,79,43.0,80.0,150.2,0.0,0.11,Villanueva del Pardillo,Madrid
+08136,82,60.0,86.0,115.0,0.0,0.002,Montornès del Vallès,Barcelona
+28086,83,34.95,90.0,183.0,0.0,0.15,"Molar, El",Madrid
+46903,83,24.0,76.5,229.0,0.0,0.288,San Antonio de Benagéber,Valencia/València
+28015,85,16.95,85.0,261.15,0.018,0.288,Arroyomolinos,Madrid
+08106,86,53.0,97.5,152.05,0.0,0.04,Llinars del Vallès,Barcelona
+28026,86,62.0,88.0,146.05,0.0,0.006,Brunete,Madrid
+28129,86,59.95,91.0,151.15,0.0,0.008,San Agustín del Guadalix,Madrid
+48901,86,21.0,89.5,196.0,0.012,0.25,Derio,Bizkaia
+08238,90,78.0,95.0,124.0,0.0,0.0,Sant Quirze del Vallès,Barcelona
+08264,90,54.0,98.0,158.0,0.0,0.028,Sant Vicenç de Montalt,Barcelona
+08305,90,65.95,97.0,133.05,0.0,0.008,Vilafranca del Penedès,Barcelona
+28079,90,32.0,86.5,241.75,0.0,0.204,Madrid,Madrid
+28113,90,22.0,84.0,266.3,0.01,0.262,Pinto,Madrid
+28115,90,36.0,84.5,217.0,0.0,0.146,Pozuelo de Alarcón,Madrid
+08040,96,56.0,99.0,170.0,0.0,0.034,Canet de Mar,Barcelona
+08172,96,74.0,100.5,145.1,0.0,0.0,Premià de Mar,Barcelona
+08270,96,54.0,100.0,165.05,0.0,0.032,Sitges,Barcelona
+28080,96,43.0,88.0,207.25,0.0,0.086,Majadahonda,Madrid
+08006,100,64.0,107.0,174.0,0.0,0.008,Arenys de Mar,Barcelona
+28007,100,39.0,90.0,245.2,0.0,0.118,Alcorcón,Madrid
+08044,102,76.95,107.0,145.05,0.0,0.0,Capellades,Barcelona
+08167,102,77.0,108.0,149.05,0.0,0.002,Polinyà,Barcelona
+08208,102,74.0,108.0,146.05,0.0,0.0,Sant Esteve Sesrovires,Barcelona
+28127,105,55.9,101.0,226.05,0.0,0.034,"Rozas de Madrid, Las",Madrid
+28152,105,75.95,107.5,168.05,0.0,0.0,Torrelodones,Madrid
+08009,107,92.95,115.5,167.0,0.0,0.0,Argentona,Barcelona
+08088,107,94.0,113.0,155.0,0.0,0.0,"Garriga, La",Barcelona
+28123,107,27.0,102.5,323.05,0.002,0.196,Rivas-Vaciamadrid,Madrid
+08102,110,92.95,119.0,148.0,0.0,0.0,Igualada,Barcelona
+08209,110,91.95,117.0,161.05,0.0,0.0,Sant Fost de Campsentelles,Barcelona
+08219,110,94.0,117.5,159.05,0.0,0.0,Vilassar de Mar,Barcelona
+08283,110,58.0,120.0,185.1,0.0,0.028,Tona,Barcelona
+46166,114,51.0,116.0,205.05,0.0,0.044,Meliana,Valencia/València
+28005,115,73.0,119.0,249.45,0.0,0.004,Alcalá de Henares,Madrid
+28038,115,21.0,143.0,329.0,0.016,0.168,Cercedilla,Madrid
+28065,115,41.0,112.5,299.2,0.0,0.096,Getafe,Madrid
+08030,118,102.0,131.0,190.05,0.0,0.0,Cabrils,Barcelona
+28181,118,55.95,119.0,285.0,0.0,0.034,Villaviciosa de Odón,Madrid
+46164,118,67.9,129.0,200.05,0.0,0.012,Massamagrell,Valencia/València
+28047,121,98.0,127.0,212.2,0.0,0.0,Collado Villalba,Madrid
+08295,122,104.0,137.0,188.2,0.0,0.0,Vallirana,Barcelona
+08307,122,111.95,136.0,188.1,0.0,0.0,Vilanova i la Geltrú,Barcelona
+08902,122,110.0,138.0,195.05,0.0,0.0,Vilanova del Vallès,Barcelona
+28092,122,63.0,123.0,284.0,0.0,0.014,Móstoles,Madrid
+08072,126,104.95,139.0,204.05,0.0,0.0,Corbera de Llobregat,Barcelona
+08214,126,112.0,141.0,192.0,0.0,0.0,Vilassar de Dalt,Barcelona
+08197,128,88.0,145.0,216.0,0.0,0.006,Sant Andreu de Llavaneres,Barcelona
+08230,128,115.0,144.5,188.15,0.0,0.0,Premià de Dalt,Barcelona
+28049,128,58.9,128.0,310.3,0.0,0.03,Coslada,Madrid
+28167,131,42.0,131.0,368.15,0.0,0.088,Velilla de San Antonio,Madrid
+08075,132,79.0,151.0,280.2,0.0,0.016,Dosrius,Barcelona
+08107,132,120.0,144.0,220.05,0.0,0.0,Lliçà d'Amunt,Barcelona
+28074,132,63.9,136.5,328.25,0.0,0.022,Leganés,Madrid
+43037,132,126.0,147.0,216.1,0.0,0.0,Calafell,Tarragona
+08029,136,105.95,152.0,213.1,0.0,0.0,Cabrera de Mar,Barcelona
+08163,136,97.0,152.0,217.05,0.0,0.0,Pineda de Mar,Barcelona
+08240,136,119.0,151.0,192.1,0.0,0.0,Sant Sadurní d'Anoia,Barcelona
+28061,136,87.0,148.0,274.15,0.0,0.004,Galapagar,Madrid
+28089,136,59.0,137.0,309.95,0.0,0.024,Moraleja de Enmedio,Madrid
+28161,136,54.95,138.0,351.1,0.0,0.038,Valdemoro,Madrid
+28096,142,66.95,147.0,326.25,0.0,0.026,Navalcarnero,Madrid
+28172,142,36.95,147.0,399.05,0.0,0.072,Villalbilla,Madrid
+08156,144,118.9,155.0,215.05,0.0,0.0,Palau-solità i Plegamans,Barcelona
+08289,144,117.95,157.0,225.15,0.0,0.0,Torrelles de Llobregat,Barcelona
+15030,144,15.0,149.5,320.05,0.03,0.192,"Coruña, A","Coruña, A"
+28106,144,69.0,145.0,348.1,0.0,0.014,Parla,Madrid
+28083,148,74.0,150.0,335.25,0.0,0.018,Meco,Madrid
+46102,148,42.0,144.5,322.05,0.0,0.088,Quart de Poblet,Valencia/València
+46205,148,91.9,151.0,233.05,0.0,0.002,Puçol,Valencia/València
+28010,151,120.0,160.5,277.15,0.0,0.0,Alpedrete,Madrid
+08138,152,66.9,172.0,330.15,0.0,0.036,Moià,Barcelona
+08302,153,125.0,169.0,237.1,0.0,0.0,Vilanova del Camí,Barcelona
+20903,153,55.0,161.0,270.05,0.0,0.034,Astigarraga,Gipuzkoa
+28053,153,98.95,155.0,331.15,0.0,0.0,Daganzo de Arriba,Madrid
+08007,156,115.0,175.0,254.05,0.0,0.0,Arenys de Munt,Barcelona
+08278,156,98.85,178.0,247.1,0.0,0.0,Taradell,Barcelona
+46082,156,128.0,168.5,246.05,0.0,0.0,Canet d'En Berenguer,Valencia/València
+08251,159,151.0,173.0,247.0,0.0,0.0,Santa Margarida i els Monjos,Barcelona
+28073,159,76.95,161.0,379.25,0.0,0.018,Humanes de Madrid,Madrid
+28050,161,72.0,168.0,382.3,0.0,0.012,Cubas de la Sagra,Madrid
+08086,162,153.0,183.0,283.05,0.0,0.0,"Franqueses del Vallès, Les",Barcelona
+08202,162,125.0,188.0,282.0,0.0,0.0,Sant Celoni,Barcelona
+43016,162,150.0,184.0,250.0,0.0,0.0,"Arboç, L'",Tarragona
+46220,162,122.9,173.5,245.1,0.0,0.0,Sagunt/Sagunto,Valencia/València
+48015,162,72.0,176.0,264.15,0.0,0.014,Basauri,Bizkaia
+08051,167,135.95,184.0,309.0,0.0,0.0,Castellar del Vallès,Barcelona
+08108,167,150.0,186.0,242.05,0.0,0.0,Lliçà de Vall,Barcelona
+08213,167,141.0,185.0,279.25,0.0,0.0,Sant Fruitós de Bages,Barcelona
+28067,167,111.95,186.0,370.25,0.0,0.0,Guadalix de la Sierra,Madrid
+46007,167,77.95,171.5,322.2,0.0,0.004,Albal,Valencia/València
+46078,167,78.95,175.0,327.25,0.0,0.0,Burjassot,Valencia/València
+46190,167,75.95,170.5,356.05,0.0,0.012,Paterna,Valencia/València
+46169,174,75.85,182.0,336.5,0.0,0.01,Mislata,Valencia/València
+08234,175,88.95,201.5,358.2,0.0,0.008,Sant Pere de Vilamajor,Barcelona
+28041,175,102.9,177.5,393.2,0.0,0.0,Cobeña,Madrid
+28141,175,130.0,191.5,357.5,0.0,0.0,Sevilla la Nueva,Madrid
+46223,175,75.0,180.5,328.0,0.0,0.002,Sedaví,Valencia/València
+01059,179,110.0,192.0,262.0,0.0,0.002,Vitoria-Gasteiz,Araba/Álava
+08113,179,160.0,195.0,289.05,0.0,0.0,Manresa,Barcelona
+08248,179,162.0,195.0,298.1,0.0,0.0,Santa Eulàlia de Ronçana,Barcelona
+28090,179,115.95,197.0,383.05,0.0,0.0,Moralzarzal,Madrid
+39023,179,54.95,191.0,306.1,0.0,0.046,Colindres,Cantabria
+08005,184,143.9,204.0,284.0,0.0,0.0,"Ametlla del Vallès, L'",Barcelona
+08020,184,133.95,201.5,328.15,0.0,0.0,Begues,Barcelona
+08183,184,131.0,199.0,247.0,0.0,0.0,Roda de Ter,Barcelona
+08262,184,160.95,199.0,306.15,0.0,0.0,Sant Vicenç de Castellet,Barcelona
+17180,184,100.95,206.0,287.05,0.0,0.002,Santa Coloma de Farners,Girona
+28014,184,92.0,185.0,440.1,0.0,0.002,Arganda del Rey,Madrid
+28058,184,104.9,183.0,399.4,0.0,0.002,Fuenlabrada,Madrid
+28144,184,131.95,200.5,374.15,0.0,0.0,Soto del Real,Madrid
+20061,192,61.95,201.5,309.3,0.0,0.038,Orio,Gipuzkoa
+28009,193,116.0,191.0,412.2,0.0,0.0,Algete,Madrid
+28084,193,119.95,194.0,393.2,0.0,0.0,Mejorada del Campo,Madrid
+28151,193,111.85,211.0,369.1,0.0,0.002,Torrelaguna,Madrid
+46021,193,95.95,192.5,372.35,0.0,0.004,Aldaia,Valencia/València
+46094,193,108.95,194.0,350.0,0.0,0.0,Catarroja,Valencia/València
+46193,193,82.0,188.5,375.2,0.0,0.006,Picanya,Valencia/València
+48029,193,139.95,202.5,263.05,0.0,0.0,Etxebarri,Bizkaia
+20069,200,69.85,209.0,318.1,0.0,0.028,Donostia/San Sebastián,Gipuzkoa
+46165,200,120.0,198.5,348.2,0.0,0.0,Massanassa,Valencia/València
+48003,200,104.0,201.0,291.0,0.0,0.0,Amorebieta-Etxano,Bizkaia
+48084,200,101.0,201.0,285.0,0.0,0.002,Sestao,Bizkaia
+12077,204,166.0,212.0,282.0,0.0,0.0,Moncofa,Castellón/Castelló
+20030,204,101.95,210.5,293.05,0.0,0.002,Eibar,Gipuzkoa
+45081,204,110.95,197.0,419.1,0.0,0.0,Illescas,Toledo
+48089,204,125.95,215.0,312.05,0.0,0.002,Urduliz,Bizkaia
+48020,208,114.95,210.0,295.15,0.0,0.0,Bilbao,Bizkaia
+08120,209,168.0,220.0,331.0,0.0,0.0,Matadepera,Barcelona
+08112,210,144.95,219.0,284.05,0.0,0.0,Manlleu,Barcelona
+20074,210,102.0,216.5,313.1,0.0,0.002,Bergara,Gipuzkoa
+46110,210,114.0,209.5,401.05,0.0,0.0,Xirivella,Valencia/València
+08267,213,166.0,228.5,369.05,0.0,0.0,Sentmenat,Barcelona
+33024,213,54.65,224.0,367.1,0.002,0.05,Gijón,Asturias
+46015,213,119.9,210.0,392.15,0.0,0.002,Alcàsser,Valencia/València
+08033,216,168.0,229.0,391.05,0.0,0.0,Caldes de Montbui,Barcelona
+28066,216,129.0,212.0,438.15,0.0,0.0,Griñón,Madrid
+28075,216,109.95,210.0,472.5,0.0,0.0,Loeches,Madrid
+46186,216,142.0,219.0,377.05,0.0,0.0,Paiporta,Valencia/València
+46202,216,126.85,215.0,400.2,0.0,0.0,"Pobla de Vallbona, la",Valencia/València
+20902,221,79.6,232.5,354.2,0.0,0.016,Lasarte-Oria,Gipuzkoa
+28160,221,147.0,238.0,446.6,0.0,0.0,Valdemorillo,Madrid
+48082,221,140.95,231.0,301.0,0.0,0.0,Santurtzi,Bizkaia
+08010,224,192.95,238.0,349.15,0.0,0.0,Artés,Barcelona
+20076,224,147.95,238.0,309.05,0.0,0.0,Ordizia,Gipuzkoa
+28032,224,145.0,231.0,461.45,0.0,0.0,Camarma de Esteruelas,Madrid
+28033,224,139.0,234.0,475.4,0.0,0.0,Campo Real,Madrid
+43163,224,198.95,234.0,304.0,0.0,0.0,"Vendrell, El",Tarragona
+46054,224,152.95,228.5,388.05,0.0,0.0,Benetússer,Valencia/València
+46207,224,147.0,230.5,391.05,0.0,0.0,Rafelbunyol,Valencia/València
+08140,231,200.0,239.0,361.0,0.0,0.0,Navarcles,Barcelona
+46035,231,152.0,239.0,351.05,0.0,0.0,Almussafes,Valencia/València
+48001,231,103.75,249.0,358.05,0.0,0.01,Abadiño,Bizkaia
+46005,234,119.95,233.0,427.1,0.0,0.0,Alaquàs,Valencia/València
+46204,234,181.0,243.5,334.05,0.0,0.0,"Puig de Santa Maria, el",Valencia/València
+08285,236,177.85,248.0,310.0,0.0,0.0,Torelló,Barcelona
+08155,237,194.0,254.5,315.05,0.0,0.0,Palafolls,Barcelona
+08210,237,175.0,252.0,435.1,0.0,0.0,Sant Feliu de Codines,Barcelona
+12011,237,209.0,249.0,323.05,0.0,0.0,Almenara,Castellón/Castelló
+28004,237,149.0,245.0,473.35,0.0,0.0,"Álamo, El",Madrid
+33004,237,65.9,256.5,403.25,0.002,0.042,Avilés,Asturias
+33016,237,34.9,256.5,434.15,0.01,0.072,Castrillón,Asturias
+36039,237,54.85,244.0,402.05,0.002,0.046,"Porriño, O",Pontevedra
+48027,237,168.85,256.0,322.1,0.0,0.0,Durango,Bizkaia
+15078,245,72.8,254.0,391.35,0.0,0.036,Santiago de Compostela,"Coruña, A"
+17009,245,151.0,264.0,370.15,0.0,0.0,Arbúcies,Girona
+17048,245,160.95,258.5,326.1,0.0,0.0,"Castell d'Aro, Platja d'Aro i s'Agaró",Girona
+46060,245,179.9,251.5,354.0,0.0,0.0,Benifaió,Valencia/València
+48034,245,143.85,265.0,344.0,0.0,0.0,Ermua,Bizkaia
+48902,245,154.95,254.0,324.1,0.0,0.0,Erandio,Bizkaia
+15031,251,57.95,257.0,418.05,0.004,0.04,Culleredo,"Coruña, A"
+20045,251,117.95,261.0,355.0,0.0,0.0,Irun,Gipuzkoa
+20079,251,113.95,265.5,358.0,0.0,0.002,Zarautz,Gipuzkoa
+46116,251,160.95,244.0,443.05,0.0,0.0,"Eliana, l'",Valencia/València
+46244,251,157.95,244.5,431.25,0.0,0.0,Torrent,Valencia/València
+48069,251,145.0,258.0,341.05,0.0,0.0,Mungia,Bizkaia
+08250,257,211.0,265.0,360.05,0.0,0.0,Santa Margarida de Montbui,Barcelona
+20081,257,136.0,273.0,354.05,0.0,0.0,Zumaia,Gipuzkoa
+48011,257,177.85,261.0,319.05,0.0,0.0,Arrigorriaga,Bizkaia
+48013,257,193.95,264.5,321.05,0.0,0.0,Barakaldo,Bizkaia
+48036,257,165.0,265.0,321.1,0.0,0.0,Galdakao,Bizkaia
+48054,257,207.95,266.0,306.1,0.0,0.0,Leioa,Bizkaia
+01051,263,157.9,274.0,345.05,0.0,0.0,Agurain/Salvatierra,Araba/Álava
+08023,263,197.95,271.0,416.05,0.0,0.0,Bigues i Riells del Fai,Barcelona
+19046,263,163.8,257.0,446.2,0.0,0.0,Azuqueca de Henares,Guadalajara
+20009,263,121.95,270.5,365.05,0.0,0.004,Andoain,Gipuzkoa
+20032,263,155.95,277.0,363.05,0.0,0.0,Elgoibar,Gipuzkoa
+28154,263,189.95,257.0,451.0,0.0,0.0,Torres de la Alameda,Madrid
+46032,263,173.95,264.5,421.1,0.0,0.0,Almàssera,Valencia/València
+46216,263,185.0,261.0,416.3,0.0,0.0,Rocafort,Valencia/València
+46250,263,172.95,258.0,421.0,0.0,0.0,València,Valencia/València
+20077,272,172.95,279.0,336.05,0.0,0.0,Urretxu,Gipuzkoa
+45099,272,184.0,276.0,476.0,0.0,0.0,Méntrida,Toledo
+46177,272,178.0,269.0,429.1,0.0,0.0,Museros,Valencia/València
+48078,272,159.85,271.0,354.1,0.0,0.0,Portugalete,Bizkaia
+19024,276,174.95,263.0,464.5,0.0,0.0,Alovera,Guadalajara
+20049,276,191.0,287.0,359.05,0.0,0.0,Lazkao,Gipuzkoa
+20053,276,136.9,278.0,364.0,0.0,0.0,Lezo,Gipuzkoa
+43153,276,221.0,271.0,339.15,0.0,0.0,Torredembarra,Tarragona
+46230,276,183.0,267.5,429.05,0.0,0.0,Silla,Valencia/València
+19058,281,212.95,269.0,433.2,0.0,0.0,Cabanillas del Campo,Guadalajara
+28046,282,186.0,287.0,478.1,0.0,0.0,Collado Mediano,Madrid
+33044,282,116.7,281.0,385.15,0.0,0.006,Oviedo,Asturias
+43171,282,136.95,275.0,384.2,0.0,0.0,Vila-seca,Tarragona
+45161,282,177.0,273.5,499.0,0.0,0.0,Seseña,Toledo
+46022,282,187.95,277.0,439.05,0.0,0.0,Alfafar,Valencia/València
+46237,282,185.95,275.0,440.2,0.0,0.0,Tavernes Blanques,Valencia/València
+48016,282,211.95,285.0,357.0,0.0,0.0,Berango,Bizkaia
+39035,289,124.85,290.0,398.1,0.0,0.004,Laredo,Cantabria
+43012,289,220.85,284.5,353.1,0.0,0.0,Altafulla,Tarragona
+45119,289,196.0,272.0,484.05,0.0,0.0,Numancia de la Sagra,Toledo
+46126,289,176.9,285.0,461.05,0.0,0.0,Foios,Valencia/València
+47010,289,163.95,281.0,374.15,0.0,0.0,Arroyo de la Encomienda,Valladolid
+01036,294,198.85,294.5,355.0,0.0,0.0,Laudio/Llodio,Araba/Álava
+17164,294,172.0,293.0,414.0,0.0,0.0,Sant Hilari Sacalm,Girona
+30902,294,172.8,277.5,419.0,0.0,0.0,"Alcázares, Los",Murcia
+19171,297,215.0,288.0,458.0,0.0,0.0,Marchamalo,Guadalajara
+28040,297,176.0,279.5,527.0,0.0,0.0,Ciempozuelos,Madrid
+46178,297,235.0,292.0,404.0,0.0,0.0,Nàquera/Náquera,Valencia/València
+15005,300,97.0,305.0,441.1,0.0,0.028,Arteixo,"Coruña, A"
+17103,300,241.95,296.0,368.0,0.0,0.0,Maçanet de la Selva,Girona
+48080,300,208.9,297.5,356.0,0.0,0.0,Valle de Trápaga-Trapagaran,Bizkaia
+28059,303,184.0,294.0,527.15,0.0,0.0,Fuente el Saz de Jarama,Madrid
+46159,303,186.95,286.0,474.0,0.0,0.0,Manises,Valencia/València
+36057,305,118.95,308.0,428.15,0.0,0.006,Vigo,Pontevedra
+43131,305,260.95,305.0,391.1,0.0,0.0,Roda de Berà,Tarragona
+46171,305,193.9,303.0,471.2,0.0,0.0,Montcada/Moncada,Valencia/València
+46233,305,233.0,304.0,402.05,0.0,0.0,Sollana,Valencia/València
+48083,305,188.9,306.0,400.1,0.0,0.0,Ortuella,Bizkaia
+15058,310,105.9,315.0,448.0,0.0,0.014,Oleiros,"Coruña, A"
+17118,310,183.0,303.0,402.0,0.0,0.0,Palamós,Girona
+28100,310,165.95,307.5,589.0,0.0,0.0,Nuevo Baztán,Madrid
+46029,310,229.9,303.0,426.1,0.0,0.0,Algemesí,Valencia/València
+17089,314,215.85,315.0,396.0,0.0,0.0,Llagostera,Girona
+20055,314,204.0,322.0,408.0,0.0,0.0,Arrasate/Mondragón,Gipuzkoa
+33066,316,97.9,323.0,467.1,0.0,0.018,Siero,Asturias
+48032,316,188.9,322.5,434.0,0.0,0.0,Elorrio,Bizkaia
+20080,318,209.0,328.0,396.0,0.0,0.0,Zumarraga,Gipuzkoa
+28082,318,195.95,323.0,548.4,0.0,0.0,Manzanares el Real,Madrid
+39073,318,169.9,316.5,418.0,0.0,0.0,Santa Cruz de Bezana,Cantabria
+31907,321,191.0,321.0,397.0,0.0,0.0,Zizur Mayor/Zizur Nagusia,Navarra
+36026,321,79.0,330.5,502.0,0.002,0.034,Marín,Pontevedra
+43148,321,225.8,319.0,399.0,0.0,0.0,Tarragona,Tarragona
+17155,324,258.0,317.0,428.2,0.0,0.0,Salt,Girona
+45201,324,201.0,317.0,547.15,0.0,0.0,Yeles,Toledo
+48017,324,155.95,346.0,474.15,0.0,0.004,Bermeo,Bizkaia
+39008,327,165.0,326.0,437.0,0.0,0.0,"Astillero, El",Cantabria
+39016,327,138.8,328.0,453.0,0.0,0.004,Camargo,Cantabria
+48045,327,225.95,331.5,428.1,0.0,0.0,Güeñes,Bizkaia
+17034,330,245.95,338.0,406.05,0.0,0.0,Calonge i Sant Antoni,Girona
+20064,330,209.85,339.0,411.0,0.0,0.0,Pasaia,Gipuzkoa
+28085,330,190.95,344.0,591.15,0.0,0.0,Miraflores de la Sierra,Madrid
+46135,330,220.95,323.0,507.1,0.0,0.0,Godella,Valencia/València
+20040,334,230.9,342.5,404.05,0.0,0.0,Hernani,Gipuzkoa
+31122,334,237.9,338.5,401.1,0.0,0.0,Huarte/Uharte,Navarra
+31903,334,235.95,338.0,402.05,0.0,0.0,Berriozar,Navarra
+45203,334,187.85,319.5,586.7,0.0,0.0,Yuncler,Toledo
+46031,334,268.0,332.0,445.3,0.0,0.0,Alginet,Valencia/València
+46051,334,235.9,328.0,511.05,0.0,0.0,Benaguasil,Valencia/València
+46070,334,240.0,330.5,515.2,0.0,0.0,Bétera,Valencia/València
+20067,341,239.95,351.0,405.0,0.0,0.0,Errenteria,Gipuzkoa
+40076,341,176.8,345.0,480.05,0.0,0.0,"Espinar, El",Segovia
+45038,341,226.0,331.0,553.1,0.0,0.0,Carranque,Toledo
+20075,344,200.0,354.5,450.1,0.0,0.0,Villabona,Gipuzkoa
+28044,344,220.9,347.0,531.45,0.0,0.0,Colmenarejo,Madrid
+28054,344,213.95,349.0,553.1,0.0,0.0,"Escorial, El",Madrid
+33042,344,182.7,345.5,450.0,0.0,0.0,Noreña,Asturias
+43161,344,272.0,342.0,410.05,0.0,0.0,Valls,Tarragona
+43907,344,223.9,338.0,439.1,0.0,0.0,"Canonja, La",Tarragona
+08110,350,289.0,350.0,431.35,0.0,0.0,Malgrat de Mar,Barcelona
+20071,350,258.95,355.5,432.05,0.0,0.0,Tolosa,Gipuzkoa
+20073,350,209.0,357.5,463.0,0.0,0.0,Usurbil,Gipuzkoa
+33020,350,135.9,360.0,490.05,0.0,0.014,Corvera de Asturias,Asturias
+43043,350,316.0,350.0,417.1,0.0,0.0,"Catllar, El",Tarragona
+17193,355,294.95,348.0,451.1,0.0,0.0,Sils,Girona
+20056,355,207.95,367.0,490.2,0.0,0.0,Mutriku,Gipuzkoa
+39054,355,217.85,359.5,445.15,0.0,0.0,Polanco,Cantabria
+46214,355,242.9,345.0,521.0,0.0,0.0,Riba-roja de Túria,Valencia/València
+15009,359,164.85,362.0,489.05,0.0,0.004,Betanzos,"Coruña, A"
+28164,359,205.95,360.0,586.15,0.0,0.0,Valdetorres de Jarama,Madrid
+31023,359,310.0,358.0,395.05,0.0,0.0,Aranguren,Navarra
+31902,359,281.95,360.0,401.0,0.0,0.0,Berrioplano/Berriobeiti,Navarra
+36041,359,147.95,367.0,500.1,0.0,0.012,Poio,Pontevedra
+28132,364,209.0,357.0,605.15,0.0,0.0,San Martín de la Vega,Madrid
+39075,364,184.9,369.0,484.0,0.0,0.0,Santander,Cantabria
+48073,364,211.95,375.5,507.0,0.0,0.0,Ondarroa,Bizkaia
+01002,367,265.95,369.0,454.05,0.0,0.0,Amurrio,Araba/Álava
+20019,367,274.0,372.0,431.0,0.0,0.0,Beasain,Gipuzkoa
+48002,367,264.9,366.0,440.05,0.0,0.0,Abanto y Ciérvana-Abanto Zierbena,Bizkaia
+31060,370,286.95,372.5,417.0,0.0,0.0,Burlada/Burlata,Navarra
+36038,370,194.0,371.5,473.15,0.0,0.0,Pontevedra,Pontevedra
+48060,370,222.75,386.0,535.0,0.0,0.0,Markina-Xemein,Bizkaia
+08218,373,287.95,371.0,498.05,0.0,0.0,Sant Joan de Vilatorrada,Barcelona
+43038,373,247.95,366.0,482.05,0.0,0.0,Cambrils,Tarragona
+43905,373,308.95,370.0,446.0,0.0,0.0,Salou,Tarragona
+12085,376,311.0,374.0,442.05,0.0,0.0,Orpesa/Oropesa del Mar,Castellón/Castelló
+12104,376,302.95,375.0,471.0,0.0,0.0,Segorbe,Castellón/Castelló
+43100,376,325.95,371.0,431.2,0.0,0.0,"Pallaresos, Els",Tarragona
+45041,376,231.0,377.0,582.0,0.0,0.0,Casarrubios del Monte,Toledo
+46235,376,285.0,378.0,479.15,0.0,0.0,Sueca,Valencia/València
+47007,376,298.75,373.0,437.0,0.0,0.0,Aldeamayor de San Martín,Valladolid
+48046,376,267.95,386.0,492.3,0.0,0.0,Gernika-Lumo,Bizkaia
+08067,383,225.75,387.0,556.0,0.0,0.0,Centelles,Barcelona
+08192,383,290.95,381.0,510.2,0.0,0.0,Santpedor,Barcelona
+12126,383,305.0,377.0,461.05,0.0,0.0,"Vall d'Uixó, la",Castellón/Castelló
+28023,383,218.95,392.0,621.0,0.0,0.0,"Boalo, El",Madrid
+31010,383,308.95,385.0,443.0,0.0,0.0,Altsasu/Alsasua,Navarra
+46085,383,291.0,377.0,496.1,0.0,0.0,Carlet,Valencia/València
+48071,383,281.0,383.0,459.05,0.0,0.0,Muskiz,Bizkaia
+08191,390,308.95,377.0,506.0,0.0,0.0,Sallent,Barcelona
+28072,390,228.75,397.5,597.2,0.0,0.0,Hoyo de Manzanares,Madrid
+39079,390,233.8,393.0,511.1,0.0,0.0,Santoña,Cantabria
+19130,393,284.95,386.0,531.0,0.0,0.0,Guadalajara,Guadalajara
+20029,393,241.95,397.5,522.2,0.0,0.0,Deba,Gipuzkoa
+29069,393,271.85,386.5,476.0,0.0,0.0,Marbella,Málaga
+08284,396,329.95,394.0,485.05,0.0,0.0,Tordera,Barcelona
+45121,396,301.95,391.5,518.15,0.0,0.0,Ocaña,Toledo
+48085,396,307.0,402.5,493.05,0.0,0.0,Sopela,Bizkaia
+08022,399,286.0,392.0,468.0,0.0,0.0,Berga,Barcelona
+17213,399,347.95,393.0,468.05,0.0,0.0,Vidreres,Girona
+39042,399,257.0,406.0,487.1,0.0,0.0,Medio Cudeyo,Cantabria
+39087,399,231.9,398.0,507.05,0.0,0.0,Torrelavega,Cantabria
+12021,403,273.0,396.0,493.05,0.0,0.0,Betxí,Castellón/Castelló
+17160,403,313.9,401.5,480.0,0.0,0.0,Sant Feliu de Guíxols,Girona
+39020,403,265.0,409.0,498.2,0.0,0.0,Castro-Urdiales,Cantabria
+45205,403,223.95,385.5,648.45,0.0,0.0,Yuncos,Toledo
+48096,403,316.9,407.0,475.1,0.0,0.0,Zalla,Bizkaia
+46194,408,300.0,399.0,540.1,0.0,0.0,Picassent,Valencia/València
+17023,409,356.9,409.0,487.05,0.0,0.0,Blanes,Girona
+45176,409,263.0,400.5,604.2,0.0,0.0,Ugena,Toledo
+45199,409,243.85,404.0,619.05,0.0,0.0,"Viso de San Juan, El",Toledo
+08092,412,312.0,411.0,492.05,0.0,0.0,Gironella,Barcelona
+20051,412,278.95,424.0,522.05,0.0,0.0,Legazpi,Gipuzkoa
+28091,412,232.95,408.0,648.2,0.0,0.0,Morata de Tajuña,Madrid
+39044,412,284.9,419.0,508.0,0.0,0.0,Miengo,Cantabria
+43047,412,342.0,405.0,476.0,0.0,0.0,Constantí,Tarragona
+43123,412,315.95,407.0,500.0,0.0,0.0,Reus,Tarragona
+47076,412,261.0,399.0,506.05,0.0,0.0,Laguna de Duero,Valladolid
+19319,419,268.0,411.0,597.15,0.0,0.0,Villanueva de la Torre,Guadalajara
+20072,419,298.95,418.0,504.1,0.0,0.0,Urnieta,Gipuzkoa
+47052,419,291.0,410.0,492.1,0.0,0.0,Cistérniga,Valladolid
+15075,422,216.9,422.0,570.35,0.0,0.002,Sada,"Coruña, A"
+48057,422,256.9,431.0,605.05,0.0,0.0,Lekeitio,Bizkaia
+17186,424,342.0,411.0,516.0,0.0,0.0,Sarrià de Ter,Girona
+20036,424,327.0,426.0,483.05,0.0,0.0,Hondarribia,Gipuzkoa
+12082,426,339.0,425.0,510.05,0.0,0.0,Nules,Castellón/Castelló
+17015,426,345.95,419.0,515.05,0.0,0.0,Banyoles,Girona
+46105,426,340.0,422.0,535.05,0.0,0.0,Cullera,Valencia/València
+48044,426,366.95,431.0,479.05,0.0,0.0,Getxo,Bizkaia
+15054,430,228.95,430.5,562.05,0.0,0.002,Narón,"Coruña, A"
+17181,430,324.9,431.0,538.1,0.0,0.0,Santa Cristina d'Aro,Girona
+34225,430,297.85,427.5,515.0,0.0,0.0,Villamuriel de Cerrato,Palencia
+36051,430,150.9,430.0,637.15,0.0,0.002,Sanxenxo,Pontevedra
+40181,430,218.8,440.0,630.05,0.0,0.004,Real Sitio de San Ildefonso,Segovia
+17033,435,364.95,430.5,528.0,0.0,0.0,Caldes de Malavella,Girona
+17114,435,375.95,433.0,507.05,0.0,0.0,Olot,Girona
+19280,435,266.85,432.5,650.25,0.0,0.0,Torrejón del Rey,Guadalajara
+30036,435,334.95,421.0,552.05,0.0,0.0,San Pedro del Pinatar,Murcia
+20018,439,312.7,442.0,576.1,0.0,0.0,Azpeitia,Gipuzkoa
+20063,439,310.95,437.0,543.2,0.0,0.0,Oiartzun,Gipuzkoa
+24089,441,222.85,433.0,586.25,0.0,0.002,León,León
+17008,442,366.0,442.0,540.05,0.0,0.0,Anglès,Girona
+39028,442,341.85,450.0,537.05,0.0,0.0,Entrambasaguas,Cantabria
+47231,442,321.0,440.0,522.1,0.0,0.0,Zaratán,Valladolid
+30035,445,313.0,439.0,574.2,0.0,0.0,San Javier,Murcia
+36060,445,301.75,457.5,569.1,0.0,0.0,Vilagarcía de Arousa,Pontevedra
+04079,447,357.0,451.0,523.1,0.0,0.0,Roquetas de Mar,Almería
+15017,447,246.95,452.0,603.05,0.0,0.0,Cambre,"Coruña, A"
+39060,447,299.0,460.0,573.05,0.0,0.0,Reocín,Cantabria
+47186,447,328.85,449.5,539.1,0.0,0.0,Valladolid,Valladolid
+17095,451,378.0,460.0,568.3,0.0,0.0,Lloret de Mar,Girona
+29070,451,394.95,458.0,538.05,0.0,0.0,Mijas,Málaga
+31088,451,368.9,456.5,508.05,0.0,0.0,Valle de Elorz/Elortzibar,Navarra
+33031,451,322.9,457.0,545.0,0.0,0.0,Langreo,Asturias
+15002,455,275.85,463.0,605.05,0.0,0.0,Ames,"Coruña, A"
+15060,455,269.95,466.0,595.0,0.0,0.0,Oroso,"Coruña, A"
+31086,455,411.9,462.5,505.0,0.0,0.0,Valle de Egüés/Eguesibar,Navarra
+33014,455,251.95,470.0,613.05,0.0,0.0,Carreño,Asturias
+39040,455,330.95,460.5,559.1,0.0,0.0,Marina de Cudeyo,Cantabria
+39052,455,350.8,466.0,569.0,0.0,0.0,Piélagos,Cantabria
+15036,461,281.0,466.0,606.1,0.0,0.0,Ferrol,"Coruña, A"
+17079,461,391.0,458.0,552.0,0.0,0.0,Girona,Girona
+20013,461,336.0,470.0,601.05,0.0,0.0,Aretxabaleta,Gipuzkoa
+45056,461,263.0,455.0,718.05,0.0,0.0,Chozas de Canales,Toledo
+15019,465,286.8,477.0,598.2,0.0,0.0,Carballo,"Coruña, A"
+40155,465,385.0,467.0,562.0,0.0,0.0,Palazuelos de Eresma,Segovia
+19220,467,277.0,468.5,716.2,0.0,0.0,Pioz,Guadalajara
+31201,467,419.7,472.0,507.05,0.0,0.0,Pamplona/Iruña,Navarra
+33025,467,251.95,482.5,626.05,0.0,0.0,Gozón,Asturias
+36035,467,290.95,471.0,600.1,0.0,0.0,Nigrán,Pontevedra
+17020,471,405.0,469.0,553.05,0.0,0.0,Bescanó,Girona
+24010,471,272.9,474.0,644.05,0.0,0.0,"Bañeza, La",León
+36046,471,301.95,475.0,617.0,0.0,0.0,Ribadumia,Pontevedra
+17049,474,404.75,472.0,570.05,0.0,0.0,Celrà,Girona
+20059,474,372.85,484.0,608.0,0.0,0.0,Oñati,Gipuzkoa
+40194,474,338.95,481.5,601.25,0.0,0.0,Segovia,Segovia
+43005,474,409.0,477.0,540.1,0.0,0.0,Alcover,Tarragona
+03014,478,369.9,469.0,610.15,0.0,0.0,Alacant/Alicante,Alicante/Alacant
+12135,478,351.9,485.0,591.05,0.0,0.0,Vila-real,Castellón/Castelló
+45064,478,315.95,469.0,683.2,0.0,0.0,Esquivias,Toledo
+47161,478,365.7,479.0,557.15,0.0,0.0,Simancas,Valladolid
+34023,482,359.9,484.0,580.05,0.0,0.0,Venta de Baños,Palencia
+39074,482,367.7,486.0,593.05,0.0,0.0,Santa María de Cayón,Cantabria
+36045,484,285.95,492.5,648.05,0.0,0.0,Redondela,Pontevedra
+12009,485,398.95,489.5,562.0,0.0,0.0,Almassora,Castellón/Castelló
+15059,485,298.95,495.0,653.05,0.0,0.0,Ordes,"Coruña, A"
+20017,485,373.95,500.0,645.0,0.0,0.0,Azkoitia,Gipuzkoa
+39018,485,396.85,494.0,591.0,0.0,0.0,Cartes,Cantabria
+15041,489,309.95,501.5,647.05,0.0,0.0,"Laracha, A","Coruña, A"
+18003,489,363.8,493.5,609.2,0.0,0.0,Albolote,Granada
+36029,489,202.8,491.0,715.1,0.0,0.0,Moaña,Pontevedra
+39012,489,362.0,498.0,632.05,0.0,0.0,Cabezón de la Sal,Cantabria
+03031,493,408.95,490.0,594.15,0.0,0.0,Benidorm,Alicante/Alacant
+28180,493,361.0,500.0,655.05,0.0,0.0,Villarejo de Salvanés,Madrid
+29067,493,334.0,487.5,632.05,0.0,0.0,Málaga,Málaga
+36008,493,324.0,498.5,646.05,0.0,0.0,Cangas,Pontevedra
+39085,493,392.8,505.0,616.0,0.0,0.0,Suances,Cantabria
+15035,498,293.0,503.5,676.25,0.0,0.0,Fene,"Coruña, A"
+50089,498,374.0,487.0,637.3,0.0,0.0,Cuarte de Huerva,Zaragoza
+15051,500,327.3,509.0,663.2,0.0,0.0,Mugardos,"Coruña, A"
+31016,500,434.95,504.0,562.05,0.0,0.0,Ansoáin/Antsoain,Navarra
+36004,500,265.5,506.5,730.3,0.0,0.002,Bueu,Pontevedra
+47165,500,359.95,501.0,607.05,0.0,0.0,Tordesillas,Valladolid
+12040,504,405.85,506.0,602.1,0.0,0.0,Castelló de la Plana/Castellón de la Plana,Castellón/Castelló
+28013,504,351.95,508.0,690.3,0.0,0.0,Aranjuez,Madrid
+31258,504,422.95,508.5,577.05,0.0,0.0,Villava/Atarrabia,Navarra
+37085,504,393.95,508.0,600.05,0.0,0.0,Carbajosa de la Sagrada,Salamanca
+47050,508,419.8,513.5,594.0,0.0,0.0,Cigales,Valladolid
+03122,509,411.0,506.5,638.25,0.0,0.0,Sant Vicent del Raspeig/San Vicente del Raspeig,Alicante/Alacant
+12032,509,395.95,519.0,619.15,0.0,0.0,Borriana/Burriana,Castellón/Castelló
+17044,509,440.0,514.5,606.25,0.0,0.0,Cassà de la Selva,Girona
+19071,509,333.9,519.5,736.6,0.0,0.0,"Casar, El",Guadalajara
+36049,509,437.0,516.0,578.1,0.0,0.0,Salceda de Caselas,Pontevedra
+50182,509,384.9,509.0,648.0,0.0,0.0,"Muela, La",Zaragoza
+28043,515,312.9,525.0,768.1,0.0,0.0,Colmenar de Oreja,Madrid
+43086,515,466.0,515.0,587.05,0.0,0.0,Montblanc,Tarragona
+19326,517,393.95,520.5,679.15,0.0,0.0,Yebes,Guadalajara
+47175,517,429.0,521.0,596.0,0.0,0.0,Tudela de Duero,Valladolid
+50163,517,440.0,525.0,604.1,0.0,0.0,María de Huerva,Zaragoza
+15021,520,320.95,532.5,719.1,0.0,0.0,Carral,"Coruña, A"
+34120,520,395.95,529.0,639.05,0.0,0.0,Palencia,Palencia
+45123,520,391.95,517.5,670.15,0.0,0.0,Ontígola,Toledo
+03090,523,430.9,521.5,650.0,0.0,0.0,Mutxamel,Alicante/Alacant
+36003,523,392.8,533.0,654.0,0.0,0.0,Baiona,Pontevedra
+36027,523,249.6,532.5,795.1,0.0,0.002,Meaño,Pontevedra
+47085,523,404.0,527.0,631.05,0.0,0.0,Medina del Campo,Valladolid
+03050,527,429.95,524.0,651.0,0.0,0.0,"Campello, el",Alicante/Alacant
+03121,527,427.95,533.5,660.0,0.0,0.0,Santa Pola,Alicante/Alacant
+15082,527,391.7,535.5,661.15,0.0,0.0,Teo,"Coruña, A"
+31901,527,424.0,537.0,611.0,0.0,0.0,Barañáin/Barañain,Navarra
+37294,527,373.9,529.0,669.05,0.0,0.0,Santa Marta de Tormes,Salamanca
+39025,527,426.95,537.0,655.0,0.0,0.0,"Corrales de Buelna, Los",Cantabria
+26084,533,468.0,534.5,615.0,0.0,0.0,Lardero,"Rioja, La"
+37362,533,399.75,537.0,641.05,0.0,0.0,Villares de la Reina,Salamanca
+39059,533,346.9,539.5,748.15,0.0,0.0,Reinosa,Cantabria
+46019,533,360.8,521.0,743.05,0.0,0.0,"Alcúdia, l'",Valencia/València
+03903,537,424.95,537.0,673.1,0.0,0.0,"Montesinos, Los",Alicante/Alacant
+15048,537,340.55,543.0,758.1,0.0,0.0,Miño,"Coruña, A"
+50297,539,381.75,530.0,690.2,0.0,0.0,Zaragoza,Zaragoza
+17117,540,484.0,546.0,632.0,0.0,0.0,Palafrugell,Girona
+25217,540,472.9,545.0,642.05,0.0,0.0,Tàrrega,Lleida
+26089,540,452.75,548.0,642.0,0.0,0.0,Logroño,"Rioja, La"
+36005,540,395.8,552.0,723.1,0.0,0.0,Caldas de Reis,Pontevedra
+17202,544,461.0,553.5,676.05,0.0,0.0,Tossa de Mar,Girona
+29901,544,386.8,538.0,689.05,0.0,0.0,Torremolinos,Málaga
+36033,544,331.8,551.5,758.2,0.0,0.0,Mos,Pontevedra
+50008,544,420.95,534.0,670.25,0.0,0.0,Alagón,Zaragoza
+03015,548,439.95,550.5,694.05,0.0,0.0,Almoradí,Alicante/Alacant
+03902,548,479.95,552.0,644.0,0.0,0.0,Pilar de la Horadada,Alicante/Alacant
+15013,548,388.75,556.0,741.1,0.0,0.0,Brión,"Coruña, A"
+15073,548,400.0,563.0,708.05,0.0,0.0,Ribeira,"Coruña, A"
+24142,548,385.0,552.0,716.0,0.0,0.0,San Andrés del Rabanedo,León
+24189,548,402.0,560.0,705.0,0.0,0.0,Valverde de la Virgen,León
+36006,548,386.05,562.0,725.45,0.0,0.0,Cambados,Pontevedra
+46011,548,385.95,540.0,759.0,0.0,0.0,Alberic,Valencia/València
+46256,548,417.95,553.5,700.05,0.0,0.0,Vilamarxant,Valencia/València
+28171,557,396.0,569.0,783.0,0.0,0.0,Villa del Prado,Madrid
+33037,557,460.95,565.0,669.05,0.0,0.0,Mieres,Asturias
+36053,557,397.9,563.5,727.05,0.0,0.0,Soutomaior,Pontevedra
+46109,557,458.95,556.5,676.1,0.0,0.0,Cheste,Valencia/València
+46131,557,434.0,557.5,700.05,0.0,0.0,Gandia,Valencia/València
+48090,562,455.95,572.0,708.15,0.0,0.0,Balmaseda,Bizkaia
+03133,563,446.0,558.0,689.2,0.0,0.0,Torrevieja,Alicante/Alacant
+12138,563,378.9,570.0,790.1,0.0,0.0,Vinaròs,Castellón/Castelló
+18134,563,367.85,581.5,796.05,0.0,0.0,Monachil,Granada
+25072,563,486.95,562.0,650.0,0.0,0.0,Cervera,Lleida
+31097,563,522.95,567.0,637.0,0.0,0.0,Estella-Lizarra,Navarra
+31227,563,543.0,568.0,608.05,0.0,0.0,Tafalla,Navarra
+35016,563,353.7,578.0,789.0,0.0,0.0,"Palmas de Gran Canaria, Las","Palmas, Las"
+37354,563,455.9,564.0,670.0,0.0,0.0,Villamayor,Salamanca
+03119,571,463.95,558.0,693.05,0.0,0.0,Sant Joan d'Alacant,Alicante/Alacant
+09059,571,399.9,574.0,739.05,0.0,0.0,Burgos,Burgos
+12031,571,498.95,567.0,637.2,0.0,0.0,Borriol,Castellón/Castelló
+15069,574,406.6,578.5,758.15,0.0,0.0,Pontedeume,"Coruña, A"
+17022,575,483.0,580.0,681.1,0.0,0.0,"Bisbal d'Empordà, La",Girona
+24222,575,427.0,580.0,734.2,0.0,0.0,Villaquilambre,León
+26071,575,518.0,579.0,673.0,0.0,0.0,Haro,"Rioja, La"
+29054,575,439.95,569.5,703.0,0.0,0.0,Fuengirola,Málaga
+30016,575,471.95,570.0,675.05,0.0,0.0,Cartagena,Murcia
+36050,575,494.95,578.0,675.1,0.0,0.0,Salvaterra de Miño,Pontevedra
+37274,575,441.95,572.0,707.05,0.0,0.0,Salamanca,Salamanca
+46111,575,460.0,579.0,705.1,0.0,0.0,Chiva,Valencia/València
+50219,575,446.95,561.5,702.35,0.0,0.0,"Puebla de Alfindén, La",Zaragoza
+03139,584,507.0,577.5,669.0,0.0,0.0,"Vila Joiosa, la/Villajoyosa",Alicante/Alacant
+33026,584,433.8,596.0,757.1,0.0,0.0,Grado,Asturias
+03076,586,455.95,584.5,722.0,0.0,0.0,Guardamar del Segura,Alicante/Alacant
+09219,586,504.0,585.0,663.05,0.0,0.0,Miranda de Ebro,Burgos
+33035,586,435.4,597.0,752.1,0.0,0.0,Llanera,Asturias
+37246,586,439.95,578.0,745.0,0.0,0.0,Peñaranda de Bracamonte,Salamanca
+46143,586,479.75,576.0,697.25,0.0,0.0,Xeraco,Valencia/València
+50272,586,452.0,575.0,707.1,0.0,0.0,Utebo,Zaragoza
+46077,592,465.95,586.0,724.15,0.0,0.0,Buñol,Valencia/València
+11012,593,468.95,591.0,692.1,0.0,0.0,Cádiz,Cádiz
+45122,593,395.85,579.0,785.05,0.0,0.0,Olías del Rey,Toledo
+46238,593,465.0,594.0,725.1,0.0,0.0,Tavernes de la Valldigna,Valencia/València
+29025,596,468.8,585.5,712.0,0.0,0.0,Benalmádena,Málaga
+30037,596,480.95,584.0,723.05,0.0,0.0,Torre-Pacheco,Murcia
+43145,596,529.95,593.0,661.1,0.0,0.0,"Selva del Camp, La",Tarragona
+43162,596,509.0,598.5,696.1,0.0,0.0,Vandellòs i l'Hospitalet de l'Infant,Tarragona
+18011,600,502.95,596.0,715.1,0.0,0.0,Alfacar,Granada
+26168,600,528.9,598.0,687.05,0.0,0.0,Villamediana de Iregua,"Rioja, La"
+36058,600,347.85,601.5,873.5,0.0,0.0,Vilaboa,Pontevedra
+40063,600,523.0,603.0,703.15,0.0,0.0,Cuéllar,Segovia
+46147,600,479.9,596.0,729.0,0.0,0.0,Llíria,Valencia/València
+15011,605,459.5,613.5,772.15,0.0,0.0,Boiro,"Coruña, A"
+15070,605,430.75,612.5,791.1,0.0,0.0,"Pontes de García Rodríguez, As","Coruña, A"
+17066,605,507.95,596.0,692.0,0.0,0.0,Figueres,Girona
+36022,605,450.5,612.5,775.1,0.0,0.0,"Grove, O",Pontevedra
+48043,605,477.95,612.0,759.05,0.0,0.0,Gorliz,Bizkaia
+07036,610,467.0,602.0,746.05,0.0,0.0,Marratxí,"Balears, Illes"
+12117,610,521.0,606.5,710.1,0.0,0.0,Torreblanca,Castellón/Castelló
+03107,612,488.0,621.5,753.25,0.0,0.0,Polop,Alicante/Alacant
+24008,612,462.95,617.0,787.1,0.0,0.0,Astorga,León
+46139,612,447.0,599.0,794.1,0.0,0.0,Guadassuar,Valencia/València
+12028,615,547.9,620.0,691.1,0.0,0.0,Benicàssim/Benicasim,Castellón/Castelló
+15008,615,362.0,617.5,876.5,0.0,0.0,Bergondo,"Coruña, A"
+07001,617,489.0,629.0,824.15,0.0,0.0,Alaró,"Balears, Illes"
+15067,617,467.9,630.5,800.05,0.0,0.0,"Pobra do Caramiñal, A","Coruña, A"
+17221,617,541.85,617.0,708.0,0.0,0.0,Vilafant,Girona
+03113,620,523.8,614.0,734.05,0.0,0.0,Rojales,Alicante/Alacant
+17199,620,517.0,627.5,779.05,0.0,0.0,Torroella de Montgrí,Girona
+27039,620,489.75,632.0,801.2,0.0,0.0,Outeiro de Rei,Lugo
+36043,620,456.0,633.5,832.05,0.0,0.0,Ponte Caldelas,Pontevedra
+43092,620,559.0,629.0,693.05,0.0,0.0,Mont-roig del Camp,Tarragona
+45014,625,478.0,623.5,777.1,0.0,0.0,Añover de Tajo,Toledo
+46048,625,489.9,629.0,757.0,0.0,0.0,Bellreguard,Valencia/València
+03123,627,523.0,624.5,734.05,0.0,0.0,Sax,Alicante/Alacant
+08274,627,516.9,640.5,765.05,0.0,0.0,Súria,Barcelona
+12084,627,547.9,634.5,713.0,0.0,0.0,Onda,Castellón/Castelló
+18173,627,558.95,636.0,699.2,0.0,0.0,Salobreña,Granada
+21060,627,562.95,634.0,701.0,0.0,0.0,Punta Umbría,Huelva
+25058,627,544.95,620.0,726.1,0.0,0.0,"Borges Blanques, Les",Lleida
+33060,633,537.85,645.0,781.05,0.0,0.0,San Martín del Rey Aurelio,Asturias
+05019,634,524.95,647.0,777.1,0.0,0.0,Ávila,Ávila
+09056,634,511.95,638.0,799.0,0.0,0.0,Briviesca,Burgos
+17147,634,546.95,647.0,773.05,0.0,0.0,Ripoll,Girona
+30041,634,573.0,630.0,714.0,0.0,0.0,"Unión, La",Murcia
+28133,638,491.9,657.0,848.05,0.0,0.0,San Martín de Valdeiglesias,Madrid
+33076,638,464.0,648.5,853.1,0.0,0.0,Villaviciosa,Asturias
+43129,638,600.0,640.0,692.0,0.0,0.0,Riudoms,Tarragona
+08141,641,538.95,656.5,785.1,0.0,0.0,Navàs,Barcelona
+26102,641,562.0,646.5,775.15,0.0,0.0,Nájera,"Rioja, La"
+29082,641,493.95,634.0,792.0,0.0,0.0,Rincón de la Victoria,Málaga
+31232,641,589.9,643.0,700.0,0.0,0.0,Tudela,Navarra
+33033,641,503.75,661.0,829.05,0.0,0.0,Lena,Asturias
+33041,641,400.0,655.5,921.05,0.0,0.0,Navia,Asturias
+36024,647,500.8,655.5,847.05,0.0,0.0,Lalín,Pontevedra
+37046,647,426.7,659.0,913.1,0.0,0.0,Béjar,Salamanca
+37156,647,522.85,649.5,829.05,0.0,0.0,Guijuelo,Salamanca
+03120,650,545.85,656.0,761.05,0.0,0.0,San Miguel de Salinas,Alicante/Alacant
+07010,650,528.0,667.0,849.2,0.0,0.0,Bunyola,"Balears, Illes"
+29005,650,574.95,658.0,742.05,0.0,0.0,Algarrobo,Málaga
+18140,653,557.7,661.5,757.0,0.0,0.0,Motril,Granada
+25050,653,563.75,651.0,760.05,0.0,0.0,Bellpuig,Lleida
+25203,653,489.8,676.5,871.05,0.0,0.0,"Seu d'Urgell, La",Lleida
+29091,653,550.95,671.0,773.15,0.0,0.0,Torrox,Málaga
+31050,653,557.0,670.0,833.0,0.0,0.0,Baztan,Navarra
+03079,658,551.95,660.0,778.0,0.0,0.0,Ibi,Alicante/Alacant
+03118,658,546.95,665.5,780.05,0.0,0.0,San Fulgencio,Alicante/Alacant
+15004,658,470.8,670.5,880.0,0.0,0.0,Ares,"Coruña, A"
+26036,658,584.0,664.0,760.5,0.0,0.0,Calahorra,"Rioja, La"
+50298,658,609.0,667.0,741.05,0.0,0.0,Zuera,Zaragoza
+03018,663,609.85,668.0,745.05,0.0,0.0,Altea,Alicante/Alacant
+25137,663,545.0,663.0,772.05,0.0,0.0,Mollerussa,Lleida
+03065,665,518.95,652.5,822.3,0.0,0.0,Elx/Elche,Alicante/Alacant
+22061,665,544.9,666.5,786.0,0.0,0.0,Binéfar,Huesca
+33051,665,528.9,680.0,854.0,0.0,0.0,Pravia,Asturias
+27065,668,529.5,686.0,864.0,0.0,0.0,Vilalba,Lugo
+50025,668,623.0,672.0,734.0,0.0,0.0,"Almunia de Doña Godina, La",Zaragoza
+07040,670,536.0,673.0,826.0,0.0,0.0,Palma,"Balears, Illes"
+36017,670,542.8,692.0,853.1,0.0,0.0,"Estrada, A",Pontevedra
+36042,670,569.95,681.5,820.1,0.0,0.0,Ponteareas,Pontevedra
+45202,670,504.9,684.0,864.1,0.0,0.0,Yepes,Toledo
+11031,674,580.95,677.5,769.0,0.0,0.0,San Fernando,Cádiz
+17047,674,596.0,689.0,823.1,0.0,0.0,Castelló d'Empúries,Girona
+32019,674,583.95,688.5,818.05,0.0,0.0,"Carballiño, O",Ourense
+32054,674,564.8,681.0,794.15,0.0,0.0,Ourense,Ourense
+03055,678,567.95,679.0,802.0,0.0,0.0,Catral,Alicante/Alacant
+03096,678,604.0,686.5,777.1,0.0,0.0,Onil,Alicante/Alacant
+11004,678,574.95,695.5,814.05,0.0,0.0,Algeciras,Cádiz
+17141,678,474.75,708.5,929.15,0.0,0.0,Puigcerdà,Girona
+46017,678,496.85,674.0,863.1,0.0,0.0,Alzira,Valencia/València
+26138,683,557.8,689.5,881.3,0.0,0.0,Santo Domingo de la Calzada,"Rioja, La"
+03092,684,579.95,689.0,802.0,0.0,0.0,Muro de Alcoy,Alicante/Alacant
+04013,684,509.95,689.0,833.05,0.0,0.0,Almería,Almería
+04903,684,606.95,697.0,804.0,0.0,0.0,"Mojonera, La",Almería
+25110,684,568.9,703.5,832.1,0.0,0.0,Guissona,Lleida
+46257,684,535.9,676.0,847.3,0.0,0.0,Castelló,Valencia/València
+03064,689,570.0,696.5,826.15,0.0,0.0,Dolores,Alicante/Alacant
+36052,689,529.95,703.0,904.15,0.0,0.0,Silleda,Pontevedra
+03024,691,582.95,700.5,807.0,0.0,0.0,Benejúzar,Alicante/Alacant
+05016,691,568.0,704.0,868.1,0.0,0.0,Arévalo,Ávila
+11008,691,578.75,705.0,845.25,0.0,0.0,"Barrios, Los",Cádiz
+15046,691,517.95,719.5,901.0,0.0,0.0,Melide,"Coruña, A"
+15057,691,534.8,714.0,893.0,0.0,0.0,Noia,"Coruña, A"
+29007,691,564.9,703.0,812.05,0.0,0.0,Alhaurín de la Torre,Málaga
+46172,691,517.95,718.0,858.05,0.0,0.0,Montserrat,Valencia/València
+36021,698,498.85,707.0,948.1,0.0,0.0,Gondomar,Pontevedra
+03094,699,647.95,709.5,783.05,0.0,0.0,"Nucia, la",Alicante/Alacant
+04052,699,568.95,698.5,823.1,0.0,0.0,Huércal de Almería,Almería
+15065,701,565.65,714.0,890.15,0.0,0.0,Padrón,"Coruña, A"
+21002,701,645.8,717.0,795.0,0.0,0.0,Aljaraque,Huelva
+25120,701,588.9,702.0,826.15,0.0,0.0,Lleida,Lleida
+38039,701,530.95,720.5,936.05,0.0,0.0,Santa Úrsula,Santa Cruz de Tenerife
+47075,701,589.0,723.5,863.05,0.0,0.0,Íscar,Valladolid
+03066,706,586.0,704.0,829.25,0.0,0.0,Elda,Alicante/Alacant
+03093,706,598.0,703.5,828.15,0.0,0.0,Novelda,Alicante/Alacant
+11014,706,675.0,712.5,757.0,0.0,0.0,Conil de la Frontera,Cádiz
+15029,709,543.65,733.0,925.05,0.0,0.0,Coristanco,"Coruña, A"
+18911,709,552.9,701.0,863.05,0.0,0.0,Vegas del Genil,Granada
+25040,709,620.9,728.0,824.0,0.0,0.0,Balaguer,Lleida
+26018,709,589.9,736.5,895.15,0.0,0.0,Arnedo,"Rioja, La"
+27028,709,579.0,727.5,897.05,0.0,0.0,Lugo,Lugo
+27066,709,472.95,739.0,965.0,0.0,0.0,Viveiro,Lugo
+31077,715,668.9,729.0,788.0,0.0,0.0,Corella,Navarra
+03059,716,564.9,713.0,866.1,0.0,0.0,Crevillent,Alicante/Alacant
+15001,716,502.85,734.0,977.6,0.0,0.0,Abegondo,"Coruña, A"
+18062,716,568.95,712.0,864.2,0.0,0.0,Churriana de la Vega,Granada
+24188,716,585.9,736.0,905.2,0.0,0.0,Valencia de Don Juan,León
+11028,720,661.0,726.5,794.0,0.0,0.0,Puerto Real,Cádiz
+15072,720,559.95,743.0,943.0,0.0,0.0,Rianxo,"Coruña, A"
+18071,720,640.0,734.0,874.05,0.0,0.0,Dúrcal,Granada
+18905,720,560.95,717.5,879.05,0.0,0.0,"Gabias, Las",Granada
+33032,720,566.95,753.0,928.05,0.0,0.0,Laviana,Asturias
+36055,720,565.0,732.0,916.05,0.0,0.0,Tui,Pontevedra
+07044,726,617.95,728.0,884.25,0.0,0.0,"Pobla, Sa","Balears, Illes"
+11027,726,652.95,732.0,798.05,0.0,0.0,"Puerto de Santa María, El",Cádiz
+43013,726,706.0,736.0,767.05,0.0,0.0,"Ametlla de Mar, L'",Tarragona
+16203,729,522.95,731.0,921.05,0.0,0.0,Tarancón,Cuenca
+03058,730,582.85,729.5,894.1,0.0,0.0,Cox,Alicante/Alacant
+03069,730,605.9,751.0,878.0,0.0,0.0,Finestrat,Alicante/Alacant
+12027,730,637.95,746.0,882.15,0.0,0.0,Benicarló,Castellón/Castelló
+15056,730,574.7,757.0,925.15,0.0,0.0,Negreira,"Coruña, A"
+41089,730,450.9,700.0,971.2,0.0,0.0,Santiponce,Sevilla
+03088,735,602.9,742.0,875.2,0.0,0.0,Monforte del Cid,Alicante/Alacant
+07011,735,657.95,746.0,864.0,0.0,0.0,Calvià,"Balears, Illes"
+29051,735,681.95,747.0,808.1,0.0,0.0,Estepona,Málaga
+03009,738,629.85,753.0,860.05,0.0,0.0,Alcoi/Alcoy,Alicante/Alacant
+04075,738,670.0,751.0,818.0,0.0,0.0,Pulpí,Almería
+31215,738,689.95,755.0,840.0,0.0,0.0,San Adrián,Navarra
+43044,738,547.6,777.5,967.3,0.0,0.0,"Sénia, La",Tarragona
+17152,742,609.9,764.0,928.1,0.0,0.0,Roses,Girona
+29068,742,686.95,757.0,813.0,0.0,0.0,Manilva,Málaga
+35006,742,589.95,759.0,949.1,0.0,0.0,Arucas,"Palmas, Las"
+38023,742,588.95,766.0,949.05,0.0,0.0,San Cristóbal de La Laguna,Santa Cruz de Tenerife
+46083,742,549.95,747.5,914.1,0.0,0.0,Carcaixent,Valencia/València
+07039,747,652.95,762.0,906.15,0.0,0.0,Muro,"Balears, Illes"
+15077,747,571.8,774.5,954.1,0.0,0.0,Santa Comba,"Coruña, A"
+27902,747,511.9,775.0,1013.05,0.0,0.0,Burela,Lugo
+41017,747,518.75,725.5,952.0,0.0,0.0,Bormujos,Sevilla
+04101,751,635.95,755.0,864.0,0.0,0.0,Viator,Almería
+07027,751,625.95,752.0,918.2,0.0,0.0,Inca,"Balears, Illes"
+11022,751,677.0,761.0,845.0,0.0,0.0,"Línea de la Concepción, La",Cádiz
+31202,751,678.95,771.5,864.05,0.0,0.0,Peralta/Azkoien,Navarra
+41010,751,528.95,729.0,956.5,0.0,0.0,Almensilla,Sevilla
+15071,756,598.9,784.0,945.0,0.0,0.0,Porto do Son,"Coruña, A"
+25019,756,681.9,763.0,839.2,0.0,0.0,Almacelles,Lleida
+32024,756,638.0,771.5,916.0,0.0,0.0,Celanova,Ourense
+41086,756,494.0,736.0,993.05,0.0,0.0,San Juan de Aznalfarache,Sevilla
+03005,760,616.95,770.5,887.1,0.0,0.0,Albatera,Alicante/Alacant
+03047,760,676.0,778.5,887.0,0.0,0.0,Calp,Alicante/Alacant
+03053,760,648.95,773.0,887.1,0.0,0.0,Castalla,Alicante/Alacant
+03063,760,678.85,778.0,875.05,0.0,0.0,Dénia,Alicante/Alacant
+11015,760,681.0,766.0,843.0,0.0,0.0,Chiclana de la Frontera,Cádiz
+38011,760,630.95,776.5,937.0,0.0,0.0,Candelaria,Santa Cruz de Tenerife
+46020,760,609.9,753.0,922.05,0.0,0.0,"Alcúdia de Crespins, l'",Valencia/València
+03048,767,689.95,777.0,876.0,0.0,0.0,Callosa d'en Sarrià,Alicante/Alacant
+30021,767,621.9,766.0,911.05,0.0,0.0,Fuente Álamo de Murcia,Murcia
+33034,767,548.95,793.5,1013.0,0.0,0.0,Valdés,Asturias
+38006,767,580.95,777.0,964.0,0.0,0.0,Arona,Santa Cruz de Tenerife
+03140,771,705.0,778.0,849.05,0.0,0.0,Villena,Alicante/Alacant
+07013,771,657.0,783.0,956.0,0.0,0.0,Campos,"Balears, Illes"
+18145,771,603.95,765.0,919.05,0.0,0.0,Ogíjares,Granada
+25023,771,676.9,768.5,872.05,0.0,0.0,Alpicat,Lleida
+28052,771,514.95,789.5,986.2,0.0,0.0,Chinchón,Madrid
+30005,771,539.0,744.0,965.05,0.0,0.0,Alcantarilla,Murcia
+36061,771,573.95,788.0,1001.15,0.0,0.0,Vilanova de Arousa,Pontevedra
+46145,771,596.95,772.0,924.15,0.0,0.0,Xàtiva,Valencia/València
+03056,779,690.95,775.0,868.0,0.0,0.0,Cocentaina,Alicante/Alacant
+07056,779,669.95,778.5,922.3,0.0,0.0,Santa María del Camí,"Balears, Illes"
+11032,779,730.95,786.0,839.05,0.0,0.0,Sanlúcar de Barrameda,Cádiz
+36902,779,548.9,793.5,1035.0,0.0,0.0,Cerdedo-Cotobade,Pontevedra
+41021,779,511.95,753.5,988.05,0.0,0.0,Camas,Sevilla
+41094,779,552.85,752.0,971.1,0.0,0.0,Umbrete,Sevilla
+45145,779,566.9,772.0,960.05,0.0,0.0,Recas,Toledo
+07008,786,642.95,777.5,947.1,0.0,0.0,Binissalem,"Balears, Illes"
+27019,786,548.65,808.0,1013.0,0.0,0.0,Foz,Lugo
+15006,788,566.95,795.0,1045.2,0.0,0.0,Arzúa,"Coruña, A"
+30026,788,692.95,786.0,871.0,0.0,0.0,Mazarrón,Murcia
+38031,788,620.9,794.5,995.3,0.0,0.0,"Realejos, Los",Santa Cruz de Tenerife
+41029,788,532.9,762.5,988.05,0.0,0.0,Castilleja de la Cuesta,Sevilla
+45173,788,589.0,776.5,949.05,0.0,0.0,Torrijos,Toledo
+03021,793,687.95,792.0,907.1,0.0,0.0,Banyeres de Mariola,Alicante/Alacant
+21044,793,705.95,795.5,887.0,0.0,0.0,Lepe,Huelva
+31072,793,691.9,798.0,899.0,0.0,0.0,Cintruénigo,Navarra
+36056,793,636.8,797.0,970.2,0.0,0.0,Valga,Pontevedra
+38043,793,551.75,798.0,1035.05,0.0,0.0,Tacoronte,Santa Cruz de Tenerife
+03104,798,686.95,790.0,894.1,0.0,0.0,Petrer,Alicante/Alacant
+07033,798,697.95,801.0,943.0,0.0,0.0,Manacor,"Balears, Illes"
+38051,798,605.75,808.5,1018.1,0.0,0.0,"Victoria de Acentejo, La",Santa Cruz de Tenerife
+15024,801,561.75,815.5,1044.05,0.0,0.0,Cerceda,"Coruña, A"
+18021,801,648.0,790.5,927.0,0.0,0.0,Armilla,Granada
+36048,801,654.9,816.0,959.1,0.0,0.0,"Rosal, O",Pontevedra
+45102,801,626.9,786.0,940.1,0.0,0.0,Mocejón,Toledo
+04102,805,657.0,795.0,909.1,0.0,0.0,Vícar,Almería
+18057,805,651.9,789.0,928.05,0.0,0.0,Cúllar Vega,Granada
+41049,805,628.95,795.5,928.1,0.0,0.0,Guillena,Sevilla
+45019,805,625.95,793.5,952.05,0.0,0.0,Bargas,Toledo
+45066,805,591.0,797.5,985.1,0.0,0.0,Fuensalida,Toledo
+03111,810,657.95,796.5,932.15,0.0,0.0,Redován,Alicante/Alacant
+25011,810,712.0,798.0,884.0,0.0,0.0,Alcarràs,Lleida
+29023,810,692.95,814.0,926.05,0.0,0.0,Benahavís,Málaga
+38041,810,582.0,820.5,1047.05,0.0,0.0,"Sauzal, El",Santa Cruz de Tenerife
+07029,814,684.0,805.0,971.4,0.0,0.0,Lloseta,"Balears, Illes"
+12005,814,714.9,821.0,912.0,0.0,0.0,"Alcora, l'",Castellón/Castelló
+26011,814,698.95,809.0,941.25,0.0,0.0,Alfaro,"Rioja, La"
+03044,817,633.7,813.5,952.05,0.0,0.0,Bigastro,Alicante/Alacant
+15043,817,610.75,836.0,1009.05,0.0,0.0,Malpica de Bergantiños,"Coruña, A"
+22125,817,685.9,807.0,950.25,0.0,0.0,Huesca,Huesca
+22158,817,725.85,811.0,901.05,0.0,0.0,Monzón,Huesca
+38025,817,594.0,833.0,1059.0,0.0,0.0,"Matanza de Acentejo, La",Santa Cruz de Tenerife
+38028,817,666.95,819.0,989.0,0.0,0.0,Puerto de la Cruz,Santa Cruz de Tenerife
+41040,817,594.0,791.0,996.15,0.0,0.0,Espartinas,Sevilla
+03049,824,660.95,814.0,943.05,0.0,0.0,Callosa de Segura,Alicante/Alacant
+25207,824,696.95,828.0,940.1,0.0,0.0,Solsona,Lleida
+41093,824,583.9,790.5,998.1,0.0,0.0,Tomares,Sevilla
+41047,827,590.95,799.0,1007.05,0.0,0.0,Gines,Sevilla
+45168,827,664.9,807.5,946.05,0.0,0.0,Toledo,Toledo
+03095,829,675.9,812.0,961.1,0.0,0.0,Ondara,Alicante/Alacant
+04100,829,780.0,830.0,880.05,0.0,0.0,Vera,Almería
+24163,829,648.9,837.5,1014.0,0.0,0.0,Sariegos,León
+27051,829,593.7,843.0,1052.05,0.0,0.0,Ribadeo,Lugo
+30901,829,678.95,810.0,945.1,0.0,0.0,Santomera,Murcia
+33040,829,662.75,848.5,1008.05,0.0,0.0,Nava,Asturias
+41038,829,582.0,795.0,1016.3,0.0,0.0,Dos Hermanas,Sevilla
+02025,836,742.85,824.0,910.05,0.0,0.0,Caudete,Albacete
+15902,836,600.9,842.0,1070.05,0.0,0.0,Oza-Cesuras,"Coruña, A"
+21021,836,751.0,836.0,910.0,0.0,0.0,Cartaya,Huelva
+41091,836,578.8,804.0,1027.05,0.0,0.0,Sevilla,Sevilla
+03101,840,769.9,836.5,912.05,0.0,0.0,Pedreguer,Alicante/Alacant
+11030,840,768.95,837.0,889.05,0.0,0.0,Rota,Cádiz
+15062,840,635.0,862.0,1018.4,0.0,0.0,Outes,"Coruña, A"
+15092,843,595.9,858.5,1059.05,0.0,0.0,Vimianzo,"Coruña, A"
+29094,843,763.95,833.0,898.05,0.0,0.0,Vélez-Málaga,Málaga
+30010,843,701.85,825.0,960.05,0.0,0.0,Beniel,Murcia
+21041,846,704.0,832.5,947.0,0.0,0.0,Huelva,Huelva
+41059,846,618.9,811.0,1006.0,0.0,0.0,Mairena del Aljarafe,Sevilla
+03019,848,735.95,840.0,927.0,0.0,0.0,Aspe,Alicante/Alacant
+07055,848,712.85,850.5,1001.05,0.0,0.0,Santa Margalida,"Balears, Illes"
+15068,848,640.75,869.0,1040.1,0.0,0.0,Ponteceso,"Coruña, A"
+18100,848,764.9,841.5,919.0,0.0,0.0,Huétor Tájar,Granada
+21055,848,716.95,844.5,935.05,0.0,0.0,Palos de la Frontera,Huelva
+29075,848,795.0,847.0,913.05,0.0,0.0,Nerja,Málaga
+37008,848,706.95,848.5,980.05,0.0,0.0,Alba de Tormes,Salamanca
+30023,855,661.9,833.0,987.15,0.0,0.0,Librilla,Murcia
+46181,855,713.0,838.0,964.05,0.0,0.0,Oliva,Valencia/València
+12004,857,748.9,858.5,960.2,0.0,0.0,Alcalà de Xivert,Castellón/Castelló
+27022,857,629.6,867.5,1094.0,0.0,0.0,Guitiriz,Lugo
+43093,857,714.95,862.0,997.05,0.0,0.0,Móra d'Ebre,Tarragona
+38026,860,636.9,887.0,1091.05,0.0,0.0,"Orotava, La",Santa Cruz de Tenerife
+49021,860,691.95,849.0,1027.05,0.0,0.0,Benavente,Zamora
+11033,862,776.9,863.0,944.05,0.0,0.0,San Roque,Cádiz
+12089,863,772.95,867.0,964.05,0.0,0.0,Peníscola/Peñíscola,Castellón/Castelló
+46006,863,738.95,863.0,961.0,0.0,0.0,Albaida,Valencia/València
+11025,865,781.95,866.5,926.05,0.0,0.0,Paterna de Rivera,Cádiz
+35026,865,736.95,872.0,1007.2,0.0,0.0,Telde,"Palmas, Las"
+41069,865,700.0,852.0,998.05,0.0,0.0,"Palacios y Villafranca, Los",Sevilla
+15087,868,655.85,889.0,1086.05,0.0,0.0,Valdoviño,"Coruña, A"
+30018,868,664.95,855.5,1040.0,0.0,0.0,Ceutí,Murcia
+03083,870,766.9,874.0,979.0,0.0,0.0,Xixona/Jijona,Alicante/Alacant
+03138,870,723.95,872.5,988.0,0.0,0.0,"Verger, el",Alicante/Alacant
+41044,870,653.95,848.0,1045.1,0.0,0.0,Gelves,Sevilla
+18022,873,703.0,866.0,1006.05,0.0,0.0,Atarfe,Granada
+33002,873,674.3,910.5,1071.15,0.0,0.0,Aller,Asturias
+38046,873,693.95,888.5,1072.1,0.0,0.0,Tegueste,Santa Cruz de Tenerife
+41070,873,659.0,860.5,1039.05,0.0,0.0,Palomares del Río,Sevilla
+21064,877,795.9,878.0,946.05,0.0,0.0,San Juan del Puerto,Huelva
+46248,877,734.85,893.0,1011.05,0.0,0.0,Turís,Valencia/València
+03011,879,819.0,886.0,963.05,0.0,0.0,"Alfàs del Pi, l'",Alicante/Alacant
+04049,879,800.95,888.5,964.05,0.0,0.0,Garrucha,Almería
+29038,879,688.75,874.0,1021.05,0.0,0.0,Cártama,Málaga
+29041,879,762.95,889.0,996.1,0.0,0.0,Casares,Málaga
+41007,879,657.75,857.5,1059.0,0.0,0.0,"Algaba, La",Sevilla
+18014,884,762.0,884.0,984.0,0.0,0.0,Alhendín,Granada
+41015,884,721.95,870.0,1019.0,0.0,0.0,Benacazón,Sevilla
+46081,884,740.9,888.0,997.15,0.0,0.0,Canals,Valencia/València
+50252,884,789.95,890.5,980.05,0.0,0.0,Tauste,Zaragoza
+03089,888,805.9,892.0,985.0,0.0,0.0,Monòver/Monóvar,Alicante/Alacant
+18150,888,777.95,887.0,980.05,0.0,0.0,Padul,Granada
+30038,888,703.95,878.0,1044.1,0.0,0.0,"Torres de Cotillas, Las",Murcia
+32001,888,737.8,909.5,1048.0,0.0,0.0,Allariz,Ourense
+49275,888,734.0,887.0,1031.1,0.0,0.0,Zamora,Zamora
+05168,893,747.8,893.5,1041.05,0.0,0.0,"Navas del Marqués, Las",Ávila
+18149,893,752.9,887.0,1017.05,0.0,0.0,Villa de Otura,Granada
+41020,893,743.8,884.0,1013.15,0.0,0.0,"Cabezas de San Juan, Las",Sevilla
+03071,896,837.95,901.5,972.05,0.0,0.0,Gata de Gorgos,Alicante/Alacant
+09209,896,712.9,915.0,1059.05,0.0,0.0,Medina de Pomar,Burgos
+11020,896,790.7,891.0,982.0,0.0,0.0,Jerez de la Frontera,Cádiz
+32008,896,789.95,905.5,987.1,0.0,0.0,Barbadás,Ourense
+38035,896,750.0,898.5,1057.0,0.0,0.0,San Miguel de Abona,Santa Cruz de Tenerife
+41098,896,686.0,883.0,1052.15,0.0,0.0,Villanueva del Ariscal,Sevilla
+07061,902,787.9,909.0,1044.0,0.0,0.0,Sóller,"Balears, Illes"
+18017,902,835.9,907.5,979.0,0.0,0.0,Almuñécar,Granada
+18036,902,782.0,898.0,990.0,0.0,0.0,Cájar,Granada
+18175,902,717.9,892.5,1032.05,0.0,0.0,Santa Fe,Granada
+24014,902,725.95,904.0,1055.0,0.0,0.0,Bembibre,León
+18093,907,834.0,905.0,980.05,0.0,0.0,Gualchos,Granada
+25003,907,785.85,906.5,1006.0,0.0,0.0,Agramunt,Lleida
+38022,907,701.85,918.5,1124.0,0.0,0.0,Icod de los Vinos,Santa Cruz de Tenerife
+41016,907,706.95,894.0,1053.2,0.0,0.0,Bollullos de la Mitación,Sevilla
+41096,907,713.9,887.5,1050.2,0.0,0.0,Valencina de la Concepción,Sevilla
+18084,912,793.75,905.0,994.05,0.0,0.0,Gójar,Granada
+41004,912,690.8,893.5,1069.0,0.0,0.0,Alcalá de Guadaíra,Sevilla
+41081,912,699.0,890.0,1065.1,0.0,0.0,"Rinconada, La",Sevilla
+15053,915,705.65,950.5,1094.1,0.0,0.0,Muros,"Coruña, A"
+29032,915,829.0,912.0,997.0,0.0,0.0,Campillos,Málaga
+30027,915,741.9,910.0,1036.0,0.0,0.0,Molina de Segura,Murcia
+36054,915,721.85,927.0,1104.05,0.0,0.0,Tomiño,Pontevedra
+38001,915,778.8,916.0,1047.1,0.0,0.0,Adeje,Santa Cruz de Tenerife
+41058,915,703.8,896.0,1071.1,0.0,0.0,Mairena del Alcor,Sevilla
+46184,915,763.85,912.5,1025.05,0.0,0.0,Ontinyent,Valencia/València
+11016,922,786.0,921.0,1049.05,0.0,0.0,Chipiona,Cádiz
+18127,922,738.95,904.0,1039.0,0.0,0.0,Maracena,Granada
+30012,922,848.9,911.0,984.0,0.0,0.0,Bullas,Murcia
+30030,922,744.75,906.0,1048.25,0.0,0.0,Murcia,Murcia
+36023,922,744.75,935.5,1080.05,0.0,0.0,"Guarda, A",Pontevedra
+18153,927,748.85,910.5,1043.0,0.0,0.0,Peligros,Granada
+21013,927,801.9,916.0,1013.0,0.0,0.0,Bollullos Par del Condado,Huelva
+38032,927,723.0,937.0,1133.15,0.0,0.0,"Rosario, El",Santa Cruz de Tenerife
+41085,927,742.0,912.0,1067.05,0.0,0.0,Salteras,Sevilla
+46183,927,798.0,922.0,1015.1,0.0,0.0,"Olleria, l'",Valencia/València
+07026,932,738.85,925.0,1120.1,0.0,0.0,Eivissa,"Balears, Illes"
+30007,932,756.9,919.0,1071.05,0.0,0.0,Alguazas,Murcia
+50055,932,798.95,937.0,1026.0,0.0,0.0,Borja,Zaragoza
+03002,935,829.75,934.0,1021.1,0.0,0.0,Agost,Alicante/Alacant
+03041,935,869.0,937.0,996.05,0.0,0.0,Benissa,Alicante/Alacant
+04032,935,802.9,940.5,1032.0,0.0,0.0,Carboneras,Almería
+15023,935,671.75,969.0,1135.1,0.0,0.0,Cee,"Coruña, A"
+18193,935,834.0,927.5,1008.05,0.0,0.0,"Zubia, La",Granada
+27016,935,693.9,963.5,1120.05,0.0,0.0,Chantada,Lugo
+33056,935,690.0,959.0,1146.45,0.0,0.0,Ribadesella,Asturias
+35027,935,750.0,946.5,1117.0,0.0,0.0,Teror,"Palmas, Las"
+38020,935,769.85,938.0,1101.05,0.0,0.0,Güímar,Santa Cruz de Tenerife
+46213,935,778.9,942.0,1053.05,0.0,0.0,Requena,Valencia/València
+07022,945,812.0,944.5,1075.05,0.0,0.0,Felanitx,"Balears, Illes"
+07059,945,781.9,945.5,1089.1,0.0,0.0,"Salines, Ses","Balears, Illes"
+11007,945,850.95,943.0,1009.0,0.0,0.0,Barbate,Cádiz
+18059,945,766.9,928.0,1053.05,0.0,0.0,Chauchina,Granada
+18165,945,766.95,925.0,1051.05,0.0,0.0,Pulianas,Granada
+35008,945,745.85,949.0,1132.0,0.0,0.0,Firgas,"Palmas, Las"
+38038,945,800.95,938.0,1064.05,0.0,0.0,Santa Cruz de Tenerife,Santa Cruz de Tenerife
+03105,952,837.85,941.5,1048.1,0.0,0.0,"Pinós, el/Pinoso",Alicante/Alacant
+30025,952,758.75,925.5,1090.05,0.0,0.0,Lorquí,Murcia
+38017,952,822.95,937.0,1066.05,0.0,0.0,Granadilla de Abona,Santa Cruz de Tenerife
+41902,952,845.0,935.0,1033.05,0.0,0.0,Isla Mayor,Sevilla
+04902,956,854.0,938.5,1001.05,0.0,0.0,"Ejido, El",Almería
+06011,956,818.9,935.0,1021.1,0.0,0.0,Almendralejo,Badajoz
+07003,956,847.0,948.0,1046.0,0.0,0.0,Alcúdia,"Balears, Illes"
+24115,956,750.7,945.0,1072.2,0.0,0.0,Ponferrada,León
+30009,956,773.9,935.0,1086.0,0.0,0.0,Archena,Murcia
+38018,956,736.0,955.5,1148.05,0.0,0.0,"Guancha, La",Santa Cruz de Tenerife
+04066,962,864.95,947.0,1027.0,0.0,0.0,Níjar,Almería
+11035,963,760.8,967.0,1097.05,0.0,0.0,Tarifa,Cádiz
+17062,964,784.0,967.0,1101.0,0.0,0.0,"Escala, L'",Girona
+22048,964,838.8,946.0,1040.0,0.0,0.0,Barbastro,Huesca
+38005,964,760.95,959.5,1156.0,0.0,0.0,Arico,Santa Cruz de Tenerife
+41019,964,748.85,947.0,1077.05,0.0,0.0,Burguillos,Sevilla
+41034,964,768.85,940.0,1087.2,0.0,0.0,Coria del Río,Sevilla
+45107,964,838.85,950.0,1031.0,0.0,0.0,Nambroca,Toledo
+07031,970,837.0,952.0,1089.25,0.0,0.0,Llucmajor,"Balears, Illes"
+21005,970,898.95,956.0,994.0,0.0,0.0,Almonte,Huelva
+18087,972,798.85,950.5,1066.05,0.0,0.0,Granada,Granada
+07042,973,851.95,965.5,1079.1,0.0,0.0,Pollença,"Balears, Illes"
+32032,973,786.95,977.5,1104.25,0.0,0.0,Xinzo de Limia,Ourense
+41075,973,800.95,955.0,1066.05,0.0,0.0,Pilas,Sevilla
+29097,976,886.0,961.0,1043.0,0.0,0.0,Villanueva del Trabuco,Málaga
+30003,976,905.0,961.5,1020.05,0.0,0.0,Águilas,Murcia
+41102,976,753.9,955.0,1102.05,0.0,0.0,"Viso del Alcor, El",Sevilla
+45016,976,818.0,961.5,1050.05,0.0,0.0,Argés,Toledo
+07043,980,877.85,967.0,1083.05,0.0,0.0,Porreres,"Balears, Illes"
+29008,980,822.9,968.0,1068.05,0.0,0.0,Alhaurín el Grande,Málaga
+29017,980,816.7,965.5,1072.05,0.0,0.0,Archidona,Málaga
+35009,980,801.9,976.5,1131.05,0.0,0.0,Gáldar,"Palmas, Las"
+18101,984,815.65,968.0,1081.0,0.0,0.0,Huétor Vega,Granada
+27057,985,784.95,991.0,1143.0,0.0,0.0,Sarria,Lugo
+07057,986,832.0,986.0,1114.15,0.0,0.0,Santanyí,"Balears, Illes"
+07051,987,845.95,991.5,1111.3,0.0,0.0,Sant Llorenç des Cardassar,"Balears, Illes"
+21054,987,866.0,976.0,1047.05,0.0,0.0,"Palma del Condado, La",Huelva
+38040,987,852.0,988.0,1127.0,0.0,0.0,Santiago del Teide,Santa Cruz de Tenerife
+41903,987,886.0,978.0,1039.0,0.0,0.0,"Cuervo de Sevilla, El",Sevilla
+18105,991,833.9,991.0,1117.05,0.0,0.0,Iznalloz,Granada
+30008,991,835.0,977.0,1112.15,0.0,0.0,Alhama de Murcia,Murcia
+47114,991,803.95,998.5,1109.05,0.0,0.0,Peñafiel,Valladolid
+03082,994,909.0,999.0,1070.0,0.0,0.0,Xàbia/Jávea,Alicante/Alacant
+41018,994,816.85,986.0,1107.0,0.0,0.0,Brenes,Sevilla
+35021,996,849.9,1002.0,1137.05,0.0,0.0,Santa Brígida,"Palmas, Las"
+50251,996,841.95,1002.0,1088.0,0.0,0.0,Tarazona,Zaragoza
+35013,998,818.95,1012.0,1172.1,0.0,0.0,Moya,"Palmas, Las"
+03099,999,886.95,999.5,1085.05,0.0,0.0,Orihuela,Alicante/Alacant
+04064,999,924.0,1003.0,1055.05,0.0,0.0,Mojácar,Almería
+18122,999,884.0,994.0,1122.1,0.0,0.0,Loja,Granada
+07005,1002,911.0,1004.5,1119.05,0.0,0.0,Andratx,"Balears, Illes"
+35004,1002,817.9,1004.5,1170.05,0.0,0.0,Arrecife,"Palmas, Las"
+46249,1002,855.95,1008.5,1105.05,0.0,0.0,Utiel,Valencia/València
+11901,1005,940.9,1008.0,1062.05,0.0,0.0,Benalup-Casas Viejas,Cádiz
+21042,1005,912.95,1008.0,1067.0,0.0,0.0,Isla Cristina,Huelva
+29080,1005,863.0,1005.0,1108.0,0.0,0.0,Pizarra,Málaga
+35002,1005,897.9,1006.0,1133.0,0.0,0.0,Agüimes,"Palmas, Las"
+35022,1005,895.95,1005.5,1129.25,0.0,0.0,Santa Lucía de Tirajana,"Palmas, Las"
+03128,1010,933.85,1016.0,1086.0,0.0,0.0,Teulada,Alicante/Alacant
+29042,1010,857.9,1009.0,1118.1,0.0,0.0,Coín,Málaga
+11001,1012,941.95,1006.0,1090.0,0.0,0.0,Alcalá de los Gazules,Cádiz
+18089,1012,898.9,1019.0,1111.0,0.0,0.0,Guadix,Granada
+22130,1012,842.95,1027.5,1123.05,0.0,0.0,Jaca,Huesca
+41087,1012,847.85,1009.0,1115.1,0.0,0.0,Sanlúcar la Mayor,Sevilla
+07020,1016,934.0,1016.5,1122.1,0.0,0.0,Esporles,"Balears, Illes"
+18047,1016,877.0,1012.0,1112.05,0.0,0.0,Cenes de la Vega,Granada
+30043,1016,938.95,1012.0,1068.0,0.0,0.0,Yecla,Murcia
+35001,1016,873.0,1022.5,1163.05,0.0,0.0,Agaete,"Palmas, Las"
+11039,1020,916.9,1021.5,1120.1,0.0,0.0,Vejer de la Frontera,Cádiz
+22112,1020,928.0,1013.5,1064.05,0.0,0.0,Fraga,Huesca
+35011,1020,909.75,1016.5,1136.0,0.0,0.0,Ingenio,"Palmas, Las"
+06128,1023,849.95,1017.5,1119.05,0.0,0.0,Talavera la Real,Badajoz
+21010,1023,932.95,1021.0,1073.0,0.0,0.0,Ayamonte,Huelva
+38004,1023,830.75,1033.0,1201.05,0.0,0.0,Arafo,Santa Cruz de Tenerife
+41067,1023,857.85,1012.0,1133.0,0.0,0.0,Olivares,Sevilla
+33045,1027,824.9,1048.0,1166.05,0.0,0.0,Parres,Asturias
+33073,1027,785.9,1045.0,1169.25,0.0,0.0,Tineo,Asturias
+43014,1027,901.95,1023.0,1099.0,0.0,0.0,Amposta,Tarragona
+29072,1030,948.95,1022.5,1116.05,0.0,0.0,Mollina,Málaga
+32075,1030,884.95,1029.5,1159.0,0.0,0.0,San Cibrao das Viñas,Ourense
+41041,1030,916.9,1022.0,1101.05,0.0,0.0,Estepa,Sevilla
+41053,1030,908.75,1019.5,1104.1,0.0,0.0,Lebrija,Sevilla
+41071,1030,876.95,1017.0,1142.05,0.0,0.0,Paradas,Sevilla
+41092,1030,856.75,1021.0,1135.05,0.0,0.0,Tocina,Sevilla
+45087,1030,874.85,1020.0,1112.15,0.0,0.0,Madridejos,Toledo
+50095,1030,874.95,1038.0,1123.0,0.0,0.0,Ejea de los Caballeros,Zaragoza
+02009,1038,951.0,1028.0,1080.0,0.0,0.0,Almansa,Albacete
+06015,1038,903.0,1024.0,1100.05,0.0,0.0,Badajoz,Badajoz
+06025,1038,901.85,1024.0,1101.2,0.0,0.0,Calamonte,Badajoz
+07062,1038,861.85,1042.0,1158.15,0.0,0.0,Son Servera,"Balears, Illes"
+29015,1038,920.95,1031.0,1103.05,0.0,0.0,Antequera,Málaga
+35014,1038,851.95,1037.5,1186.1,0.0,0.0,"Oliva, La","Palmas, Las"
+41005,1038,855.95,1021.0,1148.0,0.0,0.0,Alcalá del Río,Sevilla
+46044,1038,882.7,1037.0,1125.05,0.0,0.0,Ayora,Valencia/València
+06103,1046,910.0,1027.5,1100.1,0.0,0.0,Puebla de la Calzada,Badajoz
+13053,1046,871.9,1027.0,1120.0,0.0,0.0,Manzanares,Ciudad Real
+14027,1046,887.8,1020.5,1137.0,0.0,0.0,Fernán-Núñez,Córdoba
+43136,1049,913.0,1035.5,1103.0,0.0,0.0,"Ràpita, La",Tarragona
+11037,1050,958.95,1041.0,1088.0,0.0,0.0,Trebujena,Cádiz
+14017,1050,865.0,1034.0,1164.05,0.0,0.0,"Carlota, La",Córdoba
+04003,1052,978.95,1040.0,1084.05,0.0,0.0,Adra,Almería
+30039,1052,919.7,1041.5,1133.05,0.0,0.0,Totana,Murcia
+45054,1052,884.95,1040.0,1125.0,0.0,0.0,Corral de Almaguer,Toledo
+02069,1055,904.95,1052.5,1128.05,0.0,0.0,"Roda, La",Albacete
+15022,1055,796.0,1069.0,1210.0,0.0,0.0,Cedeira,"Coruña, A"
+18006,1055,973.0,1052.0,1107.05,0.0,0.0,Albuñol,Granada
+30017,1055,955.95,1051.0,1120.0,0.0,0.0,Cehegín,Murcia
+30019,1055,955.0,1050.0,1106.0,0.0,0.0,Cieza,Murcia
+38019,1055,886.0,1056.5,1196.1,0.0,0.0,Guía de Isora,Santa Cruz de Tenerife
+41095,1055,910.9,1040.0,1125.05,0.0,0.0,Utrera,Sevilla
+45106,1055,909.0,1043.0,1114.0,0.0,0.0,Mora,Toledo
+46062,1055,937.85,1047.5,1108.05,0.0,0.0,Benigànim,Valencia/València
+23058,1064,984.95,1047.0,1082.05,0.0,0.0,Mancha Real,Jaén
+41024,1065,900.0,1041.0,1162.05,0.0,0.0,Carmona,Sevilla
+21070,1066,986.95,1054.0,1100.0,0.0,0.0,Trigueros,Huelva
+41011,1066,907.0,1049.5,1158.0,0.0,0.0,Arahal,Sevilla
+06083,1068,960.95,1053.0,1110.0,0.0,0.0,Mérida,Badajoz
+33049,1068,847.0,1082.0,1214.1,0.0,0.0,Piloña,Asturias
+45142,1068,883.95,1062.0,1144.0,0.0,0.0,Quintanar de la Orden,Toledo
+30022,1071,978.0,1057.0,1110.05,0.0,0.0,Jumilla,Murcia
+35023,1071,903.95,1075.0,1209.1,0.0,0.0,Santa María de Guía de Gran Canaria,"Palmas, Las"
+14013,1073,963.0,1062.0,1128.05,0.0,0.0,Cabra,Córdoba
+35033,1073,828.95,1082.0,1240.15,0.0,0.0,Vega de San Mateo,"Palmas, Las"
+11023,1075,997.95,1067.0,1130.05,0.0,0.0,Medina Sidonia,Cádiz
+18147,1075,875.7,1071.5,1223.0,0.0,0.0,Órgiva,Granada
+03102,1077,980.95,1072.0,1125.0,0.0,0.0,Pego,Alicante/Alacant
+14054,1077,976.9,1071.0,1121.0,0.0,0.0,Pozoblanco,Córdoba
+18158,1077,947.0,1065.0,1150.1,0.0,0.0,Pinos Puente,Granada
+35012,1077,955.95,1076.0,1183.15,0.0,0.0,Mogán,"Palmas, Las"
+04035,1081,1002.95,1071.0,1137.1,0.0,0.0,Cuevas del Almanzora,Almería
+11006,1081,994.95,1070.0,1121.05,0.0,0.0,Arcos de la Frontera,Cádiz
+15016,1083,798.6,1095.0,1242.0,0.0,0.0,Camariñas,"Coruña, A"
+43155,1083,986.95,1075.0,1131.0,0.0,0.0,Tortosa,Tarragona
+07004,1085,927.95,1081.0,1227.0,0.0,0.0,Algaida,"Balears, Illes"
+23038,1085,967.8,1077.0,1155.05,0.0,0.0,"Guardia de Jaén, La",Jaén
+49219,1085,924.95,1084.0,1159.0,0.0,0.0,Toro,Zamora
+23050,1088,964.0,1073.0,1152.05,0.0,0.0,Jaén,Jaén
+24202,1088,832.0,1097.0,1219.0,0.0,0.0,Villablino,León
+30029,1088,1002.95,1081.5,1138.0,0.0,0.0,Mula,Murcia
+41045,1088,931.9,1078.5,1179.05,0.0,0.0,Gerena,Sevilla
+14021,1092,955.0,1076.0,1169.25,0.0,0.0,Córdoba,Córdoba
+21061,1092,1010.0,1084.0,1124.1,0.0,0.0,Rociana del Condado,Huelva
+41101,1092,941.9,1081.0,1171.05,0.0,0.0,Villaverde del Río,Sevilla
+27010,1095,843.0,1101.5,1228.1,0.0,0.0,Castro de Rei,Lugo
+05240,1096,935.75,1095.0,1204.0,0.0,0.0,Sotillo de la Adrada,Ávila
+43004,1096,1005.95,1087.0,1145.05,0.0,0.0,Alcanar,Tarragona
+21014,1098,1054.9,1093.5,1116.0,0.0,0.0,Bonares,Huelva
+41050,1098,1010.95,1088.0,1139.0,0.0,0.0,Herrera,Sevilla
+02074,1100,1022.0,1090.0,1140.0,0.0,0.0,Tobarra,Albacete
+33012,1101,894.95,1114.5,1218.05,0.0,0.0,Cangas de Onís,Asturias
+41027,1101,1005.0,1099.5,1160.05,0.0,0.0,Castilblanco de los Arroyos,Sevilla
+04053,1103,1039.9,1102.0,1163.0,0.0,0.0,Huércal-Overa,Almería
+02003,1104,970.9,1102.0,1161.0,0.0,0.0,Albacete,Albacete
+41042,1104,966.9,1090.5,1187.0,0.0,0.0,Fuentes de Andalucía,Sevilla
+11005,1106,935.8,1122.0,1204.05,0.0,0.0,Algodonales,Cádiz
+30020,1106,974.0,1111.0,1192.0,0.0,0.0,Fortuna,Murcia
+16175,1108,946.75,1112.0,1194.0,0.0,0.0,Quintanar del Rey,Cuenca
+41023,1108,970.9,1103.5,1185.0,0.0,0.0,Cantillana,Sevilla
+22199,1110,936.95,1121.0,1191.0,0.0,0.0,Sabiñánigo,Huesca
+30002,1110,989.8,1102.0,1191.1,0.0,0.0,Abarán,Murcia
+06149,1112,1034.0,1105.5,1164.0,0.0,0.0,Villafranca de los Barros,Badajoz
+13056,1112,994.0,1108.0,1165.0,0.0,0.0,Miguelturra,Ciudad Real
+15061,1112,820.95,1128.0,1257.05,0.0,0.0,Ortigueira,"Coruña, A"
+07006,1115,991.0,1119.0,1211.0,0.0,0.0,Artà,"Balears, Illes"
+07014,1115,975.0,1121.0,1211.05,0.0,0.0,Capdepera,"Balears, Illes"
+06088,1117,1035.95,1112.5,1158.0,0.0,0.0,Montijo,Badajoz
+10037,1117,1009.8,1118.0,1164.05,0.0,0.0,Cáceres,Cáceres
+41013,1117,995.0,1113.0,1181.05,0.0,0.0,Aznalcóllar,Sevilla
+41039,1117,964.95,1110.5,1211.05,0.0,0.0,Écija,Sevilla
+06122,1121,1035.95,1112.0,1170.05,0.0,0.0,"Santos de Maimona, Los",Badajoz
+43156,1121,1053.95,1116.0,1166.0,0.0,0.0,Ulldecona,Tarragona
+06002,1123,1069.95,1122.0,1149.0,0.0,0.0,Aceuchal,Badajoz
+45053,1123,995.9,1123.0,1185.05,0.0,0.0,Consuegra,Toledo
+11041,1125,1086.9,1125.0,1154.05,0.0,0.0,Villamartín,Cádiz
+14069,1125,1025.9,1126.0,1178.0,0.0,0.0,Villanueva de Córdoba,Córdoba
+30015,1125,980.95,1136.0,1212.05,0.0,0.0,Caravaca de la Cruz,Murcia
+35024,1125,953.95,1131.0,1246.05,0.0,0.0,Teguise,"Palmas, Las"
+13034,1129,999.0,1125.0,1185.0,0.0,0.0,Ciudad Real,Ciudad Real
+21050,1129,1055.9,1125.0,1183.05,0.0,0.0,Moguer,Huelva
+45163,1129,991.95,1124.0,1196.05,0.0,0.0,Sonseca,Toledo
+02037,1132,1056.0,1128.0,1177.0,0.0,0.0,Hellín,Albacete
+13039,1132,1019.0,1126.0,1179.0,0.0,0.0,Daimiel,Ciudad Real
+27031,1132,956.8,1140.0,1230.05,0.0,0.0,Monforte de Lemos,Lugo
+13079,1135,1044.7,1127.0,1174.0,0.0,0.0,"Solana, La",Ciudad Real
+35017,1135,999.95,1134.5,1239.05,0.0,0.0,Puerto del Rosario,"Palmas, Las"
+35028,1135,970.95,1136.5,1245.05,0.0,0.0,Tías,"Palmas, Las"
+21035,1138,1087.9,1133.0,1167.0,0.0,0.0,Gibraleón,Huelva
+14042,1139,1042.0,1131.0,1199.05,0.0,0.0,Montilla,Córdoba
+14066,1139,1003.0,1129.0,1220.0,0.0,0.0,Villa del Río,Córdoba
+16133,1139,1005.95,1141.0,1205.05,0.0,0.0,Mota del Cuervo,Cuenca
+11026,1142,1089.95,1136.0,1169.05,0.0,0.0,Prado del Rey,Cádiz
+32058,1142,998.95,1144.0,1240.0,0.0,0.0,"Pereiro de Aguiar, O",Ourense
+41072,1142,1075.95,1134.0,1177.05,0.0,0.0,Pedrera,Sevilla
+41079,1142,1012.95,1138.0,1213.0,0.0,0.0,"Puebla del Río, La",Sevilla
+23060,1146,1065.0,1136.0,1191.0,0.0,0.0,Martos,Jaén
+16190,1147,1031.75,1144.0,1208.0,0.0,0.0,San Clemente,Cuenca
+13087,1148,1060.0,1142.0,1190.0,0.0,0.0,Valdepeñas,Ciudad Real
+35019,1148,1049.95,1143.0,1232.15,0.0,0.0,San Bartolomé de Tirajana,"Palmas, Las"
+45165,1148,1017.95,1145.0,1200.05,0.0,0.0,Talavera de la Reina,Toledo
+11038,1151,1094.95,1146.0,1185.0,0.0,0.0,Ubrique,Cádiz
+13082,1151,1027.95,1146.5,1198.0,0.0,0.0,Tomelloso,Ciudad Real
+07032,1153,996.75,1153.5,1253.05,0.0,0.0,Maó,"Balears, Illes"
+11010,1153,1085.0,1144.0,1191.05,0.0,0.0,Bornos,Cádiz
+14002,1153,1063.95,1145.0,1210.0,0.0,0.0,Aguilar de la Frontera,Córdoba
+14046,1153,1083.0,1146.0,1190.0,0.0,0.0,Nueva Carteya,Córdoba
+18102,1153,1058.9,1146.5,1210.1,0.0,0.0,Íllora,Granada
+45185,1153,1026.0,1153.0,1211.05,0.0,0.0,Villacañas,Toledo
+10104,1159,1038.8,1158.0,1207.0,0.0,0.0,Jaraíz de la Vera,Cáceres
+29001,1159,1085.0,1150.0,1192.0,0.0,0.0,Alameda,Málaga
+18013,1161,1083.95,1154.0,1223.05,0.0,0.0,Alhama de Granada,Granada
+29084,1161,1092.0,1157.0,1204.05,0.0,0.0,Ronda,Málaga
+14057,1163,1064.95,1152.5,1227.0,0.0,0.0,"Rambla, La",Córdoba
+23002,1163,1086.95,1160.0,1219.05,0.0,0.0,Alcalá la Real,Jaén
+45136,1163,1058.95,1158.0,1218.05,0.0,0.0,"Puebla de Montalbán, La",Toledo
+04062,1166,1112.0,1157.0,1193.0,0.0,0.0,Macael,Almería
+14038,1167,1096.95,1159.0,1202.1,0.0,0.0,Lucena,Córdoba
+14056,1167,1067.8,1158.5,1218.0,0.0,0.0,Puente Genil,Córdoba
+13013,1169,1109.0,1162.0,1191.0,0.0,0.0,Almagro,Ciudad Real
+07046,1170,1060.95,1167.0,1253.0,0.0,0.0,Sant Antoni de Portmany,"Balears, Illes"
+23086,1170,1095.0,1159.0,1207.0,0.0,0.0,Torredelcampo,Jaén
+35003,1170,1040.95,1172.0,1257.05,0.0,0.0,Antigua,"Palmas, Las"
+07023,1173,1027.7,1173.0,1259.0,0.0,0.0,Ferreries,"Balears, Illes"
+13047,1174,1058.9,1169.0,1222.0,0.0,0.0,Herencia,Ciudad Real
+23061,1174,1087.9,1164.0,1237.0,0.0,0.0,Mengíbar,Jaén
+06054,1176,1132.0,1173.0,1204.05,0.0,0.0,Fuente del Maestre,Badajoz
+13005,1176,1055.95,1170.0,1227.0,0.0,0.0,Alcázar de San Juan,Ciudad Real
+30001,1176,1088.0,1176.0,1243.05,0.0,0.0,Abanilla,Murcia
+13023,1179,1085.95,1176.0,1223.05,0.0,0.0,Bolaños de Calatrava,Ciudad Real
+29012,1179,1061.95,1175.0,1249.0,0.0,0.0,Álora,Málaga
+30011,1179,1083.85,1172.0,1253.05,0.0,0.0,Blanca,Murcia
+07054,1182,1087.8,1183.0,1260.0,0.0,0.0,Santa Eulària des Riu,"Balears, Illes"
+16154,1182,1081.95,1183.0,1236.0,0.0,0.0,"Pedroñeras, Las",Cuenca
+35031,1182,1020.9,1187.0,1281.0,0.0,0.0,Valsequillo de Gran Canaria,"Palmas, Las"
+35034,1182,1054.95,1188.0,1264.05,0.0,0.0,Yaiza,"Palmas, Las"
+11021,1186,1104.9,1185.0,1237.05,0.0,0.0,Jimena de la Frontera,Cádiz
+30033,1186,1098.95,1180.5,1257.1,0.0,0.0,Puerto Lumbreras,Murcia
+41022,1186,1099.95,1173.0,1238.05,0.0,0.0,"Campana, La",Sevilla
+06158,1189,1135.9,1182.0,1217.0,0.0,0.0,Zafra,Badajoz
+23087,1189,1121.95,1180.0,1218.0,0.0,0.0,Torredonjimeno,Jaén
+23009,1191,1138.95,1184.0,1214.0,0.0,0.0,Baeza,Jaén
+04069,1192,1144.0,1186.5,1214.05,0.0,0.0,Olula del Río,Almería
+14049,1192,1122.0,1185.0,1224.0,0.0,0.0,Palma del Río,Córdoba
+07064,1194,1060.65,1193.5,1271.0,0.0,0.0,"Castell, Es","Balears, Illes"
+41055,1195,1154.0,1193.0,1210.0,0.0,0.0,Lora del Río,Sevilla
+04029,1196,1148.95,1193.0,1230.05,0.0,0.0,Berja,Almería
+10131,1196,1105.0,1193.0,1242.05,0.0,0.0,Navalmoral de la Mata,Cáceres
+13071,1196,1105.7,1194.5,1242.1,0.0,0.0,Puertollano,Ciudad Real
+33011,1196,933.9,1211.0,1284.0,0.0,0.0,Cangas del Narcea,Asturias
+23005,1200,1120.0,1199.0,1237.0,0.0,0.0,Andújar,Jaén
+23053,1200,1138.95,1195.0,1232.0,0.0,0.0,Jódar,Jaén
+41068,1202,1117.0,1195.0,1252.0,0.0,0.0,Osuna,Sevilla
+23010,1203,1118.85,1191.5,1252.05,0.0,0.0,Bailén,Jaén
+35018,1203,1080.0,1204.0,1275.0,0.0,0.0,San Bartolomé,"Palmas, Las"
+41060,1203,1134.95,1195.0,1250.05,0.0,0.0,Marchena,Sevilla
+13054,1206,1147.8,1203.0,1236.0,0.0,0.0,Membrilla,Ciudad Real
+23055,1206,1139.95,1200.0,1242.1,0.0,0.0,Linares,Jaén
+23059,1208,1116.9,1200.5,1256.0,0.0,0.0,Marmolejo,Jaén
+35029,1208,1046.8,1219.0,1284.0,0.0,0.0,Tinajo,"Palmas, Las"
+41077,1210,1143.95,1203.0,1250.05,0.0,0.0,"Puebla de Cazalla, La",Sevilla
+43133,1210,1159.9,1210.0,1240.1,0.0,0.0,Roquetes,Tarragona
+23044,1212,1168.95,1207.0,1237.05,0.0,0.0,Huelma,Jaén
+14007,1213,1166.95,1208.5,1245.0,0.0,0.0,Baena,Córdoba
+23092,1213,1168.0,1210.0,1235.0,0.0,0.0,Úbeda,Jaén
+14058,1215,1166.0,1210.5,1246.0,0.0,0.0,Rute,Córdoba
+14012,1216,1147.95,1209.5,1259.0,0.0,0.0,Bujalance,Córdoba
+02073,1217,1144.8,1217.0,1259.0,0.0,0.0,Tarazona de la Mancha,Albacete
+10067,1217,1144.9,1212.0,1261.05,0.0,0.0,Coria,Cáceres
+30024,1217,1167.0,1215.0,1258.0,0.0,0.0,Lorca,Murcia
+41026,1217,1145.0,1212.5,1270.0,0.0,0.0,Casariche,Sevilla
+35010,1221,1080.0,1227.0,1282.0,0.0,0.0,Haría,"Palmas, Las"
+07002,1222,1132.9,1223.0,1276.0,0.0,0.0,Alaior,"Balears, Illes"
+21072,1222,1185.95,1217.0,1242.0,0.0,0.0,Valverde del Camino,Huelva
+07050,1224,1142.95,1227.0,1275.0,0.0,0.0,Sant Joan de Labritja,"Balears, Illes"
+13058,1224,1152.0,1224.0,1261.05,0.0,0.0,Moral de Calatrava,Ciudad Real
+23099,1224,1169.95,1221.0,1256.0,0.0,0.0,"Villares, Los",Jaén
+07048,1227,1130.95,1230.0,1279.0,0.0,0.0,Sant Josep de sa Talaia,"Balears, Illes"
+10021,1227,1148.9,1225.0,1263.05,0.0,0.0,Arroyo de la Luz,Cáceres
+32009,1229,1098.95,1234.0,1279.05,0.0,0.0,"Barco de Valdeorras, O",Ourense
+10121,1230,1169.95,1229.0,1268.0,0.0,0.0,Miajadas,Cáceres
+23069,1230,1161.0,1226.0,1267.05,0.0,0.0,Porcuna,Jaén
+10148,1232,1184.95,1232.0,1262.0,0.0,0.0,Plasencia,Cáceres
+13020,1232,1195.95,1233.0,1255.0,0.0,0.0,Argamasilla de Calatrava,Ciudad Real
+41065,1232,1178.95,1229.0,1269.0,0.0,0.0,Morón de la Frontera,Sevilla
+43901,1232,1158.9,1234.0,1274.05,0.0,0.0,Deltebre,Tarragona
+02081,1236,1179.95,1236.0,1266.0,0.0,0.0,Villarrobledo,Albacete
+06044,1236,1187.85,1235.0,1259.05,0.0,0.0,Don Benito,Badajoz
+23003,1236,1209.0,1234.0,1258.0,0.0,0.0,Alcaudete,Jaén
+11029,1239,1203.95,1237.0,1259.0,0.0,0.0,Puerto Serrano,Cádiz
+13028,1239,1162.0,1240.0,1274.0,0.0,0.0,Campo de Criptana,Ciudad Real
+50074,1239,1187.0,1239.0,1263.0,0.0,0.0,Caspe,Zaragoza
+06060,1242,1198.0,1238.0,1261.0,0.0,0.0,Guareña,Badajoz
+14019,1242,1174.0,1238.0,1277.0,0.0,0.0,Castro del Río,Córdoba
+14055,1242,1211.0,1238.0,1262.0,0.0,0.0,Priego de Córdoba,Córdoba
+21052,1242,1204.95,1241.0,1257.05,0.0,0.0,Nerva,Huelva
+30028,1242,1138.0,1246.0,1278.0,0.0,0.0,Moratalla,Murcia
+06153,1247,1180.85,1242.0,1271.0,0.0,0.0,Villanueva de la Serena,Badajoz
+23006,1247,1188.0,1238.0,1273.0,0.0,0.0,Arjona,Jaén
+51001,1247,1148.95,1247.0,1283.0,0.0,0.0,Ceuta,Ceuta
+13078,1250,1174.95,1244.5,1274.0,0.0,0.0,Socuéllamos,Ciudad Real
+13061,1251,1163.85,1247.0,1280.0,0.0,0.0,Pedro Muñoz,Ciudad Real
+13096,1251,1169.85,1244.0,1278.0,0.0,0.0,Villarrubia de los Ojos,Ciudad Real
+41064,1251,1185.0,1243.0,1277.0,0.0,0.0,Montellano,Sevilla
+06095,1254,1216.0,1245.0,1261.0,0.0,0.0,Olivenza,Badajoz
+18023,1255,1212.0,1246.0,1269.0,0.0,0.0,Baza,Granada
+14005,1256,1180.0,1246.0,1280.0,0.0,0.0,Almodóvar del Río,Córdoba
+18135,1256,1162.0,1250.0,1287.0,0.0,0.0,Montefrío,Granada
+41099,1258,1164.9,1249.0,1283.05,0.0,0.0,Villanueva del Río y Minas,Sevilla
+14053,1259,1192.0,1247.5,1279.05,0.0,0.0,Posadas,Córdoba
+07024,1260,1178.85,1254.0,1283.05,0.0,0.0,Formentera,"Balears, Illes"
+07037,1260,1165.85,1260.0,1285.0,0.0,0.0,"Mercadal, Es","Balears, Illes"
+23024,1262,1211.0,1253.0,1277.05,0.0,0.0,"Carolina, La",Jaén
+14030,1263,1191.95,1252.0,1283.05,0.0,0.0,Fuente Palmera,Córdoba
+30013,1263,1236.0,1257.0,1274.0,0.0,0.0,Calasparra,Murcia
+04006,1265,1218.0,1255.0,1279.0,0.0,0.0,Albox,Almería
+07015,1265,1175.0,1261.5,1286.05,0.0,0.0,Ciutadella de Menorca,"Balears, Illes"
+41033,1265,1205.85,1261.0,1275.05,0.0,0.0,Constantina,Sevilla
+23088,1268,1234.0,1261.5,1275.0,0.0,0.0,Torreperogil,Jaén
+45200,1268,1202.85,1260.0,1284.0,0.0,0.0,"Yébenes, Los",Toledo
+05014,1270,1221.0,1263.0,1280.0,0.0,0.0,Arenas de San Pedro,Ávila
+10127,1271,1219.95,1263.0,1277.0,0.0,0.0,Montehermoso,Cáceres
+13052,1272,1203.0,1265.0,1286.0,0.0,0.0,Malagón,Ciudad Real
+21007,1272,1232.95,1266.0,1278.0,0.0,0.0,Aracena,Huelva
+10195,1274,1219.0,1268.0,1280.0,0.0,0.0,Trujillo,Cáceres
+11024,1274,1239.0,1267.5,1281.0,0.0,0.0,Olvera,Cádiz
+14043,1276,1230.95,1271.0,1287.0,0.0,0.0,Montoro,Córdoba
+06070,1277,1242.0,1274.0,1284.0,0.0,0.0,Jerez de los Caballeros,Badajoz
+13019,1277,1253.0,1275.0,1281.0,0.0,0.0,Argamasilla de Alba,Ciudad Real
+04099,1279,1248.0,1274.0,1285.05,0.0,0.0,Vélez-Rubio,Almería
+06123,1279,1239.95,1275.0,1284.0,0.0,0.0,San Vicente de Alcántara,Badajoz
+07052,1281,1175.9,1282.0,1292.0,0.0,0.0,Sant Lluís,"Balears, Illes"
+05047,1282,1258.0,1281.0,1288.0,0.0,0.0,Candeleda,Ávila
+10180,1282,1256.0,1281.0,1287.0,0.0,0.0,Talayuela,Cáceres
+10128,1284,1264.0,1282.0,1287.0,0.0,0.0,Moraleja,Cáceres
+35020,1285,1242.9,1285.5,1292.0,0.0,0.0,"Aldea de San Nicolás, La","Palmas, Las"
+23095,1286,1272.0,1286.0,1290.0,0.0,0.0,Villacarrillo,Jaén
+35030,1286,1231.95,1287.0,1293.0,0.0,0.0,Tuineje,"Palmas, Las"
+38036,1288,1258.9,1288.0,1292.0,0.0,0.0,San Sebastián de la Gomera,Santa Cruz de Tenerife
+06036,1289,1272.0,1288.0,1292.0,0.0,0.0,Castuera,Badajoz
+23066,1290,1276.95,1289.0,1292.0,0.0,0.0,Peal de Becerro,Jaén
+06074,1291,1281.0,1289.0,1292.0,0.0,0.0,Llerena,Badajoz
+23097,1292,1281.0,1289.0,1292.0,0.0,0.0,Villanueva del Arzobispo,Jaén
+23028,1293,1289.0,1293.0,1293.0,0.0,0.0,Cazorla,Jaén

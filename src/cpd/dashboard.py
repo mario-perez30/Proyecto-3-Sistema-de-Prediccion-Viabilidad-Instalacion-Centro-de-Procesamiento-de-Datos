@@ -24,7 +24,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from cpd import config, dashboard_mapa, mapa, simulador, territorio, viabilidad
+from cpd import config, dashboard_mapa, estabilidad, mapa, simulador, territorio, viabilidad
 
 AZUL = "#1F4E79"
 NOMBRES = mapa.ETIQUETA_DIMENSION  # las dimensiones de la puntuación, con su texto en español
@@ -182,7 +182,7 @@ def dimensiones(tabla: pd.DataFrame) -> list[str]:
     return [d for d in NOMBRES if f"nota_{d}" in tabla.columns]
 
 
-def pestana_ranking(tabla: pd.DataFrame) -> None:
+def pestana_ranking(tabla: pd.DataFrame, pesos: dict[str, float] | None = None) -> None:
     candidatos = tabla[~tabla["excluido"]]
     existentes = cargar_cpd_existentes()
     columnas = st.columns(4)
@@ -225,12 +225,25 @@ def pestana_ranking(tabla: pd.DataFrame) -> None:
         )
 
     numero = st.slider("Municipios en la tabla", 10, 200, 25, 5)
-    vista = candidatos.head(numero)[
+    # Estabilidad ante los pesos: rango de puestos y probabilidad de top 10 si los pesos se
+    # mueven alrededor de los elegidos (cpd.estabilidad).
+    estab = estabilidad.estabilidad(tabla, pesos or viabilidad.PESOS_DIMENSION)
+    estab["puestos_p05_p95"] = (
+        estab["puesto_p05"].round().astype(int).astype(str)
+        + "–"
+        + estab["puesto_p95"].round().astype(int).astype(str)
+    )
+    con_estab = candidatos.merge(
+        estab[["codigo_ine", "puestos_p05_p95", "prob_top10"]], on="codigo_ine", how="left"
+    )
+    vista = con_estab.head(numero)[
         [
             "ranking",
             "nombre",
             "provincia",
             "puntuacion",
+            "puestos_p05_p95",
+            "prob_top10",
             *[f"nota_{d}" for d in dimensiones(tabla)],
             "punto_fuerte",
             "punto_debil",
@@ -243,6 +256,17 @@ def pestana_ranking(tabla: pd.DataFrame) -> None:
         for d in dimensiones(tabla)
     }
     configuracion["puntuacion"] = st.column_config.NumberColumn("Puntuación", format="%.1f")
+    configuracion["puestos_p05_p95"] = st.column_config.TextColumn(
+        "Puestos si cambian los pesos",
+        help="Del 5 % al 95 % de 500 combinaciones de pesos sorteadas alrededor de las elegidas",
+    )
+    configuracion["prob_top10"] = st.column_config.ProgressColumn(
+        "Prob. top 10",
+        min_value=0,
+        max_value=1,
+        format="percent",
+        help="Fracción de esas combinaciones de pesos en que el municipio queda entre los 10 primeros",
+    )
     st.dataframe(vista, hide_index=True, width="stretch", column_config=configuracion)
     st.download_button(
         "Descargar todos los municipios (CSV)",
@@ -444,7 +468,7 @@ def main() -> None:
         )
         dashboard_mapa.pestana_mapa(tabla, cpd, parametros["costes"])
     with ranking:
-        pestana_ranking(tabla)
+        pestana_ranking(tabla, parametros["pesos"])
     with simular:
         pestana_simulador(tabla, parametros)
     with energia:
