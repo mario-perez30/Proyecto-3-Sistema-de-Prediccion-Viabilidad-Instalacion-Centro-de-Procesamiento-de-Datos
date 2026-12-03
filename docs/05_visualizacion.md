@@ -60,11 +60,11 @@ La pestaña «Mapa» incorpora tres visualizaciones del módulo de Arnau Higuera
 | Desglose de CAPEX y OPEX | Barras por partida | ¿En qué se va el dinero? | Las partidas se ordenan por tamaño y el importe va en M€ |
 | OPEX año a año | Línea con banda | ¿Cómo evoluciona el coste de operar y con qué incertidumbre? | La banda es el rango entre el precio eléctrico inferior y superior de la previsión de Mario: la incertidumbre del precio es la que domina el OPEX |
 
-**Escala de color de los dos mapas (Mapa y Ranking)**:
+**Escala de color del mapa**:
 
 - Por defecto, **rojo → amarillo → verde** (paleta RdYlGn de ColorBrewer), porque se lee sin leyenda como «menos viable → más viable».
 - La escala se **estira entre el candidato menos viable y el más viable** (hoy, de 22,8 a 80,4), y la leyenda muestra esos dos valores: con una escala fija de 0 a 100, ningún candidato llegaría a los colores de los extremos.
-- **Modo daltónico** (interruptor al principio de la barra lateral, afecta a los dos mapas): cambia a *viridis* (morado → amarillo), perceptualmente uniforme y legible con protanopía, deuteranopía y tritanopía y en escala de grises. El rojo-verde por defecto no lo es, por eso existe el interruptor.
+- **Modo daltónico** (interruptor al principio de la barra lateral, afecta al mapa): cambia a *viridis* (morado → amarillo), perceptualmente uniforme y legible con protanopía, deuteranopía y tritanopía y en escala de grises. El rojo-verde por defecto no lo es, por eso existe el interruptor.
 - **Fronteras**: cada municipio se perfila con su propio color oscurecido; el ancho crece con el zoom (máximo 1,5 px) para que, a escala de España, las 8.132 fronteras no tapen la escala.
 - Gris para lo excluido, como en 5.1.
 

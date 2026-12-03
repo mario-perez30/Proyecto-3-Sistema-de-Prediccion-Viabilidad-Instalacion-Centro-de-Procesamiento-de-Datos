@@ -206,7 +206,7 @@ def cargar_geometrias() -> list[dict[str, Any]] | None:
 
 
 def selector_daltonico() -> None:
-    """Interruptor de la barra lateral que cambia la escala de los dos mapas."""
+    """Interruptor de la barra lateral que cambia la escala del mapa."""
     st.sidebar.toggle(
         "Modo daltónico",
         key=CLAVE_DALTONICO,
