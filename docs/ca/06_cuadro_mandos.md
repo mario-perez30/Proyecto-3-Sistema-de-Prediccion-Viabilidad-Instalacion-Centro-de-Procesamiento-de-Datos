@@ -29,6 +29,7 @@ A dalt de tot hi ha un **selector d'idioma** (Castellano, English, Català) que 
 | CPD a instal·lar | Mida de referència (edge, empresa o hyperscale, que omple potència, càrrega, Tier i refrigeració) i potència TI (MW) | Sí |
 | Zona | Comunitats i províncies (buit = tota Espanya) | Sí |
 | Detalls tècnics del CPD | PUE, factor de càrrega, nivell Tier i refrigeració (aire, evaporativa, adiabàtica o immersió) | Plegat |
+| Requisits del CPD | Renovable mínima de la comunitat, latència màxima al punt neutre i WUE màxim; buit = sense requisit. Exclouen municipis amb el seu motiu | Plegat |
 | Costos | Sòl comprat o llogat, vida útil (5-30 anys), ingrés per lloguer de potència (€/kW/mes, per al ROI) i escenari de crisi elèctrica | Plegat |
 | Filtres | Habitants mínims del municipi i a 50 km, i només sistema peninsular | Plegat |
 | Pesos de la nota | Les set dimensions (clima, energia, connectivitat, talent, transport, sòl i aigua) i un botó per restablir els pesos per defecte. Si alguna dimensió no té dades, s'indica i el seu pes es reparteix entre la resta | Plegat |

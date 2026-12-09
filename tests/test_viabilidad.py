@@ -312,3 +312,53 @@ def test_puntuar_anade_la_calificacion():
     tabla = v.variables(_municipios(), _clima(), demanda, v.ParametrosCPD())
     resultado = v.puntuar(tabla, filtros=v.Filtros(poblacion_50km_minima=0))
     assert (resultado["calificacion"] == v.calificacion(resultado["puntuacion"])).all()
+
+
+def _tabla_requisitos():
+    """Tres municipios candidatos con renovable, IXP y WUE distintos (requisitos del CPD)."""
+    tabla = v.variables(
+        _municipios(), _clima(), pd.Series({"MD": 25e6, "AN": 40e6, "IB": 6e6}), v.ParametrosCPD()
+    )
+    return tabla.assign(
+        pct_renovable=[0.3, 0.6, 0.6, 0.6],
+        dist_ixp_km=[10.0, 10.0, 400.0, 10.0],
+        **{v.COLUMNA_WUE: [0.2, 1.5, 0.2, 0.2]},
+    )
+
+
+def test_latencia_ms_crece_con_la_distancia_por_fibra():
+    assert v.latencia_ms(pd.Series([0.0]))[0] == 0
+    assert v.latencia_ms(pd.Series([100.0]))[0] == pytest.approx(
+        2 * 100 * v.FACTOR_RUTA_FIBRA / v.VELOCIDAD_FIBRA_KM_MS
+    )
+
+
+def test_requisitos_del_cpd_excluyen_con_su_motivo():
+    filtros = v.Filtros(
+        poblacion_municipio_minima=0,
+        poblacion_50km_minima=0,
+        pct_renovable_minimo=0.5,
+        latencia_maxima_ms=2.0,
+        wue_maximo=1.0,
+    )
+    resultado = v.puntuar(_tabla_requisitos(), filtros=filtros).set_index("codigo_ine")
+    assert resultado.loc["A", "motivo_exclusion"] == "menos de 50 % de generación renovable"
+    assert resultado.loc["B", "motivo_exclusion"] == "WUE estimado por encima de 1,0 L/kWh"
+    assert resultado.loc["C", "motivo_exclusion"] == "latencia al punto neutro de más de 2 ms"
+    assert list(resultado.index[~resultado["excluido"]]) == ["D"]
+
+
+def test_requisitos_sin_limite_o_sin_columna_no_excluyen():
+    tabla = _tabla_requisitos().drop(columns=[v.COLUMNA_WUE])
+    filtros = v.Filtros(poblacion_municipio_minima=0, poblacion_50km_minima=0, wue_maximo=0.1)
+    assert not v.puntuar(tabla, filtros=filtros)["excluido"].any()
+
+
+def test_sin_candidatos_dice_cuantos_quita_cada_filtro():
+    filtros = v.Filtros(
+        poblacion_municipio_minima=0, poblacion_50km_minima=0, pct_renovable_minimo=0.9
+    )
+    with pytest.raises(v.SinCandidatosError) as error:
+        v.puntuar(_tabla_requisitos(), filtros=filtros)
+    assert error.value.excluidos_por_filtro == {"menos de 90 % de generación renovable": 4}
+    assert error.value.total == 4

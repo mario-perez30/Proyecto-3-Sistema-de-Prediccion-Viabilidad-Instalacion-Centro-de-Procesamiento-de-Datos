@@ -29,6 +29,7 @@ Arriba del todo hay un **selector de idioma** (Castellano, English, Català) que
 | CPD a instalar | Tamaño de referencia (edge, empresa o hyperscale, que rellena potencia, carga, Tier y refrigeración) y potencia TI (MW) | Sí |
 | Zona | Comunidades y provincias (vacío = toda España) | Sí |
 | Detalles técnicos del CPD | PUE, factor de carga, nivel Tier y refrigeración (aire, evaporativa, adiabática o inmersión) | Plegado |
+| Requisitos del CPD | Renovable mínima de la comunidad, latencia máxima al punto neutro y WUE máximo; vacío = sin requisito. Excluyen municipios con su motivo | Plegado |
 | Costes | Suelo comprado o alquilado, vida útil (5-30 años), ingreso por alquiler de potencia (€/kW/mes, para el ROI) y escenario de crisis eléctrica | Plegado |
 | Filtros | Habitantes mínimos del municipio y a 50 km, y solo sistema peninsular | Plegado |
 | Pesos de la nota | Las siete dimensiones (clima, energía, conectividad, talento, transporte, suelo y agua) y un botón para restablecer los pesos por defecto. Si alguna dimensión no tiene datos, se indica y su peso se reparte entre el resto | Plegado |

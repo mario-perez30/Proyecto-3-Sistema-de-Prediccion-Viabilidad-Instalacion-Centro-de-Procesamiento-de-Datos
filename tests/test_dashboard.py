@@ -71,6 +71,7 @@ def test_la_barra_lateral_muestra_lo_esencial_y_pliega_el_resto():
 
     assert [e.label for e in at.sidebar.expander] == [
         "Detalles técnicos del CPD",
+        "Requisitos del CPD",
         "Costes",
         "Filtros",
         "Pesos de la nota",
@@ -138,3 +139,31 @@ def test_el_ranking_muestra_el_parecido_al_mercado_si_hay_validacion():
     ranking = at.dataframe[0].value
     assert mercado.COLUMNA in ranking.columns
     assert ranking[mercado.COLUMNA].between(0, mercado.PERCENTIL_MAXIMO).all()
+
+
+def test_requisitos_imposibles_explican_que_filtro_relajar():
+    at = _app_completa()
+    at.sidebar.slider(key="requisito_renovable").set_value(100).run()
+
+    assert not at.exception
+    assert "Ningún municipio cumple" in at.warning[0].value
+    assert "menos de 100 % de generación renovable" in at.markdown[-1].value
+
+
+def test_los_requisitos_reducen_los_candidatos_con_su_motivo():
+    _app_completa()  # se salta si no están los datos
+    base = (50.0, 1.3, 0.75, 5_000, False, ())
+    sin = dashboard.calcular(*base)
+    con = dashboard.calcular(
+        *base,
+        requisitos=(
+            ("latencia_maxima_ms", 1.0),
+            ("wue_maximo", 0.8),
+            ("refrigeracion", "adiabatica"),
+        ),
+    )
+
+    assert (~con["excluido"]).sum() < (~sin["excluido"]).sum()
+    motivos = set(con["motivo_exclusion"])
+    assert "latencia al punto neutro de más de 1 ms" in motivos
+    assert "WUE estimado por encima de 0,8 L/kWh" in motivos

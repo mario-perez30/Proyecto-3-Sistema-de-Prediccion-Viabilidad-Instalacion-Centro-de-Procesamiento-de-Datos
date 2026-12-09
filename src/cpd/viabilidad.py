@@ -166,6 +166,36 @@ class Filtros:
     #: puntuación responde a "¿cuál es el mejor municipio **dentro** de la zona elegida?".
     comunidades: tuple[str, ...] = ()
     provincias: tuple[str, ...] = ()
+    #: Requisitos del CPD (decisión I20). ``None`` o 0 = sin requisito. Un municipio sin el
+    #: dato no se excluye: el requisito solo quita los que seguro no lo cumplen.
+    #: Generación renovable mínima de la comunidad (fracción 0-1).
+    pct_renovable_minimo: float = 0.0
+    #: Latencia de ida y vuelta máxima al punto neutro más cercano (ms), por fibra.
+    latencia_maxima_ms: float | None = None
+    #: Consumo de agua máximo (L por kWh de TI), estimado con la refrigeración y el clima.
+    wue_maximo: float | None = None
+
+
+#: Luz en la fibra: unos 200.000 km/s, es decir, 200 km por milisegundo.
+VELOCIDAD_FIBRA_KM_MS = 200.0
+#: El cable no va en línea recta: recorrido típico 1,5 veces la distancia geodésica.
+FACTOR_RUTA_FIBRA = 1.5
+#: Columna con el WUE estimado de cada municipio (la añade el dashboard según la refrigeración).
+COLUMNA_WUE = "wue_estimado_l_kwh"
+
+
+def latencia_ms(distancia_km: pd.Series) -> pd.Series:
+    """Latencia de ida y vuelta (ms) por fibra para una distancia en línea recta (km)."""
+    return 2 * distancia_km * FACTOR_RUTA_FIBRA / VELOCIDAD_FIBRA_KM_MS
+
+
+class SinCandidatosError(ValueError):
+    """Ningún municipio pasa los filtros; dice cuántos quita cada filtro por separado."""
+
+    def __init__(self, excluidos_por_filtro: dict[str, int], total: int) -> None:
+        super().__init__("Ningún municipio pasa los filtros de exclusión (o la zona elegida)")
+        self.excluidos_por_filtro = excluidos_por_filtro
+        self.total = total
 
 
 # ---------------------------------------------------------------------------
@@ -299,6 +329,63 @@ def calificacion(puntuacion: pd.Series) -> pd.Series:
     return (continua / PASO_CALIFICACION).round() * PASO_CALIFICACION
 
 
+ZONA = "fuera de la zona elegida"
+
+
+def _decimal(valor: float) -> str:
+    """Un decimal con coma, como en el resto de motivos (``1,0``)."""
+    return f"{valor:.1f}".replace(".", ",")
+
+
+def _condiciones_exclusion(tabla: pd.DataFrame, filtros: Filtros) -> list[tuple[str, pd.Series]]:
+    """Cada filtro activo con su motivo y los municipios que no lo cumplen.
+
+    Los motivos llevan la cifra del filtro: hay dos mínimos de población distintos (del
+    municipio y a 50 km) y con un texto genérico se confundían.
+    """
+    condiciones = [
+        (
+            f"menos de {_miles(filtros.poblacion_municipio_minima)} habitantes en el municipio",
+            tabla["poblacion"] < filtros.poblacion_municipio_minima,
+        ),
+        (
+            f"menos de {_miles(filtros.poblacion_50km_minima)} habitantes a 50 km",
+            tabla["poblacion_50km"] < filtros.poblacion_50km_minima,
+        ),
+    ]
+    if filtros.excluir_extrapeninsulares:
+        condiciones.append(("sistema eléctrico extrapeninsular", tabla["sistema_peninsular"] == 0))
+    if filtros.pct_renovable_minimo and "pct_renovable" in tabla.columns:
+        condiciones.append(
+            (
+                f"menos de {filtros.pct_renovable_minimo * 100:.0f} % de generación renovable",
+                tabla["pct_renovable"] < filtros.pct_renovable_minimo,
+            )
+        )
+    if filtros.latencia_maxima_ms and "dist_ixp_km" in tabla.columns:
+        condiciones.append(
+            (
+                f"latencia al punto neutro de más de {filtros.latencia_maxima_ms:.0f} ms",
+                latencia_ms(tabla["dist_ixp_km"]) > filtros.latencia_maxima_ms,
+            )
+        )
+    if filtros.wue_maximo is not None and COLUMNA_WUE in tabla.columns:
+        condiciones.append(
+            (
+                f"WUE estimado por encima de {_decimal(filtros.wue_maximo)} L/kWh",
+                tabla[COLUMNA_WUE] > filtros.wue_maximo,
+            )
+        )
+    # Solo se excluye por falta de datos si no se pueden aplicar los filtros de población. Una
+    # variable de un criterio sin dato no excluye: recibe la nota neutra (paso 2).
+    condiciones.append(("datos incompletos", tabla[list(VARIABLES_FILTRO)].isna().any(axis=1)))
+    if filtros.comunidades:
+        condiciones.append((ZONA, ~tabla["codigo_ccaa"].isin(filtros.comunidades)))
+    if filtros.provincias:
+        condiciones.append((ZONA, ~tabla["provincia"].isin(filtros.provincias)))
+    return condiciones
+
+
 def puntuar(
     tabla: pd.DataFrame,
     pesos: dict[str, float] | None = None,
@@ -320,29 +407,21 @@ def puntuar(
     criterios = tuple(c for c in criterios if c.variable in resultado.columns)
 
     # 1. Exclusiones (antes de puntuar, para normalizar solo entre candidatos).
-    # Los motivos llevan la cifra del filtro: hay dos mínimos de población distintos (del
-    # municipio y a 50 km) y con un texto genérico se confundían.
+    condiciones = _condiciones_exclusion(resultado, filtros)
     motivo = pd.Series("", index=resultado.index)
-    motivo[resultado["poblacion"] < filtros.poblacion_municipio_minima] = (
-        f"menos de {_miles(filtros.poblacion_municipio_minima)} habitantes en el municipio"
-    )
-    motivo[resultado["poblacion_50km"] < filtros.poblacion_50km_minima] = (
-        f"menos de {_miles(filtros.poblacion_50km_minima)} habitantes a 50 km"
-    )
-    if filtros.excluir_extrapeninsulares:
-        motivo[resultado["sistema_peninsular"] == 0] = "sistema eléctrico extrapeninsular"
-    # Solo se excluye por falta de datos si no se pueden aplicar los filtros de población. Una
-    # variable de un criterio sin dato no excluye: recibe la nota neutra (paso 2).
-    motivo[resultado[list(VARIABLES_FILTRO)].isna().any(axis=1)] = "datos incompletos"
-    if filtros.comunidades:
-        motivo[~resultado["codigo_ccaa"].isin(filtros.comunidades)] = "fuera de la zona elegida"
-    if filtros.provincias:
-        motivo[~resultado["provincia"].isin(filtros.provincias)] = "fuera de la zona elegida"
+    for texto, falla in condiciones:  # la última condición que falla da el motivo
+        motivo[falla] = texto
     resultado["excluido"] = motivo != ""
     resultado["motivo_exclusion"] = motivo
     candidatos = ~resultado["excluido"]
     if not candidatos.any():
-        raise ValueError("Ningún municipio pasa los filtros de exclusión (o la zona elegida)")
+        en_zona = motivo != ZONA
+        por_filtro = {
+            texto: int((falla & en_zona).sum())
+            for texto, falla in condiciones
+            if texto != ZONA and (falla & en_zona).any()
+        }
+        raise SinCandidatosError(por_filtro, int(en_zona.sum()))
 
     # 2. Nota de cada dimensión y puntuación global. Una variable sin dato recibe la nota
     # neutra (ni premia ni penaliza) y queda anotada en ``variables_sin_dato``.

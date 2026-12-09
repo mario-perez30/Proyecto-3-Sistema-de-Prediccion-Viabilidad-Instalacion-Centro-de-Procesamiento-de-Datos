@@ -89,6 +89,9 @@ def test_los_numeros_en_ingles_usan_coma_de_miles_y_punto_decimal():
         ("fuera de la zona elegida", "outside the chosen area"),
         ("sistema eléctrico extrapeninsular", "off-mainland power system"),
         ("datos incompletos", "incomplete data"),
+        ("menos de 50 % de generación renovable", "less than 50 % renewable generation"),
+        ("latencia al punto neutro de más de 5 ms", "latency to the internet exchange above 5 ms"),
+        ("WUE estimado por encima de 0,5 L/kWh", "estimated WUE above 0.5 L/kWh"),
     ],
 )
 def test_los_motivos_de_exclusion_se_traducen_con_su_cifra(motivo, ingles):

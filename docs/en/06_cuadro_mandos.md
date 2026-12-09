@@ -29,6 +29,7 @@ At the very top there is a **language selector** (Castellano, English, Català) 
 | Data centre to install | Reference size (edge, enterprise or hyperscale, which fills in power, load, Tier and cooling) and IT power (MW) | Yes |
 | Zone | Communities and provinces (empty = all of Spain) | Yes |
 | Data centre technical details | PUE, load factor, Tier level and cooling (air, evaporative, adiabatic or immersion) | Collapsed |
+| Data centre requirements | Minimum renewables in the region, maximum latency to the internet exchange and maximum WUE; empty = no requirement. They exclude municipalities with their reason | Collapsed |
 | Costs | Land bought or rented, useful life (5-30 years), power rental income (€/kW/month, for the ROI) and electricity crisis scenario | Collapsed |
 | Filters | Minimum inhabitants of the municipality and within 50 km, and peninsular system only | Collapsed |
 | Score weights | The seven dimensions (climate, energy, connectivity, talent, transport, land and water) and a button to restore the default weights. If any dimension has no data, this is indicated and its weight is distributed among the rest | Collapsed |

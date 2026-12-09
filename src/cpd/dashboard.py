@@ -37,6 +37,9 @@ from cpd import (
     territorio,
     viabilidad,
 )
+from cpd.costes import ajustes
+from cpd.costes.supuestos import SUPUESTOS
+from cpd.costes.tipos import Refrigeracion
 from cpd.formatos import fmt_num
 from cpd.idioma import t, traducir_motivo
 
@@ -60,19 +63,33 @@ def calcular(
     comunidades: tuple = (),
     provincias: tuple = (),
     poblacion_50km_minima: float = viabilidad.Filtros.poblacion_50km_minima,
+    requisitos: tuple = (),
 ) -> pd.DataFrame:
+    """Nota de todos los municipios con el CPD, los filtros y los requisitos elegidos.
+
+    ``requisitos`` son los pares ``(campo, valor)`` de :func:`requisitos_cpd`. Lanza
+    ``viabilidad.SinCandidatosError`` si ningún municipio pasa los filtros.
+    """
     indicadores, demanda = cargar_base()
     cpd = viabilidad.ParametrosCPD(potencia, pue, carga)
+    opciones = dict(requisitos)
+    refrigeracion = opciones.pop("refrigeracion", None)
     filtros = viabilidad.Filtros(
         poblacion_50km_minima=poblacion_50km_minima,
         poblacion_municipio_minima=poblacion_minima,
         excluir_extrapeninsulares=sin_islas,
         comunidades=comunidades,
         provincias=provincias,
+        **opciones,
     )
-    tabla = viabilidad.puntuar(
-        viabilidad.variables(indicadores, None, demanda, cpd), dict(pesos), filtros
-    )
+    variables = viabilidad.variables(indicadores, None, demanda, cpd)
+    if refrigeracion and "grados_dia_refrigeracion" in variables.columns:
+        variables[viabilidad.COLUMNA_WUE] = ajustes.wue_real(
+            variables["grados_dia_refrigeracion"].to_numpy(dtype=float),
+            Refrigeracion(refrigeracion),
+            SUPUESTOS,
+        )
+    tabla = viabilidad.puntuar(variables, dict(pesos), filtros)
     # Rango de puestos si cambian los pesos (cpd.estabilidad): lo usan el ranking y la ficha.
     tabla = estabilidad.anadir_a_tabla(tabla, {**viabilidad.PESOS_DIMENSION, **dict(pesos)})
     # Parecido al mercado (modelo M4, probabilidad fuera de muestra): ficha y ranking.
@@ -181,6 +198,8 @@ def barra_lateral() -> dict:
             help=t("Uso medio de la potencia TI"), key=dashboard_mapa.CLAVE_CARGA,
         )  # fmt: skip
         tier, refrigeracion = dashboard_mapa.controles_tecnicos(st)
+    with sb.expander(t("Requisitos del CPD")):
+        requisitos = requisitos_cpd(st, refrigeracion)
     with sb.expander(t("Costes")):
         ajustes_costes = dashboard_mapa.controles_economicos(st, tier, refrigeracion)
     with sb.expander(t("Filtros")):
@@ -218,7 +237,64 @@ def barra_lateral() -> dict:
         "comunidades": tuple(nombres_ccaa[c] for c in elegidas),
         "provincias": tuple(provincias),
         "pesos": pesos,
+        "requisitos": requisitos,
     }
+
+
+#: Topes de los requisitos del CPD en la barra lateral.
+LATENCIA_MAXIMA_TOPE_MS = 20.0
+WUE_MAXIMO_TOPE_L_KWH = 5.0
+
+
+def requisitos_cpd(zona: Any, refrigeracion: str) -> tuple:
+    """Renovable mínima, latencia máxima y WUE máximo; vacío = sin requisito (decisión I20).
+
+    Devuelve pares ``(campo, valor)`` de ``viabilidad.Filtros`` (hashables, para la caché de
+    :func:`calcular`), más la refrigeración con la que se estima el WUE de cada municipio.
+    """
+    renovable = zona.slider(
+        t("Renovable mínima de la comunidad (%)"), 0, 100, 0, 5, key="requisito_renovable",
+        help=t("Generación renovable de la comunidad autónoma (REE). 0 = sin requisito"),
+    )  # fmt: skip
+    latencia = zona.number_input(
+        t("Latencia máxima al punto neutro (ms)"), 0.5, LATENCIA_MAXIMA_TOPE_MS, None, 0.5,
+        key="requisito_latencia", placeholder=t("Sin límite"),
+        help=t(
+            "Ida y vuelta por fibra hasta el IXP más cercano: la distancia en línea recta × 1,5 "
+            "de recorrido del cable, a 200 km por milisegundo. 1 ms ≈ 67 km"
+        ),
+    )  # fmt: skip
+    wue = zona.number_input(
+        t("WUE máximo (L/kWh)"), 0.0, WUE_MAXIMO_TOPE_L_KWH, None, 0.1, format="%.1f",
+        key="requisito_wue", placeholder=t("Sin límite"),
+        help=t(
+            "Litros de agua por kWh de TI con la refrigeración elegida y el calor del municipio. "
+            "Con aire o inmersión es 0"
+        ),
+    )  # fmt: skip
+    return (
+        ("pct_renovable_minimo", renovable / 100),
+        ("latencia_maxima_ms", latencia),
+        ("wue_maximo", wue),
+        ("refrigeracion", refrigeracion),
+    )
+
+
+def mostrar_sin_candidatos(error: viabilidad.SinCandidatosError) -> None:
+    """Explica por qué no queda ningún municipio y qué filtro conviene relajar."""
+    if not error.total:
+        st.warning(t("La zona elegida no tiene municipios. Cambia las comunidades o provincias."))
+        return
+    st.warning(
+        t(
+            "Ningún municipio cumple a la vez todos los filtros y requisitos (de {total} en la "
+            "zona). Relaja alguno en la barra lateral.",
+            total=fmt_num(error.total),
+        )
+    )
+    orden = sorted(error.excluidos_por_filtro.items(), key=lambda par: -par[1])
+    lineas = [f"- {traducir_motivo(motivo)}: {fmt_num(n)}" for motivo, n in orden]
+    st.markdown("\n".join([t("**Cuántos municipios quita cada filtro por sí solo:**"), *lineas]))
 
 
 def dimensiones(tabla: pd.DataFrame) -> list[str]:
@@ -515,18 +591,23 @@ def main() -> None:
         )
         st.stop()
     parametros = barra_lateral()
-    with st.spinner(t("Calculando la puntuación…")):
-        tabla = calcular(
-            parametros["potencia"],
-            parametros["pue"],
-            parametros["carga"],
-            parametros["poblacion"],
-            parametros["sin_islas"],
-            tuple(parametros["pesos"].items()),
-            parametros["comunidades"],
-            parametros["provincias"],
-            parametros["poblacion_50km"],
-        )
+    try:
+        with st.spinner(t("Calculando la puntuación…")):
+            tabla = calcular(
+                parametros["potencia"],
+                parametros["pue"],
+                parametros["carga"],
+                parametros["poblacion"],
+                parametros["sin_islas"],
+                tuple(parametros["pesos"].items()),
+                parametros["comunidades"],
+                parametros["provincias"],
+                parametros["poblacion_50km"],
+                parametros["requisitos"],
+            )
+    except viabilidad.SinCandidatosError as error:
+        mostrar_sin_candidatos(error)
+        st.stop()
     validacion = validacion_actual(tabla)
     cpd = viabilidad.ParametrosCPD(parametros["potencia"], parametros["pue"], parametros["carga"])
     st.html(estilo.portada_html(cifras_portada(tabla, validacion)))
