@@ -8,12 +8,10 @@ el contenido se ve igual, sin animar. Con ``prefers-reduced-motion`` se desactiv
 from __future__ import annotations
 
 import html
-from collections.abc import Sequence
 from dataclasses import dataclass
 
 import plotly.graph_objects as go
 
-from cpd.formatos import SIN_DATO, fmt_num
 from cpd.idioma import t
 
 FONDO = "#0b0b18"
@@ -29,9 +27,6 @@ CRISTAL = "rgba(255, 255, 255, 0.06)"
 BORDE_CRISTAL = "rgba(255, 255, 255, 0.12)"
 TRANSPARENTE = "rgba(0, 0, 0, 0)"
 REJILLA = "rgba(255, 255, 255, 0.12)"
-#: Alto de la cabecera fija de Streamlit (menú y «Deploy»): la barra de navegación se pega
-#: justo debajo para no quedar tapada.
-ALTURA_CABECERA_STREAMLIT = "3.75rem"
 TIPOGRAFIA = '"Inter", "Segoe UI", system-ui, sans-serif'
 #: Ninguna animación que retrase contenido dura esto o más (el bucle decorativo del título va
 #: aparte, en ``--ciclo-titulo``).
@@ -114,51 +109,15 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
   }}
 }}
 
-/* Portada, navegación y cabeceras de sección */
+/* Portada y cabeceras de sección */
 .portada {{ text-align: center; padding: 2.6rem 1rem 1.2rem; }}
 .portada h1 {{ font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800; margin: 0; line-height: 1.1; }}
 .portada .subtitulo {{ opacity: .75; margin: .6rem 0 1.6rem; font-size: 1.05rem; }}
-.cifras {{ display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }}
-.cifra {{
-  min-width: 11rem; padding: 1rem 1.4rem; border-radius: 16px;
-  background: {CRISTAL}; border: 1px solid {BORDE_CRISTAL}; backdrop-filter: blur(10px);
-}}
-.cifra-etiqueta {{ font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; opacity: .7; }}
-.cifra-valor, .cifra-vacia {{
-  font-size: 2.2rem; font-weight: 800;
-  background: linear-gradient(135deg, {VIOLETA}, {CIAN});
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}}
-[data-testid="stElementContainer"]:has(.nav-aurora) {{ position: sticky; top: {ALTURA_CABECERA_STREAMLIT}; z-index: 50; }}
-.nav-aurora {{
-  display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; padding: .55rem;
-  background: rgba(11, 11, 24, .7); backdrop-filter: blur(12px);
-  border: 1px solid {BORDE_CRISTAL}; border-radius: 999px;
-}}
-.nav-aurora a {{
-  color: {TEXTO}; text-decoration: none; font-size: .85rem; padding: .35rem .9rem;
-  border-radius: 999px; transition: background .25s ease;
-}}
-.nav-aurora a:hover {{ background: linear-gradient(90deg, rgba(124, 58, 237, .55), rgba(8, 145, 178, .55)); }}
-.nav-aurora a span, .cabecera-seccion .numero {{ color: {CIAN}; font-weight: 700; }}
-.cabecera-seccion {{ margin-bottom: .8rem; scroll-margin-top: 8.5rem; }}
+.cabecera-seccion .numero {{ color: {CIAN}; font-weight: 700; }}
+.cabecera-seccion {{ margin-bottom: .8rem; scroll-margin-top: 4.5rem; }}
 .cabecera-seccion .numero {{ font-size: .8rem; letter-spacing: .2em; }}
 .cabecera-seccion h2 {{ margin: .1rem 0 .2rem; font-size: 1.7rem; font-weight: 800; padding: 0; }}
 .cabecera-seccion p {{ opacity: .7; margin: 0; }}
-
-/* Cifras que cuentan hacia arriba (CSS: @property + counter) */
-@property --n {{ syntax: "<integer>"; inherits: true; initial-value: 0; }}
-@property --a {{ syntax: "<integer>"; inherits: true; initial-value: 0; }}
-@property --b {{ syntax: "<integer>"; inherits: true; initial-value: 0; }}
-@counter-style tres {{ system: extends decimal; pad: 3 "0"; }}
-@keyframes contar {{ from {{ --n: 0; --a: 0; --b: 0; }} }}
-.cifra-valor {{ --n: var(--fin); --a: var(--fin-a); --b: var(--fin-b); animation: contar .9s ease-out both; }}
-.cifra-entera::after {{ counter-reset: n var(--n); content: counter(n); }}
-/* --sep es el separador de miles o decimal del idioma ('.' o ','), puesto en cada cifra. */
-.cifra-miles::after, .cifra-decimal::after {{
-  counter-reset: a var(--a) b var(--b); content: counter(a) var(--sep) counter(b, tres);
-}}
-.cifra-decimal::after {{ content: counter(a) var(--sep) counter(b); }}
 
 @media (prefers-reduced-motion: reduce) {{
   *, *::before, *::after {{ animation: none !important; transition: none !important; }}
@@ -171,7 +130,6 @@ def css() -> str:
     return f"<style>{_CSS}</style>"
 
 
-MILES = 1000
 TITULO_PORTADA = "¿Dónde poner un centro de datos?"
 SUBTITULO_PORTADA = "8.132 municipios · nota de 1 a 10 · CAPEX y OPEX"
 
@@ -192,66 +150,12 @@ SECCIONES: tuple[Seccion, ...] = (
 )  # fmt: skip
 
 
-@dataclass(frozen=True)
-class Cifra:
-    """Cifra destacada de la portada; ``valor`` ``None`` se muestra como «—»."""
-
-    etiqueta: str
-    valor: float | None
-    decimales: int = 0
-
-
-def cifra_html(cifra: Cifra) -> str:
-    """Tarjeta con una cifra que cuenta hacia arriba (solo CSS) y su texto accesible."""
-    etiqueta = html.escape(t(cifra.etiqueta))
-    if cifra.valor is None:
-        return (
-            f'<div class="cifra" role="group" aria-label="{etiqueta}: {t("sin dato")}">'
-            f'<div class="cifra-etiqueta">{etiqueta}</div><div class="cifra-vacia">{SIN_DATO}</div></div>'
-        )
-    if cifra.decimales not in (0, 1):
-        raise ValueError("Las cifras animadas admiten 0 o 1 decimales")
-    texto = fmt_num(cifra.valor, cifra.decimales)
-    # Separadores del idioma, sacados del propio formato de números (1.234,5 o 1,234.5).
-    miles, decimal = fmt_num(1234.5, 1)[1], fmt_num(1234.5, 1)[-2]
-    if cifra.decimales == 1:
-        fin = round(cifra.valor * 10)
-        clase, variables = (
-            "cifra-decimal",
-            f"--fin: {fin}; --fin-a: {fin // 10}; --fin-b: {fin % 10}; --sep: '{decimal}'",
-        )
-    elif round(cifra.valor) >= MILES:
-        fin = round(cifra.valor)
-        clase, variables = (
-            "cifra-miles",
-            f"--fin: {fin}; --fin-a: {fin // MILES}; --fin-b: {fin % MILES}; --sep: '{miles}'",
-        )
-    else:
-        clase, variables = "cifra-entera", f"--fin: {round(cifra.valor)}"
-    return (
-        f'<div class="cifra" role="group" aria-label="{etiqueta}: {texto}">'
-        f'<div class="cifra-etiqueta">{etiqueta}</div>'
-        f'<div class="cifra-valor {clase}" style="{variables}" aria-hidden="true"></div></div>'
-    )
-
-
-def portada_html(cifras: Sequence[Cifra]) -> str:
-    """Portada: título con degradado animado, subtítulo y cifras clave."""
-    tarjetas = "".join(cifra_html(c) for c in cifras)
+def portada_html() -> str:
+    """Portada: título con degradado animado y subtítulo (las secciones se recorren bajando)."""
     return (
         f'<div class="portada"><h1 class="titulo-aurora">{html.escape(t(TITULO_PORTADA))}</h1>'
-        f'<p class="subtitulo">{html.escape(t(SUBTITULO_PORTADA))}</p>'
-        f'<div class="cifras">{tarjetas}</div></div>'
+        f'<p class="subtitulo">{html.escape(t(SUBTITULO_PORTADA))}</p></div>'
     )
-
-
-def navegacion_html(secciones: Sequence[Seccion] = SECCIONES) -> str:
-    """Barra fija con un enlace a cada sección."""
-    enlaces = "".join(
-        f'<a href="#{s.ancla}"><span>{i:02d}</span> {html.escape(t(s.titulo))}</a>'
-        for i, s in enumerate(secciones, start=1)
-    )
-    return f'<nav class="nav-aurora">{enlaces}</nav>'
 
 
 def cabecera_seccion_html(numero: int, seccion: Seccion) -> str:

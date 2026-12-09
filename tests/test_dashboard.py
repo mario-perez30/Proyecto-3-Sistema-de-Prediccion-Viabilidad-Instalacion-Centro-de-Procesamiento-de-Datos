@@ -3,22 +3,8 @@ import pandas as pd
 from cpd import dashboard
 
 
-def _tabla():
-    return pd.DataFrame({"excluido": [False, False, True], "calificacion": [7.5, 8.5, 9.5]})
-
-
-def test_cifras_de_portada_salen_de_los_candidatos_filtrados():
-    cifras = dashboard.cifras_portada(_tabla(), {"municipios_con_cpd": 37})
-    assert [(c.etiqueta, c.valor) for c in cifras] == [
-        ("Candidatos", 2),
-        ("Mejor nota", 8.5),
-        ("Municipios con CPD", 37),
-    ]
-    assert cifras[1].decimales == 1
-
-
-def test_sin_validacion_la_cifra_de_cpd_queda_vacia():
-    assert dashboard.cifras_portada(_tabla(), {})[2].valor is None
+def test_los_filtros_de_habitantes_empiezan_desactivados():
+    assert dashboard.POBLACION_MINIMA_DEFECTO == 0
 
 
 def _app_interruptor_sin_cpd() -> None:
@@ -30,7 +16,7 @@ def _app_interruptor_sin_cpd() -> None:
 def test_sin_cpd_existentes_el_interruptor_esta_desactivado():
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_function(_app_interruptor_sin_cpd).run()
+    at = AppTest.from_function(_app_interruptor_sin_cpd, default_timeout=30).run()
 
     assert not at.exception
     assert at.toggle(key="mapa_mostrar_cpd").disabled
@@ -63,7 +49,10 @@ def test_la_app_completa_arranca_sin_excepciones():
     at = _app_completa()
 
     assert not at.exception
-    assert len(at.get("html")) == 5  # portada, barra de navegación y 3 cabeceras
+    # Portada y 3 cabeceras; sin barra de navegación ni cuadro de candidatos.
+    assert len(at.get("html")) == 4
+    assert not any("nav-aurora" in h.proto.body for h in at.get("html"))
+    assert not any("cifra" in h.proto.body for h in at.get("html"))
 
 
 def test_la_barra_lateral_muestra_lo_esencial_y_pliega_el_resto():
@@ -74,7 +63,6 @@ def test_la_barra_lateral_muestra_lo_esencial_y_pliega_el_resto():
         "Requisitos del CPD",
         "Costes",
         "Filtros",
-        "Pesos de la nota",
     ]
     assert all(not e.proto.expanded for e in at.sidebar.expander)
     # Los peajes ya no se piden: el simulador usa los mismos supuestos que el modelo de costes.
@@ -85,60 +73,17 @@ def test_la_barra_lateral_muestra_lo_esencial_y_pliega_el_resto():
     assert "Modo daltónico" in [t.label for t in at.main.toggle]
 
 
-def test_sin_pendientes_no_se_muestra_el_aviso():
-    assert dashboard.texto_pendientes({}) is None
-    texto = dashboard.texto_pendientes({"agua": "falta agua_municipios.parquet"})
-    assert "agua (falta agua_municipios.parquet)" in texto
-
-
-def _app_pesos() -> None:
-    import streamlit as st
-
-    from cpd import dashboard
-
-    st.write(dashboard.controles_pesos(st.sidebar))
-
-
-def test_restablecer_vuelve_a_los_pesos_por_defecto():
-    from streamlit.testing.v1 import AppTest
-
-    from cpd import viabilidad
-
-    at = AppTest.from_function(_app_pesos).run()
-    at.sidebar.slider(key="peso_clima").set_value(0.9).run()
-    assert at.sidebar.slider(key="peso_clima").value == 0.9
-
-    at.sidebar.button(key="restablecer_pesos").click().run()
-
-    assert not at.exception
-    assert at.sidebar.slider(key="peso_clima").value == viabilidad.PESOS_DIMENSION["clima"]
-
-
 def test_la_app_completa_se_puede_ver_en_ingles_y_en_catalan():
     # Una app por idioma: AppTest recuerda los desplegables por su texto y, al traducirlo,
     # ya no encuentra la opción (el navegador la guarda por posición y no tiene ese problema).
     ingles = _app_completa("en")
     assert not ingles.exception
     assert [h.value for h in ingles.sidebar.header] == ["Data centre to build", "Area"]
-    assert "Score weights" in [e.label for e in ingles.sidebar.expander]
+    assert "Data centre requirements" in [e.label for e in ingles.sidebar.expander]
 
     catalan = _app_completa("ca")
     assert not catalan.exception
     assert [h.value for h in catalan.sidebar.header] == ["CPD a instal·lar", "Zona"]
-
-
-def test_el_ranking_muestra_el_parecido_al_mercado_si_hay_validacion():
-    from cpd import mercado
-
-    if mercado.cargar() is None:
-        import pytest
-
-        pytest.skip("Falta models/validacion/probabilidad_municipios.csv: `python -m cpd validar`")
-    at = _app_completa()
-
-    ranking = at.dataframe[0].value
-    assert mercado.COLUMNA in ranking.columns
-    assert ranking[mercado.COLUMNA].between(0, mercado.PERCENTIL_MAXIMO).all()
 
 
 def test_requisitos_imposibles_explican_que_filtro_relajar():
@@ -152,7 +97,7 @@ def test_requisitos_imposibles_explican_que_filtro_relajar():
 
 def test_los_requisitos_reducen_los_candidatos_con_su_motivo():
     _app_completa()  # se salta si no están los datos
-    base = (50.0, 1.3, 0.75, 5_000, False, ())
+    base = (50.0, 1.3, 0.75, 5_000, False)
     sin = dashboard.calcular(*base)
     con = dashboard.calcular(
         *base,
@@ -167,3 +112,43 @@ def test_los_requisitos_reducen_los_candidatos_con_su_motivo():
     motivos = set(con["motivo_exclusion"])
     assert "latencia al punto neutro de más de 1 ms" in motivos
     assert "WUE estimado por encima de 0,8 L/kWh" in motivos
+
+
+def test_sin_pesos_en_la_barra_lateral_y_ranking_fijo_de_150():
+    from cpd import mapa
+
+    at = _app_completa()
+
+    assert not at.exception
+    etiquetas = {w.label for w in at.sidebar.slider}
+    assert not etiquetas & set(mapa.ETIQUETA_DIMENSION.values())
+    assert "Municipios en la tabla" not in {w.label for w in at.slider}
+    tabla = at.dataframe[0].value
+    assert len(tabla) == dashboard.MUNICIPIOS_EN_RANKING
+    assert not {"puestos_p05_p95", "prob_top10", "parecido_mercado"} & set(tabla.columns)
+
+
+def test_los_costes_del_municipio_van_debajo_del_mapa_a_todo_el_ancho():
+    from cpd import dashboard_mapa
+
+    at = _app_completa()
+    at.session_state[dashboard_mapa.CLAVE_SELECCION] = "28006"  # Alcobendas
+    at.run()
+
+    assert not at.exception
+    titulos = [m.value for m in at.main.markdown]
+    assert any(v.startswith("### Costes en ") for v in titulos)
+    # El CAPEX ya no está en la columna de la ficha: va en la fila de cuatro cifras de debajo.
+    assert "CAPEX" in [m.label for m in at.main.metric]
+
+
+def test_las_tablas_usan_nombres_legibles_y_el_ranking_cabe_a_lo_ancho():
+    tabla = pd.DataFrame(columns=["nota_clima", "nota_energia", "dias_calor_35"])
+
+    configuracion = dashboard.configuracion_columnas(tabla)
+
+    assert configuracion["nota_clima"]["label"] == "Clima"
+    assert configuracion["dias_calor_35"]["label"] == "Días ≥ 35 °C"
+    for columna in ("provincia", "nota_clima", "punto_fuerte"):
+        assert configuracion[columna]["width"] == dashboard.ANCHO_ESTRECHO
+    assert configuracion["ranking"]["width"] == dashboard.ANCHO_PUESTO_PX

@@ -5,7 +5,7 @@ Se lanza con ``streamlit run app.py`` desde la raíz del proyecto. Pestañas:
 0. **Mapa**: mapa de municipios clicable (puntuación o nota por dimensión) y ficha con la nota,
    el ranking, el radar de dimensiones y el CAPEX/OPEX del CPD (:mod:`cpd.dashboard_mapa`).
 1. **Ranking**: mapa y tabla de la puntuación de viabilidad, recalculada al momento con los
-   parámetros del CPD, los filtros y los pesos de la barra lateral.
+   parámetros del CPD, los filtros y los requisitos de la barra lateral (pesos fijos del Gate 2).
 2. **Simulador**: indicadores del CPD en el municipio elegido (coste de la energía del modelo
    de costes, peso en la red, clima…), la demanda eléctrica nacional a 10 años con y sin el CPD
    y la comparación con otros municipios.
@@ -26,7 +26,6 @@ import streamlit as st
 from cpd import (
     config,
     dashboard_mapa,
-    estabilidad,
     estilo,
     ficha_costes,
     graficos_ficha,
@@ -59,7 +58,6 @@ def calcular(
     carga: float,
     poblacion_minima: float,
     sin_islas: bool,
-    pesos: tuple,
     comunidades: tuple = (),
     provincias: tuple = (),
     poblacion_50km_minima: float = viabilidad.Filtros.poblacion_50km_minima,
@@ -89,10 +87,9 @@ def calcular(
             Refrigeracion(refrigeracion),
             SUPUESTOS,
         )
-    tabla = viabilidad.puntuar(variables, dict(pesos), filtros)
-    # Rango de puestos si cambian los pesos (cpd.estabilidad): lo usan el ranking y la ficha.
-    tabla = estabilidad.anadir_a_tabla(tabla, {**viabilidad.PESOS_DIMENSION, **dict(pesos)})
-    # Parecido al mercado (modelo M4, probabilidad fuera de muestra): ficha y ranking.
+    # Pesos fijos: los «CPD grande» aprobados en el Gate 2 (decisión I22, sin deslizadores).
+    tabla = viabilidad.puntuar(variables, viabilidad.PESOS_DIMENSION, filtros)
+    # Parecido al mercado (modelo M4, probabilidad fuera de muestra): lo muestra la ficha.
     return mercado.anadir_a_tabla(tabla, mercado.cargar())
 
 
@@ -104,41 +101,8 @@ def cargar_cpd_existentes() -> pd.DataFrame:
         return pd.DataFrame(columns=["nombre", "ciudad", "lat", "lon"])
 
 
-CLAVE_RESTABLECER_PESOS = "restablecer_pesos"
-
-
-def clave_peso(dimension: str) -> str:
-    """Clave del deslizador del peso de una dimensión."""
-    return f"peso_{dimension}"
-
-
-def restablecer_pesos() -> None:
-    """Devuelve los deslizadores de pesos a ``viabilidad.PESOS_DIMENSION``."""
-    for dimension in NOMBRES:
-        st.session_state[clave_peso(dimension)] = viabilidad.PESOS_DIMENSION[dimension]
-
-
-def controles_pesos(zona: Any) -> dict[str, float]:
-    """Un deslizador por dimensión y un botón para volver a los pesos por defecto."""
-    for dimension in NOMBRES:
-        st.session_state.setdefault(clave_peso(dimension), viabilidad.PESOS_DIMENSION[dimension])
-    pesos = {
-        d: zona.slider(mapa.etiqueta_dimension(d), 0.0, 1.0, step=0.05, key=clave_peso(d))
-        for d in NOMBRES
-    }
-    zona.button(t("Restablecer pesos"), key=CLAVE_RESTABLECER_PESOS, on_click=restablecer_pesos)
-    return pesos
-
-
-def texto_pendientes(sin_datos: dict[str, str]) -> str | None:
-    """Aviso de dimensiones sin datos, o ``None`` si no falta ninguna."""
-    if not sin_datos:
-        return None
-    pendientes = ", ".join(f"{d} ({r})" for d, r in sin_datos.items())
-    return t(
-        "Pendientes de datos: {pendientes}. Sus pesos se reparten entre el resto.",
-        pendientes=pendientes,
-    )
+#: Los filtros de habitantes empiezan desactivados (decisión I21): el usuario los sube si quiere.
+POBLACION_MINIMA_DEFECTO = 0
 
 
 CLAVE_IDIOMA = "idioma"
@@ -204,28 +168,19 @@ def barra_lateral() -> dict:
         ajustes_costes = dashboard_mapa.controles_economicos(st, tier, refrigeracion)
     with sb.expander(t("Filtros")):
         poblacion = st.number_input(
-            t("Habitantes mínimos del municipio"), 0, 100_000, 5_000, step=1_000,
+            t("Habitantes mínimos del municipio"), 0, 100_000, POBLACION_MINIMA_DEFECTO, step=1_000,
             key="filtro_poblacion",
             help=t("Un CPD grande necesita suelo industrial, servicios municipales y accesos"),
         )  # fmt: skip
         poblacion_50km = st.number_input(
             t("Habitantes mínimos a 50 km"), 0, 5_000_000,
-            int(viabilidad.Filtros.poblacion_50km_minima), step=50_000, key="filtro_poblacion_50km",
+            POBLACION_MINIMA_DEFECTO, step=50_000, key="filtro_poblacion_50km",
             help=t(
                 "Suma de los municipios a menos de 50 km: personal técnico y servicios. Es un "
                 "filtro distinto del mínimo del propio municipio; ponlo a 0 para desactivarlo"
             ),
         )  # fmt: skip
         sin_islas = st.checkbox(t("Solo sistema peninsular"), key="filtro_sin_islas")
-    with sb.expander(t("Pesos de la nota")):
-        pesos = controles_pesos(st)
-        con_datos = {c.dimension for c in viabilidad.CRITERIOS if c.variable in municipios.columns}
-        sin_datos = {d: r for d, r in viabilidad.PENDIENTES.items() if d not in con_datos}
-        if "dist_salida_autovia_km" not in municipios.columns:
-            sin_datos["transporte"] = "ejecuta python -m cpd descargar"
-        aviso = texto_pendientes(sin_datos)
-        if aviso:
-            st.caption(aviso)
     return {
         "potencia": potencia,
         "pue": pue,
@@ -236,7 +191,6 @@ def barra_lateral() -> dict:
         "sin_islas": sin_islas,
         "comunidades": tuple(nombres_ccaa[c] for c in elegidas),
         "provincias": tuple(provincias),
-        "pesos": pesos,
         "requisitos": requisitos,
     }
 
@@ -302,21 +256,53 @@ def dimensiones(tabla: pd.DataFrame) -> list[str]:
     return [d for d in NOMBRES if f"nota_{d}" in tabla.columns]
 
 
-def cifras_portada(tabla: pd.DataFrame, validacion: dict) -> list[estilo.Cifra]:
-    """Cifras clave de la portada, calculadas con los filtros aplicados."""
-    candidatos = tabla[~tabla["excluido"]]
-    mejor = candidatos["calificacion"].max() if len(candidatos) else None
-    return [
-        estilo.Cifra("Candidatos", len(candidatos)),
-        estilo.Cifra("Mejor nota", None if pd.isna(mejor) else float(mejor), decimales=1),
-        estilo.Cifra("Municipios con CPD", validacion.get("municipios_con_cpd")),
-    ]
-
-
 def validacion_actual(tabla: pd.DataFrame) -> dict:
     """Validación con los CPD existentes (vacía si no hay CPD cargados)."""
     existentes = cargar_cpd_existentes()
     return viabilidad.validar_con_cpd_existentes(tabla, existentes) if len(existentes) else {}
+
+
+#: Columnas estrechas: con todas en ``small`` la tabla del ranking cabe a lo ancho (I25).
+ANCHO_ESTRECHO = "small"
+ANCHO_PUESTO_PX = 55
+ANCHO_NOTA_PX = 75
+ANCHO_MUNICIPIO_PX = 190
+
+
+def configuracion_columnas(tabla: pd.DataFrame) -> dict[str, Any]:
+    """Nombres legibles y anchos de las columnas de las tablas del ranking y del simulador."""
+    columna = st.column_config
+    configuracion: dict[str, Any] = {
+        f"nota_{d}": columna.NumberColumn(
+            mapa.etiqueta_dimension(d), format="%.0f", width=ANCHO_ESTRECHO,
+            help=t("Nota de {dimension} (0-100)", dimension=mapa.etiqueta_dimension(d).lower()),
+        )
+        for d in dimensiones(tabla)
+    }  # fmt: skip
+    configuracion |= {
+        "ranking": columna.NumberColumn(t("Puesto"), width=ANCHO_PUESTO_PX),
+        "nombre": columna.TextColumn(t("Municipio"), width=ANCHO_MUNICIPIO_PX),
+        "provincia": columna.TextColumn(t("Provincia"), width=ANCHO_ESTRECHO),
+        "calificacion": columna.NumberColumn(
+            t("Nota (1-10)"), format="%.1f", width=ANCHO_NOTA_PX,
+            help=t(
+                "Puntuación 0-100 pasada a 1-10 en medios puntos: diferencias menores no son "
+                "significativas"
+            ),
+        ),
+        "puntuacion": columna.NumberColumn(t("Puntuación (0-100)"), format="%.1f"),
+        "punto_fuerte": columna.TextColumn(t("Punto fuerte"), width=ANCHO_ESTRECHO),
+        "punto_debil": columna.TextColumn(t("Punto débil"), width=ANCHO_ESTRECHO),
+        "dias_calor_35": columna.NumberColumn(t("Días ≥ 35 °C"), format="%.0f"),
+        "poblacion_50km": columna.NumberColumn(t("Habitantes a 50 km"), format="localized"),
+        "dist_salida_autovia_km": columna.NumberColumn(t("Km a la autovía"), format="%.1f"),
+        "dist_aeropuerto_km": columna.NumberColumn(t("Km al aeropuerto"), format="%.0f"),
+    }  # fmt: skip
+    return configuracion
+
+
+#: Filas fijas de la tabla del ranking (decisión I22).
+MUNICIPIOS_EN_RANKING = 150
 
 
 def pestana_ranking(tabla: pd.DataFrame, validacion: dict) -> None:
@@ -345,79 +331,46 @@ def pestana_ranking(tabla: pd.DataFrame, validacion: dict) -> None:
             f"{fmt_num(validacion['pct_en_el_25_superior'])} %",
         )
 
-    numero = st.slider(t("Municipios en la tabla"), 10, 200, 25, 5, key="ranking_numero")
-    # Estabilidad ante los pesos: rango de puestos y probabilidad de top 10 si los pesos se
-    # mueven alrededor de los elegidos (columnas de cpd.estabilidad.anadir_a_tabla).
-    con_estab = candidatos.assign(
-        puestos_p05_p95=candidatos["puesto_p05"].round().astype(int).astype(str)
-        + "–"
-        + candidatos["puesto_p95"].round().astype(int).astype(str),
-        punto_fuerte=candidatos["punto_fuerte"].map(mapa.etiqueta_dimension),
-        punto_debil=candidatos["punto_debil"].map(mapa.etiqueta_dimension),
-    )
-    vista = con_estab.head(numero)[
-        [
-            "ranking",
-            "nombre",
-            "provincia",
-            "calificacion",
-            "puntuacion",
-            "puestos_p05_p95",
-            "prob_top10",
-            mercado.COLUMNA,
-            *[f"nota_{d}" for d in dimensiones(tabla)],
-            "punto_fuerte",
-            "punto_debil",
-        ]
+    columnas_tabla = [
+        "ranking",
+        "nombre",
+        "provincia",
+        "calificacion",
+        "puntuacion",
+        *[f"nota_{d}" for d in dimensiones(tabla)],
+        "punto_fuerte",
+        "punto_debil",
     ]
-    configuracion = {
-        f"nota_{d}": st.column_config.ProgressColumn(
-            mapa.etiqueta_dimension(d), min_value=0, max_value=100, format="%.0f"
-        )
-        for d in dimensiones(tabla)
-    }
-    configuracion["calificacion"] = st.column_config.NumberColumn(
-        t("Nota (1-10)"),
-        format="%.1f",
-        help=t(
-            "Puntuación 0-100 pasada a 1-10 en medios puntos: diferencias menores no son "
-            "significativas"
-        ),
+    legible = tabla.assign(
+        punto_fuerte=tabla["punto_fuerte"].map(mapa.etiqueta_dimension),
+        punto_debil=tabla["punto_debil"].map(mapa.etiqueta_dimension),
     )
-    configuracion["puntuacion"] = st.column_config.NumberColumn(
-        t("Puntuación (0-100)"), format="%.1f"
+    vista = legible[~legible["excluido"]].head(MUNICIPIOS_EN_RANKING)[columnas_tabla]
+    # En pantalla, sin desplazarse a la derecha: la provincia va junto al municipio y se quitan
+    # la puntuación 0-100 (la nota 1-10 ya la resume) y los puntos fuerte y débil (son la nota
+    # más alta y la más baja de las que se ven). Las descargas llevan todas las columnas.
+    en_pantalla = vista.assign(
+        nombre=vista["nombre"] + " (" + vista["provincia"].fillna("—") + ")"
+    ).drop(columns=["puntuacion", "provincia", "punto_fuerte", "punto_debil"])
+    st.dataframe(
+        en_pantalla,
+        hide_index=True,
+        width="stretch",
+        column_config=configuracion_columnas(tabla),
     )
-    configuracion["puestos_p05_p95"] = st.column_config.TextColumn(
-        t("Puestos si cambian los pesos"),
-        help=t("Del 5 % al 95 % de 500 combinaciones de pesos sorteadas alrededor de las elegidas"),
+    todos = legible[[*columnas_tabla, "excluido", "motivo_exclusion"]]
+    boton_top, boton_todos = st.columns(2)
+    boton_top.download_button(
+        t("Descargar los {n} mejores (CSV)", n=MUNICIPIOS_EN_RANKING),
+        vista.to_csv(index=False).encode("utf-8"),
+        f"top_{MUNICIPIOS_EN_RANKING}_municipios.csv",
+        key="descargar_top",
     )
-    configuracion["prob_top10"] = st.column_config.ProgressColumn(
-        t("Prob. top 10"),
-        min_value=0,
-        max_value=1,
-        format="percent",
-        help=t(
-            "Fracción de esas combinaciones de pesos en que el municipio queda entre los 10 "
-            "primeros"
-        ),
-    )
-    configuracion[mercado.COLUMNA] = st.column_config.ProgressColumn(
-        t("Parecido al mercado"),
-        min_value=0,
-        max_value=mercado.PERCENTIL_MAXIMO,
-        format="%.0f",
-        help=t(mercado.TEXTO_AYUDA),
-    )
-    configuracion["ranking"] = st.column_config.NumberColumn(t("Puesto"))
-    configuracion["nombre"] = st.column_config.TextColumn(t("Municipio"))
-    configuracion["provincia"] = st.column_config.TextColumn(t("Provincia"))
-    configuracion["punto_fuerte"] = st.column_config.TextColumn(t("Punto fuerte"))
-    configuracion["punto_debil"] = st.column_config.TextColumn(t("Punto débil"))
-    st.dataframe(vista, hide_index=True, width="stretch", column_config=configuracion)
-    st.download_button(
+    boton_todos.download_button(
         t("Descargar todos los municipios (CSV)"),
-        tabla.drop(columns=["geometry"], errors="ignore").to_csv(index=False).encode("utf-8"),
+        todos.to_csv(index=False).encode("utf-8"),
         "puntuacion_municipios.csv",
+        key="descargar_todos",
     )
 
 
@@ -559,7 +512,7 @@ def pestana_simulador(tabla: pd.DataFrame, parametros: dict) -> None:
         st.dataframe(
             comparacion[["nombre", "provincia", "puntuacion", "ranking", *[f"nota_{d}" for d in dimensiones(tabla)], "dias_calor_35", "poblacion_50km",
                          *[c for c in ("dist_salida_autovia_km", "dist_aeropuerto_km") if c in tabla]]],
-            hide_index=True, width="stretch",
+            hide_index=True, width="stretch", column_config=configuracion_columnas(tabla),
         )  # fmt: skip
     grafico_demanda_simulador(consumo_mwh)
     st.caption(
@@ -599,7 +552,6 @@ def main() -> None:
                 parametros["carga"],
                 parametros["poblacion"],
                 parametros["sin_islas"],
-                tuple(parametros["pesos"].items()),
                 parametros["comunidades"],
                 parametros["provincias"],
                 parametros["poblacion_50km"],
@@ -610,8 +562,7 @@ def main() -> None:
         st.stop()
     validacion = validacion_actual(tabla)
     cpd = viabilidad.ParametrosCPD(parametros["potencia"], parametros["pue"], parametros["carga"])
-    st.html(estilo.portada_html(cifras_portada(tabla, validacion)))
-    st.html(estilo.navegacion_html())
+    st.html(estilo.portada_html())
     # «Mapa» va primero: es la entrada principal (clic en un municipio -> ficha con costes).
     contenido = {
         "mapa": lambda: dashboard_mapa.pestana_mapa(

@@ -10,7 +10,8 @@ from cpd.idioma import t
 
 COLOR_PRINCIPAL = estilo.VIOLETA
 COLOR_BANDA = estilo.BANDA
-ALTURA_RADAR_PX = 300
+ALTURA_RADAR_PX = 280
+MARGEN_RADAR_PX = {"l": 70, "r": 70, "t": 30, "b": 30}
 ALTURA_BARRAS_PX = 230
 ALTURA_SERIE_PX = 260
 EUR_POR_MEUR = 1e6
@@ -33,8 +34,16 @@ def grafico_radar(notas: dict[str, float]) -> go.Figure:
     )
     figura.update_layout(
         height=ALTURA_RADAR_PX,
-        margin={"l": 40, "r": 40, "t": 10, "b": 10},
-        polar={"radialaxis": {"range": [mapa.NOTA_MIN, mapa.NOTA_MAX]}},
+        # Márgenes para que quepan las etiquetas de arriba y abajo (antes se cortaba «Suelo»).
+        margin=MARGEN_RADAR_PX,
+        polar={
+            "radialaxis": {
+                "range": [mapa.NOTA_MIN, mapa.NOTA_MAX],
+                "showticklabels": False,  # las notas exactas están en el texto de debajo
+                "ticks": "",
+            },
+            "angularaxis": {"tickfont": {"size": 11}},
+        },
         showlegend=False,
     )
     return estilo.tema_plotly(figura)

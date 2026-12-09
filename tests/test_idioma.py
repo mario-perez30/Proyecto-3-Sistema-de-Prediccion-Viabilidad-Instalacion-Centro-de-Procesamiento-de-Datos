@@ -110,7 +110,6 @@ def test_los_textos_que_llegan_a_t_por_variable_tambien_estan_traducidos():
 
     textos = [
         *mapa.ETIQUETA_DIMENSION.values(),
-        *mapa.VISTAS_MAPA,
         mapa.TEXTO_EXCLUIDO,
         *mapa.LECTURAS_MERCADO.values(),
         *(i.etiqueta for i in mapa.INDICADORES_CONTEXTO),

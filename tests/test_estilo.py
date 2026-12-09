@@ -31,46 +31,14 @@ def test_sin_recursos_remotos():
     assert "http" not in estilo.css() and "@import" not in estilo.css()
 
 
-def test_cifra_entera_lleva_el_valor_final_formateado_y_la_animacion():
-    html = estilo.cifra_html(estilo.Cifra("Candidatos", 1293))
-    assert 'aria-label="Candidatos: 1.293"' in html
-    assert "--fin: 1293" in html
-
-
-def test_cifra_con_decimales_cuenta_en_decimas_y_muestra_coma():
-    html = estilo.cifra_html(estilo.Cifra("Mejor nota", 8.5, decimales=1))
-    assert 'aria-label="Mejor nota: 8,5"' in html
-    assert "--fin: 85" in html
-
-
-def test_cifra_sin_valor_muestra_guion_sin_animacion():
-    html = estilo.cifra_html(estilo.Cifra("Municipios con CPD", None))
-    assert "—" in html and "--fin" not in html
-
-
-def test_navegacion_enlaza_las_tres_secciones_para_el_usuario_final_en_orden():
-    html = estilo.navegacion_html()
-    posiciones = [html.index(f'href="#{s.ancla}"') for s in estilo.SECCIONES]
-    assert posiciones == sorted(posiciones)
+def test_las_tres_secciones_van_en_orden_y_sin_barra_de_navegacion():
     assert [s.ancla for s in estilo.SECCIONES] == ["mapa", "ranking", "simulador"]
+    assert "nav-aurora" not in estilo.css()
 
 
 def test_cabecera_de_seccion_numerada_con_ancla():
     html = estilo.cabecera_seccion_html(1, estilo.SECCIONES[0])
     assert 'id="mapa"' in html and "01" in html and "Explora el mapa" in html
-
-
-def test_portada_escapa_el_texto():
-    html = estilo.portada_html([estilo.Cifra("<b>x</b>", 1)])
-    assert "<b>x</b>" not in html
-
-
-def test_las_variables_animadas_llegan_al_pseudoelemento_que_pinta_la_cifra():
-    # El número se pinta en ::after; si --n, --a y --b no se heredan, se queda en 0.
-    css = estilo.css()
-    for variable in ("--n", "--a", "--b"):
-        registro = css[css.index(f"@property {variable} ") :].split("}", 1)[0]
-        assert "inherits: true" in registro
 
 
 def test_al_saltar_a_una_seccion_la_barra_fija_no_tapa_su_titulo():
@@ -85,13 +53,6 @@ def test_tema_plotly_deja_el_fondo_transparente_y_el_texto_claro():
     assert figura.layout.plot_bgcolor == estilo.TRANSPARENTE
     assert figura.layout.polar.bgcolor == estilo.TRANSPARENTE
     assert figura.layout.font.color == estilo.TEXTO
-
-
-def test_la_barra_fija_queda_debajo_de_la_cabecera_de_streamlit():
-    # Con top: 0 la cabecera de Streamlit (z-index mayor) tapa la barra y no recibe clics.
-    css = estilo.css()
-    regla = css[css.index(":has(.nav-aurora) {") :].split("}", 1)[0]
-    assert f"top: {estilo.ALTURA_CABECERA_STREAMLIT}" in regla
 
 
 def _reglas(css: str, selector: str) -> list[str]:
@@ -114,17 +75,5 @@ def test_las_cabeceras_de_seccion_aparecen_al_hacer_scroll():
     assert any("animation-timeline: view()" in c for c in cuerpos)
 
 
-def test_las_cifras_animadas_usan_los_separadores_del_idioma():
-    from cpd import idioma
-
-    try:
-        idioma.establecer("en")
-        miles = estilo.cifra_html(estilo.Cifra("Candidatos", 1293))
-        decimal = estilo.cifra_html(estilo.Cifra("Mejor nota", 8.5, decimales=1))
-    finally:
-        idioma.establecer(idioma.POR_DEFECTO)
-    assert "--sep: ','" in miles and 'aria-label="Candidates: 1,293"' in miles
-    assert "--sep: '.'" in decimal
-    castellano = estilo.cifra_html(estilo.Cifra("Candidatos", 1293))
-    assert "--sep: '.'" in castellano
-    assert "counter(a) var(--sep) counter(b" in estilo.css()
+def test_portada_solo_con_titulo_y_sin_cifras():
+    assert "cifra" not in estilo.portada_html() and "cifra" not in estilo.css()

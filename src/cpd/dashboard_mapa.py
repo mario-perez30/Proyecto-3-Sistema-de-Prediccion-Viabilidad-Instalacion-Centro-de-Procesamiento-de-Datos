@@ -52,6 +52,11 @@ PASO_INGRESO_EUR_KW_MES = 10.0
 COLOR_FRONTERA = "properties.borde"
 ANCHO_FRONTERA_M = 150
 ANCHO_FRONTERA_MAX_PX = 1.5
+#: Recuadro de Canarias: línea clara y fina, como el marco de los mapas del INE.
+COLOR_MARCO_CANARIAS = [255, 255, 255, 140]
+COLOR_FONDO_CANARIAS = [24, 26, 36, 235]
+ANCHO_MARCO_PX = 1.5
+ANCHO_MARCO_M = 2_000
 #: CPD existentes (PeeringDB) en el mapa: rosa Aurora (``estilo.ROSA``) con borde blanco. No
 #: aparece en el semáforo ni en viridis y destaca sobre el fondo oscuro (el negro se perdía en
 #: él y el naranja se confundía con los tonos medios del semáforo).
@@ -234,18 +239,34 @@ class DeckSerializado:
 
 def especificacion_json(
     features: list[dict[str, Any]],
-    vista: str | tuple[float, float, float],
     puntos: list[dict[str, Any]] | None = None,
+    vista: tuple[float, float, float] = mapa.VISTA_INICIAL,
 ) -> str:
-    """JSON compacto del mapa de municipios, con su frontera dibujada.
+    """JSON compacto del mapa de municipios, con su frontera y el recuadro de Canarias.
+
+    El zoom mínimo y los límites impiden alejarse o arrastrar el mapa fuera de España.
 
     Args:
-        vista: nombre de ``mapa.VISTAS_MAPA`` o ``(latitud, longitud, zoom)``.
         puntos: marcadores opcionales (``lat``, ``lon``, ``nombre``, ``texto``) que se pintan
             encima de los municipios, p. ej. los CPD existentes.
+        vista: ``(latitud, longitud, zoom)`` inicial.
     """
-    latitud, longitud, zoom = mapa.VISTAS_MAPA[vista] if isinstance(vista, str) else vista
+    latitud, longitud, zoom = vista
     capas = [
+        # Fondo del recuadro de Canarias, debajo de los municipios.
+        pdk.Layer(
+            "PolygonLayer",
+            [{"contorno": mapa.contorno_marco_canarias()}],
+            id="marco_canarias",
+            get_polygon="contorno",
+            filled=True,
+            stroked=True,
+            get_fill_color=COLOR_FONDO_CANARIAS,
+            get_line_color=COLOR_MARCO_CANARIAS,
+            get_line_width=ANCHO_MARCO_M,  # metros (un texto "pixels" lo ignoraría deck.gl)
+            line_width_min_pixels=ANCHO_MARCO_PX,
+            line_width_max_pixels=ANCHO_MARCO_PX,
+        ),
         pdk.Layer(
             "GeoJsonLayer",
             features,
@@ -258,7 +279,7 @@ def especificacion_json(
             get_line_width=ANCHO_FRONTERA_M,  # metros: unidad por defecto de deck.gl
             line_width_max_pixels=ANCHO_FRONTERA_MAX_PX,
             auto_highlight=True,
-        )
+        ),
     ]
     if puntos:
         capas.append(
@@ -279,7 +300,14 @@ def especificacion_json(
         )
     deck = pdk.Deck(
         layers=capas,
-        initial_view_state=pdk.ViewState(latitude=latitud, longitude=longitud, zoom=zoom),
+        initial_view_state=pdk.ViewState(
+            latitude=latitud,
+            longitude=longitud,
+            zoom=zoom,
+            min_zoom=mapa.ZOOM_MINIMO,
+            max_zoom=mapa.ZOOM_MAXIMO,
+            maxBounds=[list(esquina) for esquina in mapa.LIMITES_MAPA],
+        ),
         map_style=None,
     )
     return json.dumps(json.loads(deck.to_json()), separators=SEPARADORES_COMPACTOS)
@@ -289,7 +317,7 @@ def especificacion_json(
 def cargar_geometrias() -> list[dict[str, Any]] | None:
     """Contornos del GeoJSON simplificado; ``None`` si aún no se ha generado."""
     try:
-        return mapa.leer_geometrias(config.PROCESSED_DIR / NOMBRE_GEOJSON)
+        return mapa.recolocar_canarias(mapa.leer_geometrias(config.PROCESSED_DIR / NOMBRE_GEOJSON))
     except FileNotFoundError:
         return None
 
@@ -316,7 +344,6 @@ def _mapa_cacheado(
     _geometrias: list[dict[str, Any]],
     _tabla: pd.DataFrame,
     dimension: str | None,
-    vista: str,
     rampa: mapa.Rampa,
     firma: int,
     _puntos: list[dict[str, Any]] | None = None,
@@ -330,14 +357,13 @@ def _mapa_cacheado(
     features = mapa.construir_features(
         _geometrias, _tabla, capa, rampa, mapa.rango_de_valores(capa)
     )
-    return DeckSerializado(especificacion_json(features, vista, _puntos))
+    return DeckSerializado(especificacion_json(features, _puntos))
 
 
 def dibujar_mapa(
     geometrias: list[dict[str, Any]],
     tabla: pd.DataFrame,
     dimension: str | None,
-    vista: str,
     puntos: list[dict[str, Any]] | None = None,
 ) -> Any:
     """Mapa por municipios (en caché) con su leyenda; devuelve el estado de selección por clic.
@@ -351,12 +377,10 @@ def dibujar_mapa(
     puntos = puntos or []
     firma = int(pd.util.hash_pandas_object(capa.valores).sum()) + len(puntos)
     with st.spinner(t("Pintando el mapa…")):
-        deck = _mapa_cacheado(
-            geometrias, tabla, dimension, vista, rampa, firma, puntos, idioma.actual()
-        )
+        deck = _mapa_cacheado(geometrias, tabla, dimension, rampa, firma, puntos, idioma.actual())
     st.markdown(leyenda_html(rampa, mapa.rango_de_valores(capa)), unsafe_allow_html=True)
     return st.pydeck_chart(
-        deck, on_select="rerun", selection_mode="single-object", key=f"mapa_{vista}",
+        deck, on_select="rerun", selection_mode="single-object", key="mapa",
         height=ALTURA_MAPA_PX,
     )  # fmt: skip
 
@@ -370,10 +394,20 @@ def texto_variables_sin_dato(variables: str) -> str:
 
 def puntos_cpd_existentes(existentes: pd.DataFrame) -> list[dict[str, Any]]:
     """Marcadores de los CPD existentes para :func:`especificacion_json`."""
-    return [
-        {"lat": float(f.lat), "lon": float(f.lon), "nombre": str(f.nombre), "texto": t(TEXTO_CPD_EXISTENTE)}
-        for f in existentes.dropna(subset=["lat", "lon"]).itertuples()
-    ]  # fmt: skip
+    puntos = []
+    for f in existentes.dropna(subset=["lat", "lon"]).itertuples():
+        latitud, longitud = mapa.recolocar_punto(
+            float(f.lat), float(f.lon)
+        )  # Canarias, al recuadro
+        puntos.append(
+            {
+                "lat": latitud,
+                "lon": longitud,
+                "nombre": str(f.nombre),
+                "texto": t(TEXTO_CPD_EXISTENTE),
+            }
+        )
+    return puntos
 
 
 def rampa_escala(daltonico: bool) -> mapa.Rampa:
@@ -457,23 +491,27 @@ def mostrar_costes(costes: ficha_costes.CostesMunicipio) -> None:
         st.info(
             t("Faltan datos de este municipio: algunas cifras de costes no se pueden calcular.")
         )
-    c1, c2 = st.columns(2)
+    # A todo el ancho: cifras en una fila, los tres gráficos en otra y, debajo, retorno y recursos.
+    c1, c2, c3, c4 = st.columns(4)
     c1.metric("CAPEX", fmt_meur(costes.capex.central), help=t("Inversión inicial"))
     c1.caption(f"{t(TEXTO_INTERVALO)}: {_texto_rango(costes.capex)}")
     c2.metric(t("OPEX del año 1"), fmt_meur(costes.opex_anio1.central))
     c2.caption(f"{t(TEXTO_INTERVALO)}: {_texto_rango(costes.opex_anio1)}")
-    st.markdown(f"**{t('CAPEX por partidas')}**")
-    st.plotly_chart(graficos_ficha.grafico_partidas(costes.capex_partidas), width="stretch")
-    st.markdown(f"**{t('OPEX del año 1 por partidas')}**")
-    st.plotly_chart(graficos_ficha.grafico_partidas(costes.opex_partidas), width="stretch")
-    st.markdown(f"**{t('OPEX a lo largo de la vida útil')}**")
-    st.plotly_chart(graficos_ficha.grafico_opex(costes.serie_opex), width="stretch")
-    m1, m2 = st.columns(2)
-    m1.metric(t("Coste total de vida útil"), fmt_meur(costes.coste_vida_util.central))
-    m1.caption(f"{t(TEXTO_INTERVALO)}: {_texto_rango(costes.coste_vida_util)}")
-    m2.metric(t("CO₂ al año"), f"{fmt_num(costes.co2_t_anio)} t")
-    mostrar_retorno(costes)
-    mostrar_recursos(costes)
+    c3.metric(t("Coste total de vida útil"), fmt_meur(costes.coste_vida_util.central))
+    c3.caption(f"{t(TEXTO_INTERVALO)}: {_texto_rango(costes.coste_vida_util)}")
+    c4.metric(t("CO₂ al año"), f"{fmt_num(costes.co2_t_anio)} t")
+    g1, g2, g3 = st.columns(3)
+    g1.markdown(f"**{t('CAPEX por partidas')}**")
+    g1.plotly_chart(graficos_ficha.grafico_partidas(costes.capex_partidas), width="stretch")
+    g2.markdown(f"**{t('OPEX del año 1 por partidas')}**")
+    g2.plotly_chart(graficos_ficha.grafico_partidas(costes.opex_partidas), width="stretch")
+    g3.markdown(f"**{t('OPEX a lo largo de la vida útil')}**")
+    g3.plotly_chart(graficos_ficha.grafico_opex(costes.serie_opex), width="stretch")
+    retorno, recursos = st.columns([1, 2])
+    with retorno:
+        mostrar_retorno(costes)
+    with recursos:
+        mostrar_recursos(costes)
 
 
 def mostrar_retorno(costes: ficha_costes.CostesMunicipio) -> None:
@@ -557,31 +595,39 @@ def mostrar_contexto(ficha: FichaMunicipio) -> None:
     st.caption(t("Estos datos no entran en la nota: sirven para valorar el sitio."))
 
 
-def mostrar_parecido(ficha: FichaMunicipio) -> None:
-    """Parecido al mercado (modelo M4) y su lectura junto a la nota."""
+def mostrar_cifras(ficha: FichaMunicipio) -> None:
+    """Nota y puesto en una fila y, debajo, el parecido al mercado con su lectura en una línea.
+
+    La ficha es estrecha: con tres tarjetas en fila las etiquetas y las cifras se cortaban.
+    """
+    c1, c2 = st.columns(2)
+    c1.metric(
+        t("Nota (1-10)"),
+        fmt_num(ficha.calificacion, 1),
+        help=t(
+            "Puntuación 0-100: {puntuacion}. Se redondea a medio punto: diferencias menores no "
+            "son significativas.",
+            puntuacion=fmt_num(ficha.puntuacion, 1),
+        ),
+    )
+    c2.metric(
+        t("Puesto (de {total})", total=fmt_num(ficha.total_candidatos)),
+        "—" if ficha.ranking is None else f"{fmt_num(ficha.ranking)}º",
+        help=t("Ranking entre los municipios que pasan los filtros"),
+    )
     if ficha.parecido_mercado is None:
         return
-    st.metric(
-        t("Parecido al mercado"),
-        f"{fmt_num(ficha.parecido_mercado)}/100",
-        help=t(mercado.TEXTO_AYUDA),
-    )
     lectura = mapa.lectura_mercado(ficha.calificacion, ficha.parecido_mercado)
-    if lectura:
-        st.caption(t(lectura))
+    texto = f"**{t('Parecido al mercado')}: {fmt_num(ficha.parecido_mercado)}/100**"
+    st.markdown(f"{texto} · {t(lectura)}" if lectura else texto, help=t(mercado.TEXTO_AYUDA))
 
 
 def _nombre_dimension(dimension: str | None) -> str:
     return "—" if dimension is None else mapa.etiqueta_dimension(dimension)
 
 
-def mostrar_ficha(
-    ficha: FichaMunicipio,
-    tabla: pd.DataFrame,
-    cpd: ParametrosCPD,
-    ajustes: AjustesCostes,
-) -> None:
-    """Ficha completa del municipio: puntuación, ranking, notas y costes."""
+def mostrar_ficha(ficha: FichaMunicipio) -> None:
+    """Ficha del municipio: nota, puesto, notas por dimensión y contexto (los costes van aparte)."""
     st.subheader(f"{ficha.nombre} ({ficha.provincia})")
     if ficha.excluido:
         st.warning(
@@ -598,32 +644,7 @@ def mostrar_ficha(
                 variables=texto_variables_sin_dato(ficha.variables_sin_dato),
             )
         )
-    c1, c2 = st.columns(2)
-    c1.metric(
-        t("Nota (1-10)"),
-        fmt_num(ficha.calificacion, 1),
-        help=t(
-            "Puntuación 0-100: {puntuacion}. Se redondea a medio punto: diferencias menores no "
-            "son significativas.",
-            puntuacion=fmt_num(ficha.puntuacion, 1),
-        ),
-    )
-    puesto = "—" if ficha.ranking is None else f"{fmt_num(ficha.ranking)}º"
-    c2.metric(
-        t("Puesto (de {total})", total=fmt_num(ficha.total_candidatos)),
-        puesto,
-        help=t("Ranking entre los municipios que pasan los filtros"),
-    )
-    if ficha.puesto_p05 is not None and ficha.puesto_p95 is not None:
-        c2.caption(
-            t(
-                "Entre el {desde}º y el {hasta}º si cambian los pesos (90 % de 500 "
-                "combinaciones sorteadas)",
-                desde=fmt_num(ficha.puesto_p05),
-                hasta=fmt_num(ficha.puesto_p95),
-            )
-        )
-    mostrar_parecido(ficha)
+    mostrar_cifras(ficha)
     st.markdown(
         t(
             "**Punto fuerte:** {fuerte} · **punto débil:** {debil}",
@@ -637,6 +658,13 @@ def mostrar_ficha(
         " · ".join(f"{mapa.etiqueta_dimension(d)}: {fmt_num(n, 0)}" for d, n in ficha.notas.items())
     )
     mostrar_contexto(ficha)
+
+
+def mostrar_costes_municipio(
+    ficha: FichaMunicipio, tabla: pd.DataFrame, cpd: ParametrosCPD, ajustes: AjustesCostes
+) -> None:
+    """Costes del municipio elegido a todo el ancho, debajo del mapa y la ficha (decisión I23)."""
+    st.markdown(f"### {t('Costes en {municipio}', municipio=ficha.nombre)}")
     try:
         with st.spinner(t("Calculando los costes…")):
             costes = costes_del_municipio(
@@ -654,8 +682,8 @@ def mostrar_ficha(
 
 
 # ------------------------------------------------------------------ pestaña
-def _controles_mapa(dimensiones: list[str], hay_cpd: bool) -> tuple[str | None, str, bool]:
-    f1, f2, f3 = st.columns(3)
+def _controles_mapa(dimensiones: list[str], hay_cpd: bool) -> tuple[str | None, bool]:
+    f1, f2 = st.columns(2)
     colorear = control_traducido(
         f1.selectbox,
         t("Colorear por"),
@@ -668,7 +696,6 @@ def _controles_mapa(dimensiones: list[str], hay_cpd: bool) -> tuple[str | None, 
         dimension = control_traducido(
             f2.selectbox, t("Dimensión"), dimensiones, "mapa_dimension", mapa.etiqueta_dimension
         )
-    vista = control_traducido(f3.selectbox, t("Vista"), list(mapa.VISTAS_MAPA), "mapa_vista", t)
     interruptor_cpd, interruptor_daltonico = st.columns(2)
     mostrar_cpd = interruptor_cpd.toggle(
         t("Ver CPD reales"),
@@ -677,7 +704,7 @@ def _controles_mapa(dimensiones: list[str], hay_cpd: bool) -> tuple[str | None, 
         help=t("Puntos rosa: CPD de PeeringDB. Sin conexión ni caché, no hay puntos que mostrar."),
     )
     selector_daltonico(interruptor_daltonico)
-    return dimension, vista, mostrar_cpd and hay_cpd
+    return dimension, mostrar_cpd and hay_cpd
 
 
 def pestana_mapa(
@@ -688,7 +715,7 @@ def pestana_mapa(
         geometrias = cargar_geometrias()
     izquierda, derecha = st.columns([3, 2])
     with izquierda:
-        dimension, vista, mostrar_cpd = _controles_mapa(
+        dimension, mostrar_cpd = _controles_mapa(
             mapa.dimensiones_con_nota(tabla), not existentes.empty
         )
         buscador(tabla)
@@ -702,7 +729,7 @@ def pestana_mapa(
             )
         else:
             puntos = puntos_cpd_existentes(existentes) if mostrar_cpd else None
-            evento = dibujar_mapa(geometrias, tabla, dimension, vista, puntos)
+            evento = dibujar_mapa(geometrias, tabla, dimension, puntos)
             clic = mapa.codigo_de_seleccion(evento.selection)
             if clic is not None and clic != st.session_state.get(CLAVE_ULTIMO_CLIC):
                 _elegir(clic)
@@ -716,4 +743,6 @@ def pestana_mapa(
         if ficha is None:
             st.info(t("Haz clic en un municipio del mapa o búscalo por nombre para ver su ficha."))
         else:
-            mostrar_ficha(ficha, tabla, cpd, ajustes)
+            mostrar_ficha(ficha)
+    if ficha is not None:
+        mostrar_costes_municipio(ficha, tabla, cpd, ajustes)

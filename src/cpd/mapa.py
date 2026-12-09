@@ -61,12 +61,27 @@ RAMPA_DALTONICO: Rampa = (
     (94, 201, 98),
     (253, 231, 37),
 )
-#: Vistas del mapa: (latitud, longitud, zoom).
-VISTAS_MAPA: dict[str, tuple[float, float, float]] = {
-    "Península y Baleares": (39.9, -3.5, 4.9),
-    "Canarias": (28.3, -15.9, 6.4),
-    "España completa": (35.5, -9.0, 4.0),
-}
+#: Vista única del mapa (decisión I24): (latitud, longitud, zoom). Las Canarias se dibujan
+#: desplazadas en un recuadro abajo a la izquierda, como en los mapas del INE.
+#: El zoom inicial es bajo a propósito: deck.gl lo sube hasta que ``LIMITES_MAPA`` llena el
+#: mapa, así que el encuadre de partida (España con el recuadro) se adapta al ancho de pantalla.
+VISTA_INICIAL: tuple[float, float, float] = (38.6, -3.4, 3.0)
+#: Zoom mínimo: con los límites, no deja alejarse más allá de España con el recuadro.
+ZOOM_MINIMO = 3.0
+ZOOM_MAXIMO = 12.0
+#: El mapa no se puede arrastrar fuera de este recuadro ((oeste, sur), (este, norte)).
+LIMITES_MAPA: tuple[tuple[float, float], tuple[float, float]] = ((-11.5, 32.8), (5.0, 44.3))
+#: Provincias canarias (Las Palmas y Santa Cruz de Tenerife): primeros dígitos del código INE.
+PROVINCIAS_CANARIAS = ("35", "38")
+#: Grados que se suman a (longitud, latitud) de Canarias para llevarlas al recuadro, abajo a
+#: la izquierda de la península (las islas van de -18,2 a -13,4 de longitud y de 27,6 a 29,4
+#: de latitud). El recuadro tapa la costa de Marruecos, que no forma parte del análisis.
+DESPLAZAMIENTO_CANARIAS: tuple[float, float] = (7.57, 5.81)
+#: Recuadro de Canarias ya desplazadas: (oeste, sur, este, norte).
+MARCO_CANARIAS: tuple[float, float, float, float] = (-10.8, 33.25, -5.65, 35.45)
+#: Un punto con latitud y longitud por debajo de estas está en Canarias (CPD existentes).
+LATITUD_MAXIMA_CANARIAS = 30.0
+LONGITUD_MAXIMA_CANARIAS = -13.0
 MAX_RESULTADOS_BUSQUEDA = 25
 ESCALA_MINIMA = 1e-9
 TEXTO_EXCLUIDO = "Excluido"
@@ -106,6 +121,43 @@ def leer_geometrias(ruta: Path) -> list[dict[str, Any]]:
         raise FileNotFoundError(f"Falta {ruta.name}: lo genera cpd.etl.geometrias")
     with ruta.open(encoding="utf-8") as fichero:
         return json.load(fichero)["features"]
+
+
+def _desplazar(coordenadas: Any, dx: float, dy: float) -> Any:
+    """Suma ``(dx, dy)`` a cada punto de una lista anidada de coordenadas GeoJSON."""
+    if coordenadas and isinstance(coordenadas[0], (int, float)):
+        return [coordenadas[0] + dx, coordenadas[1] + dy, *coordenadas[2:]]
+    return [_desplazar(c, dx, dy) for c in coordenadas]
+
+
+def es_canarias(codigo_ine: str) -> bool:
+    """El municipio está en una de las dos provincias canarias."""
+    return str(codigo_ine).startswith(PROVINCIAS_CANARIAS)
+
+
+def recolocar_canarias(geometrias: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Copia de las geometrías con Canarias desplazadas al recuadro (el resto, tal cual)."""
+    dx, dy = DESPLAZAMIENTO_CANARIAS
+    return [
+        {**f, "geometry": {**f["geometry"], "coordinates": _desplazar(f["geometry"]["coordinates"], dx, dy)}}
+        if es_canarias(f["properties"][CLAVE])
+        else dict(f)
+        for f in geometrias
+    ]  # fmt: skip
+
+
+def recolocar_punto(latitud: float, longitud: float) -> tuple[float, float]:
+    """(latitud, longitud) de un punto en el mapa: si cae en Canarias, dentro del recuadro."""
+    if latitud < LATITUD_MAXIMA_CANARIAS and longitud < LONGITUD_MAXIMA_CANARIAS:
+        dx, dy = DESPLAZAMIENTO_CANARIAS
+        return latitud + dy, longitud + dx
+    return latitud, longitud
+
+
+def contorno_marco_canarias() -> list[list[float]]:
+    """Rectángulo cerrado (lon, lat) del recuadro de Canarias, para dibujarlo como línea."""
+    oeste, sur, este, norte = MARCO_CANARIAS
+    return [[oeste, sur], [este, sur], [este, norte], [oeste, norte], [oeste, sur]]
 
 
 # --------------------------------------------------------------------------- color

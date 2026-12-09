@@ -75,13 +75,11 @@ def test_el_mapa_dibuja_la_frontera_de_cada_municipio():
 
     from cpd import dashboard_mapa
 
-    capas = json.loads(dashboard_mapa.especificacion_json([_feature("28079")], "Canarias"))[
-        "layers"
-    ]
+    capas = json.loads(dashboard_mapa.especificacion_json([_feature("28079")]))["layers"]
 
-    assert len(capas) == 1
-    assert capas[0]["stroked"] is True
-    assert "properties.borde" in capas[0]["getLineColor"]
+    (municipios,) = [c for c in capas if c["id"] == "municipios"]
+    assert municipios["stroked"] is True
+    assert "properties.borde" in municipios["getLineColor"]
 
 
 def test_el_mapa_del_ranking_anade_los_cpd_existentes_y_acepta_una_vista_propia():
@@ -94,11 +92,15 @@ def test_el_mapa_del_ranking_anade_los_cpd_existentes_y_acepta_una_vista_propia(
     )
     puntos = dashboard_mapa.puntos_cpd_existentes(existentes)
     especificacion = json.loads(
-        dashboard_mapa.especificacion_json([_feature("28079")], (40.0, -3.0, 6.5), puntos)
+        dashboard_mapa.especificacion_json([_feature("28079")], puntos, (40.0, -3.0, 6.5))
     )
 
     assert [p["nombre"] for p in puntos] == ["A"]
-    assert [c["id"] for c in especificacion["layers"]] == ["municipios", "cpd_existentes"]
+    assert [c["id"] for c in especificacion["layers"]] == [
+        "marco_canarias",
+        "municipios",
+        "cpd_existentes",
+    ]
     assert especificacion["initialViewState"]["zoom"] == 6.5
 
 
@@ -109,11 +111,12 @@ def test_ninguna_capa_usa_unidades_en_texto():
     from cpd import dashboard_mapa
 
     puntos = [{"lat": 40.0, "lon": -3.0, "nombre": "A", "texto": "t"}]
-    especificacion = dashboard_mapa.especificacion_json([_feature("28079")], "Canarias", puntos)
+    especificacion = dashboard_mapa.especificacion_json([_feature("28079")], puntos)
 
     assert "@@=pixels" not in especificacion
     assert "@@=meters" not in especificacion
-    assert json.loads(especificacion)["layers"][1]["radiusMaxPixels"] == 8
+    (cpd,) = [c for c in json.loads(especificacion)["layers"] if c["id"] == "cpd_existentes"]
+    assert cpd["radiusMaxPixels"] == 8
 
 
 def test_el_modo_daltonico_cambia_a_viridis_y_la_leyenda_lo_refleja():
@@ -169,7 +172,7 @@ def test_sin_cpd_existentes_no_hay_puntos():
 def test_el_mapa_con_puntos_lleva_la_capa_de_cpd():
     features = [{"type": "Feature", "geometry": None, "properties": {"codigo_ine": "1"}}]
     puntos = [{"lat": 40.0, "lon": -3.0, "nombre": "X", "texto": "CPD"}]
-    especificacion = dashboard_mapa.especificacion_json(features, "Península y Baleares", puntos)
+    especificacion = dashboard_mapa.especificacion_json(features, puntos)
     assert '"cpd_existentes"' in especificacion
 
 
@@ -217,9 +220,7 @@ def test_los_cpd_reales_se_pintan_en_rosa_aurora_con_borde_blanco():
 
     features = [{"type": "Feature", "geometry": None, "properties": {"codigo_ine": "1"}}]
     puntos = [{"lat": 40.0, "lon": -3.0, "nombre": "X", "texto": "CPD"}]
-    capas = json.loads(
-        dashboard_mapa.especificacion_json(features, "Península y Baleares", puntos)
-    )["layers"]
+    capas = json.loads(dashboard_mapa.especificacion_json(features, puntos))["layers"]
     (capa,) = [c for c in capas if c["id"] == "cpd_existentes"]
     assert capa["getFillColor"][:3] == [244, 114, 182]  # estilo.ROSA (#f472b6)
     assert capa["getLineColor"][:3] == [255, 255, 255]
@@ -251,3 +252,43 @@ def test_al_cambiar_de_idioma_el_desplegable_se_traduce_y_conserva_lo_elegido():
     assert desplegable.value == "inmersion"
     assert "Immersion" in desplegable.options
     assert at.session_state["costes_refrigeracion"] == "inmersion"
+
+
+def test_el_mapa_no_deja_alejarse_ni_salir_de_espana():
+    import json
+
+    from cpd import dashboard_mapa, mapa
+
+    vista = json.loads(dashboard_mapa.especificacion_json([_feature("28079")]))["initialViewState"]
+    assert vista["minZoom"] == mapa.ZOOM_MINIMO
+    assert vista["maxBounds"] == [list(esquina) for esquina in mapa.LIMITES_MAPA]
+
+
+def test_canarias_se_dibujan_dentro_de_su_recuadro_y_el_resto_no_se_mueve():
+    from cpd import mapa
+
+    tenerife = {
+        "type": "Feature",
+        "properties": {"codigo_ine": "38038"},
+        "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[-16.3, 28.4], [-16.2, 28.5], [-16.3, 28.4]]],
+        },
+    }
+    madrid = _feature("28079")
+    recolocadas = mapa.recolocar_canarias([tenerife, madrid])
+
+    oeste, sur, este, norte = mapa.MARCO_CANARIAS
+    for lon, lat in recolocadas[0]["geometry"]["coordinates"][0]:
+        assert oeste < lon < este and sur < lat < norte
+    assert recolocadas[1]["geometry"] == madrid["geometry"]
+    assert tenerife["geometry"]["coordinates"][0][0] == [-16.3, 28.4]  # sin tocar el original
+
+
+def test_un_cpd_en_canarias_tambien_va_al_recuadro():
+    from cpd import mapa
+
+    lat, lon = mapa.recolocar_punto(28.1, -15.4)  # Las Palmas
+    oeste, sur, este, norte = mapa.MARCO_CANARIAS
+    assert oeste < lon < este and sur < lat < norte
+    assert mapa.recolocar_punto(40.4, -3.7) == (40.4, -3.7)
