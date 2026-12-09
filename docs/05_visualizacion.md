@@ -1,3 +1,5 @@
+> 🌐 **Castellano** · [English](en/05_visualizacion.md) · [Català](ca/05_visualizacion.md)
+
 # 5. Informe de visualización de datos
 
 ## 5.1 Criterios de diseño
@@ -41,12 +43,13 @@ El dashboard (`streamlit run app.py`) usa **Plotly**, que es interactivo: zoom, 
 
 | Visualización | Tipo | Pregunta que responde | Decisión de diseño |
 |---|---|---|---|
-| Mapa de viabilidad (sección 01 · Explora el mapa) | Mapa coroplético de los 8.132 municipios (pydeck) | ¿Dónde están los mejores municipios? | Cada municipio se pinta con la escala de color de la sección 5.5 (rojo → verde, o *viridis* en modo daltónico) con su frontera; con el interruptor «Ver CPD reales», los CPD existentes aparecen como puntos negros con borde blanco para contrastar con el mercado real; los excluidos, en gris |
+| Mapa de viabilidad (sección 01 · Explora el mapa) | Mapa coroplético de los 8.132 municipios (pydeck) | ¿Dónde están los mejores municipios? | Cada municipio se pinta con la escala de color de la sección 5.5 (rojo → verde, o *viridis* en modo daltónico) con su frontera; con el interruptor «Ver CPD reales», los CPD existentes aparecen como puntos rosa (#f472b6) con borde blanco para contrastar con el mercado real; los excluidos, en gris |
 | Tabla del ranking | Tabla con barras de progreso por dimensión | ¿Por qué un municipio puntúa alto o bajo? ¿Cuánto cambiaría su puesto con otros pesos? | Cada nota de 0 a 100 se ve como una barra, así se comparan dimensiones de un vistazo; punto fuerte y punto débil en texto |
-| Indicadores del simulador | Tarjetas (KPI) | ¿Cuánto consumirá y costará el CPD? ¿Cuánto pesa en la red? | El valor central en grande y el rango optimista-pesimista en la etiqueta, para que la incertidumbre esté siempre a la vista |
+| Indicadores del simulador | Tarjetas (KPI) | ¿Cuánto consumirá y costará el CPD? ¿Cuánto pesa en la red? | El valor central en grande y el rango con el precio bajo y alto en la etiqueta, para que la incertidumbre esté siempre a la vista |
+| Demanda nacional a 10 años (simulador) | Línea con banda del 90 % y línea punteada rosa con el CPD sumado | ¿Cómo evolucionará la demanda y cuánto pesa en ella el CPD? | La banda se dibuja siempre; el peso del CPD se da también en texto porque, en un CPD de 50 MW (0,2 % de la demanda), las dos líneas casi se tocan (decisión I16) |
 | Nota por dimensión | Barras horizontales 0-100 | ¿En qué falla el municipio elegido? | Escala fija de 0 a 100 para que dos municipios sean comparables |
-| Previsiones de energía | Línea con banda sombreada | ¿Cómo evolucionarán la demanda, la punta y el precio? | La banda del 90 % se dibuja siempre: una previsión sin intervalo transmite una falsa seguridad |
-| Calidad de los modelos | Tablas de métricas | ¿Es fiable cada modelo? | Cada modelo junto a sus modelos de referencia ingenuos y, para la punta, junto a la previsión de REE |
+| Previsiones de energía | Línea con banda sombreada | ¿Cómo evolucionarán la demanda, la punta y el precio? | La banda del 90 % se dibuja siempre: una previsión sin intervalo transmite una falsa seguridad. Desde la decisión I14 no están en el dashboard (es para el usuario final) salvo la demanda a 10 años, que vuelve dentro del simulador con la decisión I16; las figuras siguen en esta memoria |
+| Calidad de los modelos | Tablas de métricas | ¿Es fiable cada modelo? | Cada modelo junto a sus modelos de referencia ingenuos y, para la punta, junto a la previsión de REE. Desde la decisión I14 no está en el dashboard (es para el usuario final); las figuras siguen en esta memoria |
 | Conectividad | Notas por dimensión en el radar y en la ficha del mapa | ¿Hay fibra y punto neutro cerca? | La conectividad es una dimensión más de la puntuación (20 %); se ve en el mapa coloreado por esa nota y en el radar de la ficha (sección 5.5) |
 
 ## 5.5 Mapa de municipios y ficha de costes
@@ -64,7 +67,7 @@ La sección «01 · Explora el mapa» incorpora tres visualizaciones del módulo
 
 - Por defecto, **rojo → amarillo → verde** (paleta RdYlGn de ColorBrewer), porque se lee sin leyenda como «menos viable → más viable».
 - La escala se **estira entre el candidato menos viable y el más viable** (hoy, de 22,8 a 80,4), y la leyenda muestra esos dos valores: con una escala fija de 0 a 100, ningún candidato llegaría a los colores de los extremos.
-- **Modo daltónico** (interruptor al principio de la barra lateral, afecta al mapa): cambia a *viridis* (morado → amarillo), perceptualmente uniforme y legible con protanopía, deuteranopía y tritanopía y en escala de grises. El rojo-verde por defecto no lo es, por eso existe el interruptor.
+- **Modo daltónico** (interruptor junto a los controles del mapa): cambia a *viridis* (morado → amarillo), perceptualmente uniforme y legible con protanopía, deuteranopía y tritanopía y en escala de grises. El rojo-verde por defecto no lo es, por eso existe el interruptor.
 - **Fronteras**: cada municipio se perfila con su propio color oscurecido; el ancho crece con el zoom (máximo 1,5 px) para que, a escala de España, las 8.132 fronteras no tapen la escala.
 - Gris para lo excluido, como en 5.1.
 

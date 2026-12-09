@@ -1,3 +1,5 @@
+> 🌐 **Castellano** · [English](en/02_origen_datos.md) · [Català](ca/02_origen_datos.md)
+
 # 2. Informe de origen de datos
 
 Este informe documenta de dónde sale cada dato, cómo se obtiene, con qué frecuencia se actualiza y bajo qué licencia se usa.
@@ -98,11 +100,10 @@ Las demás fuentes de conectividad que descargó Arnau (test de velocidad de la 
 
 | Área | Fuente prevista | Variables del enunciado |
 |---|---|---|
-| Suelo y riesgos | SNCZI (zonas inundables), Catastro | Riesgo de inundación, suelo disponible |
-| Demografía y economía | INE | Envejecimiento y paro (la población, el salario y los estudios ya están) |
+| Suelo y riesgos | Catastro | Suelo disponible (la inundación está preparada en 2.15, a falta de la descarga manual) |
 | Red eléctrica | REE (capacidad de acceso en nudos), CNMC | Capacidad de la red en los nudos (hoy solo se mide la distancia a la subestación) |
 
-Clima (AEMET), agua, conectividad, sismicidad y relieve ya están integrados (apartados 2.2, 2.3 y 2.7 a 2.12).
+Clima (AEMET), agua, conectividad, sismicidad y relieve ya están integrados (apartados 2.2, 2.3 y 2.7 a 2.14).
 
 ## 2.6 Calidad de los datos
 
@@ -154,9 +155,32 @@ Aqueduct mide la subcuenca donde cae el municipio; las grandes ciudades se abast
 | INE, tabla 74959 | Coste unitario del agua (1,09 €/m³, 2024, nacional) | `precio_agua_eur_m3` para los costes | Ídem |
 | MIVAU, Boletín Estadístico | Precio medio del m² de suelo urbano por provincia (media de los trimestres del último año completo) | `precio_suelo_urbano_eur_m2` para los costes; Ceuta y Melilla toman la provincia más cercana | Reutilización de información del sector público con cita |
 
-Código: `src/cpd/etl/renovables.py` y `socioeconomia.py`. No hay fuente abierta del suelo industrial: se usa el suelo urbano y los costes lo corrigen con un factor (sección 4.12). `renovables_ccaa` tiene 19 filas, pero Melilla no llega al almacén porque `dim_territorio` no la incluye (ver 3.7).
+Código: `src/cpd/etl/renovables.py` y `socioeconomia.py`. No hay fuente abierta del suelo industrial: se usa el suelo urbano y los costes lo corrigen con un factor (sección 4.12). `renovables_ccaa` tiene 19 filas y desde la decisión I18 llegan las 19 al almacén (antes Melilla se perdía porque `dim_territorio` no la incluía).
 
 ## 2.12 Mapa de municipios
 
 Código: `src/cpd/etl/geometrias.py`. Parte del mismo GeoJSON de GISCO (LAU 2024) que ya usa `municipios` y lo simplifica de forma topológica (`coverage_simplify`, tolerancia de 300 m en EPSG:3035, 5 decimales) para que los vecinos no tengan huecos ni solapes. Escribe `data/processed/mapa_municipios.geojson` (8.132 polígonos, unos 6 MB; límite de 15 MB) que dibuja la pestaña «Mapa» del dashboard.
 
+## 2.13 Demografía, renta y paro: INE (ADRH) y SEPE
+
+Código: `src/cpd/etl/demografia.py` → `demografia_municipios.parquet` (8.132 filas; decisión I19).
+
+| Fuente | Contenido | Variables | Licencia |
+|---|---|---|---|
+| INE, Atlas de Distribución de Renta de los Hogares, tabla 30832 | Indicadores demográficos por municipio, último año (2024) | `edad_media`, `pct_menor_18`, `pct_65_mas` (envejecimiento) | Reutilización libre citando al INE |
+| INE, ADRH, tabla 30824 | Renta media por municipio (2024) | `renta_neta_persona_eur` (8 municipios sin dato) | Ídem |
+| SEPE, datos abiertos, paro registrado por municipios | Parados registrados de cada mes de 2025 | `paro_registrado` (media de los 12 meses) y `paro_registrado_pct` | Datos abiertos del SEPE, con cita |
+
+- Los CSV del ADRH incluyen distritos y secciones censales y pesan unos 400 MB cada uno. Al descargarlos se guardan solo las filas municipales (unos 35 MB): esa es la zona bruta que queda en `data/raw/ine_adrh`.
+- No hay población activa por municipio, así que la tasa se calcula sobre la población de 18 a 64 años del ADRH: **es un indicador de paro registrado, no la tasa de paro de la EPA**. La mediana es del 6,5 %. En municipios muy pequeños puede superar el 100 %, porque el SEPE asigna parados por domicilio y la población de 18 a 64 es muy baja.
+- El SEPE publica como «<5» los municipios con menos de 5 parados; se toma el punto medio (2,5).
+
+## 2.14 Humedad y viento: AEMET
+
+Salen de los mismos datos diarios de las ~900 estaciones que el clima (2.3), que ya traían la humedad relativa media (`hrMedia`), la velocidad media del viento (`velmedia`) y la racha máxima (`racha`). Muchas estaciones no miden viento, así que cada variable se toma de la estación más cercana que la mide con al menos un 80 % de días con dato, y no de la estación asignada para la temperatura. Variables: `humedad_media_pct`, `viento_medio_ms` y `racha_max_ms` en `clima_municipios.parquet`.
+
+## 2.15 Riesgo de inundación: SNCZI (MITECO)
+
+Código: `src/cpd/etl/inundacion.py` → `inundacion_municipios.parquet`. La variable `pct_inundable_t100` es el % de la superficie del municipio dentro de la lámina de inundación de 100 años de periodo de retorno, el escenario de probabilidad media que usa la normativa de usos del suelo. Un 0 significa que no hay zona inundable **cartografiada**: el SNCZI solo cubre las Áreas de Riesgo Potencial Significativo de Inundación.
+
+**Descarga manual.** El portal de descargas de MITECO pide resolver un CAPTCHA, así que el ETL no puede bajar los ficheros. Hay que descargar a mano `laminasPB-q100.zip` (península y Baleares) y `laminasCanarias-q100.zip` desde la [página de láminas de inundación](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/zi-lamina.html) y dejarlos en `data/raw/snczi/`. Sin ellos, `python -m cpd descargar` avisa, el indicador queda pendiente y la ficha no lo muestra. Licencia: uso libre citando la autoría de MITECO.

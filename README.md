@@ -53,7 +53,7 @@ python -m cpd validar          # validación con CPD reales
 streamlit run app.py           # dashboard con la pestaña Mapa
 ```
 
-El manual completo de instalación y uso está en [`docs/`](docs/).
+El manual completo de instalación y uso está en [`docs/`](docs/), también en inglés ([`docs/en/`](docs/en/)) y en catalán ([`docs/ca/`](docs/ca/)).
 
 ## Estructura
 
@@ -63,7 +63,7 @@ El manual completo de instalación y uso está en [`docs/`](docs/).
 ├── data/             Data Lake y Data Warehouse (no se versionan los datos generados)
 │   └── FUENTES.md    Catálogo de fuentes de datos
 ├── models/           Modelos entrenados y métricas
-├── docs/             Documentación de entrega
+├── docs/             Documentación de entrega (en/ y ca/: traducciones)
 └── .github/          CI y plantillas de PR e issues
 ```
 

@@ -20,6 +20,9 @@ Catálogo de las fuentes que usa la plataforma. La zona bruta está en `data/raw
 | NCSR-02, anejo 1 (BOE-A-2002-19687) | `sismicidad/` | Aceleración sísmica básica `ab` por término municipal | Reutilización con cita del BOE (Ley 37/2007); aviso legal exacto pendiente de verificar | `etl/sismicidad.py` |
 | WRI Aqueduct 4.0 | `agua/` | Estrés hídrico actual y a 2050 por subcuenca; campos sin tope `bws_raw` y `bau50_ws_x_r` (ratio extracciones/recurso) e indicadores `drr_score` (sequía), `iav_score` (variabilidad interanual) y `sev_score` (estacional) | CC BY 4.0 (World Resources Institute) | `etl/agua.py` |
 | MIVAU, Boletín Estadístico | `suelo_precio/` | Precio medio del m² de suelo urbano por provincia (año 2023) | Reutilización de información del sector público, con cita del Ministerio de Vivienda y Agenda Urbana | `etl/socioeconomia.py` |
+| INE, Atlas de Distribución de Renta de los Hogares (tablas 30832 y 30824) | `ine_adrh/` | Edad media, % de menores de 18 y de 65 o más y renta neta por persona de cada municipio (2024); solo las filas municipales | Reutilización libre citando al INE | `etl/demografia.py` |
+| SEPE, paro registrado por municipios | `sepe/` | Parados registrados de cada municipio y mes (2025) | Datos abiertos del SEPE, con cita | `etl/demografia.py` |
+| MITECO, SNCZI, láminas de inundación T = 100 años | `snczi/` | % de superficie inundable de cada municipio. **Descarga manual** (el portal pide CAPTCHA): `laminasPB-q100.zip` y `laminasCanarias-q100.zip` | Uso libre citando la autoría de MITECO | `etl/inundacion.py` |
 
 Notas:
 

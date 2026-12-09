@@ -1,3 +1,5 @@
+> 🌐 **Castellano** · [English](en/07_manual_instalacion.md) · [Català](ca/07_manual_instalacion.md)
+
 # 7. Manual de instalación y despliegue
 
 ## 7.1 Requisitos
@@ -52,7 +54,7 @@ El fichero `.env` está en `.gitignore`: la clave **nunca** se sube al repositor
 
 ```bash
 python -m cpd -v descargar         # 1. ETL: REE, municipios, transporte, AEMET y territorio → data/raw → data/processed (10-20 min la primera vez; el territorio añade OpenStreetMap, el relieve y el agua)
-python -m cpd warehouse            # 2. Carga del Data Warehouse DuckDB (segundos)
+python -m cpd warehouse            # 2. Carga del Data Warehouse DuckDB (segundos); de él leen la puntuación, los costes y el dashboard
 python -m cpd entrenar consumo     # 3. Validación y entrenamiento de los modelos de demanda (~2-5 min)
 python -m cpd entrenar punta       #    Modelo de potencia punta y comparación con REE (~3-6 min)
 python -m cpd puntuar              # 5. Puntuación de viabilidad de cada municipio (segundos)

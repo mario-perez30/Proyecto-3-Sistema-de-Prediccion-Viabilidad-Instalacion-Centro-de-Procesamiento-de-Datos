@@ -1,3 +1,5 @@
+> 🌐 **Castellano** · [English](en/04_analisis_datos.md) · [Català](ca/04_analisis_datos.md)
+
 # 4. Informe de análisis de los datos
 
 Análisis exploratorio de la demanda y el precio de la electricidad en España, y desarrollo y validación de los modelos predictivos. Las figuras y cifras se regeneran con `python scripts/informe_analisis.py` (resumen numérico en `docs/figuras/resumen_analisis.json`).
@@ -596,6 +598,7 @@ Comprobación de orden de magnitud: el CAPEX central de un hyperscale de 100 MW 
 - Los salarios, el agua y los peajes se mantienen constantes (solo el alquiler sube con el IPC) y el agua tiene un único precio nacional, así que el estrés hídrico se refleja en los avisos y en la puntuación, no en el OPEX.
 - La fotovoltaica usa unas horas equivalentes únicas para toda España y no vende excedentes.
 - El suelo industrial no tiene fuente abierta: se usa el precio del suelo urbano con un factor de 0,5.
+- El **ROI** del dashboard usa por defecto un ingreso todo incluido de 220 €/kW/mes por kW de TI vendido (alquiler mayorista de colocation de unos 130 €/kW/mes más la energía repercutida, porque el OPEX del modelo incluye la energía). Es un orden de magnitud: con 140 €/kW/mes, el alquiler sin energía, el CPD no se recuperaría nunca. El usuario lo cambia en la barra lateral.
 
 ## 4.13 Validación con CPD reales: clasificador y SHAP (M4)
 
@@ -608,11 +611,11 @@ Complementa la validación por percentiles de 4.9 con un modelo de aprendizaje a
 | Regresión logística | Sí | Modelo lineal de referencia, interpretable y estable con pocos positivos |
 | Random Forest | Sí | Captura no linealidades sin escalar; hojas de al menos 5 muestras |
 | Gradient boosting (HGB) | Sí | Alternativa de árboles potenciados |
-
-El modelo de referencia se elige con un criterio fijado de antemano: el **mejor PR-AUC espacial agrupado** (con la etiqueta ampliada, el Random Forest). Para SHAP se usa el mejor modelo de **árboles** (admite `TreeExplainer` exacto).
 | `DummyClassifier` (prevalencia) | Sí, como suelo | Fija el nivel de «no saber nada» |
 | Redes neuronales | No | Con tan pocos positivos sobreajustarían y serían opacas |
 | Búsqueda de hiperparámetros | No | Con pocos positivos elegirlos por validación cruzada sobreajusta; se fijan de antemano |
+
+El modelo de referencia se elige con un criterio fijado de antemano: el **mejor PR-AUC espacial agrupado** (con la etiqueta ampliada, el Random Forest). Para SHAP se usa el mejor modelo de **árboles** (admite `TreeExplainer` exacto).
 
 **Etiqueta**: `hay_cpd`, si el municipio contiene al menos un centro de datos. La lista (`src/cpd/etl/centros_datos.py`) **une PeeringDB (69) con OpenStreetMap**: los elementos `telecom=data_center` y `building=data_center` (98 elementos, consulta Overpass del 03-12-2026, licencia ODbL), descartando los de OSM que están a menos de 500 m de uno de PeeringDB (22). Quedan **145 centros**, de los que 99 se asignan a municipios españoles (los otros 46 están fuera: Portugal, Francia, Andorra). Se amplió porque PeeringDB solo recoge centros de colocación y con 34 positivos las métricas tenían mucha varianza. Cada instalación se asigna al municipio cuyo contorno la contiene y, si cae fuera de todos (costa, límite simplificado), al de centroide más cercano a menos de 10 km; si no, queda sin asignar.
 
@@ -662,6 +665,8 @@ Por dimensión (ROC-AUC), las que mejor separan los municipios con CPD son trans
 **Lectura honesta.** Con más CPD y más variados, el modelo de aprendizaje automático **mantiene la señal**, pero la puntuación encaja **peor** que con los 69 de PeeringDB: ROC-AUC de 0,90 a 0,87 y recall del top 100 del 27 % al 18 %. Era esperable: los pesos de la puntuación se revisaron con esos 69 centros de colocación, mientras que los CPD corporativos y públicos que añade OpenStreetMap se reparten de otra forma. Por eso esta es **la validación menos circular de las dos**: la etiqueta ya no es la misma con la que se eligieron los pesos.
 
 ![Contraste con la puntuación](figuras/13_validacion_contraste.png)
+
+**En el dashboard (decisión I17).** La probabilidad fuera de muestra del Random Forest con la partición espacial (cada municipio la recibe de un modelo que no ha visto su comunidad) se guarda en `models/validacion/probabilidad_municipios.csv` y se muestra como **parecido al mercado**: su percentil entre los 8.132 municipios. El 90 % de los municipios con CPD está por encima de 90 (mediana 98,9) y el resto, en torno a 50. La ficha lo cruza con la nota: con nota de 7 o más y parecido de 90 o más, «zona consolidada»; con buena nota y parecido menor, «posible oportunidad». Entre los 1.293 candidatos hay 273 del primer grupo y 119 del segundo (por ejemplo Guadarrama, nota 8,0 y parecido 73). La nota (calificación 1-10) no entra en el clasificador: sería una fuga y el contraste dejaría de ser independiente.
 
 ### Limitaciones
 

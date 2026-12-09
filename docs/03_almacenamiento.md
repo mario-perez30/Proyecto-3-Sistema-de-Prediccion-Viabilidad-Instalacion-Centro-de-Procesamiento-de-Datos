@@ -1,3 +1,5 @@
+> 🌐 **Castellano** · [English](en/03_almacenamiento.md) · [Català](ca/03_almacenamiento.md)
+
 # 3. Sistema de gestión y almacenamiento de datos
 
 ## 3.1 Visión general
@@ -55,7 +57,7 @@ Las zonas generadas no se suben al repositorio (`.gitignore`): se regeneran con 
 | `dim_fecha` | Un día | `fecha_id` (AAAAMMDD), `fecha`, `anio`, `trimestre`, `mes`, `dia`, `dia_semana` (0 = lunes), `nombre_dia`, `fin_de_semana`, `festivo`, `nombre_festivo` |
 | `dim_territorio` | Un territorio | `territorio_id`, `codigo` (ES, AN, CT…), `nombre`, `nivel` (`nacional`, `ccaa`, `provincia`, `municipio`) |
 
-`dim_territorio` admite el nivel `municipio` para que los módulos territoriales (conectividad, agua, clima…) añadan sus hechos con la misma dimensión, usando el código INE como `codigo`.
+`dim_territorio` tiene España, las 19 comunidades y las 52 provincias (72 filas). Las comunidades salen de la demanda de REE y de los municipios, para que Melilla esté aunque REE no publique su demanda. Admite también el nivel `municipio`, aunque los municipios tienen su propia dimensión (`dim_municipio`).
 
 ### Hechos
 
@@ -65,8 +67,8 @@ Las zonas generadas no se suben al repositorio (`.gitignore`): se regeneran con 
 | `fact_demanda_mensual` | Mes × comunidad autónoma | `demanda_mwh` |
 | `fact_precio_horario` | Hora (UTC) | `precio_spot_eur_mwh`, `pvpc_eur_mwh` |
 | `fact_temperatura_diaria` | Día × territorio (nacional ponderada y estación de cada comunidad) | `tmed`, `tmax`, `tmin`, `grados_dia_frio`, `grados_dia_calor` |
-| `dim_municipio` | Municipio (código INE) | Nombre, provincia, comunidad (`ccaa_id` → `dim_territorio`), población, crecimiento, superficie, densidad y coordenadas |
-| `fact_clima_municipio` | Municipio | Estación de AEMET más cercana y su distancia, temperatura media, máxima de verano, días ≥ 35 °C, grados-día de refrigeración y máxima absoluta |
+| `dim_municipio` | Municipio (código INE) | Nombre; jerarquía desnormalizada (`cpro`, `provincia`, `codigo_ccaa`, `ccaa`) y claves `provincia_id` y `ccaa_id` → `dim_territorio`; población, crecimiento, superficie, densidad y coordenadas |
+| `fact_clima_municipio` | Municipio | Estación de AEMET más cercana y su distancia, temperatura media, máxima de verano, días ≥ 35 °C, grados-día de refrigeración y máxima absoluta; humedad media, viento medio y racha máxima de la estación más cercana que los mide (I19) |
 | `fact_transporte_municipio` | Municipio | Distancia a la salida de autovía más cercana; aeropuerto con vuelos regulares más cercano (código IATA y nombre) y su distancia |
 | `fact_demanda_horaria` | Hora (UTC), sistema peninsular, desde 2019 | `demanda_mw` (media de la hora), `demanda_max_mw` (punta de 5 minutos), `demanda_prevista_ree_mw` |
 
@@ -77,6 +79,7 @@ Las zonas generadas no se suben al repositorio (`.gitignore`): se regeneran con 
 | `vw_precio_diario` | Precio medio, mínimo y máximo de cada día con atributos de calendario |
 | `vw_demanda_mensual_nacional` | Demanda nacional agregada por mes |
 | `vw_punta_diaria` | Punta, hora punta, valle, media y nº de horas con dato de cada día (`horas` < 23 = día incompleto en la fuente) |
+| `vw_indicadores_municipio` | Una fila por municipio con todos sus indicadores (los hechos por municipio, los datos de su comunidad y su provincia y el último precio del agua). Es lo que leen la puntuación, los costes, la validación y el dashboard (`cpd.territorio.cargar_indicadores`, decisión I18) |
 
 ### Restricciones de integridad
 
@@ -156,9 +159,15 @@ flowchart LR
 | `fact_relieve_municipio` | Municipio | Pendiente media y % de terreno llano | 8.132 |
 | `fact_sismicidad_municipio` | Municipio | Aceleración sísmica básica y si figura en el anejo 1 | 8.132 |
 | `fact_agua_municipio` | Municipio | Estrés hídrico actual, a 2050, categoría y marca de imputación; ratio extracciones/recurso e índice de estrés sin tope (actual y 2050); riesgo de sequía, variabilidad interanual y estacional | 8.132 |
-| `fact_renovables_ccaa` | Año × comunidad | `pct_renovable` | 18 |
+| `fact_demografia_municipio` | Municipio | Edad media, % de menores de 18 y de 65 o más, renta neta por persona (INE, ADRH), paro registrado medio y su % sobre la población de 18 a 64 (SEPE) | 8.132 |
+| `fact_inundacion_municipio` | Municipio | % de la superficie en la lámina de inundación de 100 años (SNCZI); solo si se han descargado las láminas a mano (2.15) | 0 hasta la descarga |
+| `fact_renovables_ccaa` | Año × comunidad | `pct_renovable` | 19 |
+| `fact_socioeconomia_ccaa` | Comunidad | Salario medio (y si está imputado) y % de población con estudios superiores | 19 |
+| `fact_suelo_provincia` | Provincia | Precio del suelo urbano (€/m²) y si está imputado | 52 |
+| `fact_precio_agua` | Año | Precio del agua (€/m³, INE) | 1 |
+| `dim_cpd_existente` | CPD real | Fuente (PeeringDB u OpenStreetMap), nombre, operador y coordenadas | 145 |
 
-Las cinco primeras tienen como clave primaria `codigo_ine` con clave foránea a `dim_municipio`; `fact_renovables_ccaa` apunta a `dim_territorio`. Tiene 18 filas y no 19 porque `dim_territorio` no incluye Melilla. Las demás tablas del módulo (salario, estudios, precio del suelo y del agua) no se cargan en el almacén: las usan los costes y la puntuación desde `data/processed`.
+Las cinco primeras tienen como clave primaria `codigo_ine` con clave foránea a `dim_municipio`; las de comunidad y provincia apuntan a `dim_territorio`. Desde la decisión I18 se cargan todas las tablas de `data/processed` que usan la puntuación y los costes, y la vista `vw_indicadores_municipio` las une.
 
 La carga sigue siendo idempotente y las tablas que falten en `data/processed` se omiten.
 
@@ -178,5 +187,5 @@ consultar("""
 | Carpeta | Contenido | Se genera con |
 |---|---|---|
 | `models/costes/` | `costes_<preset>.csv` (una fila por municipio) y `resumen.json` | `python -m cpd costes` |
-| `models/validacion/` | `metricas.json` de la validación con CPD reales | `python -m cpd validar` |
+| `models/validacion/` | `metricas.json` de la validación con CPD reales y `probabilidad_municipios.csv` (parecido al mercado de cada municipio, decisión I17) | `python -m cpd validar` |
 

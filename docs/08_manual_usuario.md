@@ -1,3 +1,5 @@
+> 🌐 **Castellano** · [English](en/08_manual_usuario.md) · [Català](ca/08_manual_usuario.md)
+
 # 8. Manual de usuario final
 
 Este manual explica cómo usar la plataforma una vez instalada (ver el [manual de instalación](07_manual_instalacion.md)).
@@ -140,17 +142,19 @@ Se abre en el navegador en `http://localhost:8501`. Para cerrarlo, pulsa Ctrl+C 
 
 ### Uso paso a paso
 
-1. **Describe el CPD** en la barra lateral: potencia TI (por ejemplo 50 MW), PUE (1,3 es habitual en un CPD moderno), factor de carga y, si los conoces, los peajes y cargos de tu tarifa (€/MWh).
-2. **Ajusta los filtros**: habitantes mínimos del municipio (5.000 por defecto) y, si solo te interesa la península, marca "Solo sistema peninsular". Para buscar **dentro de una zona**, elige una o varias comunidades o provincias; si lo dejas vacío, busca en toda España.
-3. **Ajusta los pesos** si quieres dar más importancia a un criterio. Los pesos se normalizan solos: no hace falta que sumen 1.
+1. **Describe el CPD** arriba de la barra lateral: elige un *tamaño de referencia* (edge, empresa o hyperscale) y ajusta la potencia TI (por ejemplo 50 MW). El PUE (toma el típico de la refrigeración elegida: 1,50 con aire, 1,08 con inmersión; se puede retocar), el factor de carga, el Tier y la refrigeración están en el bloque plegado **Detalles técnicos del CPD**.
+2. **Elige la zona** (comunidades o provincias; vacío = toda España). En el bloque plegado **Filtros** están los habitantes mínimos del municipio (5.000 por defecto) y a 50 km, y "Solo sistema peninsular".
+3. **Ajusta los pesos** en el bloque **Pesos de la nota** si quieres dar más importancia a un criterio. Los pesos se normalizan solos: no hace falta que sumen 1. El botón **Restablecer pesos** vuelve a los de por defecto.
 4. Baja hasta **02 · Los mejores municipios** (o usa la barra de navegación de arriba) y mira la tabla. Con el control deslizante eliges cuántos municipios ver; con el botón descargas todos en CSV.
-5. En **03 · Simulador de costes**, escribe o elige un municipio. Verás su puntuación, el consumo y el coste anual del CPD (con el rango entre el escenario optimista y el pesimista), su peso en la red, su clima y la distancia a la autovía y al aeropuerto más cercanos. En "Comparar con" añade otros municipios para verlos lado a lado.
-6. En **04 · Energía** y **05 · Calidad de los modelos** tienes las previsiones y la fiabilidad de cada modelo.
+5. En **03 · Simulador de costes**, escribe o elige un municipio. Verás su puntuación, el consumo y el coste de la energía del primer año (con el rango entre el precio bajo y el alto previstos; es la misma cifra que la partida «Energía» de la ficha del mapa), su peso en la red, su clima y la distancia a la autovía y al aeropuerto más cercanos. En "Comparar con" añade otros municipios para verlos lado a lado. Al final, el gráfico de la **demanda eléctrica nacional a 10 años** muestra la previsión con su intervalo y la misma demanda sumando el CPD.
+6. Para cambiar el **idioma** (Castellano, English o Català), usa el selector de arriba del todo de la barra lateral: se conserva todo lo que hayas elegido.
 
 ### Cómo interpretar los resultados
 
 - La **nota** va de 1 a 10 en medios puntos y sale de una puntuación 0-100 (visible en la tabla del ranking y al pasar el ratón por la nota de la ficha). Es relativa: compara cada municipio con el resto de candidatos, no es una probabilidad de éxito.
 - Mira el **rango de puestos** además del puesto: «entre el 458º y el 641º» indica dónde quedaría el municipio si los pesos cambiaran un poco. Dos municipios con la misma nota o con rangos que se solapan no se distinguen de verdad.
+- El **parecido al mercado** (0-100) dice cuánto se parece el municipio a los que ya tienen un CPD, según el modelo de aprendizaje automático de la validación. No es otra nota: mide dónde está hoy el mercado. Una nota alta con un parecido bajo puede ser una oportunidad (sitio bueno donde aún no hay competencia) o un aviso (algo que la nota no ve, como la capacidad de la red).
+- El bloque **Contexto del municipio** da datos que no entran en la nota pero ayudan a valorar el sitio: zona inundable de 100 años (con aviso si supera el 5 % del término), humedad media, racha máxima de viento, paro registrado, población de 65 años o más y renta por persona. Pasa el ratón por cada dato para ver su fuente.
 - Si eliges una **zona**, la nota se recalcula solo con sus municipios: un 85 en Andalucía y un 85 en Madrid no significan lo mismo.
 - Las distancias de **transporte** son en línea recta desde el centroide del municipio, no por carretera. Conviene comprobar el acceso real de la parcela.
 - Un municipio **excluido** no aparece en el ranking; en el simulador se indica el motivo.
@@ -160,9 +164,9 @@ Se abre en el navegador en `http://localhost:8501`. Para cerrarlo, pulsa Ctrl+C 
 
 ### Mapa y costes
 
-La sección **01 · Explora el mapa** es la entrada principal. El dashboard es una sola página: la barra de navegación fija de arriba lleva a cada sección. Con el interruptor **Ver CPD reales** se pintan encima los CPD de PeeringDB (puntos negros); un clic en uno de ellos no cambia el municipio elegido.
+La sección **01 · Explora el mapa** es la entrada principal. El dashboard es una sola página: la barra de navegación fija de arriba lleva a cada sección. Con el interruptor **Ver CPD reales** se pintan encima los CPD de PeeringDB (puntos rosa); un clic en uno de ellos no cambia el municipio elegido.
 
-1. En la barra lateral, apartado **Costes (CAPEX y OPEX)**, elige un *tamaño de referencia* (edge de 1 MW, empresa de 10 MW o hyperscale de 100 MW): rellena la potencia, el factor de carga, el nivel Tier y la refrigeración. Puedes cambiar cada uno después. Elige si el suelo se **compra** (entra en el CAPEX) o se **alquila** (entra en el OPEX), la vida útil y, si quieres ver el efecto de una crisis de precios, marca el escenario tipo 2022.
-2. En el mapa elige cómo colorear (nota global de 1 a 10 o la nota 0-100 de una dimensión, por ejemplo conectividad) y la vista (Península y Baleares, Canarias o España completa). El color va de rojo (menos viable) a verde (más viable), con la leyenda encima del mapa; gris es un municipio excluido por los filtros. Si distingues mal el rojo y el verde, activa **Modo daltónico** al principio de la barra lateral: el mapa pasa a una escala de morado a amarillo.
-3. Haz **clic en un municipio** o búscalo por nombre. A la derecha aparece su ficha: nota de 1 a 10, puesto y rango de puestos si cambian los pesos, el radar de dimensiones, el CAPEX y el OPEX anual con su rango (de optimista a pesimista), el desglose por partidas y el OPEX año a año.
+1. En la barra lateral, elige un *tamaño de referencia* (edge de 1 MW, empresa de 10 MW o hyperscale de 100 MW): rellena la potencia, el factor de carga, el nivel Tier y la refrigeración. Puedes cambiar cada uno después en **Detalles técnicos del CPD**. En el bloque **Costes** elige si el suelo se **compra** (entra en el CAPEX) o se **alquila** (entra en el OPEX), la vida útil el **ingreso por alquiler de potencia** (€/kW/mes, precio todo incluido por kW de TI vendido; 0 = sin ingresos) para calcular el retorno de la inversión y, si quieres ver el efecto de una crisis de precios, marca el escenario tipo 2022.
+2. En el mapa elige cómo colorear (nota global de 1 a 10 o la nota 0-100 de una dimensión, por ejemplo conectividad) y la vista (Península y Baleares, Canarias o España completa). El color va de rojo (menos viable) a verde (más viable), con la leyenda encima del mapa; gris es un municipio excluido por los filtros. Si distingues mal el rojo y el verde, activa **Modo daltónico** junto a los controles del mapa: el mapa pasa a una escala de morado a amarillo.
+3. Haz **clic en un municipio** o búscalo por nombre. A la derecha aparece su ficha: nota de 1 a 10, puesto y rango de puestos si cambian los pesos, el radar de dimensiones, el CAPEX y el OPEX anual con su rango (de optimista a pesimista), el desglose por partidas y el OPEX año a año. Debajo están el **retorno de la inversión** (ROI en la vida útil y años para recuperar el CAPEX) y los **recursos** del CPD: energía y agua al año, plantilla, parcela, racks y servidores.
 4. Lee los **avisos de encaje**: indican, por ejemplo, que la subestación de 400 kV está lejos para un CPD grande o que hay riesgo hídrico con refrigeración evaporativa.

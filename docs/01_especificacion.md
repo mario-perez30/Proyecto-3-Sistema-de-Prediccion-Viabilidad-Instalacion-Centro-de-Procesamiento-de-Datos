@@ -1,3 +1,5 @@
+> 🌐 **Castellano** · [English](en/01_especificacion.md) · [Català](ca/01_especificacion.md)
+
 # 1. Especificación del proyecto
 
 ## 1.1 Contexto

@@ -28,6 +28,8 @@ DOCS = RAIZ / "docs"
 SALIDA = DOCS / "entrega" / "Proyecto3_Documentacion.docx"
 AZUL = RGBColor(0x1F, 0x4E, 0x79)
 
+SELECTOR_IDIOMA = "> 🌐"  # enlaces a las traducciones: no van en el Word
+
 INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|!?\[[^\]]*\]\([^)]+\))")
 
 
@@ -194,7 +196,9 @@ def generar(salida: Path = SALIDA) -> Path:
 
     for fichero in sorted(DOCS.glob("[0-9][0-9]_*.md")):
         documento.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
-        convertir_markdown(documento, fichero.read_text(encoding="utf-8"), fichero.parent)
+        lineas = fichero.read_text(encoding="utf-8").splitlines()
+        texto = "\n".join(x for x in lineas if not x.startswith(SELECTOR_IDIOMA))
+        convertir_markdown(documento, texto, fichero.parent)
 
     salida.parent.mkdir(parents=True, exist_ok=True)
     documento.save(salida)
