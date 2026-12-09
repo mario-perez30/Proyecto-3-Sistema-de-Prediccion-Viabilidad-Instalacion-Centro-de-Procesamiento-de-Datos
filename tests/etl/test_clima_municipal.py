@@ -92,3 +92,51 @@ def test_inventario_usa_cache(tmp_path):
     tabla = aemet.inventario(cliente)
     assert tabla.loc[0, "altitud"] == 667
     assert tabla.loc[0, "lon"] == pytest.approx(-3.678, abs=1e-3)
+
+
+def test_a_tabla_lee_humedad_viento_y_racha_con_coma_decimal():
+    filas = [
+        {"fecha": "2024-01-01", "indicativo": "X", "tmed": "10,0", "hrMedia": "71",
+         "velmedia": "2,5", "racha": "14,7"},
+        {"fecha": "2024-01-02", "indicativo": "X", "tmed": "11,0"},
+    ]  # fmt: skip
+
+    tabla = aemet.a_tabla(filas)
+
+    assert tabla.loc[0, ["hr_media", "velmedia", "racha"]].tolist() == [71.0, 2.5, 14.7]
+    assert tabla.loc[1, ["hr_media", "velmedia", "racha"]].isna().all()
+
+
+def test_humedad_y_viento_solo_de_estaciones_con_cobertura_suficiente():
+    completa = _diarios("COMPLETA", 15.0, 20.0).assign(hr_media=60.0, velmedia=3.0, racha=20.0)
+    completa.loc[100, "racha"] = 35.0
+    sin_viento = _diarios("SIN_VIENTO", 15.0, 20.0).assign(hr_media=80.0, velmedia=None, racha=None)
+
+    resumen = clima_municipal.resumen_humedad_viento(pd.concat([completa, sin_viento])).set_index(
+        "indicativo"
+    )
+
+    assert resumen.loc["COMPLETA", "humedad_media_pct"] == 60.0
+    assert resumen.loc["COMPLETA", "racha_max_ms"] == 35.0
+    assert resumen.loc["SIN_VIENTO", "humedad_media_pct"] == 80.0
+    assert pd.isna(resumen.loc["SIN_VIENTO", "viento_medio_ms"])
+
+
+def test_cada_variable_sale_de_la_estacion_mas_cercana_que_la_mide():
+    municipios = pd.DataFrame({"codigo_ine": ["00001"], "lat": [40.0], "lon": [-3.0]})
+    estaciones = pd.DataFrame(
+        {
+            "indicativo": ["CERCA", "LEJOS"],
+            "lat": [40.01, 41.0],
+            "lon": [-3.0, -3.0],
+            "humedad_media_pct": [55.0, 70.0],
+            "viento_medio_ms": [None, 4.0],  # la cercana no mide viento
+            "racha_max_ms": [None, 30.0],
+        }
+    )
+
+    asignado = clima_municipal.asignar_humedad_viento(municipios, estaciones).iloc[0]
+
+    assert asignado["humedad_media_pct"] == 55.0
+    assert asignado["viento_medio_ms"] == 4.0
+    assert asignado["racha_max_ms"] == 30.0

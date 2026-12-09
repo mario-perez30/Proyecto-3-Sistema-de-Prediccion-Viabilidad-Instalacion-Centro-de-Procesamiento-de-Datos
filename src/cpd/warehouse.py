@@ -13,7 +13,14 @@ Esquema (ampliable por el resto de módulos con nuevas dimensiones y hechos)::
                           │
                       fact_precio_horario
 
-Vistas de apoyo: ``vw_precio_diario``, ``vw_demanda_mensual_nacional`` y ``vw_punta_diaria``.
+Los municipios (``dim_municipio``) cuelgan de su provincia y su comunidad en ``dim_territorio``
+y tienen una tabla de hechos por fuente (clima, transporte, conectividad, infraestructura,
+relieve, sismicidad y agua). Los datos por comunidad (renovables, socioeconomía), por provincia
+(precio del suelo) y nacionales (precio del agua) tienen su propia tabla.
+
+Vistas de apoyo: ``vw_precio_diario``, ``vw_demanda_mensual_nacional``, ``vw_punta_diaria`` y
+``vw_indicadores_municipio``: una fila por municipio con todos sus indicadores, que es lo que
+leen la puntuación, los costes, la validación y el dashboard (``cpd.territorio``).
 """
 
 from __future__ import annotations
@@ -116,6 +123,34 @@ def construir_dim_fecha(desde: pd.Timestamp, hasta: pd.Timestamp) -> pd.DataFram
     )
 
 
+def _leer_opcional(origen: Path, nombre: str) -> pd.DataFrame | None:
+    ruta = origen / f"{nombre}.parquet"
+    return pd.read_parquet(ruta) if ruta.exists() else None
+
+
+def construir_dim_territorio(
+    demanda_ccaa: pd.DataFrame | None, municipios: pd.DataFrame | None
+) -> pd.DataFrame:
+    """España, sus comunidades y sus provincias, con clave sustituta ``territorio_id``.
+
+    Las comunidades salen de la demanda de REE y de los municipios: REE no publica la demanda
+    de Melilla, pero Melilla tiene municipio y % renovable, así que debe estar.
+    """
+    comunidades: dict[str, str] = {}
+    provincias: dict[str, str] = {}
+    if municipios is not None:
+        comunidades |= dict(zip(municipios["codigo_ccaa"], municipios["ccaa"], strict=True))
+        provincias |= dict(zip(municipios["cpro"], municipios["provincia"], strict=True))
+    if demanda_ccaa is not None:  # con el nombre de REE si está en las dos fuentes
+        comunidades |= dict(zip(demanda_ccaa["codigo_ccaa"], demanda_ccaa["ccaa"], strict=True))
+    filas = [("ES", "España", "nacional")]
+    filas += [(c, comunidades[c], "ccaa") for c in sorted(comunidades)]
+    filas += [(c, provincias[c], "provincia") for c in sorted(provincias)]
+    dim = pd.DataFrame(filas, columns=["codigo", "nombre", "nivel"])
+    dim.insert(0, "territorio_id", range(1, len(dim) + 1))
+    return dim
+
+
 def _fecha_id(fechas: pd.Series) -> pd.Series:
     return fechas.dt.strftime("%Y%m%d").astype(int)
 
@@ -144,13 +179,7 @@ def construir(
     fin = max(demanda["fecha"].max(), precios["fecha_hora"].max())
     dim_fecha = construir_dim_fecha(inicio, fin)
 
-    territorios = [("ES", "España", "nacional")]
-    if ccaa is not None:
-        territorios += sorted(
-            set(zip(ccaa["codigo_ccaa"], ccaa["ccaa"], ["ccaa"] * len(ccaa), strict=True))
-        )
-    dim_territorio = pd.DataFrame(territorios, columns=["codigo", "nombre", "nivel"])
-    dim_territorio.insert(0, "territorio_id", range(1, len(dim_territorio) + 1))
+    dim_territorio = construir_dim_territorio(ccaa, _leer_opcional(origen, "municipios"))
     id_territorio = dict(
         zip(dim_territorio["codigo"], dim_territorio["territorio_id"], strict=True)
     )
@@ -205,6 +234,7 @@ def construir(
                     "INSERT INTO fact_transporte_municipio SELECT * FROM transporte_municipio_df"
                 )
             _cargar_territorio(con, origen, id_territorio)
+            crear_vista_indicadores(con)
         horaria = _hechos_demanda_horaria(origen, dim_fecha)
         if horaria is not None:
             con.execute(ESQUEMA_DEMANDA_HORARIA)
@@ -226,10 +256,15 @@ ESQUEMA_MUNICIPIO = """
 CREATE TABLE dim_municipio (
     codigo_ine     VARCHAR PRIMARY KEY,   -- 5 cifras: provincia + municipio
     nombre         VARCHAR NOT NULL,
+    -- Jerarquía desnormalizada (códigos y nombres) y claves de dim_territorio
+    cpro           VARCHAR NOT NULL,
     provincia      VARCHAR,
+    codigo_ccaa    VARCHAR NOT NULL,
+    ccaa           VARCHAR,
+    provincia_id   INTEGER REFERENCES dim_territorio (territorio_id),
     ccaa_id        INTEGER REFERENCES dim_territorio (territorio_id),
-    poblacion      INTEGER,
-    poblacion_hace_10 INTEGER,
+    poblacion      BIGINT,
+    poblacion_hace_10 DOUBLE,             -- vacío si el municipio no existía hace 10 años
     crecimiento_10a_pct DOUBLE,
     superficie_km2 DOUBLE,
     densidad_hab_km2 DOUBLE,
@@ -249,10 +284,14 @@ def _dim_municipio(origen: Path, id_territorio: dict[str, int]) -> pd.DataFrame 
         {
             "codigo_ine": tabla["codigo_ine"],
             "nombre": tabla["nombre"],
+            "cpro": tabla["cpro"],
             "provincia": tabla["provincia"],
+            "codigo_ccaa": tabla["codigo_ccaa"],
+            "ccaa": tabla["ccaa"],
+            "provincia_id": tabla["cpro"].map(id_territorio).astype("Int64"),
             "ccaa_id": tabla["codigo_ccaa"].map(id_territorio).astype("Int64"),
             "poblacion": tabla["poblacion"].astype("Int64"),
-            "poblacion_hace_10": tabla["poblacion_hace_10"].astype("Int64"),
+            "poblacion_hace_10": tabla["poblacion_hace_10"],
             "crecimiento_10a_pct": tabla["crecimiento_10a_pct"],
             "superficie_km2": tabla["superficie_km2"],
             "densidad_hab_km2": tabla["densidad_hab_km2"],
@@ -273,7 +312,10 @@ CREATE TABLE fact_clima_municipio (
     tmax_media_verano DOUBLE,
     dias_calor_35  DOUBLE,                -- días al año con máxima >= 35 °C
     grados_dia_refrigeracion DOUBLE,      -- suma anual de max(0, tmed - 21)
-    tmax_absoluta  DOUBLE
+    tmax_absoluta  DOUBLE,
+    humedad_media_pct DOUBLE,             -- de la estación más cercana que mide humedad
+    viento_medio_ms DOUBLE,               -- de la estación más cercana que mide viento
+    racha_max_ms   DOUBLE
 );
 """
 
@@ -281,7 +323,18 @@ CREATE TABLE fact_clima_municipio (
 def _clima_municipio(origen: Path) -> pd.DataFrame | None:
     """Clima reciente de cada municipio (estación de AEMET más cercana)."""
     ruta = origen / "clima_municipios.parquet"
-    return pd.read_parquet(ruta) if ruta.exists() else None
+    if not ruta.exists():
+        return None
+    # Las tablas anteriores a la humedad y el viento (I19) se cargan con esas columnas vacías
+    return pd.read_parquet(ruta).reindex(columns=COLUMNAS_FACT_CLIMA)
+
+
+#: Columnas de ``fact_clima_municipio`` en el orden del ``CREATE TABLE``.
+COLUMNAS_FACT_CLIMA = [
+    linea.split()[0]
+    for linea in ESQUEMA_CLIMA_MUNICIPIO.strip().splitlines()[1:-1]
+    if linea.strip() and not linea.strip().startswith("--")
+]
 
 
 ESQUEMA_TRANSPORTE_MUNICIPIO = """
@@ -359,6 +412,25 @@ ESQUEMAS_TERRITORIO: dict[str, tuple[str, str]] = {
         variabilidad_estacional DOUBLE    -- 0-5
         """,
     ),
+    "fact_demografia_municipio": (
+        "demografia_municipios",
+        """
+        codigo_ine             VARCHAR PRIMARY KEY REFERENCES dim_municipio (codigo_ine),
+        edad_media             DOUBLE,   -- INE, Atlas de Distribución de Renta (ADRH)
+        pct_menor_18           DOUBLE,
+        pct_65_mas             DOUBLE,   -- envejecimiento
+        renta_neta_persona_eur DOUBLE,
+        paro_registrado        DOUBLE,   -- SEPE, media de los 12 meses
+        paro_registrado_pct    DOUBLE    -- sobre la población de 18 a 64 años
+        """,
+    ),
+    "fact_inundacion_municipio": (
+        "inundacion_municipios",
+        """
+        codigo_ine         VARCHAR PRIMARY KEY REFERENCES dim_municipio (codigo_ine),
+        pct_inundable_t100 DOUBLE   -- % de la superficie en la lámina de T = 100 años (SNCZI)
+        """,
+    ),
 }
 
 
@@ -392,6 +464,116 @@ def _cargar_territorio(
         )
         con.register("renovables_df", datos)
         con.execute("INSERT INTO fact_renovables_ccaa SELECT * FROM renovables_df")
+    for tabla, (fichero, clave, columnas) in ESQUEMAS_POR_TERRITORIO.items():
+        datos = _leer_opcional(origen, fichero)
+        if datos is None:
+            continue
+        nombres = [linea.split()[0] for linea in columnas.strip().splitlines()]
+        datos = datos.assign(territorio_id=datos[clave].map(id_territorio).astype("Int64"))
+        con.execute(
+            f"CREATE TABLE {tabla} (territorio_id INTEGER PRIMARY KEY "
+            f"REFERENCES dim_territorio (territorio_id), {columnas})"
+        )
+        con.register(
+            f"{tabla}_df", datos[["territorio_id", *nombres]].dropna(subset=["territorio_id"])
+        )
+        con.execute(f"INSERT INTO {tabla} SELECT * FROM {tabla}_df")
+    agua = _leer_opcional(origen, "precio_agua")
+    if agua is not None:
+        con.execute(
+            "CREATE TABLE fact_precio_agua (anio INTEGER PRIMARY KEY, precio_agua_eur_m3 DOUBLE)"
+        )
+        con.register("precio_agua_df", agua[["anio", "precio_agua_eur_m3"]])
+        con.execute("INSERT INTO fact_precio_agua SELECT * FROM precio_agua_df")
+    existentes = _leer_opcional(origen, "cpd_existentes")
+    if existentes is not None:
+        con.execute(ESQUEMA_CPD_EXISTENTES)
+        datos = existentes[["fuente", "nombre", "operador", "lat", "lon"]].copy()
+        datos.insert(0, "cpd_id", range(1, len(datos) + 1))
+        con.register("cpd_existentes_df", datos)
+        con.execute("INSERT INTO dim_cpd_existente SELECT * FROM cpd_existentes_df")
+
+
+#: Datos por comunidad o provincia: tabla → (fichero, clave del fichero, columnas).
+ESQUEMAS_POR_TERRITORIO: dict[str, tuple[str, str, str]] = {
+    "fact_socioeconomia_ccaa": (
+        "socioeconomia_ccaa",
+        "codigo_ccaa",
+        """
+        salario_medio_eur       DOUBLE,   -- INE, encuesta de estructura salarial
+        salario_medio_imputado  BOOLEAN,
+        pct_estudios_superiores DOUBLE
+        """,
+    ),
+    "fact_suelo_provincia": (
+        "precio_suelo_provincia",
+        "cpro",
+        """
+        precio_suelo_urbano_eur_m2 DOUBLE,  -- MITMA, valor tasado del suelo urbano
+        precio_suelo_imputado      BOOLEAN
+        """,
+    ),
+}
+
+ESQUEMA_CPD_EXISTENTES = """
+CREATE TABLE dim_cpd_existente (
+    cpd_id   INTEGER PRIMARY KEY,
+    fuente   VARCHAR NOT NULL,   -- peeringdb u osm
+    nombre   VARCHAR,
+    operador VARCHAR,
+    lat      DOUBLE NOT NULL,
+    lon      DOUBLE NOT NULL
+);
+"""
+
+#: Tablas de hechos por municipio que entran en ``vw_indicadores_municipio``, en el orden de
+#: ``cpd.territorio.TABLAS_MUNICIPIO`` (así las columnas salen en el mismo orden).
+HECHOS_MUNICIPIO: tuple[str, ...] = (
+    "fact_clima_municipio",
+    "fact_transporte_municipio",
+    "fact_conectividad_municipio",
+    "fact_infraestructura_municipio",
+    "fact_relieve_municipio",
+    "fact_sismicidad_municipio",
+    "fact_agua_municipio",
+    "fact_demografia_municipio",
+    "fact_inundacion_municipio",
+)
+VISTA_INDICADORES = "vw_indicadores_municipio"
+
+
+def crear_vista_indicadores(con: duckdb.DuckDBPyConnection) -> None:
+    """Crea ``vw_indicadores_municipio`` con las tablas que se hayan cargado.
+
+    Reproduce ``cpd.territorio.unir_indicadores``: municipios + hechos por municipio + datos de
+    su comunidad (el último año de renovables) y su provincia + el último precio del agua.
+    """
+    existen = {t for (t,) in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+    columnas = ["m.* EXCLUDE (provincia_id, ccaa_id)"]
+    uniones = []
+    for i, tabla in enumerate(t for t in HECHOS_MUNICIPIO if t in existen):
+        columnas.append(f"h{i}.* EXCLUDE (codigo_ine)")
+        uniones.append(f"LEFT JOIN {tabla} h{i} USING (codigo_ine)")
+    if "fact_renovables_ccaa" in existen:
+        columnas.append("ren.pct_renovable")
+        uniones.append(
+            "LEFT JOIN (SELECT territorio_id, arg_max(pct_renovable, anio) AS pct_renovable "
+            "FROM fact_renovables_ccaa GROUP BY ALL) ren ON ren.territorio_id = m.ccaa_id"
+        )
+    if "fact_socioeconomia_ccaa" in existen:
+        columnas.append("soc.* EXCLUDE (territorio_id)")
+        uniones.append("LEFT JOIN fact_socioeconomia_ccaa soc ON soc.territorio_id = m.ccaa_id")
+    if "fact_suelo_provincia" in existen:
+        columnas.append("sue.* EXCLUDE (territorio_id)")
+        uniones.append("LEFT JOIN fact_suelo_provincia sue ON sue.territorio_id = m.provincia_id")
+    if "fact_precio_agua" in existen:
+        columnas.append(
+            "(SELECT arg_max(precio_agua_eur_m3, anio) FROM fact_precio_agua) AS precio_agua_eur_m3"
+        )
+    con.execute(
+        f"CREATE VIEW {VISTA_INDICADORES} AS SELECT {', '.join(columnas)} "
+        f"FROM dim_municipio m {' '.join(uniones)} ORDER BY m.codigo_ine"
+    )
 
 
 ESQUEMA_DEMANDA_HORARIA = """

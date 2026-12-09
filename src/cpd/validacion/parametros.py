@@ -60,6 +60,29 @@ EXCLUIR_OTRAS = {
     "demanda_ccaa_mwh": "Constante por comunidad: identifica la comunidad, no el municipio.",
     "ranking": "Resultado de la puntuación de viabilidad, no una variable de entrada.",
     "puntuacion": "Resultado de la puntuación de viabilidad, no una variable de entrada.",
+    # La nota 1-10 (decisión I14) y la estabilidad del ranking también salen de la puntuación:
+    # usarlas como entrada filtraría la nota al clasificador y falsearía el contraste.
+    "calificacion": "Resultado de la puntuación de viabilidad, no una variable de entrada.",
+    "puesto_p05": "Resultado de la puntuación de viabilidad, no una variable de entrada.",
+    "puesto_p95": "Resultado de la puntuación de viabilidad, no una variable de entrada.",
+    "prob_top10": "Resultado de la puntuación de viabilidad, no una variable de entrada.",
+    # Contexto del municipio (decisión I19): se probaron y empeoran la validación espacial
+    # (PR-AUC del Random Forest de 0,274 a 0,255; el paro absoluto repite el tamaño urbano).
+    **dict.fromkeys(
+        (
+            "humedad_media_pct",
+            "viento_medio_ms",
+            "racha_max_ms",
+            "edad_media",
+            "pct_menor_18",
+            "pct_65_mas",
+            "renta_neta_persona_eur",
+            "paro_registrado",
+            "paro_registrado_pct",
+            "pct_inundable_t100",
+        ),
+        "Contexto de la ficha (I19): probada como variable, empeora la validación espacial.",
+    ),
 }
 #: Todo lo que empiece por esto es salida de la puntuación (``nota_clima``…).
 PREFIJOS_SALIDA_PUNTUACION = (PREFIJO_NOTA,)

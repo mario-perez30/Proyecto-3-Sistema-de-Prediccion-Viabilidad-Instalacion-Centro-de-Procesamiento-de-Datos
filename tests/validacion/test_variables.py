@@ -58,6 +58,19 @@ def test_viability_score_and_its_notes_are_not_features(tabla):
     assert "puntuación" in seleccion.descartadas["nota_clima"]
 
 
+def test_the_1_to_10_grade_and_ranking_stability_are_not_features(tabla):
+    nota = tabla["poblacion_50km"].rank(pct=True)
+    con_salidas = tabla.assign(
+        calificacion=nota * 10, puesto_p05=nota, puesto_p95=nota, prob_top10=nota
+    )
+
+    seleccion = seleccionar_columnas(con_salidas)
+
+    for columna in ("calificacion", "puesto_p05", "puesto_p95", "prob_top10"):
+        assert columna not in seleccion.columnas
+        assert "puntuación" in seleccion.descartadas[columna]
+
+
 def test_sensitivity_exclusion_removes_extra_columns(tabla):
     seleccion = seleccionar_columnas(tabla, excluir_extra=("poblacion_50km",))
 

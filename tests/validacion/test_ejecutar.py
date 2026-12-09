@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 
 import cpd.validacion as validacion
+from cpd import mercado
 from cpd.validacion.entrenar import entrenar
 from cpd.validacion.explicabilidad import explicar
 
@@ -66,6 +67,19 @@ def test_full_run_with_score_adds_contrast_and_figure(tabla_base, existentes, pa
     assert "talento" in contraste["por_dimension"]
     assert (carpetas[1] / "13_validacion_contraste.png").is_file()
     assert resultado["explicabilidad"]["error_aditividad_max"] < 1e-3
+
+
+def test_full_run_writes_the_out_of_fold_market_similarity(
+    tabla_base, existentes, parametros, carpetas
+):
+    _ejecutar(tabla_base, existentes, parametros, carpetas)
+
+    probabilidades = mercado.cargar(carpetas[0])
+    assert len(probabilidades) == len(tabla_base)
+    assert probabilidades[mercado.COLUMNA].between(0, 100).all()
+    # Los municipios con CPD se parecen más al mercado que la media
+    con_cpd = probabilidades.loc[probabilidades["hay_cpd"] == 1, mercado.COLUMNA]
+    assert con_cpd.mean() > probabilidades[mercado.COLUMNA].mean()
 
 
 def test_metrics_json_has_no_nan_literals(tabla_base, existentes, parametros, carpetas):

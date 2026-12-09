@@ -59,6 +59,8 @@ ETL_TERRITORIO = (
     "agua",
     "renovables",
     "socioeconomia",
+    "demografia",
+    "inundacion",
     "centros_datos",
 )
 

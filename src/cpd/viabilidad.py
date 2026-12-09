@@ -32,7 +32,7 @@ import pandas as pd
 import requests
 from sklearn.neighbors import BallTree
 
-from cpd import config
+from cpd import config, territorio
 
 log = logging.getLogger(__name__)
 
@@ -191,8 +191,28 @@ def cargar_transporte(ruta: Path | None = None) -> pd.DataFrame | None:
     return pd.read_parquet(ruta)
 
 
+#: Últimos 12 meses de demanda de cada comunidad en el Data Warehouse.
+SQL_DEMANDA_ANUAL_CCAA = """
+SELECT t.codigo AS codigo_ccaa, sum(d.demanda_mwh) AS demanda_mwh
+FROM fact_demanda_mensual d
+JOIN dim_fecha f USING (fecha_id)
+JOIN dim_territorio t USING (territorio_id)
+WHERE f.fecha > (SELECT max(f2.fecha) FROM fact_demanda_mensual d2
+                 JOIN dim_fecha f2 USING (fecha_id)) - INTERVAL 12 MONTH
+GROUP BY ALL ORDER BY codigo_ccaa
+"""
+
+
 def demanda_anual_ccaa(ruta: Path | None = None) -> pd.Series:
-    """Demanda eléctrica de los últimos 12 meses de cada comunidad (MWh)."""
+    """Demanda eléctrica de los últimos 12 meses de cada comunidad (MWh).
+
+    Sin ``ruta`` se lee del Data Warehouse si está al día; si no, del Parquet.
+    """
+    if ruta is None and territorio.almacen_al_dia(config.WAREHOUSE_PATH, config.PROCESSED_DIR):
+        from cpd import warehouse
+
+        tabla = warehouse.consultar(SQL_DEMANDA_ANUAL_CCAA)
+        return tabla.set_index("codigo_ccaa")["demanda_mwh"]
     tabla = pd.read_parquet(ruta or config.PROCESSED_DIR / "demanda_ccaa_mensual.parquet")
     ultimos = tabla[tabla["fecha"] > tabla["fecha"].max() - pd.DateOffset(months=12)]
     return ultimos.groupby("codigo_ccaa")["demanda_mwh"].sum()
@@ -445,8 +465,6 @@ def ejecutar(
 ) -> ResultadoViabilidad:
     """Calcula la puntuación de todos los municipios y guarda el resultado en ``models/viabilidad``."""
     cpd = cpd or ParametrosCPD()
-    from cpd import territorio
-
     # Municipios con clima, transporte y los indicadores territoriales que estén generados.
     indicadores = territorio.cargar_indicadores()
     tabla = puntuar(variables(indicadores, None, demanda_anual_ccaa(), cpd), pesos, filtros)

@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from cpd import config
+from cpd import config, mercado
 from cpd.validacion import figuras
 from cpd.validacion.contraste import COLUMNA_PUNTUACION, hay_puntuacion
 from cpd.validacion.entrenar import ResultadoEntrenamiento, entrenar
@@ -133,6 +133,13 @@ def ejecutar(
     }
     metricas = evaluar(resultado, tabla, parametros, sensibilidad)
     metricas["asignacion_cpd"] = resumen_asignacion(asignacion)
+    # Parecido al mercado para el dashboard: probabilidad fuera de muestra del mejor modelo.
+    probabilidades = mercado.tabla_probabilidades(
+        tabla[mercado.CLAVE],
+        probabilidad_oof(resultado, TIPO_ESPACIAL, resultado.mejor_modelo),
+        resultado.y,
+    )
+    mercado.escribir(probabilidades, carpeta)
     carpeta_figuras = carpeta_figuras or CARPETA_FIGURAS
     escritas = _generar_figuras(resultado, metricas, tabla, parametros, carpeta_figuras)
     destino = escribir_metricas(

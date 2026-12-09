@@ -8,6 +8,11 @@ puntuación trata sus dimensiones como pendientes y los costes usan sus valores 
 
 Es la única entrada de la puntuación (``cpd.viabilidad``), los costes (``cpd.costes``), la
 validación (``cpd.validacion``) y el dashboard: así todos ven los mismos datos.
+
+Por defecto la tabla se lee del Data Warehouse (vista ``vw_indicadores_municipio`` de
+``data/warehouse/cpd.duckdb``, que hace la misma unión en SQL). Si el almacén no existe o es
+más antiguo que algún Parquet (no se ha vuelto a ejecutar ``python -m cpd warehouse``), se
+avisa y se unen los Parquet aquí, para no servir datos desfasados.
 """
 
 from __future__ import annotations
@@ -15,6 +20,7 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from cpd import config
@@ -32,6 +38,8 @@ TABLAS_MUNICIPIO: tuple[str, ...] = (
     "relieve_municipios",
     "sismicidad_municipios",
     "agua_municipios",
+    "demografia_municipios",
+    "inundacion_municipios",
 )
 #: Tablas por comunidad autónoma (clave ``codigo_ccaa``).
 TABLAS_CCAA: tuple[str, ...] = ("renovables_ccaa", "socioeconomia_ccaa")
@@ -92,9 +100,56 @@ def unir_indicadores(
     return tabla
 
 
-def cargar_indicadores(carpeta: Path | None = None) -> pd.DataFrame:
-    """Tabla de indicadores de todos los municipios a partir de ``data/processed``."""
+def almacen_al_dia(ruta_warehouse: Path, carpeta: Path) -> bool:
+    """¿Existe el almacén y es posterior a todos los Parquet de ``carpeta``?"""
+    if not ruta_warehouse.exists():
+        return False
+    parquets = [r.stat().st_mtime for r in carpeta.glob("*.parquet")]
+    return not parquets or ruta_warehouse.stat().st_mtime >= max(parquets)
+
+
+def leer_del_almacen(ruta_warehouse: Path) -> pd.DataFrame:
+    """La vista ``vw_indicadores_municipio`` con los mismos tipos que la unión de Parquet."""
+    from cpd import warehouse  # importación diferida: duckdb solo hace falta aquí
+
+    tabla = warehouse.consultar(f"SELECT * FROM {warehouse.VISTA_INDICADORES}", ruta_warehouse)
+    # DuckDB devuelve INTEGER como int32; los Parquet traen enteros con nulos (Int64)
+    enteros = tabla.select_dtypes("int32").columns
+    tabla = tabla.astype(dict.fromkeys(enteros, "Int64"))
+    # Un booleano con huecos (municipio sin dato de su provincia) sale como «boolean» con <NA>;
+    # la unión de pandas lo deja como objeto con NaN, que es lo que esperan los consumidores.
+    for columna in tabla.select_dtypes("boolean").columns:
+        tabla[columna] = tabla[columna].astype(object).where(tabla[columna].notna(), np.nan)
+    return tabla
+
+
+def cargar_indicadores(
+    carpeta: Path | None = None, ruta_warehouse: Path | None = None
+) -> pd.DataFrame:
+    """Tabla de indicadores de todos los municipios.
+
+    Args:
+        carpeta: Parquet de origen (por defecto ``data/processed``). Si se indica sin
+            ``ruta_warehouse``, se leen solo los Parquet (útil en tests).
+        ruta_warehouse: almacén DuckDB (por defecto ``data/warehouse/cpd.duckdb`` cuando no se
+            indica ``carpeta``).
+    """
+    if ruta_warehouse is None and carpeta is None:
+        ruta_warehouse = config.WAREHOUSE_PATH
     carpeta = carpeta or config.PROCESSED_DIR
+    if ruta_warehouse is not None:
+        if almacen_al_dia(ruta_warehouse, carpeta):
+            return leer_del_almacen(ruta_warehouse)
+        log.warning(
+            "El almacén %s falta o es anterior a los Parquet: ejecuta `python -m cpd warehouse`."
+            " Se leen los Parquet.",
+            ruta_warehouse,
+        )
+    return _unir_parquet(carpeta)
+
+
+def _unir_parquet(carpeta: Path) -> pd.DataFrame:
+    """Une los Parquet de ``carpeta`` (la misma unión que la vista del almacén)."""
     municipios = _leer("municipios", carpeta)
     if municipios is None:
         raise FileNotFoundError(

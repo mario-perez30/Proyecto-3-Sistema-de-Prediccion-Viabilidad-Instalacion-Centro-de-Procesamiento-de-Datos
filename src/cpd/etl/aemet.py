@@ -192,7 +192,8 @@ def _numero(valor) -> float:
 
 
 def a_tabla(filas: list[dict]) -> pd.DataFrame:
-    """JSON de AEMET → ``fecha | indicativo | codigo_ccaa | tmed | tmax | tmin``."""
+    """JSON de AEMET → ``fecha | indicativo | codigo_ccaa | tmed | tmax | tmin | hr_media |
+    velmedia | racha`` (humedad relativa media en %, viento medio y racha máxima en m/s)."""
     por_indicativo = {indicativo: ccaa for ccaa, (indicativo, _) in ESTACIONES.items()}
     tabla = pd.DataFrame(
         {
@@ -201,6 +202,9 @@ def a_tabla(filas: list[dict]) -> pd.DataFrame:
             "tmed": [_numero(f.get("tmed")) for f in filas],
             "tmax": [_numero(f.get("tmax")) for f in filas],
             "tmin": [_numero(f.get("tmin")) for f in filas],
+            "hr_media": [_numero(f.get("hrMedia")) for f in filas],
+            "velmedia": [_numero(f.get("velmedia")) for f in filas],
+            "racha": [_numero(f.get("racha")) for f in filas],
         }
     )
     tabla["codigo_ccaa"] = tabla["indicativo"].map(por_indicativo)

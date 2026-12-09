@@ -49,6 +49,14 @@ COLUMNAS_CLIMA = [
     "grados_dia_refrigeracion",
     "tmax_absoluta",
 ]
+#: Humedad y viento: no todas las estaciones los miden, así que cada uno se toma de la estación
+#: más cercana que tenga al menos un 80 % de días con ese dato.
+#: (columna de salida, columna diaria, agregación)
+COLUMNAS_HUMEDAD_VIENTO: tuple[tuple[str, str, str], ...] = (
+    ("humedad_media_pct", "hr_media", "mean"),  # humedad relativa media (%)
+    ("viento_medio_ms", "velmedia", "mean"),  # velocidad media del viento (m/s)
+    ("racha_max_ms", "racha", "max"),  # racha máxima del periodo (m/s)
+)
 
 
 def diarios_estaciones(
@@ -102,6 +110,39 @@ def resumen_por_estacion(
     return validas[["dias", "cobertura", *COLUMNAS_CLIMA]].reset_index()
 
 
+def resumen_humedad_viento(
+    diarios: pd.DataFrame, cobertura_minima: float = COBERTURA_MINIMA
+) -> pd.DataFrame:
+    """Humedad media, viento medio y racha máxima de cada estación (NaN si hay pocos días)."""
+    dias_periodo = (diarios["fecha"].max() - diarios["fecha"].min()).days + 1
+    partes = []
+    for salida, diaria, agregacion in COLUMNAS_HUMEDAD_VIENTO:
+        if diaria not in diarios:
+            continue
+        grupos = diarios.dropna(subset=[diaria]).groupby("indicativo")[diaria]
+        valor = grupos.agg(agregacion)
+        suficientes = grupos.size() / dias_periodo >= cobertura_minima
+        partes.append(valor.where(suficientes).rename(salida))
+    if not partes:
+        return pd.DataFrame(columns=["indicativo", *(c for c, _, _ in COLUMNAS_HUMEDAD_VIENTO)])
+    return pd.concat(partes, axis=1).reset_index()
+
+
+def asignar_humedad_viento(municipios: pd.DataFrame, estaciones: pd.DataFrame) -> pd.DataFrame:
+    """Para cada variable, el valor de la estación más cercana que la tiene."""
+    salida = pd.DataFrame({"codigo_ine": municipios["codigo_ine"].to_numpy()})
+    puntos = np.radians(municipios[["lat", "lon"]].to_numpy())
+    for columna, _, _ in COLUMNAS_HUMEDAD_VIENTO:
+        con_dato = estaciones.dropna(subset=[columna]) if columna in estaciones else estaciones[:0]
+        if con_dato.empty:
+            salida[columna] = np.nan
+            continue
+        arbol = BallTree(np.radians(con_dato[["lat", "lon"]].to_numpy()), metric="haversine")
+        _, indice = arbol.query(puntos, k=1)
+        salida[columna] = con_dato[columna].to_numpy()[indice[:, 0]]
+    return salida
+
+
 def asignar_estacion(municipios: pd.DataFrame, estaciones: pd.DataFrame) -> pd.DataFrame:
     """Estación válida más cercana a cada municipio y sus indicadores climáticos.
 
@@ -145,6 +186,8 @@ def ejecutar(
     estaciones.to_parquet(config.PROCESSED_DIR / "clima_estaciones.parquet", index=False)
     municipios = pd.read_parquet(config.PROCESSED_DIR / "municipios.parquet")
     clima = asignar_estacion(municipios, estaciones)
+    humedad_viento = inventario.merge(resumen_humedad_viento(diarios), on="indicativo")
+    clima = clima.merge(asignar_humedad_viento(municipios, humedad_viento), on="codigo_ine")
     clima.to_parquet(config.PROCESSED_DIR / "clima_municipios.parquet", index=False)
     return ResumenClima(
         estaciones_inventario=len(inventario),

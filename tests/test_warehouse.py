@@ -173,3 +173,128 @@ def test_cargar_territorio_crea_las_tablas_que_existen(tmp_path):
         assert {"fact_sismicidad_municipio", "fact_renovables_ccaa"} <= tablas
         assert "fact_agua_municipio" not in tablas  # sin parquet, no se crea
         assert con.execute("SELECT count(*) FROM fact_renovables_ccaa").fetchone()[0] == 1
+
+
+def _datos_municipales(cliente_falso, carpeta):
+    """Parquet mínimos para el almacén: REE solo publica Andalucía; Melilla no tiene demanda."""
+    electricidad.demanda_diaria(cliente_falso, date(2024, 1, 1), date(2024, 1, 3)).to_parquet(
+        carpeta / "demanda_diaria.parquet"
+    )
+    electricidad.precio_horario(cliente_falso, date(2024, 1, 1), date(2024, 1, 1)).to_parquet(
+        carpeta / "precio_horario.parquet"
+    )
+    electricidad.demanda_ccaa_mensual(
+        cliente_falso, date(2024, 1, 1), date(2024, 1, 31), electricidad.COMUNIDADES[:1]
+    ).to_parquet(carpeta / "demanda_ccaa_mensual.parquet")
+    pd.DataFrame(
+        {
+            "codigo_ine": ["41091", "52001"],
+            "nombre": ["Sevilla", "Melilla"],
+            "cpro": ["41", "52"],
+            "provincia": ["Sevilla", "Melilla"],
+            "codigo_ccaa": ["AN", "ML"],
+            "ccaa": ["Andalucía", "Melilla"],
+            "poblacion": [680_000, 85_000],
+            "poblacion_hace_10": [690_000.0, None],
+            "crecimiento_10a_pct": [-1.4, None],
+            "superficie_km2": [141.0, 12.3],
+            "densidad_hab_km2": [4_822.0, 6_900.0],
+            "lat": [37.38, 35.29],
+            "lon": [-5.98, -2.94],
+        }
+    ).to_parquet(carpeta / "municipios.parquet")
+    pd.DataFrame(
+        {
+            "codigo_ine": ["41091", "52001"],
+            "sismicidad_ab_g": [0.07, 0.08],
+            "sismicidad_listado": True,
+        }
+    ).to_parquet(carpeta / "sismicidad_municipios.parquet")
+    pd.DataFrame(
+        {"codigo_ccaa": ["AN", "ML"], "anio": 2024, "pct_renovable": [55.0, 0.0]}
+    ).to_parquet(carpeta / "renovables_ccaa.parquet")
+    pd.DataFrame(
+        {
+            "codigo_ccaa": ["AN", "ML"],
+            "salario_medio_eur": [24_000.0, 26_000.0],
+            "salario_medio_imputado": [False, True],
+            "pct_estudios_superiores": [35.0, 30.0],
+        }
+    ).to_parquet(carpeta / "socioeconomia_ccaa.parquet")
+    pd.DataFrame(
+        {
+            "cpro": ["41"],
+            "provincia": ["Sevilla"],
+            "precio_suelo_urbano_eur_m2": [180.0],
+            "precio_suelo_imputado": [False],
+        }
+    ).to_parquet(carpeta / "precio_suelo_provincia.parquet")
+    pd.DataFrame({"anio": [2021, 2022], "precio_agua_eur_m3": [1.9, 2.1]}).to_parquet(
+        carpeta / "precio_agua.parquet"
+    )
+
+
+def test_la_vista_de_indicadores_es_la_union_de_los_parquet(cliente_falso, tmp_path):
+    from cpd import territorio
+
+    _datos_municipales(cliente_falso, tmp_path)
+    ruta = tmp_path / "cpd.duckdb"
+    warehouse.construir(tmp_path, ruta)
+
+    vista = territorio.leer_del_almacen(ruta)
+
+    pd.testing.assert_frame_equal(vista, territorio.cargar_indicadores(tmp_path), check_dtype=False)
+    melilla = vista.set_index("codigo_ine").loc["52001"]
+    assert melilla["pct_renovable"] == 0.0  # REE no da su demanda, pero está en dim_territorio
+    assert melilla["salario_medio_eur"] == 26_000.0
+    assert pd.isna(melilla["precio_suelo_urbano_eur_m2"])
+    assert (vista["precio_agua_eur_m3"] == 2.1).all()  # el último año
+
+
+def test_dim_territorio_tiene_comunidades_y_provincias_de_los_municipios(cliente_falso, tmp_path):
+    _datos_municipales(cliente_falso, tmp_path)
+    ruta = tmp_path / "cpd.duckdb"
+
+    filas = warehouse.construir(tmp_path, ruta)
+
+    niveles = warehouse.consultar(
+        "SELECT nivel, count(*) AS n FROM dim_territorio GROUP BY 1", ruta
+    )
+    assert dict(zip(niveles["nivel"], niveles["n"], strict=True)) == {
+        "nacional": 1,
+        "ccaa": 2,
+        "provincia": 2,
+    }
+    assert filas["fact_socioeconomia_ccaa"] == 2
+    assert filas["fact_suelo_provincia"] == 1
+    assert filas["fact_precio_agua"] == 2
+
+
+def test_cargar_indicadores_lee_el_almacen_solo_si_esta_al_dia(cliente_falso, tmp_path, caplog):
+    import os
+
+    from cpd import territorio
+
+    _datos_municipales(cliente_falso, tmp_path)
+    ruta = tmp_path / "cpd.duckdb"
+    warehouse.construir(tmp_path, ruta)
+    assert territorio.almacen_al_dia(ruta, tmp_path)
+
+    # Un Parquet regenerado después del almacén: se avisa y se leen los Parquet
+    nuevo = ruta.stat().st_mtime + 60
+    os.utime(tmp_path / "sismicidad_municipios.parquet", (nuevo, nuevo))
+    tabla = territorio.cargar_indicadores(tmp_path, ruta)
+
+    assert not territorio.almacen_al_dia(ruta, tmp_path)
+    assert "python -m cpd warehouse" in caplog.text
+    assert len(tabla) == 2
+
+
+def test_sin_almacen_se_leen_los_parquet(cliente_falso, tmp_path):
+    from cpd import territorio
+
+    _datos_municipales(cliente_falso, tmp_path)
+
+    tabla = territorio.cargar_indicadores(tmp_path, tmp_path / "no_existe.duckdb")
+
+    assert list(tabla["codigo_ine"]) == ["41091", "52001"]
