@@ -1,6 +1,14 @@
 > 🌐 **Castellano** · [English](en/README.md) · [Català](ca/README.md)
 
-# Documentación del proyecto
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="figuras/logo_emplaza_oscuro.svg">
+    <img alt="Emplaza" src="figuras/logo_emplaza_claro.svg" width="300">
+  </picture>
+  <br><em>Elige con datos dónde vivirán tus datos</em>
+</p>
+
+# Documentación del proyecto · Emplaza
 
 Documentación de entrega del **Proyecto 3: Sistema de Predicción de Viabilidad para la Instalación de un Centro de Procesamiento de Datos** (Máster de FP en IA y Big Data, Stucom).
 

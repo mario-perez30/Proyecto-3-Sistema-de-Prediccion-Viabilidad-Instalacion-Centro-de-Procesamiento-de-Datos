@@ -7,8 +7,10 @@ el contenido se ve igual, sin animar. Con ``prefers-reduced-motion`` se desactiv
 
 from __future__ import annotations
 
+import base64
 import html
 from dataclasses import dataclass
+from pathlib import Path
 
 import plotly.graph_objects as go
 
@@ -111,7 +113,8 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
 
 /* Portada y cabeceras de sección */
 .portada {{ text-align: center; padding: 2.6rem 1rem 1.2rem; }}
-.portada h1 {{ font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800; margin: 0; line-height: 1.1; }}
+.portada .logo {{ height: clamp(72px, 9vw, 110px); margin-bottom: .8rem; }}
+.portada h1 {{ font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 800; margin: 0; line-height: 1.1; }}
 .portada .subtitulo {{ opacity: .75; margin: .6rem 0 1.6rem; font-size: 1.05rem; }}
 .cabecera-seccion .numero {{ color: {CIAN}; font-weight: 700; }}
 .cabecera-seccion {{ margin-bottom: .8rem; scroll-margin-top: 4.5rem; }}
@@ -130,7 +133,13 @@ def css() -> str:
     return f"<style>{_CSS}</style>"
 
 
-TITULO_PORTADA = "¿Dónde poner un centro de datos?"
+NOMBRE_PROYECTO = "Emplaza"
+ESLOGAN = "Elige con datos dónde vivirán tus datos"
+RECURSOS = Path(__file__).parent / "recursos"
+#: Logo para fondo oscuro (el del dashboard) e icono de la pestaña del navegador (Streamlit no
+#: acepta SVG como ``page_icon``, por eso va en PNG).
+LOGO_OSCURO = RECURSOS / "logo_emplaza_oscuro.svg"
+ICONO_PESTANA = RECURSOS / "icono_emplaza.png"
 SUBTITULO_PORTADA = "8.132 municipios · nota de 1 a 10 · CAPEX y OPEX"
 
 
@@ -151,9 +160,13 @@ SECCIONES: tuple[Seccion, ...] = (
 
 
 def portada_html() -> str:
-    """Portada: título con degradado animado y subtítulo (las secciones se recorren bajando)."""
+    """Portada: logo, eslogan con degradado animado y subtítulo (las secciones se recorren
+    bajando). El logo va como imagen en ``data:`` para no depender de servir archivos."""
+    logo = base64.b64encode(LOGO_OSCURO.read_bytes()).decode("ascii")
     return (
-        f'<div class="portada"><h1 class="titulo-aurora">{html.escape(t(TITULO_PORTADA))}</h1>'
+        f'<div class="portada"><img class="logo" alt="{NOMBRE_PROYECTO}" '
+        f'src="data:image/svg+xml;base64,{logo}">'
+        f'<h1 class="titulo-aurora">{html.escape(t(ESLOGAN))}</h1>'
         f'<p class="subtitulo">{html.escape(t(SUBTITULO_PORTADA))}</p></div>'
     )
 

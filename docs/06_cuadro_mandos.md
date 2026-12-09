@@ -39,7 +39,7 @@ Cualquier cambio recalcula al momento la puntuación de los 8.132 municipios.
 
 **Página y secciones**
 
-El dashboard es una sola página con estilo «Aurora» (fondo oscuro con degradados violeta y cian, tarjetas de cristal translúcido; `src/cpd/estilo.py` y `.streamlit/config.toml`). Arriba hay una **portada** con el título y el subtítulo, y las tres secciones se recorren bajando (decisión I21). Es una herramienta para el usuario final: la calidad de los modelos no se muestra (sigue en `models/` y en la memoria técnica, secciones 4.7 y 4.13) y, de las previsiones de energía, solo queda la demanda nacional a 10 años dentro del simulador (decisión I16). Las secciones aparecen con una animación al llegar a ellas (Chrome y Edge; en otros navegadores se ven sin animar) y todas las animaciones se desactivan si el sistema pide reducir el movimiento.
+El dashboard es una sola página con estilo «Aurora» (fondo oscuro con degradados violeta y cian, tarjetas de cristal translúcido; `src/cpd/estilo.py` y `.streamlit/config.toml`). Arriba hay una **portada** con el logo de Emplaza, el eslogan y el subtítulo (decisión I26), y las tres secciones se recorren bajando (decisión I21). Es una herramienta para el usuario final: la calidad de los modelos no se muestra (sigue en `models/` y en la memoria técnica, secciones 4.7 y 4.13) y, de las previsiones de energía, solo queda la demanda nacional a 10 años dentro del simulador (decisión I16). Las secciones aparecen con una animación al llegar a ellas (Chrome y Edge; en otros navegadores se ven sin animar) y todas las animaciones se desactivan si el sistema pide reducir el movimiento.
 
 | Sección | Contenido | Datos |
 |---|---|---|

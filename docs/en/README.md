@@ -1,6 +1,14 @@
 > 🌐 [Castellano](../README.md) · **English** · [Català](../ca/README.md)
 
-# Project documentation
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../figuras/logo_emplaza_oscuro.svg">
+    <img alt="Emplaza" src="../figuras/logo_emplaza_claro.svg" width="300">
+  </picture>
+  <br><em>Let data decide where your data will live</em>
+</p>
+
+# Project documentation · Emplaza
 
 Delivery documentation for **Project 3: Viability Prediction System for Installing a Data Centre** (Vocational Master's in AI and Big Data, Stucom).
 

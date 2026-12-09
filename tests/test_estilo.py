@@ -77,3 +77,15 @@ def test_las_cabeceras_de_seccion_aparecen_al_hacer_scroll():
 
 def test_portada_solo_con_titulo_y_sin_cifras():
     assert "cifra" not in estilo.portada_html() and "cifra" not in estilo.css()
+
+
+def test_la_portada_lleva_el_logo_y_el_eslogan():
+    portada = estilo.portada_html()
+
+    assert 'alt="Emplaza"' in portada and "data:image/svg+xml;base64," in portada
+    assert estilo.ESLOGAN in portada
+
+
+def test_los_recursos_del_logo_existen():
+    for recurso in (estilo.LOGO_OSCURO, estilo.ICONO_PESTANA):
+        assert recurso.is_file()

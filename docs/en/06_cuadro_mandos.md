@@ -39,7 +39,7 @@ Any change instantly recalculates the score of the 8,132 municipalities.
 
 **Page and sections**
 
-The dashboard is a single page with an "Aurora" style (dark background with violet and cyan gradients, translucent glass cards; `src/cpd/estilo.py` and `.streamlit/config.toml`). At the top there is a **cover** with the title and subtitle, and the three sections are reached by scrolling down (decision I21). It is a tool for the end user: the quality of the models is not shown (it remains in `models/` and in the technical report, sections 4.7 and 4.13) and, of the energy forecasts, only the 10-year national demand remains, inside the simulator (decision I16). The sections appear with an animation when reached (Chrome and Edge; in other browsers they appear without animation) and all animations are disabled if the system asks to reduce motion.
+The dashboard is a single page with an "Aurora" style (dark background with violet and cyan gradients, translucent glass cards; `src/cpd/estilo.py` and `.streamlit/config.toml`). At the top there is a **cover** with the Emplaza logo, the slogan and the subtitle (decision I26), and the three sections are reached by scrolling down (decision I21). It is a tool for the end user: the quality of the models is not shown (it remains in `models/` and in the technical report, sections 4.7 and 4.13) and, of the energy forecasts, only the 10-year national demand remains, inside the simulator (decision I16). The sections appear with an animation when reached (Chrome and Edge; in other browsers they appear without animation) and all animations are disabled if the system asks to reduce motion.
 
 | Section | Content | Data |
 |---|---|---|

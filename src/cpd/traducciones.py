@@ -59,7 +59,11 @@ _FILAS: tuple[tuple[str, str, str], ...] = (
      "The first years are paid at the 2022 average price instead of the forecast one",
      "Els primers anys es paguen al preu mitjà del 2022 en lloc del previst"),
     # --- Portada y secciones ------------------------------------------------------------------
-    ("¿Dónde poner un centro de datos?", "Where to build a data centre?", "On posar un centre de dades?"),
+    (
+        "Elige con datos dónde vivirán tus datos",
+        "Let data decide where your data will live",
+        "Tria amb dades on viuran les teves dades",
+    ),
     ("8.132 municipios · nota de 1 a 10 · CAPEX y OPEX",
      "8,132 municipalities · score from 1 to 10 · CAPEX and OPEX",
      "8.132 municipis · nota de l'1 al 10 · CAPEX i OPEX"),

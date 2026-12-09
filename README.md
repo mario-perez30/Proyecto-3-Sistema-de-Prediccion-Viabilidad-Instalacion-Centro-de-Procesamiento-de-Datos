@@ -1,4 +1,12 @@
-# Sistema de Predicción de Viabilidad para la Instalación de un CPD
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/figuras/logo_emplaza_oscuro.svg">
+    <img alt="Emplaza" src="docs/figuras/logo_emplaza_claro.svg" width="300">
+  </picture>
+  <br><em>Elige con datos dónde vivirán tus datos</em>
+</p>
+
+# Emplaza · Sistema de Predicción de Viabilidad para la Instalación de un CPD
 
 [![CI](https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos/actions/workflows/ci.yml/badge.svg?branch=desarrollo)](https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)

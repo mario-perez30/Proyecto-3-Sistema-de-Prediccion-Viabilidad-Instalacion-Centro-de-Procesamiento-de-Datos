@@ -39,7 +39,7 @@ Qualsevol canvi recalcula a l'instant la puntuació dels 8.132 municipis.
 
 **Pàgina i seccions**
 
-El dashboard és una sola pàgina amb estil «Aurora» (fons fosc amb degradats violeta i cian, targetes de vidre translúcid; `src/cpd/estilo.py` i `.streamlit/config.toml`). A dalt hi ha una **portada** amb el títol i el subtítol, i les tres seccions es recorren baixant (decisió I21). És una eina per a l'usuari final: la qualitat dels models no es mostra (continua a `models/` i a la memòria tècnica, seccions 4.7 i 4.13) i, de les previsions d'energia, només queda la demanda nacional a 10 anys dins del simulador (decisió I16). Les seccions apareixen amb una animació en arribar-hi (Chrome i Edge; en altres navegadors es veuen sense animar) i totes les animacions es desactiven si el sistema demana reduir el moviment.
+El dashboard és una sola pàgina amb estil «Aurora» (fons fosc amb degradats violeta i cian, targetes de vidre translúcid; `src/cpd/estilo.py` i `.streamlit/config.toml`). A dalt hi ha una **portada** amb el logo d'Emplaza, l'eslògan i el subtítol (decisió I26), i les tres seccions es recorren baixant (decisió I21). És una eina per a l'usuari final: la qualitat dels models no es mostra (continua a `models/` i a la memòria tècnica, seccions 4.7 i 4.13) i, de les previsions d'energia, només queda la demanda nacional a 10 anys dins del simulador (decisió I16). Les seccions apareixen amb una animació en arribar-hi (Chrome i Edge; en altres navegadors es veuen sense animar) i totes les animacions es desactiven si el sistema demana reduir el moviment.
 
 | Secció | Contingut | Dades |
 |---|---|---|

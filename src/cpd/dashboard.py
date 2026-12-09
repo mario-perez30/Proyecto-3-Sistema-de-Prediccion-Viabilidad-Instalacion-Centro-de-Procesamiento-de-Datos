@@ -526,7 +526,9 @@ def pestana_simulador(tabla: pd.DataFrame, parametros: dict) -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Viabilidad CPD", page_icon="🏭", layout="wide")
+    st.set_page_config(
+        page_title=estilo.NOMBRE_PROYECTO, page_icon=str(estilo.ICONO_PESTANA), layout="wide"
+    )
     st.markdown(estilo.css(), unsafe_allow_html=True)  # st.html descarta un bloque solo de <style>
     selector_idioma()  # lo primero: fija el idioma de todo lo que se pinta después
     faltan = [

@@ -123,7 +123,7 @@ def test_los_textos_que_llegan_a_t_por_variable_tambien_estan_traducidos():
         avisos.AVISO_HIDRICO,
         avisos.AVISO_SISMICO,
         avisos.AVISO_400KV,
-        estilo.TITULO_PORTADA,
+        estilo.ESLOGAN,
         estilo.SUBTITULO_PORTADA,
         *[x for s in estilo.SECCIONES for x in (s.titulo, s.subtitulo)],
         dashboard_mapa.TEXTO_CPD_EXISTENTE,
