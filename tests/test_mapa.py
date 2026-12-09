@@ -275,3 +275,21 @@ def test_un_clic_en_un_cpd_existente_no_elige_municipio():
         "objects": {"cpd_existentes": [{"lat": 40.4, "lon": -3.7, "nombre": "Equinix MD2"}]}
     }
     assert mapa.codigo_de_seleccion(seleccion) is None
+
+
+def test_la_ficha_recoge_los_indicadores_de_contexto_con_dato():
+    from cpd import mapa as modulo
+
+    tabla = pd.DataFrame(
+        {
+            "codigo_ine": ["28148"],
+            "nombre": ["Tres Cantos"],
+            "excluido": [False],
+            "humedad_media_pct": [58.0],
+            "paro_registrado_pct": [float("nan")],
+        }
+    )
+
+    ficha = modulo.construir_ficha(tabla, "28148")
+
+    assert ficha.contexto == {"humedad_media_pct": 58.0}

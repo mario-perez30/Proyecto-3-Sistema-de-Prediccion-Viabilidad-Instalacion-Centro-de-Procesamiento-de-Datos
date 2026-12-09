@@ -139,6 +139,13 @@ class SupuestosCostes:
     precio_crisis_eur_mwh: float = 167.5
     anios_crisis: int = 2
 
+    # --- Ingresos ---------------------------------------------------------------------------
+    # Precio todo incluido por kW de TI vendido y mes (~, 2025): alquiler mayorista de colocation
+    # en Madrid (~130 €/kW/mes) más la energía repercutida al cliente (~90 €/kW/mes con PUE 1,3
+    # y ~100 €/MWh), porque el OPEX del modelo incluye la energía. M2 lo multiplica por el factor
+    # de carga (solo se cobra lo vendido). Es el valor inicial del ROI en el dashboard.
+    ingreso_colocation_eur_kw_mes: float = 220
+
     # --- Agua -------------------------------------------------------------------------------
     # Precio nacional de reserva si los indicadores no traen ``precio_agua_eur_m3`` (D103 de
     # Arnau: precio medio de abastecimiento y saneamiento, INE; ~, 2024).

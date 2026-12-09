@@ -15,6 +15,7 @@ import pandas as pd
 
 from cpd.costes import (
     PRESETS,
+    SUPUESTOS,
     ConfiguracionCPD,
     PresetTamano,
     Refrigeracion,
@@ -22,8 +23,10 @@ from cpd.costes import (
     Tier,
     avisos_encaje,
     calcular_costes,
+    derivar,
     serie_opex,
 )
+from cpd.costes.configuracion import DerivadosCPD
 from cpd.costes.modelo import PARTIDAS_CAPEX, PARTIDAS_OPEX
 from cpd.viabilidad import ParametrosCPD
 
@@ -85,6 +88,16 @@ class CostesMunicipio:
     avisos: list[str]
     datos_completos: bool
     serie_opex: pd.DataFrame  # anio, opex_total (central), opex_bajo, opex_alto
+    energia_anio1: Rango  # coste de la energía del año 1 con los precios bajo y alto de M3
+    consumo_mwh_anio: float  # energía total del CPD (TI x PUE real), red más fotovoltaica
+    pue_real: float  # PUE nominal corregido por el clima del municipio
+    agua_m3_anio: float
+    dimensiones: DerivadosCPD  # parcela, edificio, racks, servidores y plantilla
+
+
+def pue_de_refrigeracion(refrigeracion: str) -> float:
+    """PUE nominal típico de un tipo de refrigeración (``SUPUESTOS.tipos_refrigeracion``)."""
+    return SUPUESTOS.tipos_refrigeracion[Refrigeracion(refrigeracion)].pue_base
 
 
 def valores_de_preset(preset: PresetTamano | str) -> dict[str, Any]:
@@ -107,6 +120,7 @@ class AjustesCostes:
     terreno: str
     vida_util_anios: int
     escenario_crisis: bool
+    ingreso_eur_kw_mes: float | None = None  # activa el ROI y el payback
 
     def configuracion(self, cpd: ParametrosCPD) -> ConfiguracionCPD:
         """``ConfiguracionCPD`` que une los parámetros de Mario con estos ajustes."""
@@ -117,6 +131,7 @@ class AjustesCostes:
             terreno=Terreno(self.terreno),
             vida_util_anios=int(self.vida_util_anios),
             escenario_crisis=bool(self.escenario_crisis),
+            ingreso_eur_kw_mes=self.ingreso_eur_kw_mes,
         )
 
 
@@ -162,6 +177,7 @@ def calcular_ficha_costes(
     if len(indicadores) != 1:
         raise ValueError(f"Se esperaba un único municipio, no {len(indicadores)}")
     fila = calcular_costes(indicadores, config, prevision).iloc[0]
+    serie = _serie_con_bandas(indicadores, config, prevision)
     return CostesMunicipio(
         capex=_rango(fila, "capex_total"),
         capex_partidas={p: float(fila[f"capex_{p}"]) for p in PARTIDAS_CAPEX},
@@ -173,5 +189,33 @@ def calcular_ficha_costes(
         payback_anios=_opcional(fila, "payback_anios"),
         avisos=list(avisos_encaje(indicadores, config).iloc[0]),
         datos_completos=bool(fila["datos_completos"]),
-        serie_opex=_serie_con_bandas(indicadores, config, prevision),
+        serie_opex=serie,
+        energia_anio1=_energia_anio1(float(fila["opex_energia"]), serie),
+        consumo_mwh_anio=_consumo_total_mwh(config, float(fila["pue_real"])),
+        pue_real=float(fila["pue_real"]),
+        agua_m3_anio=_agua_m3_anio(config, float(fila["wue_l_kwh"])),
+        dimensiones=derivar(config),
     )
+
+
+def _energia_anio1(central: float, serie: pd.DataFrame) -> Rango:
+    """Energía del año 1 con los precios bajo y alto: lo único que cambia entre esas bandas."""
+    anio1 = serie.iloc[0]
+    return Rango(
+        central + float(anio1["opex_bajo"] - anio1["opex_total"]),
+        central,
+        central + float(anio1["opex_alto"] - anio1["opex_total"]),
+    )
+
+
+def _energia_ti_mwh(config: ConfiguracionCPD) -> float:
+    return config.potencia_it_mw * config.factor_carga * SUPUESTOS.horas_anio
+
+
+def _consumo_total_mwh(config: ConfiguracionCPD, pue_real: float) -> float:
+    return _energia_ti_mwh(config) * pue_real
+
+
+def _agua_m3_anio(config: ConfiguracionCPD, wue_l_kwh: float) -> float:
+    """MWh de TI x L/kWh = m³ (la misma cuenta que la partida de agua de M2)."""
+    return _energia_ti_mwh(config) * wue_l_kwh

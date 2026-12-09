@@ -48,10 +48,11 @@ def test_cifra_sin_valor_muestra_guion_sin_animacion():
     assert "—" in html and "--fin" not in html
 
 
-def test_navegacion_enlaza_las_cinco_secciones_en_orden():
+def test_navegacion_enlaza_las_tres_secciones_para_el_usuario_final_en_orden():
     html = estilo.navegacion_html()
     posiciones = [html.index(f'href="#{s.ancla}"') for s in estilo.SECCIONES]
-    assert posiciones == sorted(posiciones) and len(posiciones) == 5
+    assert posiciones == sorted(posiciones)
+    assert [s.ancla for s in estilo.SECCIONES] == ["mapa", "ranking", "simulador"]
 
 
 def test_cabecera_de_seccion_numerada_con_ancla():
@@ -111,3 +112,19 @@ def test_las_secciones_no_rompen_la_pantalla_completa_de_tablas_y_graficos():
 def test_las_cabeceras_de_seccion_aparecen_al_hacer_scroll():
     cuerpos = _reglas(estilo.css(), ".cabecera-seccion")
     assert any("animation-timeline: view()" in c for c in cuerpos)
+
+
+def test_las_cifras_animadas_usan_los_separadores_del_idioma():
+    from cpd import idioma
+
+    try:
+        idioma.establecer("en")
+        miles = estilo.cifra_html(estilo.Cifra("Candidatos", 1293))
+        decimal = estilo.cifra_html(estilo.Cifra("Mejor nota", 8.5, decimales=1))
+    finally:
+        idioma.establecer(idioma.POR_DEFECTO)
+    assert "--sep: ','" in miles and 'aria-label="Candidates: 1,293"' in miles
+    assert "--sep: '.'" in decimal
+    castellano = estilo.cifra_html(estilo.Cifra("Candidatos", 1293))
+    assert "--sep: '.'" in castellano
+    assert "counter(a) var(--sep) counter(b" in estilo.css()

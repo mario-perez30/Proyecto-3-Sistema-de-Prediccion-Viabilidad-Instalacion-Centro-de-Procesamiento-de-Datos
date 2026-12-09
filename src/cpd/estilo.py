@@ -14,6 +14,7 @@ from dataclasses import dataclass
 import plotly.graph_objects as go
 
 from cpd.formatos import SIN_DATO, fmt_num
+from cpd.idioma import t
 
 FONDO = "#0b0b18"
 FONDO_SECUNDARIO = "#14142a"
@@ -153,8 +154,11 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
 @keyframes contar {{ from {{ --n: 0; --a: 0; --b: 0; }} }}
 .cifra-valor {{ --n: var(--fin); --a: var(--fin-a); --b: var(--fin-b); animation: contar .9s ease-out both; }}
 .cifra-entera::after {{ counter-reset: n var(--n); content: counter(n); }}
-.cifra-miles::after {{ counter-reset: a var(--a) b var(--b); content: counter(a) "." counter(b, tres); }}
-.cifra-decimal::after {{ counter-reset: a var(--a) b var(--b); content: counter(a) "," counter(b); }}
+/* --sep es el separador de miles o decimal del idioma ('.' o ','), puesto en cada cifra. */
+.cifra-miles::after, .cifra-decimal::after {{
+  counter-reset: a var(--a) b var(--b); content: counter(a) var(--sep) counter(b, tres);
+}}
+.cifra-decimal::after {{ content: counter(a) var(--sep) counter(b); }}
 
 @media (prefers-reduced-motion: reduce) {{
   *, *::before, *::after {{ animation: none !important; transition: none !important; }}
@@ -185,8 +189,6 @@ SECCIONES: tuple[Seccion, ...] = (
     Seccion("mapa", "Explora el mapa", "Haz clic en un municipio o búscalo para ver su nota y sus costes"),
     Seccion("ranking", "Los mejores municipios", "Ranking con la nota, la puntuación y el rango de puestos"),
     Seccion("simulador", "Simulador de costes", "Consumo, coste de la energía y huella de un municipio"),
-    Seccion("energia", "Energía", "Previsión de la demanda, la punta y el precio de la electricidad"),
-    Seccion("modelos", "Calidad de los modelos", "Errores del backtesting de cada previsión"),
 )  # fmt: skip
 
 
@@ -201,26 +203,28 @@ class Cifra:
 
 def cifra_html(cifra: Cifra) -> str:
     """Tarjeta con una cifra que cuenta hacia arriba (solo CSS) y su texto accesible."""
-    etiqueta = html.escape(cifra.etiqueta)
+    etiqueta = html.escape(t(cifra.etiqueta))
     if cifra.valor is None:
         return (
-            f'<div class="cifra" role="group" aria-label="{etiqueta}: sin dato">'
+            f'<div class="cifra" role="group" aria-label="{etiqueta}: {t("sin dato")}">'
             f'<div class="cifra-etiqueta">{etiqueta}</div><div class="cifra-vacia">{SIN_DATO}</div></div>'
         )
     if cifra.decimales not in (0, 1):
         raise ValueError("Las cifras animadas admiten 0 o 1 decimales")
     texto = fmt_num(cifra.valor, cifra.decimales)
+    # Separadores del idioma, sacados del propio formato de números (1.234,5 o 1,234.5).
+    miles, decimal = fmt_num(1234.5, 1)[1], fmt_num(1234.5, 1)[-2]
     if cifra.decimales == 1:
         fin = round(cifra.valor * 10)
         clase, variables = (
             "cifra-decimal",
-            f"--fin: {fin}; --fin-a: {fin // 10}; --fin-b: {fin % 10}",
+            f"--fin: {fin}; --fin-a: {fin // 10}; --fin-b: {fin % 10}; --sep: '{decimal}'",
         )
     elif round(cifra.valor) >= MILES:
         fin = round(cifra.valor)
         clase, variables = (
             "cifra-miles",
-            f"--fin: {fin}; --fin-a: {fin // MILES}; --fin-b: {fin % MILES}",
+            f"--fin: {fin}; --fin-a: {fin // MILES}; --fin-b: {fin % MILES}; --sep: '{miles}'",
         )
     else:
         clase, variables = "cifra-entera", f"--fin: {round(cifra.valor)}"
@@ -235,8 +239,8 @@ def portada_html(cifras: Sequence[Cifra]) -> str:
     """Portada: título con degradado animado, subtítulo y cifras clave."""
     tarjetas = "".join(cifra_html(c) for c in cifras)
     return (
-        f'<div class="portada"><h1 class="titulo-aurora">{html.escape(TITULO_PORTADA)}</h1>'
-        f'<p class="subtitulo">{html.escape(SUBTITULO_PORTADA)}</p>'
+        f'<div class="portada"><h1 class="titulo-aurora">{html.escape(t(TITULO_PORTADA))}</h1>'
+        f'<p class="subtitulo">{html.escape(t(SUBTITULO_PORTADA))}</p>'
         f'<div class="cifras">{tarjetas}</div></div>'
     )
 
@@ -244,7 +248,7 @@ def portada_html(cifras: Sequence[Cifra]) -> str:
 def navegacion_html(secciones: Sequence[Seccion] = SECCIONES) -> str:
     """Barra fija con un enlace a cada sección."""
     enlaces = "".join(
-        f'<a href="#{s.ancla}"><span>{i:02d}</span> {html.escape(s.titulo)}</a>'
+        f'<a href="#{s.ancla}"><span>{i:02d}</span> {html.escape(t(s.titulo))}</a>'
         for i, s in enumerate(secciones, start=1)
     )
     return f'<nav class="nav-aurora">{enlaces}</nav>'
@@ -254,8 +258,8 @@ def cabecera_seccion_html(numero: int, seccion: Seccion) -> str:
     """Cabecera numerada de una sección, con su ancla."""
     return (
         f'<div id="{seccion.ancla}" class="cabecera-seccion">'
-        f'<span class="numero">{numero:02d}</span><h2>{html.escape(seccion.titulo)}</h2>'
-        f"<p>{html.escape(seccion.subtitulo)}</p></div>"
+        f'<span class="numero">{numero:02d}</span><h2>{html.escape(t(seccion.titulo))}</h2>'
+        f"<p>{html.escape(t(seccion.subtitulo))}</p></div>"
     )
 
 

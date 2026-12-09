@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import unicodedata
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 from cpd.formatos import SIN_DATO, fmt_num
+from cpd.idioma import t, traducir_motivo
 
 CLAVE = "codigo_ine"
 #: Texto de cada dimensión de la puntuación (las de ``viabilidad.PESOS_DIMENSION``).
@@ -69,11 +70,25 @@ VISTAS_MAPA: dict[str, tuple[float, float, float]] = {
 MAX_RESULTADOS_BUSQUEDA = 25
 ESCALA_MINIMA = 1e-9
 TEXTO_EXCLUIDO = "Excluido"
+#: Lectura conjunta de la nota (idoneidad del sitio) y el parecido al mercado (modelo M4):
+#: «alto» es una nota de 7 o más sobre 10 y un parecido de 90 o más: el 90 % de los municipios
+#: que ya tienen un CPD supera ese percentil (``models/validacion/probabilidad_municipios.csv``).
+NOTA_ALTA = 7.0
+PARECIDO_ALTO = 90.0
+LECTURAS_MERCADO: dict[tuple[bool, bool], str] = {
+    (True, True): "Buen sitio y ya hay mercado: zona consolidada.",
+    (True, False): (
+        "Buen sitio donde aún no hay mercado: posible oportunidad; conviene comprobar el suelo "
+        "y la capacidad de la red."
+    ),
+    (False, True): "Se parece a donde ya hay CPD, pero el sitio puntúa peor: mira el punto débil.",
+    (False, False): "Ni buena nota ni parecido a donde ya hay CPD.",
+}
 
 
 def etiqueta_dimension(dimension: str) -> str:
     """Nombre legible de una dimensión (la propia clave si no está en la lista)."""
-    return ETIQUETA_DIMENSION.get(dimension, dimension.capitalize())
+    return t(ETIQUETA_DIMENSION.get(dimension, dimension.capitalize()))
 
 
 def dimensiones_con_nota(tabla: pd.DataFrame) -> list[str]:
@@ -105,11 +120,12 @@ class CapaMapa:
 def definir_capa(tabla: pd.DataFrame, dimension: str | None = None) -> CapaMapa:
     """Puntuación global o nota de una dimensión; los municipios excluidos quedan sin valor."""
     if dimension is not None:
-        columna, etiqueta = f"nota_{dimension}", f"Nota de {etiqueta_dimension(dimension).lower()}"
+        columna = f"nota_{dimension}"
+        etiqueta = t("Nota de {dimension}", dimension=etiqueta_dimension(dimension).lower())
     elif "calificacion" in tabla.columns:  # nota final de 1 a 10 (viabilidad.calificacion)
-        columna, etiqueta = "calificacion", "Nota (1-10)"
+        columna, etiqueta = "calificacion", t("Nota (1-10)")
     else:
-        columna, etiqueta = "puntuacion", "Puntuación"
+        columna, etiqueta = "puntuacion", t("Puntuación")
     if columna not in tabla.columns:
         raise KeyError(f"La tabla no tiene la columna {columna}")
     valores = tabla[columna].astype(float).where(~tabla["excluido"])
@@ -163,7 +179,11 @@ def colores_borde(rellenos: np.ndarray) -> np.ndarray:
 def texto_valor(valor: float, etiqueta: str, motivo: str = "") -> str:
     """Texto del tooltip: ``Puntuación: 63,2`` o el motivo de exclusión."""
     if np.isnan(valor):
-        return f"{TEXTO_EXCLUIDO}: {motivo}" if motivo else f"{etiqueta}: {SIN_DATO}"
+        return (
+            f"{t(TEXTO_EXCLUIDO)}: {traducir_motivo(motivo)}"
+            if motivo
+            else f"{etiqueta}: {SIN_DATO}"
+        )
     return f"{etiqueta}: {fmt_num(valor, 1)}"
 
 
@@ -272,6 +292,81 @@ class FichaMunicipio:
     calificacion: float | None = None
     puesto_p05: int | None = None
     puesto_p95: int | None = None
+    #: Percentil 0-100 del parecido a los municipios con CPD (modelo M4, :mod:`cpd.mercado`).
+    parecido_mercado: float | None = None
+    #: Indicadores de contexto con dato (columna → valor), en el orden de INDICADORES_CONTEXTO.
+    contexto: dict[str, float] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class IndicadorContexto:
+    """Un indicador del municipio que se muestra en la ficha pero no entra en la nota."""
+
+    columna: str
+    etiqueta: str  # en castellano; se traduce al mostrarlo
+    unidad: str
+    decimales: int
+    ayuda: str
+
+
+#: Indicadores de contexto de la ficha (decisión I19), en el orden en que se muestran.
+INDICADORES_CONTEXTO: tuple[IndicadorContexto, ...] = (
+    IndicadorContexto(
+        "pct_inundable_t100",
+        "Zona inundable",
+        "%",
+        1,
+        "Superficie del municipio dentro de la lámina de inundación de 100 años del SNCZI "
+        "(MITECO). 0 = sin zona inundable cartografiada, lo que no descarta el riesgo",
+    ),
+    IndicadorContexto(
+        "humedad_media_pct",
+        "Humedad media",
+        "%",
+        0,
+        "Estación de AEMET más cercana que la mide (2023-2025). Con humedad alta rinde menos la "
+        "refrigeración evaporativa",
+    ),
+    IndicadorContexto(
+        "racha_max_ms",
+        "Racha máxima",
+        "m/s",
+        0,
+        "Mayor racha de 2023-2025 en la estación de AEMET más cercana que mide viento; sirve "
+        "para dimensionar cubiertas y equipos exteriores",
+    ),
+    IndicadorContexto(
+        "paro_registrado_pct",
+        "Paro registrado",
+        "%",
+        1,
+        "Media de 2025 del paro registrado (SEPE) sobre la población de 18 a 64 años (INE). "
+        "No es la tasa de paro de la EPA: sirve para comparar municipios",
+    ),
+    IndicadorContexto(
+        "pct_65_mas",
+        "Mayores de 65",
+        "%",
+        1,
+        "Envejecimiento de la población (INE, Atlas de Distribución de Renta)",
+    ),
+    IndicadorContexto(
+        "renta_neta_persona_eur",
+        "Renta por persona",
+        "€",
+        0,
+        "Renta neta media anual por persona (INE, Atlas de Distribución de Renta)",
+    ),
+)
+#: Por encima de este % de superficie inundable, la ficha muestra un aviso.
+INUNDABLE_AVISO_PCT = 5.0
+
+
+def lectura_mercado(calificacion: float | None, parecido: float | None) -> str | None:
+    """Texto (en castellano, se traduce al mostrarlo) que cruza la nota con el parecido."""
+    if calificacion is None or parecido is None:
+        return None
+    return LECTURAS_MERCADO[(calificacion >= NOTA_ALTA, parecido >= PARECIDO_ALTO)]
 
 
 def _numero(valor: Any) -> float | None:
@@ -317,4 +412,10 @@ def construir_ficha(tabla: pd.DataFrame, codigo_ine: str) -> FichaMunicipio | No
         calificacion=_numero(fila.get("calificacion")),
         puesto_p05=_entero_o_none(fila.get("puesto_p05")),
         puesto_p95=_entero_o_none(fila.get("puesto_p95")),
+        parecido_mercado=_numero(fila.get("parecido_mercado")),
+        contexto={
+            i.columna: valor
+            for i in INDICADORES_CONTEXTO
+            if (valor := _numero(fila.get(i.columna))) is not None
+        },
     )

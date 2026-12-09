@@ -112,6 +112,44 @@ def test_sin_ingreso_no_hay_roi(indicadores, prevision):
     assert costes.payback_anios is None
 
 
+def test_con_ingreso_hay_roi_y_payback(indicadores, prevision):
+    costes = _costes(indicadores, prevision, ingreso_eur_kw_mes=250.0, vida_util_anios=15)
+
+    assert costes.roi is not None
+    assert costes.payback_anios is not None
+    assert 0 < costes.payback_anios <= 15
+
+
+def test_ingreso_muy_bajo_no_se_recupera(indicadores, prevision):
+    costes = _costes(indicadores, prevision, ingreso_eur_kw_mes=1.0)
+
+    assert costes.roi < 0
+    assert costes.payback_anios is None
+
+
+def test_energia_del_anio1_es_la_partida_de_la_ficha_con_su_banda(indicadores, prevision):
+    costes = _costes(indicadores, prevision)
+
+    energia = costes.energia_anio1
+    assert energia.central == pytest.approx(costes.opex_partidas["energia"])
+    assert energia.bajo < energia.central < energia.alto
+    # La banda solo mueve la energía: la diferencia con el OPEX total es la misma
+    serie = costes.serie_opex.iloc[0]
+    assert energia.alto - energia.central == pytest.approx(serie["opex_alto"] - serie["opex_total"])
+
+
+def test_recursos_y_dimensionamiento(indicadores, prevision):
+    costes = _costes(indicadores, prevision)
+    horas_ti = 20.0 * 0.75 * 8760  # potencia x carga x horas = MWh de TI
+
+    assert costes.consumo_mwh_anio == pytest.approx(horas_ti * costes.pue_real)
+    assert costes.pue_real > 1
+    assert costes.agua_m3_anio > 0  # refrigeración evaporativa: consume agua
+    assert costes.dimensiones.racks > 0
+    assert costes.dimensiones.servidores > costes.dimensiones.racks
+    assert costes.dimensiones.fte > 0
+
+
 def test_exige_un_unico_municipio(indicadores, prevision):
     dos = pd.concat([indicadores, indicadores], ignore_index=True)
 

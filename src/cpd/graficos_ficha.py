@@ -1,4 +1,4 @@
-"""Gráficos plotly de la ficha del municipio: radar de notas y gráficos de costes (sin streamlit)."""
+"""Gráficos plotly de la ficha y del simulador: notas, costes y demanda (sin streamlit)."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from cpd import estilo, ficha_costes, mapa
+from cpd.idioma import t
 
 COLOR_PRINCIPAL = estilo.VIOLETA
 COLOR_BANDA = estilo.BANDA
@@ -13,6 +14,8 @@ ALTURA_RADAR_PX = 300
 ALTURA_BARRAS_PX = 230
 ALTURA_SERIE_PX = 260
 EUR_POR_MEUR = 1e6
+MWH_POR_TWH = 1e6
+MESES_ANIO = 12
 
 
 def grafico_radar(notas: dict[str, float]) -> go.Figure:
@@ -43,7 +46,7 @@ def grafico_partidas(partidas: dict[str, float]) -> go.Figure:
     figura = go.Figure(
         go.Bar(
             x=[partidas[k] / EUR_POR_MEUR for k in claves],
-            y=[ficha_costes.ETIQUETA_PARTIDA[k] for k in claves],
+            y=[t(ficha_costes.ETIQUETA_PARTIDA[k]) for k in claves],
             orientation="h",
             marker_color=COLOR_PRINCIPAL,
             hovertemplate="%{y}: %{x:,.2f} M€<extra></extra>",
@@ -67,15 +70,45 @@ def grafico_opex(serie: pd.DataFrame) -> go.Figure:
     )
     figura.add_scatter(
         x=anios, y=serie["opex_bajo"] / EUR_POR_MEUR, fill="tonexty", fillcolor=COLOR_BANDA,
-        line_width=0, name="Banda de precio bajo-alto",
+        line_width=0, name=t("Banda de precio bajo-alto"),
     )  # fmt: skip
     figura.add_scatter(
-        x=anios, y=serie["opex_total"] / EUR_POR_MEUR, line_color=COLOR_PRINCIPAL, name="Central"
+        x=anios, y=serie["opex_total"] / EUR_POR_MEUR, line_color=COLOR_PRINCIPAL, name=t("Central")
     )
     figura.update_layout(
         height=ALTURA_SERIE_PX,
         margin={"l": 0, "r": 0, "t": 10, "b": 0},
-        yaxis_title="M€/año",
+        yaxis_title=t("M€/año"),
+        legend={"orientation": "h"},
+        hovermode="x unified",
+    )
+    return estilo.tema_plotly(figura)
+
+
+def grafico_demanda(prevision: pd.DataFrame, consumo_cpd_mwh_anio: float) -> go.Figure:
+    """Demanda eléctrica nacional prevista (TWh/mes, banda del 90 %) y la misma con el CPD."""
+    meses = prevision["mes"]
+    figura = go.Figure()
+    figura.add_scatter(
+        x=meses, y=prevision["superior"] / MWH_POR_TWH, line_width=0, hoverinfo="skip",
+        showlegend=False,
+    )  # fmt: skip
+    figura.add_scatter(
+        x=meses, y=prevision["inferior"] / MWH_POR_TWH, fill="tonexty", fillcolor=COLOR_BANDA,
+        line_width=0, name=t("Intervalo del 90 %"),
+    )  # fmt: skip
+    figura.add_scatter(
+        x=meses, y=prevision["prediccion"] / MWH_POR_TWH, line_color=COLOR_PRINCIPAL,
+        name=t("Demanda prevista"),
+    )  # fmt: skip
+    con_cpd = (prevision["prediccion"] + consumo_cpd_mwh_anio / MESES_ANIO) / MWH_POR_TWH
+    figura.add_scatter(
+        x=meses, y=con_cpd, line={"color": estilo.ROSA, "dash": "dot"}, name=t("Con el CPD")
+    )
+    figura.update_layout(
+        height=ALTURA_SERIE_PX,
+        margin={"l": 0, "r": 0, "t": 10, "b": 0},
+        yaxis_title=t("TWh/mes"),
         legend={"orientation": "h"},
         hovermode="x unified",
     )

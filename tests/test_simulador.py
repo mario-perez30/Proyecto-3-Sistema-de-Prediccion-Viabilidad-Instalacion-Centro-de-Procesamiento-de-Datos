@@ -66,3 +66,16 @@ def test_simular_municipio_excluido():
     resultado = simulador.simular(fila, ParametrosCPD(), *_previsiones())
     assert resultado.excluido and resultado.ranking is None
     assert "mínimo" in resultado.motivo_exclusion
+
+
+def test_peso_en_la_demanda_nacional_usa_el_primer_anio_completo():
+    meses = pd.date_range("2026-11-01", "2028-12-01", freq="MS")
+    consumo = pd.DataFrame({"mes": meses, "prediccion": 20_000_000.0})  # 240 TWh/año
+
+    peso = simulador.peso_demanda_nacional_pct(consumo, 2_400_000.0)
+
+    assert peso == pytest.approx(1.0)
+
+
+def test_sin_prevision_de_consumo_devuelve_none(tmp_path):
+    assert simulador.cargar_prevision_consumo(tmp_path) is None

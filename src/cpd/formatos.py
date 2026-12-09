@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import math
 
+from cpd import idioma
+
 SIN_DATO = "—"
 EUR_POR_MEUR = 1e6
 MARCA_TEMPORAL = "\x00"  # separa los pasos del intercambio de «,» y «.»
@@ -14,10 +16,15 @@ def _es_finito(valor: float | None) -> bool:
 
 
 def fmt_num(valor: float | None, decimales: int = 0) -> str:
-    """``1234567.891`` con 2 decimales -> ``1.234.567,89``; ``None`` o NaN -> «—»."""
+    """``1234567.891`` con 2 decimales -> ``1.234.567,89`` (``1,234,567.89`` en inglés).
+
+    ``None`` o NaN -> «—». El separador sigue el idioma de :mod:`cpd.idioma`.
+    """
     if not _es_finito(valor):
         return SIN_DATO
     texto = f"{valor:,.{decimales}f}"
+    if idioma.actual() == "en":
+        return texto
     return texto.replace(",", MARCA_TEMPORAL).replace(".", ",").replace(MARCA_TEMPORAL, ".")
 
 

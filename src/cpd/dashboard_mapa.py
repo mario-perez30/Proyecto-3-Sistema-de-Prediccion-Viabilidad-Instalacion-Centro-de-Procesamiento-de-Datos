@@ -8,16 +8,18 @@ colores y se guarda en caché, de modo que un clic no vuelve a construir los 8.0
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from typing import Any
 
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
-from cpd import config, ficha_costes, graficos_ficha, mapa
+from cpd import config, ficha_costes, graficos_ficha, idioma, mapa, mercado
 from cpd.costes import cargar_prevision
 from cpd.ficha_costes import AjustesCostes, Rango
 from cpd.formatos import fmt_meur, fmt_num
+from cpd.idioma import t, traducir_motivo
 from cpd.mapa import FichaMunicipio
 from cpd.viabilidad import CRITERIOS, ParametrosCPD
 
@@ -39,6 +41,10 @@ CLAVE_DALTONICO = "modo_daltonico"
 #: Claves de los widgets de Mario que rellena el preset (ver ``dashboard.barra_lateral``).
 CLAVE_POTENCIA = "potencia"
 CLAVE_CARGA = "carga"
+CLAVE_PUE = "pue"
+CLAVE_INGRESO = "costes_ingreso"
+INGRESO_MAX_EUR_KW_MES = 1_000.0
+PASO_INGRESO_EUR_KW_MES = 10.0
 #: Frontera entre municipios: el color de cada polígono oscurecido (``properties.borde``, de
 #: :func:`cpd.mapa.colores_borde`). El ancho va en metros para que crezca con el zoom: a
 #: escala de España (8.132 municipios) un ancho fijo en píxeles tapa el color; al acercarse a
@@ -46,9 +52,10 @@ CLAVE_CARGA = "carga"
 COLOR_FRONTERA = "properties.borde"
 ANCHO_FRONTERA_M = 150
 ANCHO_FRONTERA_MAX_PX = 1.5
-#: CPD existentes (PeeringDB) en el mapa: negro con borde blanco, que se distingue
-#: sobre las dos escalas (el naranja se confundía con los tonos medios del semáforo).
-COLOR_CPD_EXISTENTE = [20, 20, 20, 240]
+#: CPD existentes (PeeringDB) en el mapa: rosa Aurora (``estilo.ROSA``) con borde blanco. No
+#: aparece en el semáforo ni en viridis y destaca sobre el fondo oscuro (el negro se perdía en
+#: él y el naranja se confundía con los tonos medios del semáforo).
+COLOR_CPD_EXISTENTE = [244, 114, 182, 240]
 COLOR_BORDE_PUNTO = [255, 255, 255, 240]
 #: Radio en metros con límites en píxeles (pydeck convierte un texto como ``"pixels"`` en
 #: una expresión, así que no se puede fijar la unidad con ``radius_units``).
@@ -60,6 +67,8 @@ TEXTO_CPD_EXISTENTE = "CPD existente (PeeringDB)"
 CLAVE_MOSTRAR_CPD = "mapa_mostrar_cpd"
 #: El rango de costes son los percentiles 5 y 95 de la simulación (cpd.costes.incertidumbre).
 TEXTO_INTERVALO = "Intervalo del 90 % (P5-P95)"
+#: Opciones de «Colorear por» (clave interna -> texto en castellano, que se traduce).
+OPCIONES_COLOR = {"global": "Nota global (1-10)", "dimension": "Nota de una dimensión"}
 
 
 # ------------------------------------------------------------------ barra lateral
@@ -72,54 +81,134 @@ def _aplicar_preset() -> None:
     st.session_state[CLAVE_CARGA] = valores["factor_carga"]
     st.session_state["costes_tier"] = valores["tier"]
     st.session_state["costes_refrigeracion"] = valores["refrigeracion"]
+    _aplicar_refrigeracion()
+
+
+def _aplicar_refrigeracion() -> None:
+    """El PUE pasa al típico de la refrigeración elegida; luego se puede ajustar a mano."""
+    st.session_state[CLAVE_PUE] = ficha_costes.pue_de_refrigeracion(
+        st.session_state["costes_refrigeracion"]
+    )
 
 
 def iniciar_estado_costes() -> None:
     """Valores iniciales de los widgets de costes (antes de dibujarlos)."""
     st.session_state.setdefault("costes_tier", TIER_INICIAL)
     st.session_state.setdefault("costes_refrigeracion", REFRIGERACION_INICIAL)
+    st.session_state.setdefault(
+        CLAVE_PUE, ficha_costes.pue_de_refrigeracion(st.session_state["costes_refrigeracion"])
+    )
     st.session_state.setdefault("costes_terreno", TERRENO_INICIAL)
     st.session_state.setdefault("costes_vida_util", VIDA_UTIL_INICIAL_ANIOS)
+    st.session_state.setdefault(
+        CLAVE_INGRESO, float(ficha_costes.SUPUESTOS.ingreso_colocation_eur_kw_mes)
+    )
 
 
-def seccion_costes() -> AjustesCostes:
-    """Sección «Costes» de la barra lateral: solo lo que no está ya en los controles de Mario."""
+def clave_widget(clave: str, codigo: str | None = None) -> str:
+    """Clave del widget de ``clave`` en un idioma (por defecto, el actual)."""
+    return f"{clave}__{codigo or idioma.actual()}"
+
+
+def control_traducido(
+    metodo: Any,
+    etiqueta: str,
+    opciones: Sequence[Any],
+    clave: str,
+    format_func: Any,
+    on_change: Any = None,
+    **opciones_widget: Any,
+) -> Any:
+    """Desplegable o radio cuyas opciones se traducen sin perder lo elegido.
+
+    Streamlit identifica el widget por su clave y, si se traduce la etiqueta de una opción,
+    sigue mostrando la antigua. Por eso el widget lleva una clave por idioma
+    (:func:`clave_widget`) y el valor elegido vive aparte, en ``st.session_state[clave]``, que es
+    lo que leen los demás (por ejemplo, el tamaño de referencia al rellenar la refrigeración).
+    """
+    widget = clave_widget(clave)
+    valor = st.session_state.get(clave, opciones_widget.pop("por_defecto", opciones[0]))
+    opciones_widget.pop("por_defecto", None)
+    st.session_state[widget] = valor
+
+    def _sincronizar() -> None:
+        st.session_state[clave] = st.session_state[widget]
+        if on_change is not None:
+            on_change()
+
+    elegido = metodo(
+        etiqueta, opciones, key=widget, format_func=format_func, on_change=_sincronizar,
+        **opciones_widget,
+    )  # fmt: skip
+    st.session_state[clave] = elegido
+    return elegido
+
+
+def selector_tamano(zona: Any) -> None:
+    """«Tamaño de referencia»: rellena potencia, carga, Tier y refrigeración de golpe."""
     iniciar_estado_costes()
-    sb = st.sidebar
-    sb.header("Costes (CAPEX y OPEX)")
-    sb.selectbox(
-        "Tamaño de referencia",
+    control_traducido(
+        zona.selectbox,
+        t("Tamaño de referencia"),
         ficha_costes.PRESETS_DISPONIBLES,
-        index=None,
-        placeholder="Rellena potencia, carga, tier y refrigeración",
-        key="costes_preset",
-        format_func=ficha_costes.ETIQUETA_PRESET.get,
+        "costes_preset",
+        lambda v: t(ficha_costes.ETIQUETA_PRESET[v]),
         on_change=_aplicar_preset,
-        help="Potencia, factor de carga, tier y refrigeración típicos de ese tamaño",
+        por_defecto=None,
+        placeholder=t("Edge, empresa o hyperscale"),
+        help=t("Rellena potencia, factor de carga, Tier y refrigeración típicos de ese tamaño"),
     )
-    tier = sb.selectbox("Nivel Tier", ficha_costes.TIERS, key="costes_tier")
-    refrigeracion = sb.selectbox(
-        "Refrigeración",
+
+
+def controles_tecnicos(zona: Any) -> tuple[str, str]:
+    """Tier y refrigeración (los detalles técnicos que no están en los controles de Mario)."""
+    iniciar_estado_costes()
+    tier = zona.selectbox(t("Nivel Tier"), ficha_costes.TIERS, key="costes_tier")
+    refrigeracion = control_traducido(
+        zona.selectbox,
+        t("Refrigeración"),
         ficha_costes.REFRIGERACIONES,
-        key="costes_refrigeracion",
-        format_func=ficha_costes.ETIQUETA_REFRIGERACION.get,
+        "costes_refrigeracion",
+        lambda v: t(ficha_costes.ETIQUETA_REFRIGERACION[v]),
+        on_change=_aplicar_refrigeracion,
+        help=t("Cambiarla pone el PUE típico de esa refrigeración"),
     )
-    terreno = sb.radio(
-        "Suelo",
+    return tier, refrigeracion
+
+
+def controles_economicos(zona: Any, tier: str, refrigeracion: str) -> AjustesCostes:
+    """Suelo, vida útil, ingreso y escenario de crisis; devuelve todos los ajustes de costes."""
+    iniciar_estado_costes()
+    terreno = control_traducido(
+        zona.radio,
+        t("Suelo"),
         ficha_costes.TERRENOS,
+        "costes_terreno",
+        lambda v: t(ficha_costes.ETIQUETA_TERRENO[v]),
         horizontal=True,
-        key="costes_terreno",
-        format_func=ficha_costes.ETIQUETA_TERRENO.get,
     )
-    vida = sb.slider(
-        "Vida útil (años)", VIDA_UTIL_MIN_ANIOS, VIDA_UTIL_MAX_ANIOS, key="costes_vida_util"
+    vida = zona.slider(
+        t("Vida útil (años)"), VIDA_UTIL_MIN_ANIOS, VIDA_UTIL_MAX_ANIOS, key="costes_vida_util"
     )
-    crisis = sb.checkbox(
-        "Escenario de crisis eléctrica (tipo 2022)",
+    ingreso = zona.number_input(
+        t("Ingreso por alquiler de potencia (€/kW/mes)"),
+        0.0,
+        INGRESO_MAX_EUR_KW_MES,
+        step=PASO_INGRESO_EUR_KW_MES,
+        key=CLAVE_INGRESO,
+        help=t(
+            "Precio todo incluido, también la energía, por kW de TI vendido y mes (colocation); "
+            "sirve para el retorno de la inversión. 0 = sin ingresos"
+        ),
+    )
+    crisis = zona.checkbox(
+        t("Escenario de crisis eléctrica (tipo 2022)"),
         key="costes_crisis",
-        help="Los primeros años se pagan al precio medio de 2022 en lugar del previsto",
+        help=t("Los primeros años se pagan al precio medio de 2022 en lugar del previsto"),
     )
-    return AjustesCostes(tier, refrigeracion, terreno, int(vida), bool(crisis))
+    return AjustesCostes(
+        tier, refrigeracion, terreno, int(vida), bool(crisis), float(ingreso) or None
+    )
 
 
 # ------------------------------------------------------------------ mapa
@@ -196,7 +285,7 @@ def especificacion_json(
     return json.dumps(json.loads(deck.to_json()), separators=SEPARADORES_COMPACTOS)
 
 
-@st.cache_resource(show_spinner="Cargando los contornos municipales…")
+@st.cache_resource(show_spinner=False)
 def cargar_geometrias() -> list[dict[str, Any]] | None:
     """Contornos del GeoJSON simplificado; ``None`` si aún no se ha generado."""
     try:
@@ -205,22 +294,24 @@ def cargar_geometrias() -> list[dict[str, Any]] | None:
         return None
 
 
-def selector_daltonico() -> None:
-    """Interruptor de la barra lateral que cambia la escala del mapa."""
-    st.sidebar.toggle(
-        "Modo daltónico",
+def selector_daltonico(zona: Any) -> None:
+    """Interruptor que cambia la escala del mapa (va junto a los controles del mapa)."""
+    zona.toggle(
+        t("Modo daltónico"),
         key=CLAVE_DALTONICO,
-        help="Cambia la escala rojo → verde de los mapas por viridis (morado → amarillo), que "
-        "se distingue con cualquier tipo de daltonismo y también en escala de grises.",
+        help=t(
+            "Cambia la escala rojo → verde del mapa por viridis (morado → amarillo), que se "
+            "distingue con cualquier tipo de daltonismo y también en escala de grises."
+        ),
     )
 
 
 def rampa_actual() -> mapa.Rampa:
-    """Escala elegida en la barra lateral (semáforo por defecto)."""
+    """Escala elegida con el interruptor del mapa (semáforo por defecto)."""
     return rampa_escala(bool(st.session_state.get(CLAVE_DALTONICO, False)))
 
 
-@st.cache_resource(max_entries=MAX_MAPAS_EN_CACHE, show_spinner="Pintando el mapa…")
+@st.cache_resource(max_entries=MAX_MAPAS_EN_CACHE, show_spinner=False)
 def _mapa_cacheado(
     _geometrias: list[dict[str, Any]],
     _tabla: pd.DataFrame,
@@ -229,8 +320,12 @@ def _mapa_cacheado(
     rampa: mapa.Rampa,
     firma: int,
     _puntos: list[dict[str, Any]] | None = None,
+    idioma_mapa: str = idioma.POR_DEFECTO,
 ) -> DeckSerializado:
-    """Mapa serializado; ``firma`` resume los valores pintados y los puntos (no se hashean)."""
+    """Mapa serializado; ``firma`` resume los valores pintados y los puntos (no se hashean).
+
+    ``idioma_mapa`` forma parte de la clave de la caché: los textos de los tooltips cambian con él.
+    """
     capa = mapa.definir_capa(_tabla, dimension)
     features = mapa.construir_features(
         _geometrias, _tabla, capa, rampa, mapa.rango_de_valores(capa)
@@ -255,7 +350,10 @@ def dibujar_mapa(
     rampa = rampa_actual()
     puntos = puntos or []
     firma = int(pd.util.hash_pandas_object(capa.valores).sum()) + len(puntos)
-    deck = _mapa_cacheado(geometrias, tabla, dimension, vista, rampa, firma, puntos)
+    with st.spinner(t("Pintando el mapa…")):
+        deck = _mapa_cacheado(
+            geometrias, tabla, dimension, vista, rampa, firma, puntos, idioma.actual()
+        )
     st.markdown(leyenda_html(rampa, mapa.rango_de_valores(capa)), unsafe_allow_html=True)
     return st.pydeck_chart(
         deck, on_select="rerun", selection_mode="single-object", key=f"mapa_{vista}",
@@ -267,13 +365,13 @@ def texto_variables_sin_dato(variables: str) -> str:
     """Descripción legible de las variables sin dato (``crecimiento_10a_pct`` -> su texto)."""
     descripciones = {c.variable: c.descripcion for c in CRITERIOS}
     nombres = [v.strip() for v in variables.split(",") if v.strip()]
-    return "; ".join(descripciones.get(v, v).lower() for v in nombres)
+    return "; ".join(t(descripciones.get(v, v)).lower() for v in nombres)
 
 
 def puntos_cpd_existentes(existentes: pd.DataFrame) -> list[dict[str, Any]]:
     """Marcadores de los CPD existentes para :func:`especificacion_json`."""
     return [
-        {"lat": float(f.lat), "lon": float(f.lon), "nombre": str(f.nombre), "texto": TEXTO_CPD_EXISTENTE}
+        {"lat": float(f.lat), "lon": float(f.lon), "nombre": str(f.nombre), "texto": t(TEXTO_CPD_EXISTENTE)}
         for f in existentes.dropna(subset=["lat", "lon"]).itertuples()
     ]  # fmt: skip
 
@@ -290,7 +388,7 @@ def leyenda_html(rampa: mapa.Rampa, rango: tuple[float, float]) -> str:
         '<div style="margin:0.25rem 0 0.5rem">'
         f'<div style="height:12px;border-radius:6px;background:{mapa.degradado_css(rampa)}"></div>'
         '<div style="display:flex;justify-content:space-between;font-size:0.8rem;opacity:0.8">'
-        f"<span>Menos viable ({minimo})</span><span>Más viable ({maximo})</span></div></div>"
+        f"<span>{t('Menos viable ({valor})', valor=minimo)}</span><span>{t('Más viable ({valor})', valor=maximo)}</span></div></div>"
     )  # fmt: skip
 
 
@@ -301,17 +399,19 @@ def _elegir(codigo: str) -> None:
 
 def buscador(tabla: pd.DataFrame) -> None:
     """Búsqueda por nombre como alternativa al clic."""
-    texto = st.text_input("Buscar municipio", placeholder="Nombre del municipio")
+    texto = st.text_input(
+        t("Buscar municipio"), placeholder=t("Nombre del municipio"), key="mapa_buscar"
+    )
     encontrados = mapa.buscar_municipios(tabla, texto)
     if texto and encontrados.empty:
-        st.caption("Sin resultados.")
+        st.caption(t("Sin resultados."))
         return
     if encontrados.empty:
         return
     codigos = encontrados[mapa.CLAVE].tolist()
     etiquetas = encontrados["nombre"] + " (" + encontrados["provincia"] + ")"
     nombres = dict(zip(codigos, etiquetas, strict=True))
-    elegido = st.selectbox("Resultados", codigos, format_func=nombres.get, key=CLAVE_BUSQUEDA)
+    elegido = st.selectbox(t("Resultados"), codigos, format_func=nombres.get, key=CLAVE_BUSQUEDA)
     if st.session_state.get("mapa_ultima_busqueda") != (texto, elegido):
         st.session_state["mapa_ultima_busqueda"] = (texto, elegido)
         _elegir(elegido)
@@ -327,7 +427,7 @@ def prevision_precio() -> pd.DataFrame | None:
         return None
 
 
-@st.cache_data(show_spinner="Calculando los costes…")
+@st.cache_data(show_spinner=False)
 def costes_del_municipio(
     codigo_ine: str,
     potencia: float,
@@ -352,27 +452,125 @@ def _texto_rango(rango: Rango) -> str:
 def mostrar_costes(costes: ficha_costes.CostesMunicipio) -> None:
     """CAPEX, OPEX del primer año, OPEX a lo largo de la vida útil y totales."""
     for aviso in costes.avisos:
-        st.warning(aviso.capitalize())
+        st.warning(t(aviso).capitalize())
     if not costes.datos_completos:
-        st.info("Faltan datos de este municipio: algunas cifras de costes no se pueden calcular.")
+        st.info(
+            t("Faltan datos de este municipio: algunas cifras de costes no se pueden calcular.")
+        )
     c1, c2 = st.columns(2)
-    c1.metric("CAPEX", fmt_meur(costes.capex.central), help="Inversión inicial")
-    c1.caption(f"{TEXTO_INTERVALO}: {_texto_rango(costes.capex)}")
-    c2.metric("OPEX del año 1", fmt_meur(costes.opex_anio1.central))
-    c2.caption(f"{TEXTO_INTERVALO}: {_texto_rango(costes.opex_anio1)}")
-    st.markdown("**CAPEX por partidas**")
+    c1.metric("CAPEX", fmt_meur(costes.capex.central), help=t("Inversión inicial"))
+    c1.caption(f"{t(TEXTO_INTERVALO)}: {_texto_rango(costes.capex)}")
+    c2.metric(t("OPEX del año 1"), fmt_meur(costes.opex_anio1.central))
+    c2.caption(f"{t(TEXTO_INTERVALO)}: {_texto_rango(costes.opex_anio1)}")
+    st.markdown(f"**{t('CAPEX por partidas')}**")
     st.plotly_chart(graficos_ficha.grafico_partidas(costes.capex_partidas), width="stretch")
-    st.markdown("**OPEX del año 1 por partidas**")
+    st.markdown(f"**{t('OPEX del año 1 por partidas')}**")
     st.plotly_chart(graficos_ficha.grafico_partidas(costes.opex_partidas), width="stretch")
-    st.markdown("**OPEX a lo largo de la vida útil**")
+    st.markdown(f"**{t('OPEX a lo largo de la vida útil')}**")
     st.plotly_chart(graficos_ficha.grafico_opex(costes.serie_opex), width="stretch")
     m1, m2 = st.columns(2)
-    m1.metric("Coste total de vida útil", fmt_meur(costes.coste_vida_util.central))
-    m1.caption(f"{TEXTO_INTERVALO}: {_texto_rango(costes.coste_vida_util)}")
-    m2.metric("CO₂ al año", f"{fmt_num(costes.co2_t_anio)} t")
+    m1.metric(t("Coste total de vida útil"), fmt_meur(costes.coste_vida_util.central))
+    m1.caption(f"{t(TEXTO_INTERVALO)}: {_texto_rango(costes.coste_vida_util)}")
+    m2.metric(t("CO₂ al año"), f"{fmt_num(costes.co2_t_anio)} t")
+    mostrar_retorno(costes)
+    mostrar_recursos(costes)
+
+
+def mostrar_retorno(costes: ficha_costes.CostesMunicipio) -> None:
+    """ROI y años para recuperar la inversión con el ingreso de la barra lateral."""
+    st.markdown(f"**{t('Retorno de la inversión')}**")
+    if costes.roi is None:
+        st.caption(t("Indica un ingreso por alquiler de potencia en «Costes» para calcularlo."))
+        return
+    r1, r2 = st.columns(2)
+    r1.metric(
+        t("ROI en la vida útil"),
+        f"{fmt_num(costes.roi * 100)} %",
+        help=t("(Ingresos de la vida útil − coste total) / CAPEX, escenario central"),
+    )
+    r2.metric(
+        t("Se recupera en"),
+        t("No se recupera")
+        if costes.payback_anios is None
+        else t("{anios} años", anios=fmt_num(costes.payback_anios, 1)),
+        help=t("Años hasta que los ingresos menos el OPEX cubren el CAPEX"),
+    )
+
+
+def mostrar_recursos(costes: ficha_costes.CostesMunicipio) -> None:
+    """Energía, agua y dimensionamiento del CPD: su impacto sobre los recursos locales."""
+    st.markdown(f"**{t('Recursos y dimensionamiento')}**")
+    d = costes.dimensiones
+    r1, r2, r3 = st.columns(3)
+    r1.metric(
+        t("Energía al año"),
+        f"{fmt_num(costes.consumo_mwh_anio / 1000)} GWh",
+        help=t(
+            "Con el PUE corregido por el clima del municipio: {pue}",
+            pue=fmt_num(costes.pue_real, 2),
+        ),
+    )
+    r2.metric(
+        t("Agua al año"),
+        f"{fmt_num(costes.agua_m3_anio)} m³",
+        help=t("Según el WUE de la refrigeración elegida y el clima del municipio")
+        if costes.agua_m3_anio > 0
+        else t("La refrigeración por aire o por inmersión no evapora agua"),
+    )
+    r3.metric(t("Plantilla"), t("{fte} personas", fte=fmt_num(d.fte)))
+    r4, r5, r6 = st.columns(3)
+    r4.metric(
+        t("Parcela"),
+        f"{fmt_num(d.parcela_m2)} m²",
+        help=t("Edificio: {m2} m²", m2=fmt_num(d.edificio_m2)),
+    )
+    r5.metric("Racks", fmt_num(d.racks))
+    r6.metric(t("Servidores"), fmt_num(d.servidores))
 
 
 # ------------------------------------------------------------------ ficha
+#: La ficha es estrecha: con tres columnas, etiquetas y cifras se cortan.
+COLUMNAS_CONTEXTO = 2
+
+
+def mostrar_contexto(ficha: FichaMunicipio) -> None:
+    """Riesgo de inundación, clima y socioeconomía: datos que no entran en la nota."""
+    indicadores = [i for i in mapa.INDICADORES_CONTEXTO if i.columna in ficha.contexto]
+    if not indicadores:
+        return
+    st.markdown(f"**{t('Contexto del municipio')}**")
+    inundable = ficha.contexto.get("pct_inundable_t100")
+    if inundable is not None and inundable >= mapa.INUNDABLE_AVISO_PCT:
+        st.warning(
+            t(
+                "El {pct} % del municipio es zona inundable con periodo de retorno de 100 años: "
+                "comprueba que la parcela queda fuera.",
+                pct=fmt_num(inundable, 1),
+            )
+        )
+    columnas = st.columns(COLUMNAS_CONTEXTO)
+    for posicion, indicador in enumerate(indicadores):
+        valor = fmt_num(ficha.contexto[indicador.columna], indicador.decimales)
+        columnas[posicion % COLUMNAS_CONTEXTO].metric(
+            t(indicador.etiqueta), f"{valor} {indicador.unidad}", help=t(indicador.ayuda)
+        )
+    st.caption(t("Estos datos no entran en la nota: sirven para valorar el sitio."))
+
+
+def mostrar_parecido(ficha: FichaMunicipio) -> None:
+    """Parecido al mercado (modelo M4) y su lectura junto a la nota."""
+    if ficha.parecido_mercado is None:
+        return
+    st.metric(
+        t("Parecido al mercado"),
+        f"{fmt_num(ficha.parecido_mercado)}/100",
+        help=t(mercado.TEXTO_AYUDA),
+    )
+    lectura = mapa.lectura_mercado(ficha.calificacion, ficha.parecido_mercado)
+    if lectura:
+        st.caption(t(lectura))
+
+
 def _nombre_dimension(dimension: str | None) -> str:
     return "—" if dimension is None else mapa.etiqueta_dimension(dimension)
 
@@ -386,66 +584,99 @@ def mostrar_ficha(
     """Ficha completa del municipio: puntuación, ranking, notas y costes."""
     st.subheader(f"{ficha.nombre} ({ficha.provincia})")
     if ficha.excluido:
-        st.warning(f"Municipio excluido del ranking: {ficha.motivo_exclusion}")
+        st.warning(
+            t(
+                "Municipio excluido del ranking: {motivo}",
+                motivo=traducir_motivo(ficha.motivo_exclusion),
+            )
+        )
     if ficha.variables_sin_dato:
         st.info(
-            f"Sin dato: {texto_variables_sin_dato(ficha.variables_sin_dato)}. Puntúa con la nota "
-            "neutra (50 sobre 100), que no premia ni penaliza."
+            t(
+                "Sin dato: {variables}. Puntúa con la nota neutra (50 sobre 100), que no premia "
+                "ni penaliza.",
+                variables=texto_variables_sin_dato(ficha.variables_sin_dato),
+            )
         )
     c1, c2 = st.columns(2)
     c1.metric(
-        "Nota (1-10)",
+        t("Nota (1-10)"),
         fmt_num(ficha.calificacion, 1),
-        help=f"Puntuación 0-100: {fmt_num(ficha.puntuacion, 1)}. Se redondea a medio punto: "
-        "diferencias menores no son significativas.",
+        help=t(
+            "Puntuación 0-100: {puntuacion}. Se redondea a medio punto: diferencias menores no "
+            "son significativas.",
+            puntuacion=fmt_num(ficha.puntuacion, 1),
+        ),
     )
     puesto = "—" if ficha.ranking is None else f"{fmt_num(ficha.ranking)}º"
     c2.metric(
-        f"Puesto (de {fmt_num(ficha.total_candidatos)})",
+        t("Puesto (de {total})", total=fmt_num(ficha.total_candidatos)),
         puesto,
-        help="Ranking entre los municipios que pasan los filtros",
+        help=t("Ranking entre los municipios que pasan los filtros"),
     )
     if ficha.puesto_p05 is not None and ficha.puesto_p95 is not None:
         c2.caption(
-            f"Entre el {fmt_num(ficha.puesto_p05)}º y el {fmt_num(ficha.puesto_p95)}º si cambian "
-            "los pesos (90 % de 500 combinaciones sorteadas)"
+            t(
+                "Entre el {desde}º y el {hasta}º si cambian los pesos (90 % de 500 "
+                "combinaciones sorteadas)",
+                desde=fmt_num(ficha.puesto_p05),
+                hasta=fmt_num(ficha.puesto_p95),
+            )
         )
+    mostrar_parecido(ficha)
     st.markdown(
-        f"**Punto fuerte:** {_nombre_dimension(ficha.punto_fuerte)} · "
-        f"**punto débil:** {_nombre_dimension(ficha.punto_debil)}"
+        t(
+            "**Punto fuerte:** {fuerte} · **punto débil:** {debil}",
+            fuerte=_nombre_dimension(ficha.punto_fuerte),
+            debil=_nombre_dimension(ficha.punto_debil),
+        )
     )
     if len(ficha.notas) >= 3:  # un radar necesita al menos tres ejes
         st.plotly_chart(graficos_ficha.grafico_radar(ficha.notas), width="stretch")
     st.caption(
         " · ".join(f"{mapa.etiqueta_dimension(d)}: {fmt_num(n, 0)}" for d, n in ficha.notas.items())
     )
+    mostrar_contexto(ficha)
     try:
-        costes = costes_del_municipio(
-            ficha.codigo_ine, cpd.potencia_it_mw, cpd.pue, cpd.factor_carga, ajustes, tabla
-        )
+        with st.spinner(t("Calculando los costes…")):
+            costes = costes_del_municipio(
+                ficha.codigo_ine, cpd.potencia_it_mw, cpd.pue, cpd.factor_carga, ajustes, tabla
+            )
     except (ValueError, KeyError) as error:
-        st.info(f"Costes no disponibles: faltan indicadores ({error}).")
+        st.info(t("Costes no disponibles: faltan indicadores ({error}).", error=error))
         return
     if costes is None:
-        st.info("Costes no disponibles: falta la previsión de precio (`python -m cpd entrenar`).")
+        st.info(
+            t("Costes no disponibles: falta la previsión de precio (`python -m cpd entrenar`).")
+        )
         return
     mostrar_costes(costes)
 
 
 # ------------------------------------------------------------------ pestaña
 def _controles_mapa(dimensiones: list[str], hay_cpd: bool) -> tuple[str | None, str, bool]:
-    f1, f2, f3, f4 = st.columns(4)
-    colorear = f1.selectbox("Colorear por", ["Nota global (1-10)", "Nota de una dimensión"])
+    f1, f2, f3 = st.columns(3)
+    colorear = control_traducido(
+        f1.selectbox,
+        t("Colorear por"),
+        ["global", "dimension"],
+        "mapa_colorear",
+        lambda v: t(OPCIONES_COLOR[v]),
+    )
     dimension = None
-    if colorear != "Nota global (1-10)":
-        dimension = f2.selectbox("Dimensión", dimensiones, format_func=mapa.etiqueta_dimension)
-    vista = f3.selectbox("Vista", list(mapa.VISTAS_MAPA))
-    mostrar_cpd = f4.toggle(
-        "Ver CPD reales",
+    if colorear != "global":
+        dimension = control_traducido(
+            f2.selectbox, t("Dimensión"), dimensiones, "mapa_dimension", mapa.etiqueta_dimension
+        )
+    vista = control_traducido(f3.selectbox, t("Vista"), list(mapa.VISTAS_MAPA), "mapa_vista", t)
+    interruptor_cpd, interruptor_daltonico = st.columns(2)
+    mostrar_cpd = interruptor_cpd.toggle(
+        t("Ver CPD reales"),
         key=CLAVE_MOSTRAR_CPD,
         disabled=not hay_cpd,
-        help="Puntos negros: CPD de PeeringDB. Sin conexión ni caché, no hay puntos que mostrar.",
+        help=t("Puntos rosa: CPD de PeeringDB. Sin conexión ni caché, no hay puntos que mostrar."),
     )
+    selector_daltonico(interruptor_daltonico)
     return dimension, vista, mostrar_cpd and hay_cpd
 
 
@@ -453,7 +684,8 @@ def pestana_mapa(
     tabla: pd.DataFrame, cpd: ParametrosCPD, ajustes: AjustesCostes, existentes: pd.DataFrame
 ) -> None:
     """Mapa clicable (izquierda) y ficha del municipio elegido (derecha)."""
-    geometrias = cargar_geometrias()
+    with st.spinner(t("Cargando los contornos municipales…")):
+        geometrias = cargar_geometrias()
     izquierda, derecha = st.columns([3, 2])
     with izquierda:
         dimension, vista, mostrar_cpd = _controles_mapa(
@@ -462,9 +694,11 @@ def pestana_mapa(
         buscador(tabla)
         if geometrias is None:
             st.warning(
-                f"No se encuentra `{NOMBRE_GEOJSON}` en `data/processed`: ejecuta "
-                "`python -m cpd descargar` para generarlo. Mientras tanto puedes buscar "
-                "municipios por nombre."
+                t(
+                    "No se encuentra `{fichero}` en `data/processed`: ejecuta `python -m cpd "
+                    "descargar` para generarlo. Mientras tanto puedes buscar municipios por nombre.",
+                    fichero=NOMBRE_GEOJSON,
+                )
             )
         else:
             puntos = puntos_cpd_existentes(existentes) if mostrar_cpd else None
@@ -473,13 +707,13 @@ def pestana_mapa(
             if clic is not None and clic != st.session_state.get(CLAVE_ULTIMO_CLIC):
                 _elegir(clic)
             st.session_state[CLAVE_ULTIMO_CLIC] = clic
-            st.caption("Gris = municipio excluido por los filtros.")
+            st.caption(t("Gris = municipio excluido por los filtros."))
     with derecha:
         ficha = None
         codigo = st.session_state.get(CLAVE_SELECCION)
         if codigo is not None:
             ficha = mapa.construir_ficha(tabla, codigo)
         if ficha is None:
-            st.info("Haz clic en un municipio del mapa o búscalo por nombre para ver su ficha.")
+            st.info(t("Haz clic en un municipio del mapa o búscalo por nombre para ver su ficha."))
         else:
             mostrar_ficha(ficha, tabla, cpd, ajustes)

@@ -55,6 +55,18 @@ def cargar_previsiones(carpeta: Path | None = None) -> tuple[pd.DataFrame, pd.Da
     )
 
 
+def cargar_prevision_consumo(carpeta: Path | None = None) -> pd.DataFrame | None:
+    """Previsión mensual de la demanda nacional a 10 años (MWh); ``None`` si no se ha generado."""
+    ruta = (carpeta or config.MODELS_DIR) / "consumo" / "prevision_mensual.csv"
+    return pd.read_csv(ruta, parse_dates=["mes"]) if ruta.exists() else None
+
+
+def peso_demanda_nacional_pct(prevision_consumo: pd.DataFrame, consumo_mwh_anio: float) -> float:
+    """Consumo del CPD sobre la demanda nacional prevista del primer año completo (%)."""
+    demanda = _primer_anio_completo(prevision_consumo)["prediccion"].sum()
+    return 100 * consumo_mwh_anio / demanda
+
+
 def _primer_anio_completo(tabla: pd.DataFrame) -> pd.DataFrame:
     meses = tabla.groupby(tabla["mes"].dt.year)["mes"].transform("size")
     completos = tabla[meses == 12]
