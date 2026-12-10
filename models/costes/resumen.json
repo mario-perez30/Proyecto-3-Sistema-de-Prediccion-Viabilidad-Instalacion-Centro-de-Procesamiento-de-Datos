@@ -1,0 +1,573 @@
+{
+  "modelo": "M2 CAPEX y OPEX paramétrico",
+  "rango": "Percentiles 5 y 95 de 200 simulaciones de Monte Carlo (semilla 42) sobre los supuestos inciertos y el precio",
+  "municipios": 8132,
+  "precio_electrico": {
+    "fuente": "models/precio/prevision_mensual.csv (Mario)",
+    "escenarios": {
+      "central": "prediccion",
+      "bajo": "inferior",
+      "alto": "superior"
+    },
+    "meses": 120,
+    "primer_mes": "2026-11-01",
+    "ultimo_mes": "2036-10-01",
+    "mas_alla_de_la_prevision": "se mantiene el ultimo nivel anual",
+    "precio_central_por_anio_eur_mwh": [
+      93.49,
+      63.4,
+      60.02,
+      59.53,
+      59.46,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45,
+      59.45
+    ]
+  },
+  "presets": {
+    "edge": {
+      "parametros": {
+        "potencia_it_mw": 1,
+        "pue": 1.5,
+        "factor_carga": 0.6,
+        "tier": "II",
+        "refrigeracion": "aire",
+        "terreno": "compra",
+        "vida_util_anios": 15,
+        "fv_mwp": 0.0,
+        "ingreso_eur_kw_mes": null,
+        "escenario_crisis": false
+      },
+      "derivados": {
+        "parcela_m2": 2500,
+        "edificio_m2": 1000,
+        "racks": 125,
+        "servidores": 2000,
+        "fte": 2
+      },
+      "municipios_con_datos_completos": 8132,
+      "capex_total": {
+        "minimo": 8676712.5,
+        "mediana": 9009787.5,
+        "maximo": 11077095.0
+      },
+      "capex_total_bajo": {
+        "minimo": 7772785.735117308,
+        "mediana": 8094955.523687938,
+        "maximo": 9971959.50579829
+      },
+      "capex_total_alto": {
+        "minimo": 10344163.352526125,
+        "mediana": 10723411.774285762,
+        "maximo": 13164615.62477783
+      },
+      "opex_anio1": {
+        "minimo": 1140279.1075498895,
+        "mediana": 1195115.1862929636,
+        "maximo": 1296893.373052646
+      },
+      "coste_total_vida_util": {
+        "minimo": 22259939.72208573,
+        "mediana": 23292104.70430729,
+        "maximo": 26563916.67369604
+      },
+      "co2_t_anio": {
+        "minimo": 508.6033587535763,
+        "mediana": 790.5474168317969,
+        "maximo": 1453.2921321664878
+      },
+      "pue_real": {
+        "minimo": 1.434935064935065,
+        "mediana": 1.4885527019741207,
+        "maximo": 1.6349154125983505
+      },
+      "extremos": {
+        "capex_minimo": {
+          "codigo_ine": "24002",
+          "nombre": "Algadefe",
+          "capex_total": 8676712.5,
+          "opex_anio1": 1152065.420088362
+        },
+        "capex_maximo": {
+          "codigo_ine": "29002",
+          "nombre": "Alcaucín",
+          "capex_total": 11077095.0,
+          "opex_anio1": 1295206.4900466898
+        }
+      },
+      "desglose_capex_mediano": {
+        "edificio": 7333600.0,
+        "conexion": 1500000.0,
+        "suelo": 138712.5,
+        "ti": 0.0,
+        "fv": 0.0
+      },
+      "desglose_opex_anio1_mediano": {
+        "energia": 872267.3720929634,
+        "agua": 0.0,
+        "personal": 69108.0192,
+        "mantenimiento": 146672.0,
+        "otros": 90097.875,
+        "alquiler": 0.0
+      },
+      "municipios_con_aviso": {
+        "refuerzo sísmico": 131
+      },
+      "efecto_crisis": {
+        "precio_crisis_eur_mwh": 167.5,
+        "anios_crisis": 2,
+        "opex_anio1_mediano": 1195115.1862929636,
+        "opex_anio1_crisis_mediano": 1774168.835992344,
+        "incremento_pct": 48.451702090365245
+      },
+      "sensibilidad_coste_vida_util": [
+        {
+          "supuesto": "precio_electrico",
+          "extremo_bajo_meur": 18.8,
+          "extremo_alto_meur": 34.7,
+          "central_meur": 23.3,
+          "oscilacion_meur": 15.9
+        },
+        {
+          "supuesto": "coste_mw_base_eur",
+          "extremo_bajo_meur": 21.2,
+          "extremo_alto_meur": 26.5,
+          "central_meur": 23.3,
+          "oscilacion_meur": 5.4
+        },
+        {
+          "supuesto": "mantenimiento_pct_capex",
+          "extremo_bajo_meur": 22.7,
+          "extremo_alto_meur": 25.5,
+          "central_meur": 23.3,
+          "oscilacion_meur": 2.8
+        },
+        {
+          "supuesto": "peajes_cargos_eur_mwh",
+          "extremo_bajo_meur": 22.6,
+          "extremo_alto_meur": 24.1,
+          "central_meur": 23.3,
+          "oscilacion_meur": 1.6
+        },
+        {
+          "supuesto": "coste_distribucion_eur",
+          "extremo_bajo_meur": 22.8,
+          "extremo_alto_meur": 24.2,
+          "central_meur": 23.3,
+          "oscilacion_meur": 1.4
+        },
+        {
+          "supuesto": "otros_pct_capex",
+          "extremo_bajo_meur": 22.6,
+          "extremo_alto_meur": 24.0,
+          "central_meur": 23.3,
+          "oscilacion_meur": 1.4
+        },
+        {
+          "supuesto": "factor_industrial",
+          "extremo_bajo_meur": 23.2,
+          "extremo_alto_meur": 23.3,
+          "central_meur": 23.3,
+          "oscilacion_meur": 0.1
+        },
+        {
+          "supuesto": "coste_linea_eur_km",
+          "extremo_bajo_meur": 23.3,
+          "extremo_alto_meur": 23.3,
+          "central_meur": 23.3,
+          "oscilacion_meur": 0.0
+        },
+        {
+          "supuesto": "coste_posicion_eur",
+          "extremo_bajo_meur": 23.3,
+          "extremo_alto_meur": 23.3,
+          "central_meur": 23.3,
+          "oscilacion_meur": 0.0
+        },
+        {
+          "supuesto": "sobrecoste_sin_400kv_eur",
+          "extremo_bajo_meur": 23.3,
+          "extremo_alto_meur": 23.3,
+          "central_meur": 23.3,
+          "oscilacion_meur": 0.0
+        },
+        {
+          "supuesto": "fte_por_mw",
+          "extremo_bajo_meur": 23.3,
+          "extremo_alto_meur": 23.3,
+          "central_meur": 23.3,
+          "oscilacion_meur": 0.0
+        }
+      ]
+    },
+    "empresa": {
+      "parametros": {
+        "potencia_it_mw": 10,
+        "pue": 1.5,
+        "factor_carga": 0.7,
+        "tier": "III",
+        "refrigeracion": "aire",
+        "terreno": "compra",
+        "vida_util_anios": 15,
+        "fv_mwp": 0.0,
+        "ingreso_eur_kw_mes": null,
+        "escenario_crisis": false
+      },
+      "derivados": {
+        "parcela_m2": 25000,
+        "edificio_m2": 10000,
+        "racks": 1250,
+        "servidores": 20000,
+        "fte": 10.0
+      },
+      "municipios_con_datos_completos": 8132,
+      "capex_total": {
+        "minimo": 92973059.89042196,
+        "mediana": 108616016.14104652,
+        "maximo": 243068882.611201
+      },
+      "capex_total_bajo": {
+        "minimo": 82210437.32181144,
+        "mediana": 97789332.4620983,
+        "maximo": 220249508.73365173
+      },
+      "capex_total_alto": {
+        "minimo": 111311713.9071951,
+        "mediana": 129132407.47089265,
+        "maximo": 295220628.80940247
+      },
+      "opex_anio1": {
+        "minimo": 12926569.262025757,
+        "mediana": 13584337.465323076,
+        "maximo": 15219823.207405679
+      },
+      "coste_total_vida_util": {
+        "minimo": 246103843.36095065,
+        "mediana": 269029716.70311743,
+        "maximo": 424083735.22130597
+      },
+      "co2_t_anio": {
+        "minimo": 5933.7058521250565,
+        "mediana": 9223.053196370964,
+        "maximo": 16955.074875275688
+      },
+      "pue_real": {
+        "minimo": 1.434935064935065,
+        "mediana": 1.4885527019741207,
+        "maximo": 1.6349154125983505
+      },
+      "extremos": {
+        "capex_minimo": {
+          "codigo_ine": "49056",
+          "nombre": "Cubillos",
+          "capex_total": 92973059.89042196,
+          "opex_anio1": 13325326.200723035
+        },
+        "capex_maximo": {
+          "codigo_ine": "35010",
+          "nombre": "Haría",
+          "capex_total": 243068882.611201,
+          "opex_anio1": 14934735.40301481
+        }
+      },
+      "desglose_capex_mediano": {
+        "edificio": 91670000.0,
+        "conexion": 12671005.86452341,
+        "suelo": 1387125.0,
+        "ti": 0.0,
+        "fv": 0.0
+      },
+      "desglose_opex_anio1_mediano": {
+        "energia": 10176452.674417906,
+        "agua": 0.0,
+        "personal": 345540.096,
+        "mantenimiento": 1833400.0,
+        "otros": 1086160.1614104654,
+        "alquiler": 0.0
+      },
+      "municipios_con_aviso": {
+        "refuerzo sísmico": 131
+      },
+      "efecto_crisis": {
+        "precio_crisis_eur_mwh": 167.5,
+        "anios_crisis": 2,
+        "opex_anio1_mediano": 13584337.465323076,
+        "opex_anio1_crisis_mediano": 20328733.259529684,
+        "incremento_pct": 49.648323382889444
+      },
+      "sensibilidad_coste_vida_util": [
+        {
+          "supuesto": "precio_electrico",
+          "extremo_bajo_meur": 217.2,
+          "extremo_alto_meur": 401.2,
+          "central_meur": 269.0,
+          "oscilacion_meur": 184.0
+        },
+        {
+          "supuesto": "coste_mw_base_eur",
+          "extremo_bajo_meur": 241.8,
+          "extremo_alto_meur": 309.7,
+          "central_meur": 269.0,
+          "oscilacion_meur": 67.9
+        },
+        {
+          "supuesto": "mantenimiento_pct_capex",
+          "extremo_bajo_meur": 262.0,
+          "extremo_alto_meur": 297.2,
+          "central_meur": 269.0,
+          "oscilacion_meur": 35.1
+        },
+        {
+          "supuesto": "peajes_cargos_eur_mwh",
+          "extremo_bajo_meur": 260.8,
+          "extremo_alto_meur": 279.0,
+          "central_meur": 269.0,
+          "oscilacion_meur": 18.2
+        },
+        {
+          "supuesto": "otros_pct_capex",
+          "extremo_bajo_meur": 260.9,
+          "extremo_alto_meur": 277.1,
+          "central_meur": 269.0,
+          "oscilacion_meur": 16.3
+        },
+        {
+          "supuesto": "coste_linea_eur_km",
+          "extremo_bajo_meur": 265.3,
+          "extremo_alto_meur": 274.9,
+          "central_meur": 269.0,
+          "oscilacion_meur": 9.6
+        },
+        {
+          "supuesto": "fte_por_mw",
+          "extremo_bajo_meur": 266.8,
+          "extremo_alto_meur": 271.8,
+          "central_meur": 269.0,
+          "oscilacion_meur": 5.0
+        },
+        {
+          "supuesto": "coste_posicion_eur",
+          "extremo_bajo_meur": 268.0,
+          "extremo_alto_meur": 270.8,
+          "central_meur": 269.0,
+          "oscilacion_meur": 2.8
+        },
+        {
+          "supuesto": "factor_industrial",
+          "extremo_bajo_meur": 268.4,
+          "extremo_alto_meur": 269.4,
+          "central_meur": 269.0,
+          "oscilacion_meur": 1.0
+        },
+        {
+          "supuesto": "sobrecoste_sin_400kv_eur",
+          "extremo_bajo_meur": 269.0,
+          "extremo_alto_meur": 269.0,
+          "central_meur": 269.0,
+          "oscilacion_meur": 0.0
+        },
+        {
+          "supuesto": "coste_distribucion_eur",
+          "extremo_bajo_meur": 269.0,
+          "extremo_alto_meur": 269.0,
+          "central_meur": 269.0,
+          "oscilacion_meur": 0.0
+        }
+      ]
+    },
+    "hyperscale": {
+      "parametros": {
+        "potencia_it_mw": 100,
+        "pue": 1.25,
+        "factor_carga": 0.8,
+        "tier": "III",
+        "refrigeracion": "evaporativa",
+        "terreno": "compra",
+        "vida_util_anios": 15,
+        "fv_mwp": 0.0,
+        "ingreso_eur_kw_mes": null,
+        "escenario_crisis": false
+      },
+      "derivados": {
+        "parcela_m2": 250000,
+        "edificio_m2": 100000,
+        "racks": 10000,
+        "servidores": 160000,
+        "fte": 100.0
+      },
+      "municipios_con_datos_completos": 8132,
+      "capex_total": {
+        "minimo": 899954739.3494723,
+        "mediana": 962966204.7946792,
+        "maximo": 1242090259.0664167
+      },
+      "capex_total_bajo": {
+        "minimo": 789941854.1104138,
+        "mediana": 850607185.7019784,
+        "maximo": 1102927125.6666834
+      },
+      "capex_total_alto": {
+        "minimo": 1079485958.8583667,
+        "mediana": 1148541181.4900289,
+        "maximo": 1477950695.9179752
+      },
+      "opex_anio1": {
+        "minimo": 126937186.92041914,
+        "mediana": 131350387.11714995,
+        "maximo": 142067863.57504314
+      },
+      "coste_total_vida_util": {
+        "minimo": 2401301058.710396,
+        "mediana": 2516890835.689451,
+        "maximo": 2938310620.0762806
+      },
+      "co2_t_anio": {
+        "minimo": 57415.40451175252,
+        "mediana": 87184.21881563948,
+        "maximo": 160075.05781185473
+      },
+      "pue_real": {
+        "minimo": 1.2152987012987013,
+        "mediana": 1.2438947743861977,
+        "maximo": 1.3219548867191202
+      },
+      "extremos": {
+        "capex_minimo": {
+          "codigo_ine": "24160",
+          "nombre": "Santas Martas",
+          "capex_total": 899954739.3494723,
+          "opex_anio1": 127502905.13734274
+        },
+        "capex_maximo": {
+          "codigo_ine": "29053",
+          "nombre": "Frigiliana",
+          "capex_total": 1242090259.0664167,
+          "opex_anio1": 140385831.36403516
+        }
+      },
+      "desglose_capex_mediano": {
+        "edificio": 916700000.0,
+        "conexion": 14646443.990723245,
+        "suelo": 13871250.0,
+        "ti": 0.0,
+        "fv": 0.0
+      },
+      "desglose_opex_anio1_mediano": {
+        "energia": 97186914.02506413,
+        "agua": 1374969.6,
+        "personal": 3455400.96,
+        "mantenimiento": 18334000.0,
+        "otros": 9629662.047946792,
+        "alquiler": 0.0
+      },
+      "municipios_con_aviso": {
+        "conexión eléctrica costosa": 1621,
+        "refuerzo sísmico": 131,
+        "riesgo hídrico": 3358,
+        "subestación de 400 kV lejana": 2310
+      },
+      "efecto_crisis": {
+        "precio_crisis_eur_mwh": 167.5,
+        "anios_crisis": 2,
+        "opex_anio1_mediano": 131350387.11714995,
+        "opex_anio1_crisis_mediano": 195971024.00482318,
+        "incremento_pct": 49.19714231983101
+      },
+      "sensibilidad_coste_vida_util": [
+        {
+          "supuesto": "precio_electrico",
+          "extremo_bajo_meur": 2023.8,
+          "extremo_alto_meur": 3780.0,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 1756.2
+        },
+        {
+          "supuesto": "coste_mw_base_eur",
+          "extremo_bajo_meur": 2248.9,
+          "extremo_alto_meur": 2918.8,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 670.0
+        },
+        {
+          "supuesto": "mantenimiento_pct_capex",
+          "extremo_bajo_meur": 2447.4,
+          "extremo_alto_meur": 2793.6,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 346.3
+        },
+        {
+          "supuesto": "peajes_cargos_eur_mwh",
+          "extremo_bajo_meur": 2438.0,
+          "extremo_alto_meur": 2611.9,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 174.0
+        },
+        {
+          "supuesto": "otros_pct_capex",
+          "extremo_bajo_meur": 2444.6,
+          "extremo_alto_meur": 2588.6,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 143.9
+        },
+        {
+          "supuesto": "fte_por_mw",
+          "extremo_bajo_meur": 2495.1,
+          "extremo_alto_meur": 2544.3,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 49.2
+        },
+        {
+          "supuesto": "coste_linea_eur_km",
+          "extremo_bajo_meur": 2512.4,
+          "extremo_alto_meur": 2523.6,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 11.2
+        },
+        {
+          "supuesto": "factor_industrial",
+          "extremo_bajo_meur": 2511.0,
+          "extremo_alto_meur": 2520.4,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 9.4
+        },
+        {
+          "supuesto": "sobrecoste_sin_400kv_eur",
+          "extremo_bajo_meur": 2514.4,
+          "extremo_alto_meur": 2521.5,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 7.2
+        },
+        {
+          "supuesto": "coste_posicion_eur",
+          "extremo_bajo_meur": 2515.9,
+          "extremo_alto_meur": 2518.6,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 2.8
+        },
+        {
+          "supuesto": "coste_distribucion_eur",
+          "extremo_bajo_meur": 2516.9,
+          "extremo_alto_meur": 2516.9,
+          "central_meur": 2516.9,
+          "oscilacion_meur": 0.0
+        }
+      ]
+    }
+  },
+  "validacion_hyperscale": {
+    "rango_plausible_meur": [
+      600,
+      1200
+    ],
+    "mediana_en_rango": true,
+    "minimo_en_rango": true,
+    "maximo_en_rango": false
+  }
+}

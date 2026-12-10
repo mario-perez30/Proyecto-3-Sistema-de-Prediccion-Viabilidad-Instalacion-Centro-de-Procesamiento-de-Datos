@@ -1,0 +1,24 @@
+[
+  {
+    "tabla": "demanda_diaria",
+    "filas": 5809,
+    "desde": "2011-01-01 00:00:00",
+    "hasta": "2026-11-26 00:00:00",
+    "nulos": {},
+    "duplicados": 0,
+    "huecos": 0,
+    "fuera_de_rango": 0
+  },
+  {
+    "tabla": "precio_horario",
+    "filas": 113184,
+    "desde": "2013-12-31 23:00:00+00:00",
+    "hasta": "2026-11-29 22:00:00+00:00",
+    "nulos": {
+      "pvpc_eur_mwh": 64991
+    },
+    "duplicados": 0,
+    "huecos": 0,
+    "fuera_de_rango": 0
+  }
+]
