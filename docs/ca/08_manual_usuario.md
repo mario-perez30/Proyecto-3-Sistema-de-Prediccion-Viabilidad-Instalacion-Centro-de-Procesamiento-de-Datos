@@ -152,7 +152,7 @@ S'obre al navegador a `http://localhost:8501`. Per tancar-lo, prem Ctrl+C al ter
 
 ### Com interpretar els resultats
 
-- La **nota** va d'1 a 10 en mitjos punts i surt d'una puntuació 0-100 (visible a la taula del rànquing i en passar el ratolí per la nota de la fitxa). És relativa: compara cada municipi amb la resta de candidats, no és una probabilitat d'èxit.
+- La **nota** va d'1 a 10 en mitjos punts i surt d'una puntuació 0-100 (visible a la comparació del simulador, a les descàrregues en CSV del rànquing i en passar el ratolí per la nota de la fitxa). És relativa: compara cada municipi amb la resta de candidats, no és una probabilitat d'èxit.
 - Mira el **rang de llocs** a més del lloc: «entre la 458a i la 641a posició» indica on quedaria el municipi si els pesos canviessin una mica. Dos municipis amb la mateixa nota o amb rangs que se solapen no es distingeixen de veritat.
 - La **semblança al mercat** (0-100) diu quant s'assembla el municipi als que ja tenen un CPD, segons el model d'aprenentatge automàtic de la validació. No és una altra nota: mesura on és avui el mercat. Una nota alta amb una semblança baixa pot ser una oportunitat (lloc bo on encara no hi ha competència) o un avís (alguna cosa que la nota no veu, com la capacitat de la xarxa).
 - El bloc **Context del municipi** dona dades que no entren a la nota però ajuden a valorar el lloc: zona inundable de 100 anys (amb avís si supera el 5 % del terme), humitat mitjana, ratxa màxima de vent, atur registrat, població de 65 anys o més i renda per persona. Passa el ratolí per cada dada per veure'n la font.

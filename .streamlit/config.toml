@@ -6,3 +6,8 @@ backgroundColor = "#0b0b18"
 secondaryBackgroundColor = "#14142a"
 textColor = "#ecebff"
 font = "sans serif"
+
+[client]
+# Sin el botón «Deploy» ni las opciones de desarrollo en el menú: es una herramienta para el
+# usuario final.
+toolbarMode = "viewer"

@@ -378,11 +378,13 @@ def dibujar_mapa(
     firma = int(pd.util.hash_pandas_object(capa.valores).sum()) + len(puntos)
     with st.spinner(t("Pintando el mapa…")):
         deck = _mapa_cacheado(geometrias, tabla, dimension, rampa, firma, puntos, idioma.actual())
-    st.markdown(leyenda_html(rampa, mapa.rango_de_valores(capa)), unsafe_allow_html=True)
-    return st.pydeck_chart(
+    evento = st.pydeck_chart(
         deck, on_select="rerun", selection_mode="single-object", key="mapa",
         height=ALTURA_MAPA_PX,
     )  # fmt: skip
+    # La leyenda va debajo: encima la tapaba el botón de pantalla completa del mapa.
+    st.markdown(leyenda_html(rampa, mapa.rango_de_valores(capa)), unsafe_allow_html=True)
+    return evento
 
 
 def texto_variables_sin_dato(variables: str) -> str:
@@ -419,7 +421,7 @@ def leyenda_html(rampa: mapa.Rampa, rango: tuple[float, float]) -> str:
     """Barra de color «menos viable → más viable» con la puntuación de cada extremo."""
     minimo, maximo = (fmt_num(v, 1) for v in rango)
     return (
-        '<div style="margin:0.25rem 0 0.5rem">'
+        '<div style="margin:0.6rem 0 0.25rem">'
         f'<div style="height:12px;border-radius:6px;background:{mapa.degradado_css(rampa)}"></div>'
         '<div style="display:flex;justify-content:space-between;font-size:0.8rem;opacity:0.8">'
         f"<span>{t('Menos viable ({valor})', valor=minimo)}</span><span>{t('Más viable ({valor})', valor=maximo)}</span></div></div>"

@@ -152,7 +152,7 @@ It opens in the browser at `http://localhost:8501`. To close it, press Ctrl+C in
 
 ### How to interpret the results
 
-- The **score** goes from 1 to 10 in half points and comes from a 0-100 score (visible in the ranking table and when hovering over the score on the card). It is relative: it compares each municipality with the rest of the candidates; it is not a probability of success.
+- The **score** goes from 1 to 10 in half points and comes from a 0-100 score (visible in the simulator comparison, in the ranking CSV downloads and when hovering over the score on the card). It is relative: it compares each municipality with the rest of the candidates; it is not a probability of success.
 - Look at the **rank range** as well as the rank: "between 458th and 641st" indicates where the municipality would end up if the weights changed a little. Two municipalities with the same score or with overlapping ranges cannot truly be told apart.
 - The **similarity to the market** (0-100) says how much the municipality resembles those that already have a data centre, according to the validation machine learning model. It is not another score: it measures where the market is today. A high score with a low similarity can be an opportunity (a good site with no competition yet) or a warning (something the score does not see, such as grid capacity).
 - The **Municipality context** block gives figures that are not part of the score but help to assess the site: 100-year flood zone (with a warning if it exceeds 5 % of the municipality), average humidity, maximum wind gust, registered unemployment, population aged 65 or over and income per person. Hover over each figure to see its source.

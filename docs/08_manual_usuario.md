@@ -152,7 +152,7 @@ Se abre en el navegador en `http://localhost:8501`. Para cerrarlo, pulsa Ctrl+C 
 
 ### Cómo interpretar los resultados
 
-- La **nota** va de 1 a 10 en medios puntos y sale de una puntuación 0-100 (visible en la tabla del ranking y al pasar el ratón por la nota de la ficha). Es relativa: compara cada municipio con el resto de candidatos, no es una probabilidad de éxito.
+- La **nota** va de 1 a 10 en medios puntos y sale de una puntuación 0-100 (visible en la comparación del simulador, en las descargas en CSV del ranking y al pasar el ratón por la nota de la ficha). Es relativa: compara cada municipio con el resto de candidatos, no es una probabilidad de éxito.
 - Mira el **rango de puestos** además del puesto: «entre el 458º y el 641º» indica dónde quedaría el municipio si los pesos cambiaran un poco. Dos municipios con la misma nota o con rangos que se solapan no se distinguen de verdad.
 - El **parecido al mercado** (0-100) dice cuánto se parece el municipio a los que ya tienen un CPD, según el modelo de aprendizaje automático de la validación. No es otra nota: mide dónde está hoy el mercado. Una nota alta con un parecido bajo puede ser una oportunidad (sitio bueno donde aún no hay competencia) o un aviso (algo que la nota no ve, como la capacidad de la red).
 - El bloque **Contexto del municipio** da datos que no entran en la nota pero ayudan a valorar el sitio: zona inundable de 100 años (con aviso si supera el 5 % del término), humedad media, racha máxima de viento, paro registrado, población de 65 años o más y renta por persona. Pasa el ratón por cada dato para ver su fuente.

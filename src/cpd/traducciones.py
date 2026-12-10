@@ -213,6 +213,18 @@ _FILAS: tuple[tuple[str, str, str], ...] = (
     ("Habitantes a 50 km", "Inhabitants within 50 km", "Habitants a 50 km"),
     ("Km a la autovía", "Km to the motorway", "Km a l'autovia"),
     ("Km al aeropuerto", "Km to the airport", "Km a l'aeroport"),
+    ("Toda España", "All of Spain", "Tota Espanya"),
+    ("Nota", "Score", "Nota"),
+    (
+        "Nota de 1 a 10: la puntuación 0-100 pasada a medios puntos (diferencias menores "
+        "no son significativas)",
+        "Score from 1 to 10: the 0-100 score rounded to half points (smaller differences are "
+        "not significant)",
+        "Nota d'1 a 10: la puntuació 0-100 passada a mitjos punts (les diferències menors "
+        "no són significatives)",
+    ),
+    ("Todas las provincias", "All provinces", "Totes les províncies"),
+    ("Elige municipios", "Choose municipalities", "Tria municipis"),
     ("Descargar los {n} mejores (CSV)", "Download the top {n} (CSV)", "Descarrega els {n} millors (CSV)"),
     # --- Simulador -----------------------------------------------------------------------------
     ("Municipio excluido: {motivo}", "Municipality excluded: {motivo}", "Municipi exclòs: {motivo}"),
@@ -232,7 +244,6 @@ _FILAS: tuple[tuple[str, str, str], ...] = (
     ("{aeropuerto}, con vuelos regulares (OurAirports). En línea recta",
      "{aeropuerto}, with scheduled flights (OurAirports). In a straight line",
      "{aeropuerto}, amb vols regulars (OurAirports). En línia recta"),
-    ("Nota", "Score", "Nota"),
     ("Nota por dimensión", "Score by dimension", "Nota per dimensió"),
     ("Comparar con", "Compare with", "Compara amb"),
     ("Faltan datos ({ficheros}). Ejecuta primero `python -m cpd descargar` (ver el manual de instalación).",

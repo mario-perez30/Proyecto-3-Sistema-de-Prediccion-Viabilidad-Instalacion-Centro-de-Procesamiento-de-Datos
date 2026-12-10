@@ -141,11 +141,15 @@ def barra_lateral() -> dict:
         t("Comunidades"),
         sorted(nombres_ccaa),
         key="zona_comunidades",
+        placeholder=t("Toda España"),
         help=t("Vacío = toda España. La puntuación compara solo los municipios de la zona"),
     )
     en_zona = municipios[municipios["ccaa"].isin(elegidas)] if elegidas else municipios
     provincias = sb.multiselect(
-        t("Provincias"), sorted(en_zona["provincia"].dropna().unique()), key="zona_provincias"
+        t("Provincias"),
+        sorted(en_zona["provincia"].dropna().unique()),
+        key="zona_provincias",
+        placeholder=t("Todas las provincias"),
     )
 
     with sb.expander(t("Detalles técnicos del CPD")):
@@ -263,18 +267,65 @@ def validacion_actual(tabla: pd.DataFrame) -> dict:
 
 
 #: Columnas estrechas: con todas en ``small`` la tabla del ranking cabe a lo ancho (I25).
-ANCHO_ESTRECHO = "small"
-ANCHO_PUESTO_PX = 55
-ANCHO_NOTA_PX = 75
-ANCHO_MUNICIPIO_PX = 190
+ANCHO_PUESTO_PX = 50
+ANCHO_NOTA_PX = 55
+ANCHO_MUNICIPIO_PX = 238
+#: Cada columna de dimensión mide lo justo para su título (``Conectividad`` más que ``Agua``):
+#: así, con 1280 px y la barra lateral abierta, caben el nombre del municipio y los títulos.
+ANCHO_DIMENSION_MINIMO_PX = 64
+PX_POR_LETRA_TITULO = 6.5
+MARGEN_TITULO_PX = 12
+
+
+def ancho_columna_dimension(titulo: str) -> int:
+    """Ancho en píxeles de una columna de nota según la longitud de su título."""
+    return max(
+        ANCHO_DIMENSION_MINIMO_PX, round(len(titulo) * PX_POR_LETRA_TITULO + MARGEN_TITULO_PX)
+    )
+
+
+#: Filas de la comparación del simulador fuera de las notas por dimensión: (columna, etiqueta,
+#: decimales). Las de distancia solo salen si la tabla las trae.
+#: Alto de cada fila de ``st.dataframe`` y de su borde, para dimensionar la tabla sin barra.
+ALTO_FILA_TABLA_PX = 35
+BORDE_TABLA_PX = 3
+FILAS_COMPARACION_INICIO = (
+    ("ranking", "Puesto", 0),
+    ("calificacion", "Nota (1-10)", 1),
+    ("puntuacion", "Puntuación (0-100)", 1),
+)
+FILAS_COMPARACION_FIN = (
+    ("dias_calor_35", "Días ≥ 35 °C", 0),
+    ("poblacion_50km", "Habitantes a 50 km", 0),
+    ("dist_salida_autovia_km", "Km a la autovía", 1),
+    ("dist_aeropuerto_km", "Km al aeropuerto", 0),
+)
+
+
+def tabla_comparacion(comparacion: pd.DataFrame, tabla: pd.DataFrame) -> pd.DataFrame:
+    """Municipios en columnas y variables en filas, ya formateadas en el idioma elegido.
+
+    Traspuesta para que quepa a lo ancho: se comparan pocos municipios y muchas variables.
+    """
+    notas = [(f"nota_{d}", mapa.etiqueta_dimension(d), 0) for d in dimensiones(tabla)]
+    fijas = [(c, t(e), d) for c, e, d in (*FILAS_COMPARACION_INICIO, *FILAS_COMPARACION_FIN)]
+    inicio, fin = fijas[: len(FILAS_COMPARACION_INICIO)], fijas[len(FILAS_COMPARACION_INICIO) :]
+    filas = [(c, e, d) for c, e, d in (*inicio, *notas, *fin) if c in tabla]
+    nombres = comparacion["nombre"] + " (" + comparacion["provincia"].fillna("—") + ")"
+    valores = {
+        nombre: [fmt_num(fila[columna], decimales) for columna, _, decimales in filas]
+        for nombre, (_, fila) in zip(nombres, comparacion.iterrows(), strict=True)
+    }
+    return pd.DataFrame(valores, index=[etiqueta for _, etiqueta, _ in filas])
 
 
 def configuracion_columnas(tabla: pd.DataFrame) -> dict[str, Any]:
-    """Nombres legibles y anchos de las columnas de las tablas del ranking y del simulador."""
+    """Nombres legibles y anchos de las columnas de la tabla del ranking."""
     columna = st.column_config
     configuracion: dict[str, Any] = {
         f"nota_{d}": columna.NumberColumn(
-            mapa.etiqueta_dimension(d), format="%.0f", width=ANCHO_ESTRECHO,
+            mapa.etiqueta_dimension(d), format="%.0f",
+            width=ancho_columna_dimension(mapa.etiqueta_dimension(d)),
             help=t("Nota de {dimension} (0-100)", dimension=mapa.etiqueta_dimension(d).lower()),
         )
         for d in dimensiones(tabla)
@@ -282,21 +333,14 @@ def configuracion_columnas(tabla: pd.DataFrame) -> dict[str, Any]:
     configuracion |= {
         "ranking": columna.NumberColumn(t("Puesto"), width=ANCHO_PUESTO_PX),
         "nombre": columna.TextColumn(t("Municipio"), width=ANCHO_MUNICIPIO_PX),
-        "provincia": columna.TextColumn(t("Provincia"), width=ANCHO_ESTRECHO),
-        "calificacion": columna.NumberColumn(
-            t("Nota (1-10)"), format="%.1f", width=ANCHO_NOTA_PX,
+        # Texto ya formateado: con NumberColumn salía «8.5» aunque el resto del panel use «8,5».
+        "calificacion": columna.TextColumn(
+            t("Nota"), width=ANCHO_NOTA_PX,
             help=t(
-                "Puntuación 0-100 pasada a 1-10 en medios puntos: diferencias menores no son "
-                "significativas"
+                "Nota de 1 a 10: la puntuación 0-100 pasada a medios puntos (diferencias menores "
+                "no son significativas)"
             ),
         ),
-        "puntuacion": columna.NumberColumn(t("Puntuación (0-100)"), format="%.1f"),
-        "punto_fuerte": columna.TextColumn(t("Punto fuerte"), width=ANCHO_ESTRECHO),
-        "punto_debil": columna.TextColumn(t("Punto débil"), width=ANCHO_ESTRECHO),
-        "dias_calor_35": columna.NumberColumn(t("Días ≥ 35 °C"), format="%.0f"),
-        "poblacion_50km": columna.NumberColumn(t("Habitantes a 50 km"), format="localized"),
-        "dist_salida_autovia_km": columna.NumberColumn(t("Km a la autovía"), format="%.1f"),
-        "dist_aeropuerto_km": columna.NumberColumn(t("Km al aeropuerto"), format="%.0f"),
     }  # fmt: skip
     return configuracion
 
@@ -350,7 +394,8 @@ def pestana_ranking(tabla: pd.DataFrame, validacion: dict) -> None:
     # la puntuación 0-100 (la nota 1-10 ya la resume) y los puntos fuerte y débil (son la nota
     # más alta y la más baja de las que se ven). Las descargas llevan todas las columnas.
     en_pantalla = vista.assign(
-        nombre=vista["nombre"] + " (" + vista["provincia"].fillna("—") + ")"
+        nombre=vista["nombre"] + " (" + vista["provincia"].fillna("—") + ")",
+        calificacion=vista["calificacion"].map(lambda nota: fmt_num(nota, 1)),
     ).drop(columns=["puntuacion", "provincia", "punto_fuerte", "punto_debil"])
     st.dataframe(
         en_pantalla,
@@ -506,14 +551,14 @@ def pestana_simulador(tabla: pd.DataFrame, parametros: dict) -> None:
         etiquetas.tolist(),
         default=etiquetas.head(3).tolist(),
         key="simulador_comparar",
+        placeholder=t("Elige municipios"),
     )
     if otros:
         comparacion = tabla.loc[etiquetas[etiquetas.isin([elegido, *otros])].index]
-        st.dataframe(
-            comparacion[["nombre", "provincia", "puntuacion", "ranking", *[f"nota_{d}" for d in dimensiones(tabla)], "dias_calor_35", "poblacion_50km",
-                         *[c for c in ("dist_salida_autovia_km", "dist_aeropuerto_km") if c in tabla]]],
-            hide_index=True, width="stretch", column_config=configuracion_columnas(tabla),
-        )  # fmt: skip
+        filas = tabla_comparacion(comparacion, tabla)
+        # Alto justo para todas las filas (cabecera incluida): sin barra de desplazamiento.
+        alto = (len(filas) + 1) * ALTO_FILA_TABLA_PX + BORDE_TABLA_PX
+        st.dataframe(filas, width="stretch", height=alto)
     grafico_demanda_simulador(consumo_mwh)
     st.caption(
         t(

@@ -45,7 +45,12 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
   background-attachment: fixed;
   color: {TEXTO};
 }}
-[data-testid="stHeader"] {{ background: transparent; }}
+/* Cabecera translúcida con desenfoque: transparente del todo, el texto de la página pasaba por
+   debajo del menú al desplazarse y se mezclaban. */
+[data-testid="stHeader"] {{
+  background: rgba(11, 11, 24, .72);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}}
 [data-testid="stSidebar"] {{
   background: rgba(11, 11, 24, 0.72);
   backdrop-filter: blur(14px);
@@ -71,10 +76,22 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
   border-color: rgba(167, 139, 250, .45);
   box-shadow: 0 12px 30px -14px rgba(167, 139, 250, .55);
 }}
-[class*="st-key-seccion_"] {{ padding: 1.4rem 1.6rem; margin: 1.6rem 0; }}
+[class*="st-key-seccion_"] {{ padding: 1.4rem 1.25rem; margin: 1.6rem 0; }}
+/* Márgenes laterales más estrechos que los de Streamlit (80 px): con 1280 px de pantalla y la
+   barra lateral abierta, la tabla del ranking cabía con 90 px de menos. */
+[data-testid="stMainBlockContainer"] {{ padding-left: 2.5rem; padding-right: 2.5rem; }}
+/* Los valores de las métricas se ajustan al ancho de su casilla (con 1280 px, «11,2 años» o
+   «125.000 m²» se cortaban con «…»). */
+[data-testid="stMetricValue"] {{ font-size: clamp(1.3rem, 1.75vw, 1.75rem); }}
+[data-testid="stMetricValue"] > div {{ overflow: visible !important; text-overflow: clip !important; }}
+/* Las etiquetas largas de las métricas pasan a otra línea en lugar de cortarse con «…». */
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {{
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+}}
 [data-testid="stMetricValue"] {{
   background: linear-gradient(135deg, {VIOLETA}, {CIAN});
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-bottom: .1em;  /* sin él, el degradado corta los trazos que bajan de la línea */
 }}
 .stButton button, .stDownloadButton button {{
   border-radius: 999px;
@@ -114,7 +131,15 @@ html, body, .stApp, [data-testid="stSidebar"] {{ font-family: {TIPOGRAFIA}; }}
 /* Portada y cabeceras de sección */
 .portada {{ text-align: center; padding: 2.6rem 1rem 1.2rem; }}
 .portada .logo {{ height: clamp(72px, 9vw, 110px); margin-bottom: .8rem; }}
-.portada h1 {{ font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 800; margin: 0; line-height: 1.1; }}
+.portada h1 {{
+  font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 800; margin: 0;
+  /* Con el texto recortado al degradado (background-clip), lo que sale de la caja no se pinta:
+     interlineado y margen inferior holgados para no cortar la «g» ni la «p». */
+  line-height: 1.3; padding-bottom: .12em;
+}}
+/* El tooltip del mapa no se corta en el borde del mapa: puede salir por encima de la página
+/* (deck.gl lo mete en la capa de widgets, que lo recorta con overflow: hidden). */
+[data-testid="stDeckGlJsonChart"] .deck-widgets-root > div {{ overflow: visible !important; }}
 .portada .subtitulo {{ opacity: .75; margin: .6rem 0 1.6rem; font-size: 1.05rem; }}
 .cabecera-seccion .numero {{ color: {CIAN}; font-weight: 700; }}
 .cabecera-seccion {{ margin-bottom: .8rem; scroll-margin-top: 4.5rem; }}

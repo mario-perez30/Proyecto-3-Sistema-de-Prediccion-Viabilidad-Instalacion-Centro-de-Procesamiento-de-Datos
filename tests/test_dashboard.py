@@ -148,7 +148,35 @@ def test_las_tablas_usan_nombres_legibles_y_el_ranking_cabe_a_lo_ancho():
     configuracion = dashboard.configuracion_columnas(tabla)
 
     assert configuracion["nota_clima"]["label"] == "Clima"
-    assert configuracion["dias_calor_35"]["label"] == "Días ≥ 35 °C"
-    for columna in ("provincia", "nota_clima", "punto_fuerte"):
-        assert configuracion[columna]["width"] == dashboard.ANCHO_ESTRECHO
     assert configuracion["ranking"]["width"] == dashboard.ANCHO_PUESTO_PX
+    assert configuracion["nota_clima"]["width"] == dashboard.ANCHO_DIMENSION_MINIMO_PX
+
+
+def test_las_columnas_de_dimension_se_ensanchan_con_el_titulo():
+    assert dashboard.ancho_columna_dimension("Conectividad") > dashboard.ancho_columna_dimension(
+        "Agua"
+    )
+
+
+def test_la_comparacion_del_simulador_pone_los_municipios_en_columnas():
+    tabla = pd.DataFrame(
+        {
+            "nombre": ["Getafe", "Abrera"],
+            "provincia": ["Madrid", "Barcelona"],
+            "ranking": [12, 1],
+            "puntuacion": [80.25, 88.5],
+            "nota_clima": [61.0, 77.0],
+            "poblacion_50km": [6_500_000, 5_200_000],
+        }
+    )
+
+    comparacion = dashboard.tabla_comparacion(tabla, tabla)
+
+    assert list(comparacion.columns) == ["Getafe (Madrid)", "Abrera (Barcelona)"]
+    assert list(comparacion.index) == [
+        "Puesto",
+        "Puntuación (0-100)",
+        "Clima",
+        "Habitantes a 50 km",
+    ]
+    assert comparacion.loc["Habitantes a 50 km", "Getafe (Madrid)"] == "6.500.000"

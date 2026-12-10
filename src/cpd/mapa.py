@@ -65,12 +65,16 @@ RAMPA_DALTONICO: Rampa = (
 #: desplazadas en un recuadro abajo a la izquierda, como en los mapas del INE.
 #: El zoom inicial es bajo a propósito: deck.gl lo sube hasta que ``LIMITES_MAPA`` llena el
 #: mapa, así que el encuadre de partida (España con el recuadro) se adapta al ancho de pantalla.
-VISTA_INICIAL: tuple[float, float, float] = (38.6, -3.4, 3.0)
+VISTA_INICIAL: tuple[float, float, float] = (38.7, -3.2, 3.0)  # centro de España + recuadro
 #: Zoom mínimo: con los límites, no deja alejarse más allá de España con el recuadro.
 ZOOM_MINIMO = 3.0
 ZOOM_MAXIMO = 12.0
-#: El mapa no se puede arrastrar fuera de este recuadro ((oeste, sur), (este, norte)).
-LIMITES_MAPA: tuple[tuple[float, float], tuple[float, float]] = ((-11.5, 32.8), (5.0, 44.3))
+#: El mapa no se puede arrastrar fuera de este recuadro ((oeste, sur), (este, norte)): España y
+#: el recuadro de Canarias (de -10,8 a 4,4 de longitud y de 33,25 a 43,8 de latitud) con un
+#: margen de 2,5° y 2°. deck.gl llena el mapa con los límites y recorta el lado que sobra según
+#: la forma del mapa; con este margen, todo el contenido se ve si el mapa mide de ancho entre
+#: 0,83 y 1,46 veces su alto (sin margen, el recuadro de Canarias quedaba cortado).
+LIMITES_MAPA: tuple[tuple[float, float], tuple[float, float]] = ((-13.3, 31.25), (6.9, 45.8))
 #: Provincias canarias (Las Palmas y Santa Cruz de Tenerife): primeros dígitos del código INE.
 PROVINCIAS_CANARIAS = ("35", "38")
 #: Grados que se suman a (longitud, latitud) de Canarias para llevarlas al recuadro, abajo a
