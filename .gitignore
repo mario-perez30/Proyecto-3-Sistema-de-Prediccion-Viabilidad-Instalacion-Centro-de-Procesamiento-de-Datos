@@ -32,7 +32,14 @@ data/raw/*
 !data/raw/_descargas.csv
 
 # Zonas generadas por el pipeline (se regeneran con `python -m cpd ...`).
-data/processed/
+# Excepción: las tablas procesadas que lee el dashboard (unos 14 MB, todo datos públicos) sí se
+# suben, para poder abrirlo tras clonar el repositorio sin claves ni descargas. La carpeta
+# pendiente/ (230 MB de teselas del MDT, intermedias) y el almacén DuckDB se quedan fuera: el
+# dashboard funciona sin el almacén leyendo los Parquet.
+data/processed/*
+!data/processed/*.parquet
+!data/processed/*.geojson
+!data/processed/*.json
 data/warehouse/
 models/**/*.joblib
 

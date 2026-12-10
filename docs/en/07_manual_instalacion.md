@@ -36,6 +36,16 @@ If `pytest` finishes with all tests green (`passed`), the installation is correc
 
 > In PowerShell, if an error saying "script execution is disabled" appears when activating the environment, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
 
+### Viewing the dashboard without keys or downloads
+
+The repository already includes the processed tables the dashboard reads (`data/processed/`, about 14 MB of public data) and the model results (`models/`). After installing, just run:
+
+```bash
+streamlit run app.py
+```
+
+It opens at http://localhost:8501. **No key is needed and the pipeline does not have to be run**: the AEMET key (section 7.3) is only used by the data download (`python -m cpd descargar`), and it can be skipped with `--sin-temperatura`. Without the DuckDB warehouse (`data/warehouse/`, which is not uploaded), the dashboard reads the same data from the Parquet files. PeeringDB's original JSON is not uploaded either because it contains contact emails and phone numbers: the dashboard takes the same 69 data centres from `data/processed/cpd_existentes.parquet`.
+
 ## 7.3 AEMET key (temperature)
 
 The consumption model uses temperature from AEMET, which requires a **free key**:

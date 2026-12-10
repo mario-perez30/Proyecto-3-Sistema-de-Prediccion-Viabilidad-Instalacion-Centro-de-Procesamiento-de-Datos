@@ -21,10 +21,10 @@ Plataforma Big Data que analiza y predice la **viabilidad de instalar un Centro 
 |---|---|---|
 | Conectividad, red eléctrica, relieve, sismicidad y agua | Integrado (ETL y puntuación) | Arnau Higueras |
 | Costes CAPEX/OPEX y validación con CPD reales | Integrado (`python -m cpd costes` y `python -m cpd validar`) | Arnau Higueras |
-| Predicción del consumo eléctrico | En desarrollo | Mario Pérez |
-| Predicción del precio de la electricidad | En desarrollo | Mario Pérez |
-| Agua, clima, suelo, demografía | Pendiente | — |
-| Puntuación de viabilidad, simulador y dashboard | Pendiente | — |
+| Predicción del consumo eléctrico | Integrado (`python -m cpd entrenar consumo`) | Mario Pérez |
+| Predicción del precio de la electricidad | Integrado (`python -m cpd entrenar precio`) | Mario Pérez |
+| Agua, clima, suelo, demografía | Integrado (ETL y puntuación) | — |
+| Puntuación de viabilidad, simulador y dashboard | Integrado (`streamlit run app.py`) | — |
 
 ## Arquitectura de datos
 
@@ -52,13 +52,19 @@ cd Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamien
 python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
 pip install -e ".[dev]"
-pytest
+streamlit run app.py           # dashboard: abre http://localhost:8501
+```
 
+**El dashboard funciona tras clonar, sin claves ni descargas**: el repositorio incluye las tablas procesadas que lee (`data/processed/`, unos 14 MB) y los resultados de los modelos (`models/`).
+
+Para regenerar los datos y los modelos desde cero (opcional; la temperatura de AEMET necesita una clave gratuita en `.env`, ver el manual de instalación, o se omite con `--sin-temperatura`):
+
+```bash
 python -m cpd descargar        # datos (añade --sin-territorio para omitir los indicadores territoriales)
 python -m cpd puntuar          # puntuación de viabilidad
 python -m cpd costes           # CAPEX y OPEX por municipio
 python -m cpd validar          # validación con CPD reales
-streamlit run app.py           # dashboard con la pestaña Mapa
+pytest -m "not red"            # tests sin conexión
 ```
 
 El manual completo de instalación y uso está en [`docs/`](docs/), también en inglés ([`docs/en/`](docs/en/)) y en catalán ([`docs/ca/`](docs/ca/)).

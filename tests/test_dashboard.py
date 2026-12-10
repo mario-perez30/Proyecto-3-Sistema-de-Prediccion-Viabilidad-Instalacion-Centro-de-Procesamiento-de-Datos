@@ -180,3 +180,28 @@ def test_la_comparacion_del_simulador_pone_los_municipios_en_columnas():
         "Habitantes a 50 km",
     ]
     assert comparacion.loc["Habitantes a 50 km", "Getafe (Madrid)"] == "6.500.000"
+
+
+def test_sin_el_json_de_peeringdb_los_cpd_salen_de_la_tabla_procesada(tmp_path, monkeypatch):
+    from cpd import config
+
+    procesados = tmp_path / "processed"
+    procesados.mkdir()
+    pd.DataFrame(
+        {
+            "fuente": ["peeringdb", "osm"],
+            "nombre": ["Equinix MD1", "Nave OSM"],
+            "operador": [None, None],
+            "lat": [40.4, 41.0],
+            "lon": [-3.6, 2.0],
+        }
+    ).to_parquet(procesados / dashboard.CPD_PROCESADOS)
+    monkeypatch.setattr(config, "RAW_DIR", tmp_path / "raw")  # sin el JSON bruto
+    monkeypatch.setattr(config, "PROCESSED_DIR", procesados)
+    dashboard.cargar_cpd_existentes.clear()
+
+    existentes = dashboard.cargar_cpd_existentes()
+
+    dashboard.cargar_cpd_existentes.clear()
+    assert existentes["nombre"].tolist() == ["Equinix MD1"]
+    assert list(existentes.columns) == ["nombre", "ciudad", "lat", "lon"]

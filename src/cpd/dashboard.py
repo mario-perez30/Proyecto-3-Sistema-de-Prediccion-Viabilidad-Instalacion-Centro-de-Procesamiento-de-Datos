@@ -93,8 +93,26 @@ def calcular(
     return mercado.anadir_a_tabla(tabla, mercado.cargar())
 
 
+#: CPD ya procesados (PeeringDB y OSM). Va en el repositorio; el JSON bruto de PeeringDB no,
+#: porque lleva correos y teléfonos de contacto de cada CPD.
+CPD_PROCESADOS = "cpd_existentes.parquet"
+FUENTE_PEERINGDB = "peeringdb"
+
+
 @st.cache_data
 def cargar_cpd_existentes() -> pd.DataFrame:
+    """CPD de PeeringDB: del JSON bruto si está y, si no, de la tabla procesada (mismos 69).
+
+    Así el dashboard funciona tras clonar el repositorio, sin claves ni descargas.
+    """
+    if not (config.RAW_DIR / "peeringdb" / "fac_ES.json").exists():
+        ruta = config.PROCESSED_DIR / CPD_PROCESADOS
+        if ruta.exists():
+            tabla = pd.read_parquet(ruta)
+            propios = tabla[tabla["fuente"] == FUENTE_PEERINGDB]
+            return propios.assign(ciudad=None)[["nombre", "ciudad", "lat", "lon"]].reset_index(
+                drop=True
+            )
     try:
         return viabilidad.cpd_existentes()
     except Exception:  # sin conexión ni caché: el dashboard funciona sin la validación

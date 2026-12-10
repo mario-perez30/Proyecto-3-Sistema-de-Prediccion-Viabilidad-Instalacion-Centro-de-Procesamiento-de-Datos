@@ -36,6 +36,16 @@ Si `pytest` termina con todos los tests en verde (`passed`), la instalación es 
 
 > En PowerShell, si al activar el entorno aparece un error de "ejecución de scripts deshabilitada", ejecuta una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
+### Ver el dashboard sin claves ni descargas
+
+El repositorio ya incluye las tablas procesadas que lee el dashboard (`data/processed/`, unos 14 MB de datos públicos) y los resultados de los modelos (`models/`). Tras instalar, basta con:
+
+```bash
+streamlit run app.py
+```
+
+Se abre en http://localhost:8501. **No hace falta ninguna clave ni ejecutar el pipeline**: la clave de AEMET (apartado 7.3) solo la usa la descarga de datos (`python -m cpd descargar`), y se puede omitir con `--sin-temperatura`. Sin el almacén DuckDB (`data/warehouse/`, que no se sube), el dashboard lee los mismos datos de los Parquet. El JSON original de PeeringDB tampoco se sube porque lleva correos y teléfonos de contacto: el dashboard toma los mismos 69 CPD de `data/processed/cpd_existentes.parquet`.
+
 ## 7.3 Clave de AEMET (temperatura)
 
 El modelo de consumo usa la temperatura de AEMET, que necesita una **clave gratuita**:
