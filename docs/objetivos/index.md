@@ -17,6 +17,7 @@ El enunciado fija diez objetivos específicos. Cada página de esta sección exp
 
 ## Arquitectura { #arquitectura }
 
+<!-- diagrama: arquitectura | Arquitectura de Emplaza -->
 ```mermaid
 flowchart TB
     subgraph Fuentes[Fuentes públicas]
@@ -44,6 +45,8 @@ flowchart TB
     PREV -->|precio previsto| COST
     NOTA & COST & VAL & PREV --> APP
 ```
+
+De arriba abajo: las fuentes públicas entran por los módulos `cpd.etl`, que guardan la respuesta original (`data/raw`) y una tabla limpia en Parquet (`data/processed`). `cpd.warehouse` las carga en el almacén DuckDB, del que leen la nota, los costes y la validación. La previsión eléctrica se entrena con las series limpias y pasa su precio previsto al modelo de costes. Los cuatro resultados llegan al dashboard.
 
 Todo el código es un único paquete de Python, `cpd`, que se maneja desde una [línea de comandos](../manual/linea-comandos.md) (`python -m cpd …`) y un dashboard (`streamlit run app.py`).
 

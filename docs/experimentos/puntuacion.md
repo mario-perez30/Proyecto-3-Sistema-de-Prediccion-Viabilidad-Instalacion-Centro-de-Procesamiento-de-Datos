@@ -13,6 +13,11 @@ La nota no tiene una «respuesta correcta» con la que entrenarse. Por eso cada 
 | Con transporte al 10 % | 80,3 | 55,1 % | Efecto de añadir solo el transporte |
 | **Transporte al 15 % y pesos revisados** | **81,3** | **59,4 %** | Clima, energía y talento bajan 5 puntos cada uno |
 
+<!-- figura: versiones-nota | Cómo mejoró la nota frente a los CPD reales en cada versión -->
+![Percentil mediano de los CPD reales en cada versión de la nota](../figuras/web/g05_validacion_versiones.png)
+
+Cada barra es una versión de la nota y su altura, el puesto mediano (en percentil, 100 = el mejor) de los municipios donde ya hay un CPD. El gran salto es de la primera a la segunda versión; la última barra (en violeta) es la nota actual, con conectividad y agua ([N3](#integracion)). Las cuatro primeras se cuentan por CPD con los 69 de PeeringDB, igual que la última, para poder compararlas.
+
 Los cambios de la segunda versión tienen sentido por sí mismos, no solo porque mejoren el resultado:
 
 - un **mínimo de 5.000 habitantes**: sin suelo industrial, servicios ni accesos no se construye un CPD grande;
@@ -42,6 +47,11 @@ Los cambios de la segunda versión tienen sentido por sí mismos, no solo porque
 | 4 | El Prat de Llobregat | Barcelona | 78,7 |
 | 5 | Sant Boi de Llobregat | Barcelona | 78,5 |
 | 8 | Colmenar Viejo | Madrid | 77,9 |
+
+<!-- figura: contribucion-top15 | Qué aporta cada dimensión a la puntuación de los 15 mejores municipios -->
+![Aporte de cada dimensión en los 15 mejores municipios](../figuras/web/g02_contribucion_top15.png)
+
+Cada barra es la puntuación de un municipio descompuesta en lo que aporta cada dimensión (su nota por su peso). Todos los primeros se parecen: mucho talento y conectividad. Lo que los separa es sobre todo el clima (Guadarrama, más fresco, aporta más en naranja) y el agua (Tres Cantos y Colmenar Viejo, en la cuenca del Tajo, aportan menos en violeta).
 
 **Veredicto.** <span class="se-queda">Se queda</span>. <span class="se-va">Se va</span> la nota de 1 a 10 que había desarrollado Arnau por su cuenta (M1): tener dos notas confundiría al usuario, y sus variables se aprovechan dentro de esta.
 
@@ -102,6 +112,11 @@ Los cambios de la segunda versión tienen sentido por sí mismos, no solo porque
 | **Grandes operadores** (Equinix, Digital Realty, Data4, Microsoft, Amazon…) | 15 | **0,90** [0,81-0,96] | 0,89 [0,81-0,96] |
 | Todos (PeeringDB y OpenStreetMap) | 49 | 0,70 [0,63-0,78] | 0,88 [0,81-0,93] |
 | Solo OpenStreetMap, **no usados para ajustar los pesos** | 16 | 0,60 [0,45-0,73] | 0,78 [0,63-0,89] |
+
+<!-- figura: auc-nota-poblacion | La nota frente a la población para separar los municipios con CPD -->
+![ROC-AUC de la nota y de la población con su intervalo](../figuras/web/g04_auc_nota_poblacion.png)
+
+Cada punto es un ROC-AUC y la línea, su intervalo del 95 %; a la derecha es mejor y la línea discontinua es el azar. En los grandes operadores, la nota (azul) y la población (naranja) casi se tocan. En la muestra no usada para ajustar, el intervalo de la nota cruza el azar.
 
 **Resultado.**
 

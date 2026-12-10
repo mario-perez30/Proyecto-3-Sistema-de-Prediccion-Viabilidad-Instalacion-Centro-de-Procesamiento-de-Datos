@@ -14,7 +14,10 @@ Para que cargue en pocos segundos, los contornos se **simplifican a 300 m** sin 
 
 **Canarias.** Al principio había un selector de vista (Península y Baleares, Canarias o España completa) y se podía alejar hasta ver el mundo. Se cambió por **Canarias en un recuadro** abajo a la izquierda, como en los mapas del INE, con zoom mínimo y límites (decisión I24). <span class="con-cambios">Con cambios</span>.
 
+<!-- figura: ex-mapa-cpd | El mapa con Canarias en el recuadro y los CPD reales en rosa -->
 ![Mapa con los CPD reales](../capturas/04-mapa-cpd-reales.jpg){ .captura }
+
+Una sola vista de España: Canarias va en el recuadro de abajo a la izquierda y el mapa no deja alejarse más allá. Los puntos rosa son los CPD de PeeringDB, que se concentran donde el mapa está más verde.
 
 ## D2 · Rediseño: ¿Streamlit o una web aparte? { #web-aparte }
 
@@ -47,7 +50,10 @@ Para que cargue en pocos segundos, los contornos se **simplifican a 300 m** sin 
 
 Con requisitos imposibles, la página daba un error. Ahora explica cuántos municipios quita cada filtro por sí solo.
 
+<!-- figura: ex-sin-candidatos | Aviso cuando ningún municipio cumple los requisitos -->
 ![Aviso cuando ningún municipio cumple los requisitos](../capturas/09-sin-candidatos.jpg){ .captura }
+
+Con una renovable mínima del 100 %, ningún municipio pasa. En lugar de un error, el dashboard dice cuántos municipios quita cada filtro por sí solo; aquí, el de renovables los quita todos.
 
 **Veredicto.** <span class="se-queda">Se queda</span>.
 

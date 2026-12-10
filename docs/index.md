@@ -16,6 +16,7 @@ hide:
 
 **Emplaza** es la plataforma del Proyecto 3 del Máster de FP en Inteligencia Artificial y Big Data (Stucom): un **Sistema de Predicción de Viabilidad para la Instalación de un Centro de Procesamiento de Datos**. Para cada uno de los **8.132 municipios** de España da una **nota de viabilidad de 1 a 10** para el CPD que configure el usuario, estima cuánto costaría **construirlo (CAPEX) y operarlo (OPEX)** y prevé cómo evolucionarán la demanda y el precio de la electricidad en los próximos 10 años.
 
+<!-- figura: portada-dashboard | Portada del dashboard de Emplaza -->
 ![Portada del dashboard de Emplaza](capturas/01-portada.jpg){ .captura }
 
 ## Cómo leer esta documentación
@@ -62,7 +63,7 @@ La web sigue el orden de un proyecto de datos: qué se quería conseguir, cómo 
 
 </div>
 
-Los **informes de entrega** que pide el enunciado (origen de datos, almacenamiento, análisis, visualización y cuadro de mandos) están en la pestaña [Informes](informes/index.md), con la bitácora de todas las decisiones del proyecto.
+Los **informes de entrega** que pide el enunciado (origen de datos, almacenamiento, análisis, visualización y cuadro de mandos) están en la pestaña [Informes](informes/index.md), con la bitácora de todas las decisiones del proyecto. Todos los diagramas y gráficos de la web están numerados y reunidos en el [índice de figuras](informes/figuras.md).
 
 !!! tip "Palabras resaltadas"
     Los términos importantes aparecen **resaltados** la primera vez que salen en cada página, como en Wikipedia. Pasa el ratón por encima para ver su definición y haz clic para ir a la página que lo explica. Todos están en el [glosario](glosario.md).

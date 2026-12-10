@@ -15,6 +15,19 @@ Código en `src/cpd/validacion/`, métricas en `models/validacion/metricas.json`
 | Validación | **5 particiones agrupadas por comunidad**, repetidas 5 veces | Ninguna comunidad está a la vez en entrenamiento y prueba |
 | Preprocesado | Imputación por mediana y escalado dentro de un `Pipeline` | Se reajusta en cada partición, sin filtrar información de la prueba |
 
+<!-- diagrama: cv-espacial | Validación cruzada espacial: se aparta una comunidad entera cada vez -->
+```mermaid
+flowchart LR
+    A[8.132 municipios<br/>de 19 comunidades] --> B[5 grupos de<br/>comunidades]
+    B --> C[Entrenar con 4 grupos]
+    C --> D[Predecir el grupo apartado:<br/>comunidades no vistas]
+    D -->|se repite con<br/>cada grupo| C
+    D --> E[Probabilidades<br/>fuera de muestra]
+    E --> F[PR-AUC, ROC-AUC<br/>y recall en el top 100]
+```
+
+A diferencia de una validación cruzada normal, aquí se separan **comunidades enteras**: cuando el modelo predice Madrid, no ha visto ningún municipio madrileño. Así no puede aprovechar que los vecinos de un municipio con CPD se le parecen. Todo se repite 5 veces con semillas distintas.
+
 ## V1 · Tres clasificadores frente a la prevalencia { #modelos }
 
 | Modelo | ROC-AUC espacial | **PR-AUC espacial** | Recall en los 100 más probables |
@@ -32,7 +45,15 @@ Código en `src/cpd/validacion/`, métricas en `models/validacion/metricas.json`
 | Redes neuronales | <span class="se-va">Se va</span> | Con 51 positivos sobreajustarían y no se podrían explicar |
 | Búsqueda de hiperparámetros | <span class="se-va">Se va</span> | Con tan pocos positivos, elegirlos por validación cruzada sobreajusta; se fijan antes |
 
+<!-- figura: curvas-pr | Curvas de precisión y exhaustividad de los clasificadores -->
+![Curvas PR de la validación espacial](../figuras/13_validacion_pr.png)
+
+Cada curva muestra la precisión (de los municipios señalados, cuántos tienen CPD) frente a la exhaustividad o *recall* (de los que tienen CPD, cuántos se señalan). La línea discontinua de abajo es la prevalencia, lo que se obtiene al azar. El Random Forest (verde) se mantiene por encima más tiempo; el área bajo cada curva es el PR-AUC de la tabla.
+
+<!-- figura: cv-espacial-aleatoria | Métricas con validación espacial frente a aleatoria -->
 ![Validación cruzada espacial frente a aleatoria](../figuras/13_validacion_cv.png)
+
+Rojo, validación espacial; azul, aleatoria; las líneas negras son la variación entre repeticiones. En PR-AUC (derecha) la aleatoria es siempre más alta: mide mal porque el modelo ve vecinos del municipio que predice.
 
 ## V2 · Validación espacial frente a aleatoria { #espacial }
 
@@ -60,7 +81,10 @@ Código en `src/cpd/validacion/`, métricas en `models/validacion/metricas.json`
 
 **Conclusión.** El clasificador aprende **dónde está hoy el mercado**, no la idoneidad del sitio. Por eso se muestra en el dashboard como **parecido al mercado**, junto a la nota y no mezclado con ella: una nota alta con un parecido bajo puede ser una oportunidad (buen sitio sin competencia) o un aviso (algo que la nota no ve).
 
+<!-- figura: shap-validacion | Importancia de las variables del Random Forest (SHAP) -->
 ![SHAP del Random Forest](../figuras/13_validacion_shap.png)
+
+Las variables de arriba son las que más mueven la predicción. Los puntos rosas a la derecha (valores altos que empujan hacia «hay CPD») en población, suelo industrial y densidad confirman que el modelo reconoce el tamaño urbano; en las distancias al aeropuerto y a la autovía, los valores bajos (cerca) empujan hacia «hay CPD».
 
 ## V5 · Variables de contexto en el clasificador { #contexto }
 
@@ -82,6 +106,11 @@ Al regenerar las probabilidades se vio que la **nota de 1 a 10** entraba como va
 | Recall en sus 100 primeros municipios | 17,6 % (1,2 % al azar) |
 | Puntuación media de los municipios con CPD y sin CPD | 63,5 y 46,9 |
 | Correlación de Spearman entre la nota y la probabilidad del modelo | 0,39 |
+
+<!-- figura: contraste-nota | La nota de Emplaza frente al modelo de aprendizaje automático -->
+![Contraste entre la nota y el clasificador](../figuras/13_validacion_contraste.png)
+
+A la izquierda, cada municipio según su nota (eje horizontal) y su probabilidad en el clasificador (eje vertical); los rojos tienen CPD y se concentran arriba a la derecha. A la derecha, la distribución de la nota de los municipios sin CPD y con CPD: la caja de los segundos está claramente más arriba (medianas de unos 46 y 66).
 
 La nota y el clasificador **coinciden solo en parte**, y es lo esperable: la nota premia el clima fresco y el agua abundante, que convienen a un CPD nuevo, mientras que el mercado actual se ha instalado cerca de los clientes, en Madrid y Barcelona.
 

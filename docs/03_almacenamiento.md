@@ -123,6 +123,7 @@ consultar("""
 
 Los ETL de `cpd.etl` (conectividad, infraestructura, relieve, sismicidad, agua, renovables y socioeconomía) escriben una tabla Parquet por fuente en `data/processed/`, con la misma clave `codigo_ine` que `municipios.parquet` y una fila por cada uno de sus 8.132 municipios (sin fila, el dato es nulo y, si se imputa, hay una columna `<x>_imputado`). Los datos por comunidad (`codigo_ccaa`) y provincia (`cpro`) tienen su propia tabla.
 
+<!-- diagrama: inf-flujo-indicadores | De los ficheros brutos a la tabla de indicadores -->
 ```mermaid
 flowchart LR
     A[data/raw] --> B[cpd.etl.*]

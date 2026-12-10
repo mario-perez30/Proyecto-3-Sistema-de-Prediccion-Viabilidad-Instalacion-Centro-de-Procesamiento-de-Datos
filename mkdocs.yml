@@ -70,6 +70,7 @@ extra_css:
 
 hooks:
   - scripts/web/enlaces_wiki.py
+  - scripts/web/figuras.py
 
 plugins:
   - search:
@@ -158,4 +159,5 @@ nav:
       - Cuadro de mandos: 06_cuadro_mandos.md
       - Gestión y decisiones: 09_gestion_proyecto.md
       - Bitácora de Arnau: 10_bitacora_arnau.md
+      - Índice de figuras: informes/figuras.md
       - Glosario: glosario.md

@@ -41,6 +41,19 @@ El proyecto parte de seis hipótesis. Cada una se contrasta con un experimento, 
 | H5 | Un modelo de **aprendizaje automático** con los indicadores territoriales distingue los municipios que tienen CPD, incluso en comunidades que no ha visto | Clasificadores con validación cruzada espacial ([experimento](../experimentos/validacion.md)) |
 | H6 | Un **clima más frío** abarata la operación de un CPD (lo afirma el enunciado) | Efecto de los grados-día de refrigeración sobre el PUE y el OPEX ([experimento](../experimentos/costes.md#clima)) |
 
+<!-- diagrama: hipotesis-experimentos | De cada hipótesis a su experimento y su resultado -->
+```mermaid
+flowchart LR
+    H1[H1 · Datos públicos suficientes] --> E1[Inventario de fuentes<br/>frente al enunciado] --> R1[✅ Con huecos conocidos]
+    H2[H2 · La nota coincide<br/>con el mercado] --> E2[ROC-AUC frente a la<br/>población, N7] --> R2[🔶 En parte]
+    H3[H3 · Demanda predecible<br/>y la temperatura ayuda] --> E3[Backtesting de origen<br/>móvil, P1] --> R3[✅ Se cumple]
+    H4[H4 · El precio es la mayor<br/>incertidumbre del coste] --> E4[Análisis de<br/>sensibilidad, C5] --> R4[✅ Se cumple]
+    H5[H5 · El ML distingue dónde<br/>hay CPD] --> E5[Validación cruzada<br/>espacial, V1-V4] --> R5[✅ Aprende el mercado]
+    H6[H6 · El clima frío<br/>abarata] --> E6[PUE y OPEX por<br/>municipio, C6] --> R6[✅ Con matices]
+```
+
+El diagrama resume el recorrido de cada hipótesis: a la izquierda lo que se suponía, en el centro el experimento que la pone a prueba y a la derecha el resultado, que se explica en las [conclusiones](../conclusiones.md#hipotesis).
+
 ## Alcance { #alcance }
 
 **Dentro:**
@@ -63,6 +76,7 @@ El proyecto parte de seis hipótesis. Cada una se contrasta con un experimento, 
 
 Se siguió la guía *Cómo abordar un proyecto en IA* de la asignatura: definir el objetivo y las condiciones iniciales y finales, reunir los datos, analizarlos, modelar, validar contra referencias y presentar el resultado a un usuario que no es técnico.
 
+<!-- diagrama: metodo | Método de trabajo: de las fuentes públicas al dashboard -->
 ```mermaid
 flowchart LR
     A[Fuentes públicas] -->|ETL| B[(Data Lake<br/>raw y processed)]
@@ -78,6 +92,8 @@ flowchart LR
     H --> I
     E --> I
 ```
+
+El diagrama se lee de izquierda a derecha. Las fuentes se descargan y limpian (ETL) en el *Data Lake*, se cargan en el almacén y de él beben los cinco bloques de análisis y modelado. Todos desembocan en el dashboard; la previsión del precio alimenta además el modelo de costes.
 
 Dos reglas guiaron todo el trabajo:
 

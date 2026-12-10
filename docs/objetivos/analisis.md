@@ -15,7 +15,20 @@ El análisis tiene dos partes, porque el proyecto mezcla una serie temporal naci
 | El precio tuvo tres épocas: estable (2014-2020), crisis del gas (2021-2023, máximo de 545 €/MWh) y volátil desde 2024 | El precio es el mayor riesgo económico del CPD |
 | El **perfil horario del precio se ha invertido** por la solar: unos 25 €/MWh a mediodía y más de 140 €/MWh a las 20-21 h | La fotovoltaica propia cubre justo las horas baratas; el riesgo está en la noche |
 
+<!-- figura: an-demanda | Demanda eléctrica nacional diaria desde 2011 -->
 ![Demanda eléctrica nacional diaria](../figuras/01_demanda_diaria.png)
+
+En gris, la demanda de cada día; en azul, su media móvil de 365 días. La serie es casi plana desde 2011, con el hundimiento del confinamiento de 2020 sombreado y el mínimo del apagón del 28-04-2025.
+
+<!-- figura: an-perfil-horario | Perfil horario del precio por año -->
+![Perfil horario del precio](../figuras/04_perfil_horario_precio.png)
+
+Cada línea es un año: el precio medio de cada hora del día. En 2018 la curva era casi plana; en 2026 se hunde a mediodía por la producción solar y se dispara a las 20-21 h. Para un CPD, que consume igual a todas horas, la fotovoltaica propia cubre justo las horas más baratas.
+
+<!-- figura: an-punta | Curva diaria de la demanda y punta por estación -->
+![Curva diaria y punta por estación](../figuras/11_punta_perfil_y_estaciones.png)
+
+A la izquierda, la demanda hora a hora de un día laborable medio de 2026 en invierno, verano y primavera; a la derecha, la punta máxima de invierno y de verano de cada año. La punta de verano, a las 14 h, ya supera a la de invierno, a las 20 h: el CPD refrigera más justo cuando la red está más cargada.
 
 ### El territorio { #territorio }
 
@@ -48,4 +61,7 @@ La viabilidad no es una variable medida: no hay una lista de «municipios buenos
 !!! note "Idoneidad del sitio frente a ubicación del mercado"
     Que el clima y el agua «vayan al revés» no es un error de la nota. La nota mide lo que conviene a un CPD **nuevo** (refrigeración y agua más baratas); el mercado actual se ha instalado **cerca de los clientes**. Esta diferencia explica buena parte de los [experimentos de validación](../experimentos/validacion.md) y se retoma en las [conclusiones](../conclusiones.md).
 
+<!-- figura: an-shap | Variables que más pesan para predecir dónde hay un CPD (SHAP) -->
 ![SHAP del clasificador de validación](../figuras/13_validacion_shap.png)
+
+Cada fila es una variable, ordenada por su importancia, y cada punto un municipio: a la derecha empuja hacia «hay CPD» y a la izquierda hacia «no hay»; el color es el valor de la variable (rosa, alto; azul, bajo). Arriba aparecen las variables de tamaño urbano: población, suelo industrial y densidad.

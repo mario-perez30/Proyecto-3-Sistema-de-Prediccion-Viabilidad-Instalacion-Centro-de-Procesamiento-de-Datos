@@ -8,9 +8,12 @@ streamlit run app.py
 
 Se abre en <http://localhost:8501>. Es **una sola página**: arriba la portada y, bajando, tres secciones. A la izquierda está la barra lateral, donde se describe el CPD.
 
+<!-- figura: manual-portada | Portada del dashboard -->
 ![Portada del dashboard](../capturas/01-portada.jpg){ .captura }
 
 ## 1 · Describe el CPD en la barra lateral { #barra-lateral }
+
+<!-- figura: manual-barra-lateral | Barra lateral con todos los bloques abiertos -->
 
 <div class="grid" markdown>
 
@@ -45,6 +48,7 @@ Cualquier cambio recalcula al momento la nota de los 8.132 municipios.
 
 La sección **01 · Explora el mapa** es la entrada principal.
 
+<!-- figura: manual-mapa | Mapa de municipios coloreado por la nota -->
 ![Mapa de municipios coloreado por la nota](../capturas/03-mapa.jpg){ .captura }
 
 - **Colorear por**: la nota global de 1 a 10 o la nota 0-100 de una dimensión (por ejemplo, conectividad o agua).
@@ -53,12 +57,14 @@ La sección **01 · Explora el mapa** es la entrada principal.
 - **Ver CPD reales**: pinta en rosa los 69 CPD de PeeringDB, para comparar la nota con el mercado.
 - **Navegar**: rueda del ratón para acercar y arrastrar para moverse. Canarias está en el recuadro de abajo a la izquierda. No se puede alejar más allá de España.
 
+<!-- figura: manual-mapa-cpd-reales | Mapa con los CPD reales -->
 ![Mapa con los CPD reales](../capturas/04-mapa-cpd-reales.jpg){ .captura }
 
 ## 3 · Abre la ficha de un municipio { #ficha }
 
 **Haz clic en un municipio** del mapa o escribe su nombre en **Buscar municipio** y elígelo en **Resultados**. A la derecha aparece su ficha:
 
+<!-- figura: manual-ficha | Ficha de Tres Cantos -->
 ![Ficha de Tres Cantos](../capturas/05-ficha.jpg){ .captura }
 
 | Elemento | Qué dice |
@@ -73,6 +79,7 @@ La sección **01 · Explora el mapa** es la entrada principal.
 
 Debajo del mapa, a todo el ancho, aparecen los costes del CPD **en el municipio elegido**:
 
+<!-- figura: manual-costes | Costes en Tres Cantos -->
 ![Costes en Tres Cantos](../capturas/06-costes.jpg){ .captura }
 
 - **CAPEX**, **OPEX del año 1**, **coste de la vida útil** y **CO₂ al año**, cada uno con su intervalo del 90 %.
@@ -86,6 +93,7 @@ Debajo del mapa, a todo el ancho, aparecen los costes del CPD **en el municipio 
 
 La sección **02 · Los mejores municipios** muestra los 150 mejores candidatos con su nota y la de cada dimensión.
 
+<!-- figura: manual-ranking | Ranking de los mejores municipios -->
 ![Ranking de los mejores municipios](../capturas/07-ranking.jpg){ .captura }
 
 - Arriba: número de **candidatos**, el **mejor municipio** y la **validación** con los CPD reales (percentil mediano de los municipios que ya tienen CPD y cuántos están en el 25 % superior).
@@ -98,6 +106,7 @@ La sección **02 · Los mejores municipios** muestra los 150 mejores candidatos 
 
 La sección **03 · Simulador de costes** se centra en un municipio y su efecto sobre la red eléctrica.
 
+<!-- figura: manual-simulador | Simulador de costes -->
 ![Simulador de costes](../capturas/08-simulador.jpg){ .captura }
 
 1. Elige el **municipio** (por defecto, el primero del ranking).
@@ -109,12 +118,14 @@ La sección **03 · Simulador de costes** se centra en un municipio y su efecto 
 
 Si los requisitos o los filtros son demasiado exigentes, el dashboard no falla: avisa y dice **cuántos municipios quita cada filtro por sí solo**, para saber cuál relajar.
 
+<!-- figura: manual-sin-candidatos | Aviso sin candidatos -->
 ![Aviso sin candidatos](../capturas/09-sin-candidatos.jpg){ .captura }
 
 ## 8 · Cambia de idioma { #idioma }
 
 El selector de arriba de la barra lateral traduce toda la página, con los números en el formato de cada idioma. Los nombres de municipios, provincias y fuentes no se traducen.
 
+<!-- figura: manual-ingles | Dashboard en inglés -->
 ![Dashboard en inglés](../capturas/10-ingles.jpg){ .captura }
 
 ## Cómo interpretar los resultados { #interpretar }

@@ -2,6 +2,11 @@
 
 Todos los experimentos de esta página usan la misma **validación con origen móvil**: 12 cortes consecutivos de 30 días (del 28-11-2025 al 22-11-2026, 360 días predichos) para el corto plazo y 3 cortes de 24 meses para el largo. Un modelo solo se acepta si mejora a los **modelos ingenuos** (el mismo día de la semana anterior y el mismo día del año anterior). Cifras de `models/consumo`, `models/punta` y `models/precio`.
 
+<!-- diagrama: origen-movil | Validación con origen móvil: cada corte se entrena solo con el pasado -->
+![Esquema de la validación con origen móvil](../figuras/web/g10_origen_movil.png)
+
+Cada fila es uno de los 12 cortes reales del modelo de consumo: el modelo se entrena con todo lo anterior (en gris; empieza en 2011, aunque aquí se dibuja recortado) y predice los 30 días siguientes (en violeta), que todavía no ha visto. El corte siguiente avanza un mes. Así se mide el error como si el modelo se hubiera usado de verdad durante el último año.
+
 ## P1 · Temperatura en el modelo de consumo { #temperatura }
 
 **Pregunta.** El primer modelo fallaba sobre todo en verano: un 5,6 % de error en septiembre frente a un 1,9 % en octubre, con los peores días en la ola de calor del 4 al 8 de septiembre de 2026. ¿Mejora la previsión si se añade la temperatura? (hipótesis H3)
@@ -28,9 +33,17 @@ Todos los experimentos de esta página usan la misma **validación con origen m�
 - Usar la temperatura normal desde el primer día **empeora** la primera semana: cuando hace un tiempo anormal, la normal engaña al modelo más que no usar ninguna.
 - En el backtesting, la «previsión» de los 7 primeros días es la temperatura observada, una aproximación optimista; en producción se usa la previsión real que el ETL descarga cada día.
 
+<!-- figura: mape-temperatura | Error de la previsión de la demanda a 30 días según cómo se usa la temperatura -->
+![Error a 30 días según el uso de la temperatura](../figuras/web/g06_temperatura_mape.png)
+
+Cuanto más corta la barra, mejor. El modelo elegido (en violeta) queda por debajo de todas las alternativas que se pueden usar en la práctica; solo lo mejora la temperatura real, que en producción no se conoce, y que marca el máximo teórico.
+
 **Veredicto.** <span class="se-queda">Se queda</span> la previsión a 7 días y la normal después. <span class="se-va">Se va</span> la temperatura normal desde el día 1.
 
+<!-- figura: temperatura-demanda | Relación entre la temperatura y la demanda eléctrica -->
 ![Temperatura y demanda](../figuras/10_temperatura_demanda.png)
+
+La demanda de los días laborables forma una U frente a la temperatura media: mínima hacia 18 °C y creciente con el frío y, más aún, con el calor. Es la razón por la que la temperatura mejora tanto la previsión en verano.
 
 ## P2 · La punta y los veranos anómalos { #punta }
 
@@ -46,6 +59,11 @@ Todos los experimentos de esta página usan la misma **validación con origen m�
 | Ingenuo semanal | 4,04 % | 6,26 % | 5,74 % |
 
 Se probó también a **mantener durante unos días la anomalía de temperatura** de la última semana: mejoraba poco la punta y empeoraba el consumo.
+
+<!-- figura: backtesting-punta | Backtesting de la potencia punta a 30 días -->
+![Backtesting de la punta](../figuras/07_backtesting_punta.png)
+
+La punta real frente a la del modelo elegido y la del ingenuo semanal en los 12 cortes. Los mayores errores están en la ola de calor de septiembre de 2026, cuando la punta se disparó por encima de lo habitual.
 
 **Veredicto.** <span class="con-cambios">Con cambios</span>: un **modelo por horizonte** (`ModeloPorHorizonte`), con temperatura los 7 primeros días y sin ella después; el segundo conserva en sus retardos si el periodo está siendo anómalo. <span class="se-va">Se va</span> mantener la anomalía.
 
@@ -63,7 +81,10 @@ Se probó también a **mantener durante unos días la anomalía de temperatura**
 
 **Veredicto.** <span class="se-va">Se va</span> Holt-Winters, por su intervalo. <span class="se-queda">Se queda</span> la **reversión a la media**, que tiene sentido económico (los precios extremos vuelven a su media) y da un intervalo acotado. A corto plazo, el gradient boosting mejora a los ingenuos, sobre todo en los errores grandes (RMSE un 11 % menor), aunque mucho menos que en la demanda: el precio depende del viento, el sol y el gas, que el modelo no conoce.
 
+<!-- figura: prevision-precio | Previsión del precio eléctrico a 10 años con reversión a la media -->
 ![Previsión del precio a 10 años](../figuras/08_prevision_precio.png)
+
+Tras el pico de 2026, la previsión central baja hacia la media histórica (unos 60 €/MWh desde 2030) y la banda del 90 % se estabiliza en lugar de crecer sin límite, como hacía Holt-Winters. Es la serie que usa el modelo de costes para el OPEX.
 
 ## P5 · ¿Competir con la previsión de REE? { #ree }
 

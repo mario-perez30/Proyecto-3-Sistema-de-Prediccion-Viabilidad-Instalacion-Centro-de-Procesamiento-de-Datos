@@ -2,6 +2,7 @@
 
 Esta página reconstruye todo lo que el repositorio trae ya hecho: descarga los datos de las 16 fuentes, los limpia, construye el almacén, entrena los modelos y calcula la nota, los costes y la validación. **No es necesario para usar el dashboard**; sirve para actualizar los datos o comprobar que el proceso es reproducible.
 
+<!-- diagrama: pipeline | Orden de las órdenes del pipeline completo -->
 ```mermaid
 flowchart LR
     A[1 · descargar] --> B[2 · warehouse]
@@ -11,6 +12,8 @@ flowchart LR
     D --> F[6 · validar]
     E & F --> G[streamlit run app.py]
 ```
+
+Las flechas son dependencias: `costes` necesita el precio previsto por `entrenar precio`, y `validar` usa la nota de `puntuar`. Los pasos sin flecha entre sí se pueden ejecutar en cualquier orden.
 
 ## Antes de empezar { #antes }
 

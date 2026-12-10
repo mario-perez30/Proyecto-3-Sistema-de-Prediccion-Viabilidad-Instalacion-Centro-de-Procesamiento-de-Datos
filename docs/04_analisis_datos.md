@@ -25,6 +25,7 @@ Incidencias encontradas y corregidas durante el desarrollo, todas con un test au
 
 ## 4.2 Demanda eléctrica
 
+<!-- figura: inf-01-demanda-diaria | Demanda eléctrica nacional diaria -->
 ![Demanda eléctrica nacional diaria](figuras/01_demanda_diaria.png)
 
 | Año | 2011 | 2013 | 2015 | 2017 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
@@ -34,6 +35,7 @@ Incidencias encontradas y corregidas durante el desarrollo, todas con un test au
 - **Tendencia**: la demanda nacional es prácticamente plana desde 2011 (≈ 711 GWh/día de media), con una ligera bajada hasta 2023 por eficiencia energética y autoconsumo solar, que no pasa por la red. 2025 marca un repunte (+2,9 % sobre 2024), coherente con la electrificación y los nuevos consumos como los CPD.
 - **Eventos**: el confinamiento de 2020 bajó la demanda anual un 5,5 %. El día de menor demanda de toda la serie es el **28-04-2025 (403 GWh)**, el día del apagón peninsular. El máximo es el 25-01-2011 (926 GWh), una ola de frío.
 
+<!-- figura: inf-02-estacionalidad-demanda | Estacionalidad de la demanda -->
 ![Estacionalidad de la demanda](figuras/02_estacionalidad_demanda.png)
 
 - **Estacionalidad anual doble**: máximos en invierno (calefacción) y verano (aire acondicionado) y mínimos en primavera y otoño.
@@ -41,6 +43,7 @@ Incidencias encontradas y corregidas durante el desarrollo, todas con un test au
 
 ## 4.3 Precio de la electricidad
 
+<!-- figura: inf-03-precio-diario | Precio del mercado diario -->
 ![Precio del mercado diario](figuras/03_precio_diario.png)
 
 | Año | 2014 | 2016 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 (hasta 19-11) |
@@ -51,12 +54,14 @@ Incidencias encontradas y corregidas durante el desarrollo, todas con un test au
 - **Precios cero y negativos**: 2.820 horas con precio ≤ 0 €/MWh, el 90 % desde 2024 (784, 797 y 950 horas en 2024, 2025 y 2026) por exceso de producción renovable. Antes solo hubo episodios aislados (177 horas en la primavera de 2014, muy eólica, y 112 en 2022-2023).
 - 2026 muestra una subida fuerte en el segundo semestre (167 €/MWh de media en octubre).
 
+<!-- figura: inf-04-perfil-horario-precio | Perfil horario del precio -->
 ![Perfil horario del precio](figuras/04_perfil_horario_precio.png)
 
 El **perfil horario se ha invertido**. En 2018 la hora más cara era por la noche y la diferencia entre horas era pequeña. En 2026 el precio cae a unos 25 €/MWh entre las 12 y las 15 h (la "curva de pato" de la solar) y supera los 140 €/MWh a las 20-21 h. Para un CPD con consumo constante, esto implica que la **producción fotovoltaica propia** o un contrato a largo plazo (PPA) solar cubre justo las horas baratas, y que el riesgo de coste está en las horas nocturnas.
 
 ## 4.4 Correlación entre demanda y precio
 
+<!-- figura: inf-05-correlacion-demanda-precio | Demanda frente a precio -->
 ![Demanda frente a precio](figuras/05_correlacion_demanda_precio.png)
 
 | Periodo | Correlación de Pearson (demanda diaria, precio diario) |
@@ -69,6 +74,7 @@ Existe una correlación positiva moderada: los días de más demanda necesitan c
 
 ## 4.5 Distribución territorial
 
+<!-- figura: inf-06-demanda-ccaa | Demanda por comunidad autónoma -->
 ![Demanda por comunidad autónoma](figuras/06_demanda_ccaa.png)
 
 En 2025, **Cataluña (45,3 TWh), Andalucía (41,4 TWh), la Comunidad de Madrid (29,0 TWh) y la Comunitat Valenciana (27,8 TWh)** concentran el 56 % de la demanda. Son también las zonas con más CPD en España (Madrid y Barcelona, según PeeringDB). Para la viabilidad, la demanda autonómica sirve para medir el **peso relativo** de un CPD nuevo sobre la red regional: un CPD de 50 MW pesa mucho más en La Rioja (1,5 TWh) que en Cataluña.
@@ -81,6 +87,7 @@ La red eléctrica no se dimensiona para la energía diaria sino para la **punta*
 |---|---|---|---|---|
 | Demanda horaria peninsular | 68.969 | 01-01-2019 → 22-11-2026 | 223 horas | Unos 11 días en los que la fuente no tiene lecturas de 03:00 a 21:00 (comprobado pidiéndolos uno a uno). No se inventan: la vista `vw_punta_diaria` cuenta las horas de cada día y el modelo interpola esos días. El apagón del 28-04-2025 (mínimo de unos 2.100 MW) se conserva porque es un dato real |
 
+<!-- figura: inf-11-punta-perfil-y-estaciones | Curva diaria y punta por estación -->
 ![Curva diaria y punta por estación](figuras/11_punta_perfil_y_estaciones.png)
 
 - **La forma del día cambia con la estación.** En invierno la punta es a las **20 h** (iluminación y calefacción al volver a casa). En verano es a las **14 h**, con una meseta de 41-42 GW entre las 12 y las 18 h (aire acondicionado). En primavera la curva es mucho más baja.
@@ -132,6 +139,7 @@ Métricas: MAE, RMSE, MAPE (solo con valores lejos de cero), R² y **MASE**, que
 
 **Temperatura.** El análisis de errores del primer modelo mostró que fallaba sobre todo en verano: un 5,6 % de MAPE en septiembre frente a un 1,9 % en octubre, con los peores días del 4 al 8 de septiembre de 2026, una ola de calor. Por eso se añadió la temperatura de AEMET: una estación por comunidad autónoma, ponderada por la demanda eléctrica de cada comunidad.
 
+<!-- figura: inf-10-temperatura-demanda | Temperatura y demanda -->
 ![Temperatura y demanda](figuras/10_temperatura_demanda.png)
 
 La demanda laborable tiene **forma de U** frente a la temperatura media ponderada: es mínima hacia los **18 °C (658 GWh/día)** y sube con el frío (calefacción) y, más todavía, con el calor (aire acondicionado): **817 GWh/día a 28 °C, un 24 % más**.
@@ -160,6 +168,7 @@ En el backtesting, la "previsión" de los 7 primeros días es la temperatura obs
 
 Con la temperatura, el modelo **reduce el error un 19 %** respecto al mismo modelo sin ella, un 48 % respecto al ingenuo semanal y un 40 % respecto al ingenuo anual. Hasta el 2,32 % de la previsión perfecta queda margen, que se podría aprovechar con previsiones meteorológicas a más de 7 días.
 
+<!-- figura: inf-07-backtesting-consumo | Backtesting del consumo -->
 ![Backtesting del consumo](figuras/07_backtesting_consumo.png)
 
 **Largo plazo** (3 cortes de 24 meses):
@@ -169,6 +178,7 @@ Con la temperatura, el modelo **reduce el error un 19 %** respecto al mismo mode
 | **Holt-Winters amortiguado** | **610.594** | **2,78 %** | **0,89** |
 | Ingenuo anual | 722.125 | 3,32 % | 1,05 |
 
+<!-- figura: inf-08-prevision-consumo | Previsión del consumo a 10 años -->
 ![Previsión del consumo a 10 años](figuras/08_prevision_consumo.png)
 
 **Previsión**: la demanda nacional se estabiliza en torno a **265 TWh/año** (escenario central), con un intervalo del 90 % que se abre de 245-285 TWh en 2027 a 213-330 TWh en 2035. El modelo estadístico no incorpora cambios estructurales futuros (vehículo eléctrico, bombas de calor, hidrógeno, nuevos CPD), que empujarían la demanda hacia la parte alta del intervalo. Por eso el simulador permite añadir el consumo de un CPD concreto sobre esta base (`consumo.anadir_cpd`).
@@ -190,6 +200,7 @@ Objetivo: la **punta horaria** de cada día (la mayor de las 24 medias horarias,
 
 A diferencia de la energía diaria, en la punta **usar la temperatura normal a partir del día 8 empeora el modelo**. La punta depende tanto del calor que, en un verano anómalo como el de 2026, suponer un tiempo normal la infravalora (sesgo del −4,8 %; los peores errores son la ola de calor de septiembre). Se probó a mantener durante unos días la anomalía de temperatura de la última semana, pero mejoraba poco la punta y empeoraba el consumo. La solución elegida es un **modelo por horizonte** (`ModeloPorHorizonte`): el modelo con temperatura los 7 primeros días y el modelo sin temperatura después, que conserva en sus retardos si el periodo está siendo anómalo.
 
+<!-- figura: inf-07-backtesting-punta | Backtesting de la punta -->
 ![Backtesting de la punta](figuras/07_backtesting_punta.png)
 
 **Comparación a 1 día con la previsión oficial de REE** (últimos 60 días):
@@ -203,6 +214,7 @@ A 1 día, la previsión de REE es claramente mejor: usa información que no es p
 
 **Largo plazo** (3 cortes de 24 meses): Holt-Winters MAPE 5,18 % frente a 5,55 % del ingenuo anual.
 
+<!-- figura: inf-08-prevision-punta | Previsión de la punta a 10 años -->
 ![Previsión de la punta a 10 años](figuras/08_prevision_punta.png)
 
 La previsión sitúa la punta anual en unos **47 GW** desde 2027, con un intervalo del 90 % que se abre hasta 35-64 GW en 2035. Hay que tomarla con cautela: con solo 7 años de historia, el modelo extrapola el salto de 2026. Si ese salto es estructural (calor más frecuente, electrificación, nuevos CPD), se marcarían récords cada verano; si fue un año excepcional, la punta volverá a 41-44 GW.
@@ -219,6 +231,7 @@ La previsión sitúa la punta anual en unos **47 GW** desde 2027, con un interva
 
 El gradient boosting mejora a los dos modelos de referencia, sobre todo en RMSE (-11 %), es decir, en los errores grandes. La mejora es mucho menor que en la demanda: el precio diario depende del viento, del sol y del gas, que el modelo no conoce. El MASE es mayor que 1 porque el último año ha sido mucho más volátil que la media histórica con la que se calcula la escala, y en ese año los modelos de referencia también fallan más.
 
+<!-- figura: inf-07-backtesting-precio | Backtesting del precio -->
 ![Backtesting del precio](figuras/07_backtesting_precio.png)
 
 **Largo plazo** (3 cortes de 24 meses):
@@ -231,6 +244,7 @@ El gradient boosting mejora a los dos modelos de referencia, sobre todo en RMSE 
 
 Ningún modelo estadístico predice bien el precio a 24 meses: los periodos de validación (2023-2026) incluyen la salida de la crisis del gas y la subida de 2026. Se descartó Holt-Winters porque, además de ser peor, su intervalo a 10 años iba de 3 a más de 7.000 €/MWh. Se elige el modelo de **reversión a la media**, que tiene sentido económico (los precios extremos tienden a volver a su media) y da un intervalo acotado. Aunque el ingenuo anual tiene menos error a 24 meses, no sirve a 10 años: repetiría indefinidamente el último año.
 
+<!-- figura: inf-08-prevision-precio | Previsión del precio a 10 años -->
 ![Previsión del precio a 10 años](figuras/08_prevision_precio.png)
 
 | Año | 2027 | 2028 | 2029 | 2030-2036 |
@@ -251,6 +265,7 @@ Escenario de ejemplo: CPD de **50 MW de potencia TI**, PUE 1,3 y factor de carga
 | 2028 | 10,4 M€ | **26,7 M€** | 68,6 M€ |
 | 2030 en adelante | 9,9 M€ | **25,4 M€** | 65,3 M€ |
 
+<!-- figura: inf-09-coste-cpd-ejemplo | Coste anual de la energía del CPD -->
 ![Coste anual de la energía del CPD](figuras/09_coste_cpd_ejemplo.png)
 
 **Peso en la punta.** En la hora punta hay que suponer el CPD a plena potencia: 50 MW × 1,3 = **65 MW**, un **0,14 %** de la punta prevista de 47 GW (`punta.peso_en_punta`). A nivel nacional es poco, pero las redes de distribución y los nudos de conexión tienen capacidades de decenas o centenares de MW. Por eso la disponibilidad real se decidirá por la capacidad de acceso del nudo cercano a cada municipio, que se integrará en la puntuación de viabilidad.
@@ -333,6 +348,7 @@ Los cambios entre la primera versión y la segunda tienen sentido por sí mismos
 
 **Dentro de una zona, la validación puede ser más débil.** Al elegir solo la Comunidad de Madrid (31 CPD), el percentil mediano baja a 57,8 y solo el 35,5 % está en el 25 % superior: la puntuación distingue peor entre municipios de una misma área metropolitana. Ahí pueden pesar factores que la puntuación no recoge, como el suelo realmente disponible y la capacidad de la red en los nudos. En Cataluña (12 CPD) el percentil es 81,5 y en Andalucía (4 CPD), 80,3, pero son muy pocos casos para sacar conclusiones.
 
+<!-- figura: inf-12-mapa-viabilidad | Mapa de viabilidad -->
 ![Mapa de viabilidad](figuras/12_mapa_viabilidad.png)
 
 ### Resultado tras la integración (CPD de 50 MW, las siete dimensiones)
@@ -640,6 +656,7 @@ Ejecución del 03-12-2026 (`models/validacion/metricas.json`): 145 centros (Peer
 | **Random Forest (elegido)** | 0,95 | **0,274** | 51 % | 0,97 | 0,326 | 56 % |
 | Gradient boosting (HGB) | 0,93 | 0,260 | 49 % | 0,97 | 0,301 | 53 % |
 
+<!-- figura: inf-13-validacion-cv | Validación cruzada espacial frente a aleatoria -->
 ![Validación cruzada espacial frente a aleatoria](figuras/13_validacion_cv.png)
 
 - **Hay señal muy por encima del azar** aun prediciendo comunidades que el modelo no ha visto: un PR-AUC de 0,274 es unas 44 veces la prevalencia (0,0063). Pero la precisión absoluta es baja: entre los 100 municipios más probables, el modelo acierta unos 26 de los 51 con CPD (recall del 51 %); la mitad queda fuera.
@@ -647,6 +664,7 @@ Ejecución del 03-12-2026 (`models/validacion/metricas.json`): 145 centros (Peer
 - **Sensibilidad sin «gran ciudad»** (sin población a 50 km ni distancia al IXP): el PR-AUC espacial casi no cambia (Random Forest, 0,282; logística, 0,262; HGB, 0,261). El modelo reconstruye la señal urbana con otras variables (densidad, aeropuerto, suelo industrial), así que aprende sobre todo **dónde está hoy el mercado**.
 - **SHAP** (Random Forest): las variables que más pesan son la población de hace 10 años (10,8 % de la importancia), la población (10,5 %), el % de suelo industrial (9,0 %), la densidad (8,8 %), la distancia al aeropuerto (8,5 %) y a la salida de autovía (8,0 %; menos distancia, más CPD). Pesan sobre todo las variables de tamaño urbano.
 
+<!-- figura: inf-13-validacion-shap | SHAP del mejor modelo de árboles -->
 ![SHAP del mejor modelo de árboles](figuras/13_validacion_shap.png)
 
 **Contraste con la puntuación 0-100**:
@@ -664,6 +682,7 @@ Por dimensión (ROC-AUC), las que mejor separan los municipios con CPD son trans
 
 **Lectura honesta.** Con más CPD y más variados, el modelo de aprendizaje automático **mantiene la señal**, pero la puntuación encaja **peor** que con los 69 de PeeringDB: ROC-AUC de 0,90 a 0,87 y recall del top 100 del 27 % al 18 %. Era esperable: los pesos de la puntuación se revisaron con esos 69 centros de colocación, mientras que los CPD corporativos y públicos que añade OpenStreetMap se reparten de otra forma. Por eso esta es **la validación menos circular de las dos**: la etiqueta ya no es la misma con la que se eligieron los pesos.
 
+<!-- figura: inf-13-validacion-contraste | Contraste con la puntuación -->
 ![Contraste con la puntuación](figuras/13_validacion_contraste.png)
 
 **En el dashboard (decisión I17).** La probabilidad fuera de muestra del Random Forest con la partición espacial (cada municipio la recibe de un modelo que no ha visto su comunidad) se guarda en `models/validacion/probabilidad_municipios.csv` y se muestra como **parecido al mercado**: su percentil entre los 8.132 municipios. El 90 % de los municipios con CPD está por encima de 90 (mediana 98,9) y el resto, en torno a 50. La ficha lo cruza con la nota: con nota de 7 o más y parecido de 90 o más, «zona consolidada»; con buena nota y parecido menor, «posible oportunidad». Entre los 1.293 candidatos hay 273 del primer grupo y 119 del segundo (por ejemplo Guadarrama, nota 8,0 y parecido 73). La nota (calificación 1-10) no entra en el clasificador: sería una fuga y el contraste dejaría de ser independiente.

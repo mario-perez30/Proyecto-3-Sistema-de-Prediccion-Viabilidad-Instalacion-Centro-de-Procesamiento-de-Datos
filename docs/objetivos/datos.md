@@ -22,6 +22,7 @@ Cada fuente, con su URL, su licencia, sus límites y sus particularidades, está
 
 Cada fuente tiene su módulo en `src/cpd/etl/` con el mismo esquema: **extraer → transformar → validar → cargar**.
 
+<!-- diagrama: etl | Las cuatro etapas de cada proceso ETL -->
 ```mermaid
 flowchart LR
     A[API o fichero] -->|extraer<br/>troceado, caché, reintentos| B[data/raw<br/>respuesta original]
@@ -30,12 +31,27 @@ flowchart LR
     D -->|cargar| E[(DuckDB)]
 ```
 
+Cada flecha es una etapa del mismo módulo. La extracción guarda la respuesta tal cual; la transformación la convierte en una tabla con tipos correctos y la clave del municipio; la validación decide si la tabla se acepta (`[OK]`) o hay que revisarla (`[REVISAR]`), y la carga la escribe en Parquet y, después, en DuckDB.
+
 Decisiones de diseño:
 
 - **Todo se une por el código INE del municipio** (`codigo_ine`). Los datos por punto (subestaciones, IXP, aeropuertos) se convierten en distancias desde el centroide de cada municipio; los de estación (AEMET) se asignan a la estación más cercana; los de subcuenca (Aqueduct), a la subcuenca que contiene el centroide; y los de comunidad o provincia se heredan.
 - **La respuesta original se guarda siempre** en `data/raw/`. Los periodos cerrados no se vuelven a pedir, así que la segunda descarga solo trae lo nuevo y se puede reprocesar todo sin conexión.
 - **Reintentos con espera exponencial**: REE corta las consultas largas, AEMET limita las peticiones por minuto y los servidores de OpenStreetMap se saturan. El ETL trocea, espera y reintenta, y si una fuente falla, avisa y sigue con las demás.
 - **Una fuente que falta no rompe nada**: la nota y los costes ignoran los criterios sin datos y lo indican.
+
+<!-- diagrama: datos-municipio | Cómo se lleva cada tipo de dato al municipio -->
+```mermaid
+flowchart LR
+    P[Puntos<br/>subestaciones, IXP,<br/>aeropuertos, autovías] -->|distancia desde<br/>el centroide| M((Municipio<br/>código INE))
+    E[Estaciones de AEMET] -->|la más cercana<br/>con datos| M
+    S[Subcuencas<br/>de Aqueduct] -->|la que contiene<br/>el centroide| M
+    R[Ráster del terreno<br/>de 90 m] -->|estadística dentro<br/>del contorno| M
+    C[Comunidad<br/>o provincia] -->|se hereda| M
+    T[Tablas del INE<br/>y del SEPE] -->|por el código INE| M
+```
+
+Las fuentes llegan en seis formas distintas y todas acaban en una fila por municipio. El diagrama muestra la regla que se aplica a cada una; las distancias son en línea recta y, para no penalizar a las islas, se puntúan en escala logarítmica.
 
 **Tecnología.** `requests` para las APIs, **pandas** para las tablas, **GeoPandas** y Shapely para las distancias y los polígonos (en la proyección EPSG:3035, en metros), **rasterio** para el modelo del terreno y `pdfplumber` para la tabla sísmica del BOE, que solo existe en PDF.
 

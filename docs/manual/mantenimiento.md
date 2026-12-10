@@ -62,8 +62,21 @@ mkdocs build --strict   # comprobación completa, como en la integración contin
 | Estilo | `docs/estilos/emplaza.css` |
 | **Enlaces tipo Wikipedia** | `scripts/web/terminos.yml`: cada término con sus variantes, la página a la que lleva y su definición. El *hook* `scripts/web/enlaces_wiki.py` enlaza la primera aparición en cada página y genera el [glosario](../glosario.md) |
 | Capturas del dashboard | `docs/capturas/`; se regeneran con `python scripts/web/capturas_dashboard.py` (necesita Playwright y el dashboard arrancado) |
+| Gráficos con datos reales | `docs/figuras/web/`; se regeneran con `python scripts/web/graficos_web.py` después de `puntuar`, `costes` y `entrenar consumo` |
+| **Numeración de figuras** | El *hook* `scripts/web/figuras.py` numera cada figura y diagrama y genera el [índice de figuras](../informes/figuras.md) |
 
 **Publicación.** El flujo `documentacion.yml` compila la web y, en cada cambio en `main`, la publica en la rama `gh-pages`. Para que sea visible, el propietario del repositorio tiene que activar una vez *Settings → Pages → Deploy from a branch → `gh-pages`*. La dirección será `https://mario-perez30.github.io/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos/`.
+
+Para añadir una figura o un diagrama numerado, pon justo encima un comentario con un identificador único y un título corto, y debajo un párrafo que explique cómo leerlo:
+
+```markdown
+<!-- figura: coste-energia | Coste anual de la energía del CPD -->
+![Coste anual de la energía](../figuras/09_coste_cpd_ejemplo.png)
+
+Cada barra es el coste central del año y la línea, el rango entre el precio optimista y el pesimista.
+```
+
+Con `diagrama:` en lugar de `figura:` se numera como diagrama (sirve para los bloques `mermaid`). Al compilar, el comentario se convierte en la leyenda «Figura N · título» con el ancla `#coste-energia`, y la figura aparece en el índice.
 
 Para añadir un término al sistema de enlaces:
 

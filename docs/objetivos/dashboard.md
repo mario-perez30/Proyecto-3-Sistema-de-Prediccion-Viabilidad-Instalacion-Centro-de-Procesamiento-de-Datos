@@ -4,7 +4,22 @@
 
 El dashboard de **Emplaza** es la interfaz para el usuario final: un responsable de expansión que no tiene por qué saber de modelos. Es **una sola página** con una portada y tres secciones que se recorren bajando, y una barra lateral con la configuración del CPD.
 
+<!-- figura: dashboard-ficha | El dashboard: mapa y ficha de Tres Cantos -->
 ![Mapa con la ficha de Tres Cantos](../capturas/05-ficha.jpg){ .captura }
+
+A la izquierda, el mapa coloreado por la nota y el buscador; a la derecha, la ficha del municipio elegido con su nota, el parecido al mercado, el radar de dimensiones y el contexto.
+
+<!-- diagrama: recorrido-usuario | Recorrido del usuario por el dashboard -->
+```mermaid
+flowchart LR
+    A[Describe el CPD<br/>en la barra lateral] --> B[01 · Mapa:<br/>dónde está lo bueno]
+    B -->|clic o búsqueda| C[Ficha y costes<br/>del municipio]
+    C --> D[02 · Ranking:<br/>comparar candidatos]
+    D --> E[03 · Simulador:<br/>impacto en la red]
+    E -->|cambia el CPD<br/>o el escenario| A
+```
+
+El recorrido va de lo general (el mapa de España) a lo concreto (un municipio y su impacto), y vuelve al principio cada vez que el usuario prueba otro escenario.
 
 | Sección | Para qué sirve |
 |---|---|

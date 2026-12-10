@@ -6,6 +6,27 @@ El simulador no es una pantalla aparte: es **todo el dashboard**. Cada vez que e
 
 ## Qué se puede cambiar { #entradas }
 
+<!-- diagrama: simulador | Qué se recalcula al cambiar cada entrada -->
+```mermaid
+flowchart LR
+    subgraph Entradas
+        A[CPD: potencia,<br/>PUE, refrigeración]
+        B[Requisitos<br/>y filtros]
+        C[Zona]
+        D[Economía: suelo,<br/>vida útil, crisis]
+    end
+    A --> N[Nota de los<br/>8.132 municipios]
+    B --> N
+    C --> N
+    A --> K[CAPEX, OPEX,<br/>agua y plantilla]
+    D --> K
+    N --> R[Mapa, ranking<br/>y ficha]
+    K --> R
+    A --> S[Peso en la red y<br/>demanda a 10 años]
+```
+
+Las entradas del CPD llegan a todo; los requisitos, los filtros y la zona solo cambian qué municipios compiten y, con ellos, la nota; las opciones económicas solo cambian los costes.
+
 | Grupo | Entradas | Qué cambia en los resultados |
 |---|---|---|
 | **CPD** | Tamaño de referencia (edge 1 MW, empresa 10 MW, hyperscale 100 MW), potencia TI, PUE, factor de carga, Tier, refrigeración | Consumo, peso en la red (y con él la nota de energía), CAPEX, OPEX, agua, plantilla, parcela, avisos de encaje |

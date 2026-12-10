@@ -118,3 +118,20 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Leyenda numerada de figuras y diagramas (scripts/web/figuras.py). */
+.md-typeset .leyenda {
+  margin: 1.6em 0 0.4em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .leyenda-numero {
+  display: inline-block;
+  margin-right: 0.4em;
+  padding: 0 0.45em;
+  border-radius: 0.3em;
+  background: var(--md-primary-fg-color);
+  color: #fff;
+}

@@ -33,13 +33,35 @@ La plataforma tiene cinco modelos. Cada uno responde a una pregunta distinta y s
 
 Las pruebas que llevaron a estos modelos (cuatro formas de usar la temperatura, un modelo por horizonte para la punta, Holt-Winters frente a reversión a la media en el precio) están en los [experimentos de previsión](../experimentos/prevision.md).
 
+<!-- figura: mo-backtesting-consumo | Backtesting del consumo: real, modelo y modelos ingenuos -->
+![Backtesting del consumo](../figuras/07_backtesting_consumo.png)
+
+Cada tramo de 30 días se predijo con un modelo entrenado solo con los datos anteriores. La línea del modelo (azul) sigue de cerca a la real (negra), también en la ola de calor de septiembre; los modelos ingenuos (gris) fallan mucho más.
+
+<!-- figura: mo-prevision-consumo | Previsión de la demanda nacional a 10 años -->
 ![Previsión del consumo a 10 años](../figuras/08_prevision_consumo.png)
+
+La línea es la previsión central y la banda, el intervalo del 90 %, que se abre con el horizonte: el modelo no sabe si llegarán más coches eléctricos o más CPD. El simulador suma el CPD del usuario sobre esta línea.
 
 ## Nota de viabilidad { #nota }
 
 **Qué hace.** Da a cada municipio una **nota de 1 a 10** para el CPD configurado.
 
 **Cómo se calcula** (`src/cpd/viabilidad.py`):
+
+<!-- diagrama: calculo-nota | Cálculo de la nota de viabilidad -->
+```mermaid
+flowchart LR
+    A[Indicadores del<br/>municipio] --> B[26 variables para<br/>el CPD elegido]
+    B --> C{¿Cumple filtros<br/>y requisitos?}
+    C -->|no| X[Excluido<br/>con su motivo]
+    C -->|sí| D[Cada variable a 0-100<br/>entre los candidatos]
+    D --> E[7 dimensiones<br/>de 0 a 100]
+    E -->|pesos del Gate 2| F[Puntuación 0-100]
+    F --> G[Nota de 1 a 10<br/>en medios puntos]
+```
+
+El diagrama sigue los cuatro pasos de abajo: primero se filtra, después se normaliza solo entre los municipios que quedan (por eso la nota es **relativa**) y al final se ponderan las dimensiones.
 
 1. Se calculan 26 variables (criterios) del municipio para ese CPD (por ejemplo, el peso de su consumo sobre la demanda de la comunidad).
 2. Se **excluyen** los municipios que no cumplen los filtros (habitantes mínimos, zona) ni los **requisitos** del CPD (renovables, latencia, agua).
@@ -56,6 +78,21 @@ Las pruebas que llevaron a estos modelos (cuatro formas de usar la temperatura, 
 | Suelo | 5 % | Densidad periurbana, terreno llano, sismicidad, suelo industrial |
 | Agua | 5 % | Estrés hídrico actual y en 2050, sequía, variabilidad |
 
+<!-- figura: pesos-dimensiones | Peso de cada dimensión en la nota -->
+![Peso de cada dimensión en la nota](../figuras/web/g01_pesos_dimensiones.png)
+
+El talento, el clima y la conectividad suman el 65 % de la nota: son lo que más distingue a un buen emplazamiento para un CPD grande. El suelo y el agua pesan poco porque sus datos son menos finos (sismicidad casi binaria, estrés hídrico por subcuenca).
+
+<!-- figura: distribucion-nota | Cuántos municipios candidatos hay con cada nota -->
+![Distribución de la nota entre los candidatos](../figuras/web/g03_distribucion_nota.png)
+
+Entre los 1.293 candidatos de la línea de comandos (municipios de al menos 5.000 habitantes y 100.000 a 50 km), el 69 % saca entre 4 y 6,5 y la nota más repetida es el 7 (229 municipios). Solo 28 llegan a 8 o más: son los que el mapa del dashboard pinta en verde intenso.
+
+<!-- figura: mapa-viabilidad | Mapa de viabilidad de los municipios -->
+![Mapa de viabilidad](../figuras/12_mapa_viabilidad.png)
+
+Cada punto es un municipio de la península y Baleares. Los candidatos se colorean por su puntuación (amarillo, más viable; morado, menos), los excluidos van en gris y las cruces naranjas son los CPD de PeeringDB. Las zonas más amarillas, el norte de Madrid y el entorno de Barcelona, coinciden con las cruces: allí se juntan punto neutro, autovías, aeropuerto y mucho personal técnico.
+
 **Por qué multicriterio y no aprendizaje automático.** No existe una etiqueta de «municipio viable». Usar como etiqueta los CPD existentes enseñaría al modelo dónde está **hoy** el mercado (las grandes ciudades), no dónde **convendría** construir. El análisis multicriterio es transparente (cada nota se explica por sus dimensiones) y responde a los cambios del CPD. Los pesos (perfil «CPD grande») se aprobaron en la revisión con el profesorado (Gate 2) y no cambian en el dashboard.
 
 Cómo se llegó a estos pesos y escalas, y cuánto se fía uno de la nota, está en los [experimentos de la nota](../experimentos/puntuacion.md).
@@ -65,6 +102,21 @@ Cómo se llegó a estos pesos y escalas, y cuánto se fía uno de la nota, está
 **Qué hace.** Estima cuánto cuesta **construir** (CAPEX) y **operar** (OPEX) el CPD en cada municipio, con un intervalo del 90 %, el coste de toda la vida útil, el CO₂ y el retorno de la inversión (`src/cpd/costes/`).
 
 **Cómo.** Es un modelo **paramétrico *bottom-up***: cada partida es una fórmula explícita.
+
+<!-- diagrama: modelo-costes | Del CPD y el municipio al CAPEX, el OPEX y el retorno -->
+```mermaid
+flowchart LR
+    CPD[CPD<br/>potencia, Tier,<br/>refrigeración] --> CAP[CAPEX<br/>edificio, conexión,<br/>suelo]
+    MUN[Municipio<br/>clima, pendiente, sismo,<br/>red, suelo, salario] --> CAP
+    MUN --> OP[OPEX anual<br/>energía, agua, personal,<br/>mantenimiento]
+    CPD --> OP
+    PRE[Precio eléctrico<br/>previsto a 10 años] --> OP
+    CAP & OP --> MC[Monte Carlo<br/>200 simulaciones]
+    MC --> RES[Valor central e<br/>intervalo del 90 %]
+    RES --> ROI[Coste de la vida útil,<br/>CO₂ y ROI]
+```
+
+El CPD y el municipio entran en las dos ramas; el precio previsto por el modelo de series temporales solo en el OPEX. Las 200 simulaciones dan el intervalo, y con él el coste de la vida útil y el retorno de la inversión.
 
 | CAPEX | OPEX anual |
 |---|---|
@@ -88,5 +140,17 @@ El **coste por MW** está calibrado con el índice de Turner & Townsend de 2025 
 - **Modelos**: regresión logística, **Random Forest** (el elegido) y gradient boosting, frente a un clasificador que predice siempre la prevalencia.
 - **Validación cruzada espacial**: 5 particiones agrupadas por comunidad autónoma, repetidas 5 veces, para medir el modelo en comunidades que no ha visto.
 - **Métrica principal**: PR-AUC, la adecuada con tan pocos positivos. Explicabilidad con **SHAP**.
+
+<!-- diagrama: parecido-mercado | Cómo se obtiene el parecido al mercado -->
+```mermaid
+flowchart LR
+    A[145 CPD reales<br/>PeeringDB y OSM] --> B[Etiqueta hay_cpd<br/>51 municipios]
+    C[Indicadores<br/>territoriales] --> D
+    B --> D[Random Forest con<br/>validación espacial]
+    D --> E[Probabilidad fuera de muestra<br/>con un modelo que no vio<br/>su comunidad]
+    E --> F[Percentil 0-100<br/>en la ficha]
+```
+
+La clave está en la cuarta caja: la probabilidad de cada municipio la da un modelo entrenado **sin su comunidad autónoma**, así que no puede «recordar» que allí hay un CPD.
 
 **Resultado**: PR-AUC espacial de **0,274**, unas 44 veces la prevalencia. El municipio recibe la probabilidad de un modelo que no ha visto su comunidad, y la ficha la muestra como percentil. Ver los [experimentos de validación](../experimentos/validacion.md).

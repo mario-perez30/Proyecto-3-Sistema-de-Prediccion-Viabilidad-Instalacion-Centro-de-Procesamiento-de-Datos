@@ -24,6 +24,17 @@ Las cifras salen de `models/costes/resumen.json` (`python -m cpd costes`), con l
 
 **Qué se hizo.** Una **simulación de Monte Carlo** de 200 repeticiones (semilla 42, reproducible). En cada una:
 
+<!-- diagrama: monte-carlo | Cómo se obtiene el intervalo de los costes con Monte Carlo -->
+```mermaid
+flowchart LR
+    A[Supuestos inciertos<br/>coste por MW, red,<br/>mantenimiento, peajes…] -->|factor triangular<br/>bajo-central-alto| C
+    B[Precio eléctrico<br/>previsto con su banda] -->|un desplazamiento<br/>por simulación| C
+    C[Calcular CAPEX y OPEX<br/>del municipio] --> D[200 resultados]
+    D --> E[Percentil 5: bajo<br/>Mediana: central<br/>Percentil 95: alto]
+```
+
+Cada repetición sortea a la vez todos los supuestos y una trayectoria del precio, y calcula los costes. Con las 200 se ordenan los resultados y se toman los percentiles 5 y 95 como intervalo del 90 %.
+
 - cada supuesto incierto se multiplica por un factor sorteado con una distribución **triangular** entre un valor bajo y uno alto;
 - la trayectoria del precio eléctrico se desplaza hacia las bandas del 90 % de la previsión, con un único número aleatorio por simulación, de modo que un año caro tiende a venir con otros años caros.
 
@@ -42,6 +53,11 @@ Las cifras salen de `models/costes/resumen.json` (`python -m cpd costes`), con l
 | edge (1 MW) | 9,0 M€ (8,1 – 10,7) | 1,2 M€ |
 | empresa (10 MW) | 108,6 M€ (97,8 – 129,1) | 13,6 M€ |
 | hyperscale (100 MW) | 963,0 M€ (850,6 – 1.148,5) | 131,4 M€ |
+
+<!-- figura: desglose-costes | En qué se va el dinero de un hyperscale de 100 MW -->
+![Desglose del CAPEX y del OPEX del hyperscale](../figuras/web/g08_desglose_costes.png)
+
+A la izquierda, el CAPEX por partidas; a la derecha, el OPEX del primer año (medianas de los 8.132 municipios). El edificio se lleva el 97 % de la inversión y la energía, tres cuartas partes del gasto anual; los equipos TI y la fotovoltaica salen a 0 porque en este tamaño de ejemplo no se piden.
 
 **Veredicto.** <span class="se-va">Se va</span> la combinación de extremos. <span class="se-queda">Se queda</span> Monte Carlo: es la misma idea que las bandas de error de la previsión eléctrica, aplicada a un modelo sin una serie histórica con la que medir el error.
 
@@ -68,6 +84,16 @@ Las cifras salen de `models/costes/resumen.json` (`python -m cpd costes`), con l
 | Otros (seguros, impuestos) | 144 M€ |
 | Personal | 49 M€ |
 
+<!-- figura: tornado-sensibilidad | Análisis de sensibilidad del coste de la vida útil (gráfico de tornado) -->
+![Gráfico de tornado de la sensibilidad](../figuras/web/g07_tornado_sensibilidad.png)
+
+Es un gráfico de **tornado**: cada barra muestra cuánto se mueve el coste total en la vida útil si ese supuesto pasa a su valor bajo (azul) o alto (naranja), con los demás quietos. La línea vertical es el valor central. Cuanto más ancha la barra, más importa el supuesto; el precio eléctrico domina con diferencia.
+
+<!-- figura: coste-energia-escenarios | Coste anual de la energía de un CPD de 50 MW con el precio previsto -->
+![Coste anual de la energía del CPD](../figuras/09_coste_cpd_ejemplo.png)
+
+Para un CPD de 50 MW (PUE 1,3 y carga del 75 %), cada barra es el coste central de la energía del año y la línea, el rango entre el precio optimista y el pesimista: de unos 10 a 65 M€ al año desde 2030. Ningún otro supuesto del modelo mueve tanto la factura.
+
 **Resultado.** El precio eléctrico pesa **2,6 veces más** que el coste de construir, y el orden es el mismo en los tres tamaños. La energía es además la partida dominante del OPEX: 97,2 de los 131,4 M€ del primer año en un hyperscale.
 
 **Veredicto.** <span class="se-queda">Se queda</span>. Consecuencia práctica: la previsión del precio (y sus bandas) importa más que afinar los supuestos de construcción, y un contrato de compra a largo plazo (PPA) es la mejor protección.
@@ -81,6 +107,11 @@ Las cifras salen de `models/costes/resumen.json` (`python -m cpd costes`), con l
 **Qué se hizo.** El PUE real de cada municipio se corrige con sus **grados-día de refrigeración**. La equivalencia se ajustó con los 8.132 municipios: 77 °C·día por cada grado de temperatura media (correlación de 0,88) y 334 °C·día a 15 °C, la temperatura de referencia del PUE base.
 
 **Resultado.** Para el CPD de empresa (10 MW, aire), el PUE real va de **1,44 en el municipio más fresco a 1,64 en el más cálido**, y la factura eléctrica anual de **9,8 a 11,2 M€: un 14 % más**.
+
+<!-- figura: clima-energia | Factura eléctrica del mismo CPD en cada municipio -->
+![Coste de la energía del año 1 en los 8.132 municipios](../figuras/web/g09_clima_energia.png)
+
+Es el mismo CPD de 10 MW con aire en los 8.132 municipios: solo cambia el clima. Las barras cuentan cuántos municipios tienen cada factura. Del más fresco al más cálido hay 1,4 M€ al año de diferencia; la mayoría se agrupa en la parte baja porque el clima de buena parte de España es templado.
 
 **Veredicto.** <span class="se-queda">Se queda</span>. El clima importa y por eso pesa un 20 % en la nota, pero bastante menos que el precio de la electricidad (C5).
 
