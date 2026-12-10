@@ -45,7 +45,7 @@ The project is divided into modules, each with its own owner, integrated into a 
 | **Electricity grid, relief, seismicity and water** | Is there a substation nearby? Is the terrain flat and free of seismic risk? Is there water risk? | Arnau Higueras |
 | **CAPEX and OPEX costs** | How much does it cost to build and operate a data centre in each municipality? | Arnau Higueras |
 | **Validation with real data centres** | Do the indicators explain where the market is? | Arnau Higueras |
-| Available land and demographics | Which areas have the lowest environmental risk and the most staff? | To be assigned |
+| Land, risks and demographics | Which areas have the lowest environmental risk and the most staff? | Arnau Higueras |
 | Score, simulator and dashboard | Which municipalities are the most suitable? What will the return on investment be? | Shared |
 
 ## 1.5 Functional requirements
@@ -80,10 +80,14 @@ The project is divided into modules, each with its own owner, integrated into a 
 | RF-28 | Measure for each municipality the fibre coverage and the distance to the nearest internet exchange point | High | Done |
 | RF-29 | Measure for each municipality the distance to 220 and 400 kV substations and to ports, industrial land, relief, seismicity and water stress | High | Done |
 | RF-30 | Calculate the CAPEX and OPEX of a data centre in each municipality, with a low-central-high range and fit warnings | High | Done |
-| RF-31 | Validate with an ML classifier (spatial validation and SHAP) whether the indicators explain where data centres are | Medium | Done (run with the climate data pending) |
+| RF-31 | Validate with an ML classifier (spatial validation and SHAP) whether the indicators explain where data centres are | Medium | Done (with the climate data; its probability is shown as "market similarity", decision I17) |
 | RF-32 | Clickable municipality map with score and cost card | High | Done |
-| RF-16 | Interactive dashboard with scenario simulator | High | Pending (integration) |
-| RF-17 | Return-on-investment estimate | Medium | Pending (integration) |
+| RF-16 | Interactive dashboard with scenario simulator | High | Done (single page with map, profile, ranking and simulator) |
+| RF-17 | Return-on-investment estimate | Medium | Done (ROI and payback years in the profile, decision I16) |
+| RF-33 | Data centre requirements (minimum renewables, maximum latency and maximum WUE) that exclude municipalities, with a warning if none is left | Medium | Done (decision I20) |
+| RF-34 | Interface in Spanish, English and Catalan | Low | Done (decision I14) |
+| RF-35 | Dashboard usable after cloning, with no keys or downloads | High | Done (decision I29) |
+| RF-36 | Documentation website with user manual, links between terms and video page | High | Done (decision I31) |
 
 ## 1.6 Non-functional requirements
 
@@ -155,4 +159,8 @@ The project is divided into modules, each with its own owner, integrated into a 
 | Time series | statsmodels | Holt-Winters and SARIMAX with confidence intervals |
 | Calendar | holidays | National public holidays of Spain |
 | Visualisation | matplotlib, Plotly, Streamlit | Reports and dashboard |
+| Geodata | GeoPandas, Shapely, rasterio | Municipal boundaries, distances and slope |
+| Explainability | SHAP | Contribution of each variable to the validation classifier |
+| Map | pydeck (deck.gl) | 8,132 polygons with WebGL and click selection |
 | Quality | pytest, ruff, GitHub Actions | Tests, style and CI |
+| Documentation | MkDocs Material | Documentation website with search, versioned with the code |

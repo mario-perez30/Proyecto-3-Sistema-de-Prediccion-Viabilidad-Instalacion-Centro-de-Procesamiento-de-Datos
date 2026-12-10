@@ -37,6 +37,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["ruff>=0.5", "pytest>=8", "pytest-cov>=5", "python-docx>=1.1", "responses>=0.25"]
+# Web de documentación (mkdocs serve / mkdocs build --strict)
+docs = ["mkdocs-material>=9.5", "mkdocs-glightbox>=0.4"]
 
 [project.scripts]
 cpd = "cpd.cli:main"

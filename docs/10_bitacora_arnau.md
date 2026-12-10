@@ -4,7 +4,7 @@
 
 Registro íntegro de las decisiones (D01 a D181) que se tomaron en el repositorio de Arnau Higueras antes de integrar su trabajo en esta plataforma, con su estado y su motivo. Se conserva tal cual por trazabilidad: **las rutas, los módulos y los nombres de fichero que aparecen (`p3_planificacion_cpd`, `config/*.yaml`, `data/silver`, `data/gold`, MkDocs, `uv`) son los de aquel repositorio**, no los de este.
 
-Para saber qué decisiones siguen vigentes y cuáles dejan de aplicar tras la integración, consulta la [sección 9.7](09_gestion_proyecto.md#97-integración-del-trabajo-de-arnau-higueras). Las decisiones de la integración están en esa misma sección.
+Para saber qué decisiones siguen vigentes y cuáles dejan de aplicar tras la integración, consulta la [sección 9.7](09_gestion_proyecto.md#97-integracion-del-trabajo-de-arnau-higueras). Las decisiones de la integración están en esa misma sección.
 
 **Estados:** ✅ Aceptada · 🔶 Aceptada con cambios · ❌ Rechazada
 

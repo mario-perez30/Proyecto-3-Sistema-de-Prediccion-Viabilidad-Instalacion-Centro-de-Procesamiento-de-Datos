@@ -358,7 +358,7 @@ Altres municipis: Colmenar Viejo 8è, Guadarrama 12è, Barcelona 35a, Alcobendas
 
 #### Estabilitat del rànquing davant dels pesos
 
-Els pesos entre dimensions són una elecció, no una veritat, de manera que es mesura quant es mou el rànquing si canvien. `src/cpd/estabilidad.py` sorteja **500 combinacions de pesos** al voltant dels oficials (distribució de Dirichlet amb concentració 40: un pes del 20 % varia uns ±6 punts en una desviació típica) i recalcula el lloc de cada candidat. Sortides: `models/viabilidad/estabilidad_ranking.csv` (percentils 5, 50 i 95 del lloc, probabilitat de top 10 i de top 50) i la clau `estabilidad_ranking` de `resumen.json`. Al dashboard, la taula del Rànquing afegeix **«Posicions si canvien els pesos»** (P5-P95) i **«Prob. top 10»**.
+Els pesos entre dimensions són una elecció, no una veritat, de manera que es mesura quant es mou el rànquing si canvien. `src/cpd/estabilidad.py` sorteja **500 combinacions de pesos** al voltant dels oficials (distribució de Dirichlet amb concentració 40: un pes del 20 % varia uns ±6 punts en una desviació típica) i recalcula el lloc de cada candidat. Sortides: `models/viabilidad/estabilidad_ranking.csv` (percentils 5, 50 i 95 del lloc, probabilitat de top 10 i de top 50) i la clau `estabilidad_ranking` de `resumen.json`. El dashboard va mostrar aquestes dues columnes (**«Posicions si canvien els pesos»**, P5-P95, i **«Prob. top 10»**) fins que la decisió I22 va fixar els pesos; l'anàlisi continua aquí i a la línia d'ordres.
 
 - **8 dels 10 primers** continuen al top 10 en més de la meitat de les combinacions; la probabilitat mitjana de top 10 dels 10 oficials és del 77,7 %.
 - **Tres Cantos** és el més robust: top 10 en el 99 % de les combinacions (lloc entre l'1 i el 3 a P5-P95).
@@ -741,7 +741,7 @@ Entre els 1.293 candidats i comptant cada municipi una vegada, es mesura el **RO
 
 ### Limitacions que continuen obertes
 
-- **Resolució**: entre el lloc 10 i el 50 hi ha només 3,8 punts. Per això el dashboard mostra la **nota d'1 a 10 en mitjos punts** (`viabilidad.calificacion`: 1 + 9 · puntuació / 100, arrodonida a 0,5) i, al costat del lloc, el seu **rang p05-p95** si canvien els pesos (decisió I11). La puntuació 0-100 es conserva per als càlculs i la validació.
+- **Resolució**: entre el lloc 10 i el 50 hi ha només 3,8 punts. Per això el dashboard mostra la **nota d'1 a 10 en mitjos punts** (`viabilidad.calificacion`: 1 + 9 · puntuació / 100, arrodonida a 0,5) i, al costat del lloc, va mostrar el seu **rang p05-p95** si canvien els pesos (decisió I11) fins que la decisió I22 va fixar els pesos. La puntuació 0-100 es conserva per als càlculs i la validació.
 - **Variables per comunitat**: el 23 % del pes és a variables quasi constants dins de cada comunitat (distància a l'IXP, renovables, estudis superiors, pes a la xarxa). La comunitat explica el 61 % de la variació de la nota.
 - **Escala relativa**: la nota compara candidats entre si, de manera que canvia amb els filtres. Sevilla treu 51,6 per defecte i 41,7 si s'exigeix un milió d'habitants a 50 km.
 - **Variables que falten**: la capacitat d'accés a la xarxa elèctrica per nus, el principal coll d'ampolla real, i el preu del sòl municipal.

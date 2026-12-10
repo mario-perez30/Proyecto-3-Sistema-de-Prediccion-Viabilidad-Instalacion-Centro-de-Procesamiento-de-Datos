@@ -1,0 +1,38 @@
+name: Documentación
+
+# Compila la web de documentación (MkDocs Material) en cada Pull Request y la publica
+# en la rama gh-pages en cada cambio en main. Hay que activar una vez GitHub Pages:
+# Settings → Pages → Deploy from a branch → gh-pages.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: documentacion-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Web (mkdocs build --strict)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # solo lo usa el paso de publicación, que va a la rama gh-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Instalar MkDocs
+        run: pip install "mkdocs-material>=9.5" "mkdocs-glightbox>=0.4"
+      - name: Compilar sin avisos
+        run: mkdocs build --strict
+      - name: Publicar en gh-pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: mkdocs gh-deploy --force --no-history

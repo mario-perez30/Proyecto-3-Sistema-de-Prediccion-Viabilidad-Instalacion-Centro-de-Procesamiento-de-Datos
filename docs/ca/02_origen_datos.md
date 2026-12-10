@@ -96,7 +96,7 @@ Resultat (`data/processed/conectividad_municipios.parquet`, 8.132 files, sense n
 
 Les altres fonts de connectivitat que va descarregar l'Arnau (test de velocitat de la CNMC, Ookla, TeleGeography, sèries provincials de la CNMC) queden fora de la integració: no entren a la puntuació i la seva descàrrega no forma part de `python -m cpd descargar` (vegeu la secció 9.7).
 
-## 2.5 Fonts pendents (resta de mòduls)
+## 2.5 Fonts que falten
 
 | Àrea | Font prevista | Variables de l'enunciat |
 |---|---|---|

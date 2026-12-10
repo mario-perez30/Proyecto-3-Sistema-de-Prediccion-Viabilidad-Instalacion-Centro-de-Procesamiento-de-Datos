@@ -12,7 +12,9 @@
 
 Documentación de entrega del **Proyecto 3: Sistema de Predicción de Viabilidad para la Instalación de un Centro de Procesamiento de Datos** (Máster de FP en IA y Big Data, Stucom).
 
-Los documentos están en Markdown para versionarlos con el código. El documento único de entrega en Word se genera con:
+La entrega es la **web de documentación** que se genera desde esta carpeta con MkDocs (`mkdocs serve` en local; se publica en GitHub Pages). Además de estos informes incluye el planteamiento, los objetivos, los experimentos, las conclusiones, el manual de uso y la página del vídeo. Los informes 07 y 08 de abajo los sustituye en la web el manual de uso (`manual/`).
+
+El documento Word antiguo se generaba con:
 
 ```bash
 python scripts/generar_docx.py

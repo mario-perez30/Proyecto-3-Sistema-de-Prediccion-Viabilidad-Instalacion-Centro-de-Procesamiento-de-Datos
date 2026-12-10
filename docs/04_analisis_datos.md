@@ -358,7 +358,7 @@ Otros municipios: Colmenar Viejo 8.º, Guadarrama 12.º, Barcelona 35.ª, Alcobe
 
 #### Estabilidad del ranking ante los pesos
 
-Los pesos entre dimensiones son una elección, no una verdad, así que se mide cuánto se mueve el ranking si cambian. `src/cpd/estabilidad.py` sortea **500 combinaciones de pesos** alrededor de los oficiales (distribución de Dirichlet con concentración 40: un peso del 20 % varía unos ±6 puntos en una desviación típica) y recalcula el puesto de cada candidato. Salidas: `models/viabilidad/estabilidad_ranking.csv` (percentiles 5, 50 y 95 del puesto, probabilidad de top 10 y de top 50) y la clave `estabilidad_ranking` de `resumen.json`. En el dashboard, la tabla del Ranking añade **«Puestos si cambian los pesos»** (P5-P95) y **«Prob. top 10»**.
+Los pesos entre dimensiones son una elección, no una verdad, así que se mide cuánto se mueve el ranking si cambian. `src/cpd/estabilidad.py` sortea **500 combinaciones de pesos** alrededor de los oficiales (distribución de Dirichlet con concentración 40: un peso del 20 % varía unos ±6 puntos en una desviación típica) y recalcula el puesto de cada candidato. Salidas: `models/viabilidad/estabilidad_ranking.csv` (percentiles 5, 50 y 95 del puesto, probabilidad de top 10 y de top 50) y la clave `estabilidad_ranking` de `resumen.json`. El dashboard mostró estas dos columnas (**«Puestos si cambian los pesos»**, P5-P95, y **«Prob. top 10»**) hasta la decisión I22, que fijó los pesos; el análisis sigue aquí y en la línea de comandos.
 
 - **8 de los 10 primeros** siguen en el top 10 en más de la mitad de las combinaciones; la probabilidad media de top 10 de los 10 oficiales es del 77,7 %.
 - **Tres Cantos** es el más robusto: top 10 en el 99 % de las combinaciones (puesto entre 1 y 3 en P5-P95).
@@ -741,7 +741,7 @@ Entre los 1.293 candidatos y contando cada municipio una vez, se mide el **ROC-A
 
 ### Limitaciones que siguen abiertas
 
-- **Resolución**: entre el puesto 10 y el 50 hay solo 3,8 puntos. Por eso el dashboard muestra la **nota de 1 a 10 en medios puntos** (`viabilidad.calificacion`: 1 + 9 · puntuación / 100, redondeada a 0,5) y, junto al puesto, su **rango p05-p95** si cambian los pesos (decisión I11). La puntuación 0-100 se conserva para los cálculos y la validación.
+- **Resolución**: entre el puesto 10 y el 50 hay solo 3,8 puntos. Por eso el dashboard muestra la **nota de 1 a 10 en medios puntos** (`viabilidad.calificacion`: 1 + 9 · puntuación / 100, redondeada a 0,5) y, junto al puesto, mostró su **rango p05-p95** si cambian los pesos (decisión I11) hasta que la decisión I22 fijó los pesos. La puntuación 0-100 se conserva para los cálculos y la validación.
 - **Variables por comunidad**: el 23 % del peso está en variables casi constantes dentro de cada comunidad (distancia al IXP, renovables, estudios superiores, peso en la red). La comunidad explica el 61 % de la variación de la nota.
 - **Escala relativa**: la nota compara candidatos entre sí, así que cambia con los filtros. Sevilla saca 51,6 por defecto y 41,7 si se exige un millón de habitantes a 50 km.
 - **Variables que faltan**: la capacidad de acceso a la red eléctrica por nudo, el principal cuello de botella real, y el precio del suelo municipal.
