@@ -362,3 +362,20 @@ def test_sin_candidatos_dice_cuantos_quita_cada_filtro():
         v.puntuar(_tabla_requisitos(), filtros=filtros)
     assert error.value.excluidos_por_filtro == {"menos de 90 % de generación renovable": 4}
     assert error.value.total == 4
+
+
+def test_a_igual_puntuacion_los_puestos_van_por_orden_alfabetico_y_no_se_repiten():
+    tabla = pd.DataFrame(
+        {
+            "codigo_ine": ["1", "2", "3", "4", "5"],
+            "nombre": ["Terrassa", "Ávila", "barcelona", "Zamora", "Excluido"],
+            "puntuacion": [70.0, 70.0, 70.0, 90.0, 95.0],
+            "excluido": [False, False, False, False, True],
+        }
+    )
+
+    resultado = v.ordenar_y_numerar(tabla)
+
+    assert resultado["nombre"].tolist() == ["Zamora", "Ávila", "barcelona", "Terrassa", "Excluido"]
+    assert resultado["ranking"].tolist()[:4] == [1, 2, 3, 4]
+    assert pd.isna(resultado["ranking"].iloc[4])

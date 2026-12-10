@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import logging
+import unicodedata
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -386,6 +387,33 @@ def _condiciones_exclusion(tabla: pd.DataFrame, filtros: Filtros) -> list[tuple[
     return condiciones
 
 
+def clave_alfabetica(nombre: object) -> str:
+    """Clave para ordenar nombres sin que cuenten tildes ni mayúsculas (Ávila junto a Avilés)."""
+    sin_tildes = unicodedata.normalize("NFKD", str(nombre))
+    return "".join(c for c in sin_tildes if not unicodedata.combining(c)).casefold()
+
+
+def ordenar_y_numerar(resultado: pd.DataFrame) -> pd.DataFrame:
+    """Ordena por puntuación y, a igual puntuación, por orden alfabético; numera los puestos.
+
+    Cada candidato tiene un puesto distinto (1, 2, 3…): antes los empates compartían puesto y la
+    tabla mostraba, por ejemplo, seis municipios en el 52. Los excluidos quedan sin puesto.
+    """
+    # Sin nombre (tablas de prueba), desempata el código INE o, en su defecto, el índice.
+    columna = next((c for c in ("nombre", "codigo_ine") if c in resultado), None)
+    nombres = resultado[columna] if columna else resultado.index.to_series(index=resultado.index)
+    ordenado = (
+        resultado.assign(_alfabetico=nombres.map(clave_alfabetica))
+        .sort_values(
+            ["excluido", "puntuacion", "_alfabetico"], ascending=[True, False, True], kind="stable"
+        )
+        .drop(columns="_alfabetico")
+    )
+    es_candidato = ~ordenado["excluido"].astype(bool)
+    puestos = es_candidato.cumsum().where(es_candidato)
+    return ordenado.assign(ranking=puestos.astype("Int64"))
+
+
 def puntuar(
     tabla: pd.DataFrame,
     pesos: dict[str, float] | None = None,
@@ -448,17 +476,11 @@ def puntuar(
     total = sum(notas[d] * p for d, p in activas.items()) / sum(activas.values())
     resultado["puntuacion"] = total.round(1)
     resultado["calificacion"] = calificacion(resultado["puntuacion"])
-    resultado["ranking"] = (
-        resultado["puntuacion"]
-        .where(candidatos)
-        .rank(ascending=False, method="min")
-        .astype("Int64")
-    )
 
     notas_activas = resultado[[f"nota_{d}" for d in activas]]
     resultado["punto_fuerte"] = notas_activas.idxmax(axis=1).str.removeprefix("nota_")
     resultado["punto_debil"] = notas_activas.idxmin(axis=1).str.removeprefix("nota_")
-    resultado = resultado.sort_values(["excluido", "puntuacion"], ascending=[True, False])
+    resultado = ordenar_y_numerar(resultado)
     resultado.attrs["dimensiones_usadas"] = {
         d: round(p / sum(activas.values()), 3) for d, p in activas.items()
     }
