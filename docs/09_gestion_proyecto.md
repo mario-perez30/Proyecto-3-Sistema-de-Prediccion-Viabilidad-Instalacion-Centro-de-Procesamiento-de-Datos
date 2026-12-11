@@ -34,20 +34,18 @@ https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Ins
 
 ## 9.3 Flujo de ramas
 
-Se sigue un flujo tipo *Git Flow* simplificado:
+Hasta el 30-11-2026 se siguió un flujo tipo *Git Flow* simplificado (`feature/* → desarrollo → main`). La integración final (PR #21, 10-12-2026) entró directamente en `main` y, desde el 11-12-2026, **`main` es la rama por defecto y la única de integración**; `desarrollo` se conserva sin uso como registro histórico:
 
 ```
-main ─────────────────────────────────●───────────── versiones entregables (v0.1.0, v1.0.0)
-                                     ╱
-desarrollo ──●────●────●────●────●──●──────────────── integración (todo entra por Pull Request)
-              ╲  ╱ ╲  ╱ ╲  ╱ ╲  ╱
-feature/...    ●    ●    ●    ●                       una rama por funcionalidad
+main ──●────●────●────●────●────●─────────── versión entregable (todo entra por Pull Request)
+        ╲  ╱ ╲  ╱ ╲  ╱ ╲  ╱ ╲  ╱
+ramas    ●    ●    ●    ●    ●               una rama por implementación
 ```
 
 | Rama | Uso |
 |---|---|
-| `main` | Versión estable y entregable. Solo recibe merges desde `desarrollo` y se etiqueta. |
-| `desarrollo` | Rama de integración y **rama por defecto** del repositorio (los PR apuntan a ella sin elegirla). Siempre debe pasar la CI. |
+| `main` | Rama por defecto, de integración y entregable. Todos los PR apuntan a ella, siempre debe pasar la CI y las entregas se etiquetan (`v1.0.0`). |
+| `desarrollo` | Rama de integración hasta el 30-11-2026 (PR #1 a #19). Se conserva sin uso. |
 | `feature/<tema>` | Funcionalidad nueva (`feature/etl-electricidad`, `feature/prediccion-consumo`) |
 | `fix/<tema>` | Corrección de errores |
 | `docs/<tema>` | Documentación |
@@ -55,14 +53,14 @@ feature/...    ●    ●    ●    ●                       una rama por funci
 
 Reglas:
 
-1. Nadie hace push directo a `main` ni a `desarrollo`.
+1. Nadie hace push directo a `main`.
 2. Cada cambio entra por **Pull Request** con la plantilla rellenada (qué cambia, cómo se ha probado, checklist).
 3. La **CI tiene que estar en verde** y otro miembro debe aprobar el PR.
 4. Se integra con *squash and merge* para mantener un historial limpio y se borra la rama.
 
 ### Protección de ramas recomendada en GitHub
 
-*Settings → Branches → Add branch ruleset* para `main` y `desarrollo`:
+*Settings → Branches → Add branch ruleset* para `main`:
 
 - Require a pull request before merging (1 aprobación).
 - Require status checks to pass: `Estilo (ruff)` y `Tests (Python 3.11/3.12/3.13)`.

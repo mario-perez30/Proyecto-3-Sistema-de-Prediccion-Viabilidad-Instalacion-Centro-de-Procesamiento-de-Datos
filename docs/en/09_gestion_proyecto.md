@@ -34,20 +34,18 @@ https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Ins
 
 ## 9.3 Branching workflow
 
-A simplified *Git Flow* workflow is followed:
+Until 30-11-2026 a simplified *Git Flow* workflow was followed (`feature/* → desarrollo → main`). The final integration (PR #21, 10-12-2026) went straight into `main` and, since 11-12-2026, **`main` is the default branch and the only integration branch**; `desarrollo` is kept unused as a historical record:
 
 ```
-main ─────────────────────────────────●───────────── versiones entregables (v0.1.0, v1.0.0)
-                                     ╱
-desarrollo ──●────●────●────●────●──●──────────────── integración (todo entra por Pull Request)
-              ╲  ╱ ╲  ╱ ╲  ╱ ╲  ╱
-feature/...    ●    ●    ●    ●                       una rama por funcionalidad
+main ──●────●────●────●────●────●─────────── deliverable version (everything enters by Pull Request)
+        ╲  ╱ ╲  ╱ ╲  ╱ ╲  ╱ ╲  ╱
+ramas    ●    ●    ●    ●    ●               one branch per implementation
 ```
 
 | Branch | Use |
 |---|---|
-| `main` | Stable, deliverable version. It only receives merges from `desarrollo` and is tagged. |
-| `desarrollo` | Integration branch and the repository's **default branch** (PRs point to it without choosing it). It must always pass CI. |
+| `main` | Default, integration and deliverable branch. Every PR targets it, it must always pass CI and deliveries are tagged (`v1.0.0`). |
+| `desarrollo` | Integration branch until 30-11-2026 (PRs #1 to #19). Kept unused. |
 | `feature/<tema>` | New functionality (`feature/etl-electricidad`, `feature/prediccion-consumo`) |
 | `fix/<tema>` | Bug fixes |
 | `docs/<tema>` | Documentation |
@@ -55,14 +53,14 @@ feature/...    ●    ●    ●    ●                       una rama por funci
 
 Rules:
 
-1. Nobody pushes directly to `main` or `desarrollo`.
+1. Nobody pushes directly to `main`.
 2. Every change enters through a **Pull Request** with the template filled in (what changes, how it was tested, checklist).
 3. **CI must be green** and another member must approve the PR.
 4. It is integrated with *squash and merge* to keep a clean history and the branch is deleted.
 
 ### Recommended branch protection on GitHub
 
-*Settings → Branches → Add branch ruleset* for `main` and `desarrollo`:
+*Settings → Branches → Add branch ruleset* for `main`:
 
 - Require a pull request before merging (1 approval).
 - Require status checks to pass: `Estilo (ruff)` and `Tests (Python 3.11/3.12/3.13)`.

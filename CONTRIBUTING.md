@@ -5,26 +5,25 @@ Normas de trabajo del equipo en este repositorio.
 ## Ramas
 
 ```
-main          ← versión entregable. Solo recibe merges desde `desarrollo` (releases).
- └─ desarrollo ← integración. Todo entra aquí mediante Pull Request.
-     ├─ feature/<tema>   funcionalidad nueva       (feature/modelo-consumo)
-     ├─ fix/<tema>       corrección de errores     (fix/fechas-horario-verano)
-     ├─ docs/<tema>      documentación             (docs/manual-usuario)
-     └─ chore/<tema>     configuración, CI, limpieza
+main             ← rama por defecto: integración y versión entregable. Todo entra mediante Pull Request.
+ ├─ feature/<tema>   funcionalidad nueva       (feature/modelo-consumo)
+ ├─ fix/<tema>       corrección de errores     (fix/fechas-horario-verano)
+ ├─ docs/<tema>      documentación             (docs/manual-usuario)
+ └─ chore/<tema>     configuración, CI, limpieza
 ```
 
-1. Actualiza `desarrollo` y crea tu rama desde ella:
+1. Actualiza `main` y crea tu rama desde ella:
    ```bash
-   git switch desarrollo && git pull
+   git switch main && git pull
    git switch -c feature/mi-tema
    ```
 2. Haz commits pequeños y con sentido (ver formato abajo).
-3. Sube la rama y abre un **Pull Request hacia `desarrollo`** con la plantilla rellenada.
+3. Sube la rama y abre un **Pull Request hacia `main`** con la plantilla rellenada.
 4. La CI (ruff + pytest) tiene que estar en verde. El otro miembro del equipo revisa y aprueba.
 5. Se integra con **Squash and merge** y se borra la rama.
-6. Para entregar, se abre un PR `desarrollo → main` y se etiqueta la versión (`v0.1.0`, `v1.0.0`...).
+6. Para entregar, se etiqueta la versión en `main` (`v1.0.0`...).
 
-No se hace push directo a `main` ni a `desarrollo`.
+No se hace push directo a `main`. La rama `desarrollo` fue la de integración hasta el 30-11-2026 y se conserva sin uso.
 
 ## Mensajes de commit
 
