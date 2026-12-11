@@ -1,0 +1,2774 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Plataforma que puntúa la viabilidad de instalar un centro de procesamiento de datos (CPD) en cada municipio español y estima su CAPEX y OPEX.">
+      
+      
+        <meta name="author" content="Mario Pérez y Arnau Higueras">
+      
+      
+        <link rel="canonical" href="https://mario-perez30.github.io/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos/01_especificacion/">
+      
+      
+        <link rel="prev" href="../planteamiento/preguntas/">
+      
+      
+        <link rel="next" href="../objetivos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../figuras/favicon_emplaza.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Especificación completa - Emplaza · Documentación</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../estilos/emplaza.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-especificacion-del-proyecto" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Emplaza · Documentación" class="md-header__button md-logo" aria-label="Emplaza · Documentación" data-md-component="logo">
+      
+  <img src="../figuras/logo_emplaza_icono.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Emplaza · Documentación
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Especificación completa
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="cyan" aria-label="Cambiar a modo oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan" aria-label="Cambiar a modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Proyecto 3 en GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../planteamiento/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Planteamiento
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../objetivos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Objetivos y tecnologías
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../experimentos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Experimentos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../conclusiones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Conclusiones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../manual/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Manual de uso
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../video/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vídeo
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../informes/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Informes
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Emplaza · Documentación" class="md-nav__button md-logo" aria-label="Emplaza · Documentación" data-md-component="logo">
+      
+  <img src="../figuras/logo_emplaza_icono.svg" alt="logo">
+
+    </a>
+    Emplaza · Documentación
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Proyecto 3 en GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../planteamiento/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planteamiento
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planteamiento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planteamiento/preguntas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preguntas del enunciado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificación completa
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificación completa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#11-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-definicion-del-problema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Definición del problema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-objetivos-especificos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Objetivos específicos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-alcance-y-modulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Alcance y módulos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-requisitos-funcionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Requisitos funcionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-requisitos-no-funcionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Requisitos no funcionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Casos de uso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 Arquitectura
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.8 Arquitectura">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modelo-de-conocimiento-e-inferencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelo de conocimiento e inferencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-tecnologias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 Tecnologías
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../objetivos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objetivos y tecnologías
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objetivos y tecnologías
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1-3 · Fuentes, ETL y limpieza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/almacenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Data Lake y Data Warehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/analisis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5-6 · Análisis y correlaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/modelos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 y 10 · Modelos y series temporales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/simulador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 · Simulador de escenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9 · Cuadro de mandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../experimentos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimentos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Experimentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experimentos/prevision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Previsión eléctrica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experimentos/puntuacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nota de viabilidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experimentos/costes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Costes CAPEX y OPEX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experimentos/validacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validación con aprendizaje automático
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experimentos/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conclusiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../manual/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual de uso
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual de uso
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Instalación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Datos y modelos desde cero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Usar el dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/linea-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Línea de comandos y Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/mantenimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · Mantenimiento y despliegue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/problemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 · Problemas frecuentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vídeo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../informes/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Informes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_origen_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Origen de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_almacenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Almacenamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_analisis_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis de los datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_visualizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_cuadro_mandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cuadro de mandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_gestion_proyecto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión y decisiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_bitacora_arnau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora de Arnau
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../informes/figuras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice de figuras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glosario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#11-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-definicion-del-problema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Definición del problema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-objetivos-especificos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Objetivos específicos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-alcance-y-modulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Alcance y módulos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-requisitos-funcionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Requisitos funcionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-requisitos-no-funcionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Requisitos no funcionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Casos de uso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 Arquitectura
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.8 Arquitectura">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modelo-de-conocimiento-e-inferencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelo de conocimiento e inferencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-tecnologias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 Tecnologías
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos/raw/main/docs/01_especificacion.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"></path></svg>
+    </a>
+  
+
+
+<h1 id="1-especificacion-del-proyecto">1. Especificación del proyecto<a class="headerlink" href="#1-especificacion-del-proyecto" title="Permanent link">¶</a></h1>
+<h2 id="11-contexto">1.1 Contexto<a class="headerlink" href="#11-contexto" title="Permanent link">¶</a></h2>
+<p>El crecimiento de la computación en la nube y de la inteligencia artificial está multiplicando la construcción de Centros de Procesamiento de Datos (<a class="wiki" href="../glosario/#cpd" title="Centro de procesamiento de datos o data center. Edificio con los servidores, la refrigeración y la conexión eléctrica y de red que necesitan.">CPD</a>). Elegir dónde instalarlos es una decisión estratégica: un CPD de gran capacidad consume tanta electricidad como una ciudad mediana, necesita agua para refrigerarse, conectividad de baja latencia y suelo industrial, y opera durante 15-20 años.</p>
+<p>Una empresa tecnológica quiere construir un CPD de gran capacidad en España y necesita una herramienta que analice y prediga la <strong>viabilidad de cada municipio</strong> a partir de datos públicos.</p>
+<h2 id="12-definicion-del-problema">1.2 Definición del problema<a class="headerlink" href="#12-definicion-del-problema" title="Permanent link">¶</a></h2>
+<p>Siguiendo la guía <em>Cómo abordar un proyecto en IA</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objetivo del sistema</strong></td>
+<td>Dar a cada municipio español una <a class="wiki" href="../objetivos/modelos/#nota" title="Calificación de 1 a 10 de cada municipio para el CPD configurado. Media ponderada de siete dimensiones puntuadas entre los candidatos.">nota de viabilidad</a> de 1 a 10 (calculada desde una puntuación 0-100) para un CPD con unas características dadas, y prever cómo evolucionarán a corto y medio plazo los factores que determinan su sostenibilidad operativa (demanda eléctrica, precio de la energía, recursos).</td>
+</tr>
+<tr>
+<td><strong>Condiciones iniciales</strong></td>
+<td>Características del CPD (<a class="wiki" href="../glosario/#potencia-ti" title="Potencia eléctrica de los equipos informáticos del CPD, en MW. Es la entrada principal del simulador.">potencia TI</a>, <a class="wiki" href="../glosario/#pue" title="Energía total del CPD dividida entre la energía de los equipos informáticos. Un PUE de 1,5 significa que por cada kWh de TI se gasta medio más en refrigeración y pérdidas.">PUE</a>, refrigeración, tráfico, inversión…) y datos territoriales heterogéneos repartidos en decenas de fuentes públicas con formatos, granularidades y periodos distintos.</td>
+</tr>
+<tr>
+<td><strong>Condiciones finales</strong></td>
+<td>El usuario obtiene: un ranking de municipios con su puntuación y su justificación por factor; previsiones a 10 años de demanda y precio eléctrico con intervalos de confianza; y el coste operativo y el <a class="wiki" href="../glosario/#roi" title="Retorno de la inversión. Ingresos de la vida útil menos el coste total, dividido entre el CAPEX; se acompaña de los años para recuperarla.">retorno de la inversión</a> estimados para el escenario elegido.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-objetivos-especificos">1.3 Objetivos específicos<a class="headerlink" href="#13-objetivos-especificos" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Objetivo del enunciado</th>
+<th>Cómo se cubre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Identificar y recopilar fuentes</td>
+<td>Catálogo de fuentes (<a href="../02_origen_datos/">informe 2</a>) y descargas automáticas</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Procesos <a class="wiki" href="../objetivos/datos/#etl" title="Extracción, transformación y carga. El proceso que descarga cada fuente, la limpia y la guarda.">ETL</a></td>
+<td>Módulo <code>cpd.etl</code>: extracción con caché, transformación y carga</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Limpiar, transformar y validar</td>
+<td>Normalización de fechas y zonas horarias, agregaciones, informe de calidad</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a class="wiki" href="../objetivos/almacenamiento/#capas" title="Almacén de ficheros con los datos tal como llegan en la zona bruta y ya limpios en la zona refinada.">Data Lake</a> y <a class="wiki" href="../objetivos/almacenamiento/#capas" title="Base de datos analítica organizada para consultar. En Emplaza, un fichero DuckDB con modelo en estrella.">Data Warehouse</a></td>
+<td>Zonas <code>raw</code> y <code>processed</code> + <a class="wiki" href="../objetivos/almacenamiento/#por-que" title="Base de datos analítica en un único fichero, sin servidor, con SQL estándar.">DuckDB</a> en estrella (<a href="../03_almacenamiento/">informe 3</a>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Análisis exploratorio</td>
+<td><a href="../04_analisis_datos/">Informe 4</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Correlaciones territoriales</td>
+<td>Informe 4 (indicadores territoriales en 4.11)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Modelos de Machine Learning</td>
+<td><a class="wiki" href="../objetivos/modelos/#prevision" title="Modelo de aprendizaje automático que suma muchos árboles de decisión pequeños, cada uno corrigiendo los errores del anterior.">Gradient boosting</a> para el corto plazo y clasificador de validación con CPD reales (4.13)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a class="wiki" href="../objetivos/simulador/" title="El dashboard entero actúa como simulador. Al cambiar el CPD, la zona o el escenario se recalculan la nota, el ranking y los costes.">Simulador de escenarios</a></td>
+<td>Parámetros del CPD → consumo, coste y peso sobre la red</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Dashboards</td>
+<td><a href="../05_visualizacion/">Informes 5 y 6</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Series temporales</td>
+<td><a class="wiki" href="../objetivos/modelos/#prevision" title="Modelo de series temporales con nivel, tendencia y estacionalidad. Con la tendencia amortiguada no extrapola en línea recta.">Holt-Winters</a> (consumo) y AR(1) con <a class="wiki" href="../experimentos/prevision/#precio" title="Modelo autorregresivo en el que, tras un periodo extremo, la previsión vuelve poco a poco a la media histórica.">reversión a la media</a> (precio) a 10 años, con intervalos</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-alcance-y-modulos">1.4 Alcance y módulos<a class="headerlink" href="#14-alcance-y-modulos" title="Permanent link">¶</a></h2>
+<p>El proyecto se divide en módulos con responsable propio que se integran en un único paquete Python (<code>cpd</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Pregunta del enunciado que responde</th>
+<th>Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Consumo eléctrico</strong></td>
+<td>¿Cómo evolucionará la demanda eléctrica en los próximos 10 años? ¿Qué impacto tendrá el CPD sobre los recursos locales?</td>
+<td>Mario Pérez</td>
+</tr>
+<tr>
+<td><strong>Precio de la electricidad</strong></td>
+<td>¿Cuál será el coste operativo esperado? (la energía es entre el 40 % y el 60 % del <a class="wiki" href="../objetivos/modelos/#costes" title="Coste anual de operar el CPD. Energía, agua, personal, mantenimiento, seguros y alquiler del suelo si se alquila.">OPEX</a> de un CPD)</td>
+<td>Mario Pérez</td>
+</tr>
+<tr>
+<td><strong>Conectividad</strong></td>
+<td>¿Hay fibra, <a class="wiki" href="../glosario/#punto-neutro" title="Punto de intercambio de Internet donde se conectan los operadores. Estar cerca de uno reduce la latencia y el coste de la conectividad.">puntos neutros</a> y baja latencia?</td>
+<td>Arnau Higueras</td>
+</tr>
+<tr>
+<td><strong>Red eléctrica, relieve, sismicidad y agua</strong></td>
+<td>¿Hay subestación cerca? ¿Terreno llano y sin riesgo sísmico? ¿Existe riesgo hídrico?</td>
+<td>Arnau Higueras</td>
+</tr>
+<tr>
+<td><strong>Costes <a class="wiki" href="../objetivos/modelos/#costes" title="Inversión inicial para construir el CPD. Edificio, conexión eléctrica, suelo y, si se piden, equipos y fotovoltaica.">CAPEX</a> y OPEX</strong></td>
+<td>¿Cuánto cuesta construir y operar un CPD en cada municipio?</td>
+<td>Arnau Higueras</td>
+</tr>
+<tr>
+<td><strong>Validación con CPD reales</strong></td>
+<td>¿Explican los indicadores dónde está el mercado?</td>
+<td>Arnau Higueras</td>
+</tr>
+<tr>
+<td>Suelo, riesgos y demografía</td>
+<td>¿Qué zonas tienen menor riesgo ambiental y más personal?</td>
+<td>Arnau Higueras</td>
+</tr>
+<tr>
+<td>Puntuación, simulador y <a class="wiki" href="../objetivos/dashboard/" title="Página web de Emplaza para el usuario final, con el mapa, la ficha, el ranking y el simulador.">dashboard</a></td>
+<td>¿Qué municipios son los más adecuados? ¿Cuál será el retorno de la inversión?</td>
+<td>Común</td>
+</tr>
+</tbody>
+</table>
+<p>La correspondencia completa entre las preguntas y variables del enunciado y lo que cubre la plataforma está en <a href="../planteamiento/preguntas/">Preguntas y variables del enunciado</a>.</p>
+<h2 id="15-requisitos-funcionales">1.5 Requisitos funcionales<a class="headerlink" href="#15-requisitos-funcionales" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requisito</th>
+<th>Prioridad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF-01</td>
+<td>Descargar automáticamente la demanda eléctrica diaria nacional desde 2011</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-02</td>
+<td>Descargar la demanda mensual por comunidad autónoma desde 2015</td>
+<td>Media</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-03</td>
+<td>Descargar el precio horario del mercado diario y el PVPC desde 2014</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-04</td>
+<td>Guardar las respuestas originales (zona bruta) y no repetir descargas de periodos cerrados</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-05</td>
+<td>Validar la calidad de cada tabla (duplicados, huecos, nulos, rangos) y generar un informe</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-06</td>
+<td>Cargar los datos limpios en un Data Warehouse consultable con SQL</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-07</td>
+<td>Predecir la demanda diaria de los próximos 90 días con intervalo de confianza</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-08</td>
+<td>Predecir la demanda mensual de los próximos 10 años con intervalo de confianza</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-09</td>
+<td>Predecir el precio diario y mensual de la electricidad con intervalo</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-10</td>
+<td>Pasar la previsión de precio diaria a horas con el perfil horario reciente</td>
+<td>Media</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-11</td>
+<td>Calcular el consumo de un CPD a partir de su potencia TI, PUE y factor de carga, y su peso sobre la demanda</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-12</td>
+<td>Calcular el coste energético mensual del CPD en escenarios optimista, central y pesimista</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-13</td>
+<td>Comparar cada modelo con modelos de referencia mediante <a class="wiki" href="../glosario/#backtesting" title="Validar un modelo de series temporales como si se usara en el pasado. Se entrena hasta una fecha, se predice lo siguiente y se repite avanzando.">backtesting</a> y guardar las métricas</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-14</td>
+<td>Ofrecer todas las operaciones desde una línea de comandos</td>
+<td>Media</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-18</td>
+<td>Descargar la temperatura diaria de <a class="wiki" href="../02_origen_datos/#22-temperatura-aemet-opendata" title="Agencia Estatal de Meteorología. Su API OpenData da la temperatura, el clima y la previsión a 7 días; necesita una clave gratuita.">AEMET</a> (18 estaciones, desde 2011) y su previsión a 7 días, y calcular una temperatura nacional ponderada por demanda</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-19</td>
+<td>Usar la temperatura (observada y prevista) como variable del modelo de consumo diario</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-20</td>
+<td>Descargar la demanda peninsular cada 5 minutos (desde 2019) y obtener la demanda horaria, la punta y la previsión oficial de <a class="wiki" href="../02_origen_datos/#21-electricidad-red-electrica-de-espana-redata" title="Red Eléctrica de España, operador del sistema. Publica la demanda, los precios y la generación renovable.">REE</a></td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-21</td>
+<td>Predecir la <a class="wiki" href="../objetivos/modelos/#prevision" title="La hora de máxima demanda eléctrica del día o del año. La red se dimensiona para ella.">potencia punta</a> diaria (30 días) y mensual (10 años), compararla con la previsión de REE y calcular el peso de un CPD sobre la punta</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-15</td>
+<td>Nota de viabilidad 1-10 por municipio (desde una puntuación 0-100)</td>
+<td>Alta</td>
+<td>Hecho (siete dimensiones: clima, energía, conectividad, talento, transporte, suelo y agua; nota en medios puntos y rango de puestos si cambian los pesos)</td>
+</tr>
+<tr>
+<td>RF-22</td>
+<td>Integrar los 8.132 municipios del INE con población, superficie y coordenadas</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-23</td>
+<td>Calcular el clima reciente de cada municipio con todas las estaciones de AEMET</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-24</td>
+<td>Excluir municipios por condiciones mínimas y explicar el punto fuerte y el débil de cada uno</td>
+<td>Media</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-25</td>
+<td>Validar la puntuación con los CPD existentes (<a class="wiki" href="../02_origen_datos/#24-conectividad-modulo-de-arnau-higueras" title="Base de datos abierta de puntos neutros y centros de datos. Da los IXP y los CPD existentes.">PeeringDB</a>)</td>
+<td>Media</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-26</td>
+<td>Tener en cuenta la accesibilidad por transporte (autovía y aeropuerto) como factor de la puntuación, sin modelo predictivo</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-27</td>
+<td>Buscar la mejor ubicación dentro de una zona elegida (comunidades o provincias)</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-28</td>
+<td>Medir por municipio la cobertura de fibra y la distancia al punto neutro más cercano</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-29</td>
+<td>Medir la distancia a subestaciones de 220 y 400 kV y a puertos, el suelo industrial, el relieve, la sismicidad y el <a class="wiki" href="../glosario/#estres-hidrico" title="Proporción del agua disponible que ya se extrae en la cuenca, según WRI Aqueduct. Por encima del 80 % se considera extremadamente alto.">estrés hídrico</a> de cada municipio</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-30</td>
+<td>Calcular el CAPEX y el OPEX de un CPD en cada municipio, con rango bajo-central-alto y avisos de encaje</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-31</td>
+<td>Validar con un clasificador de ML (<a class="wiki" href="../experimentos/validacion/#espacial" title="Validación cruzada que separa los datos por comunidad autónoma, para medir el modelo en territorios que no ha visto.">validación espacial</a> y <a class="wiki" href="../experimentos/validacion/#sensibilidad" title="Método que reparte cada predicción entre las variables del modelo, con su signo. Explica qué ha aprendido el clasificador.">SHAP</a>) si los indicadores explican dónde hay CPD</td>
+<td>Media</td>
+<td>Hecho (con el clima; su probabilidad se muestra como «<a class="wiki" href="../objetivos/modelos/#mercado" title="Percentil, de 0 a 100, de la probabilidad que da el clasificador de que el municipio tenga un CPD. Dice dónde está hoy el mercado, no dónde conviene construir.">parecido al mercado</a>», decisión I17)</td>
+</tr>
+<tr>
+<td>RF-32</td>
+<td>Mapa de municipios clicable con ficha de puntuación y costes</td>
+<td>Alta</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>RF-16</td>
+<td>Dashboard interactivo con simulador de escenarios</td>
+<td>Alta</td>
+<td>Hecho (página única con mapa, ficha, ranking y simulador)</td>
+</tr>
+<tr>
+<td>RF-17</td>
+<td>Estimación del retorno de la inversión</td>
+<td>Media</td>
+<td>Hecho (ROI y años de recuperación en la ficha, decisión I16)</td>
+</tr>
+<tr>
+<td>RF-33</td>
+<td><a class="wiki" href="../experimentos/dashboard/#requisitos" title="Condiciones de sí o no del cliente. Renovable mínima, latencia máxima y WUE máximo; excluyen municipios en lugar de cambiar la nota.">Requisitos del CPD</a> (renovable mínima, latencia máxima y <a class="wiki" href="../glosario/#wue" title="Litros de agua por kWh de energía de los equipos TI. Depende del tipo de refrigeración y del calor del lugar; con aire o inmersión es casi 0.">WUE</a> máximo) que excluyen municipios, con aviso si no queda ninguno</td>
+<td>Media</td>
+<td>Hecho (decisión I20)</td>
+</tr>
+<tr>
+<td>RF-34</td>
+<td>Interfaz en castellano, inglés y catalán</td>
+<td>Baja</td>
+<td>Hecho (decisión I14)</td>
+</tr>
+<tr>
+<td>RF-35</td>
+<td>Dashboard utilizable tras clonar, sin claves ni descargas</td>
+<td>Alta</td>
+<td>Hecho (decisión I29)</td>
+</tr>
+<tr>
+<td>RF-36</td>
+<td>Web de documentación con manual de uso, enlaces entre términos y página del vídeo</td>
+<td>Alta</td>
+<td>Hecho (decisión I31)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="16-requisitos-no-funcionales">1.6 Requisitos no funcionales<a class="headerlink" href="#16-requisitos-no-funcionales" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Categoría</th>
+<th>Requisito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNF-01</td>
+<td>Reproducibilidad</td>
+<td>Todo el pipeline se regenera desde cero con comandos documentados; los modelos usan semillas fijas.</td>
+</tr>
+<tr>
+<td>RNF-02</td>
+<td>Mantenibilidad</td>
+<td>Código en un paquete con módulos separados (ETL, almacenamiento, variables, modelos); funciones principales documentadas.</td>
+</tr>
+<tr>
+<td>RNF-03</td>
+<td>Calidad</td>
+<td>Tests automáticos (pytest) y comprobación de estilo (ruff) en cada Pull Request mediante <a class="wiki" href="../manual/mantenimiento/#ci" title="Servicio de GitHub que ejecuta los tests, el estilo y la compilación de esta web en cada cambio.">GitHub Actions</a>, en Python 3.11, 3.12 y 3.13.</td>
+</tr>
+<tr>
+<td>RNF-04</td>
+<td>Rendimiento</td>
+<td>Una consulta analítica sobre todo el histórico horario (más de 100.000 filas) responde en menos de 1 s gracias a DuckDB y <a class="wiki" href="../objetivos/almacenamiento/#por-que" title="Formato de fichero columnar y comprimido que conserva los tipos de dato.">Parquet</a> columnar.</td>
+</tr>
+<tr>
+<td>RNF-05</td>
+<td>Robustez</td>
+<td>Las descargas reintentan con espera exponencial y fallan con un mensaje claro; la caché permite reanudar.</td>
+</tr>
+<tr>
+<td>RNF-06</td>
+<td>Portabilidad</td>
+<td>Funciona en Windows, Linux y macOS sin servidor de base de datos.</td>
+</tr>
+<tr>
+<td>RNF-07</td>
+<td>Escalabilidad</td>
+<td>El almacenamiento columnar y el troceo de las descargas permiten añadir fuentes y años sin cambiar la arquitectura.</td>
+</tr>
+<tr>
+<td>RNF-08</td>
+<td>Seguridad y privacidad</td>
+<td>Solo se usan datos públicos y agregados (sin datos personales, conforme al RGPD); las credenciales (clave de AEMET) van en <code>.env</code>, fuera del control de versiones, y nunca se muestran en los registros.</td>
+</tr>
+<tr>
+<td>RNF-09</td>
+<td>Transparencia</td>
+<td>Cada predicción va acompañada de su intervalo de confianza y de las métricas de validación frente a modelos de referencia.</td>
+</tr>
+<tr>
+<td>RNF-10</td>
+<td>Licencias</td>
+<td>Se respeta y cita la licencia de cada fuente (CC BY 4.0 de REE, etc.).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="17-casos-de-uso">1.7 Casos de uso<a class="headerlink" href="#17-casos-de-uso" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Actor</th>
+<th>Caso de uso</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CU-01</td>
+<td>Analista de datos</td>
+<td>Actualizar los datos</td>
+<td>Ejecuta <code>python -m cpd descargar</code>; se descargan solo los periodos nuevos y se valida la calidad.</td>
+</tr>
+<tr>
+<td>CU-02</td>
+<td>Analista de datos</td>
+<td>Reentrenar los modelos</td>
+<td>Ejecuta <code>python -m cpd entrenar consumo</code> / <code>precio</code>; obtiene las métricas frente a los modelos de referencia y las previsiones nuevas.</td>
+</tr>
+<tr>
+<td>CU-03</td>
+<td>Responsable de expansión</td>
+<td>Conocer la evolución de la demanda</td>
+<td>Consulta la previsión a 10 años con su intervalo.</td>
+</tr>
+<tr>
+<td>CU-04</td>
+<td>Responsable de expansión</td>
+<td>Estimar el coste eléctrico de un CPD de X MW</td>
+<td>Introduce potencia TI, PUE y factor de carga y obtiene el coste anual en tres escenarios.</td>
+</tr>
+<tr>
+<td>CU-05</td>
+<td>Responsable de expansión</td>
+<td>Comparar municipios</td>
+<td>Ordena los municipios por puntuación de viabilidad.</td>
+</tr>
+<tr>
+<td>CU-06</td>
+<td>Responsable de expansión</td>
+<td>Consultar un municipio en el mapa</td>
+<td>Hace clic y ve su puntuación, el desglose por dimensión y el CAPEX y OPEX del CPD configurado.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="18-arquitectura">1.8 Arquitectura<a class="headerlink" href="#18-arquitectura" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>                    ┌────────────────────── Fuentes externas ──────────────────────┐
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                    │  REE (demanda, precios)  INE  CNMC  SETELECO  PeeringDB ...   │
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                    └──────────────────────────────┬────────────────────────────────┘
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                                                   │  cpd.etl  (extracción con caché y reintentos)
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                                                   ▼
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>   Data Lake ┌─ data/raw/        zona bruta: respuestas originales (JSON, CSV, XLSX)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>             └─ data/processed/  zona refinada: tablas limpias y validadas (Parquet)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>                                                   │  cpd.warehouse
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>                                                   ▼
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>   Data Warehouse   data/warehouse/cpd.duckdb  (modelo en estrella)
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>                                                   │
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>                     ┌─────────────────────────────┼─────────────────────────────┐
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>                     ▼                             ▼                             ▼
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>           cpd.features (variables)      cpd.models (consumo, precio)    puntuación / simulador
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>                                                   │
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>                                                   ▼
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>                                 models/  (modelos, métricas, previsiones)
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>                                                   │
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>                                                   ▼
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>                                    CLI (python -m cpd)  ·  Dashboard
+</code></pre></div>
+<h3 id="modelo-de-conocimiento-e-inferencia">Modelo de conocimiento e inferencia<a class="headerlink" href="#modelo-de-conocimiento-e-inferencia" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Conocimiento</strong>: los datos históricos del Data Warehouse más conocimiento experto codificado como variables (festivos, puentes, eventos excepcionales como el confinamiento o la crisis del gas, fórmulas físicas del consumo de un CPD: potencia × PUE × horas).</li>
+<li><strong>Aprendizaje</strong>: supervisado. Gradient boosting de árboles de decisión para el corto plazo; suavizado exponencial (consumo) y un modelo autorregresivo con reversión a la media (precio) para el largo plazo.</li>
+<li><strong>Inferencia</strong>: predicción recursiva (cada día predicho alimenta al siguiente) y simulación de trayectorias para los intervalos.</li>
+<li><strong>Incertidumbre</strong>: todas las previsiones llevan un <a class="wiki" href="../glosario/#intervalo-del-90" title="Rango en el que se espera que caigan 9 de cada 10 valores reales. Acompaña a todas las previsiones y costes.">intervalo del 90 %</a>. En el corto plazo se calibra con los errores reales del backtesting; en el largo plazo se obtiene simulando 1.000 trayectorias del modelo.</li>
+<li><strong>Evaluación</strong>: validación temporal con origen móvil y comparación obligatoria con <a class="wiki" href="../glosario/#modelo-ingenuo" title="Previsión trivial que sirve de referencia, como repetir el mismo día de la semana anterior. Un modelo solo vale si la mejora.">modelos ingenuos</a> (un modelo solo se acepta si los mejora).</li>
+</ul>
+<h2 id="19-tecnologias">1.9 Tecnologías<a class="headerlink" href="#19-tecnologias" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Tecnología</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lenguaje</td>
+<td>Python 3.11+</td>
+<td>Estándar en ciencia de datos</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>pandas, PyArrow (Parquet)</td>
+<td>Tablas en memoria y almacenamiento columnar comprimido</td>
+</tr>
+<tr>
+<td>Data Warehouse</td>
+<td>DuckDB</td>
+<td>Base de datos analítica embebida, sin servidor, SQL estándar</td>
+</tr>
+<tr>
+<td>Machine Learning</td>
+<td>scikit-learn</td>
+<td><code>HistGradientBoostingRegressor</code></td>
+</tr>
+<tr>
+<td>Series temporales</td>
+<td>statsmodels</td>
+<td>Holt-Winters y SARIMAX con intervalos de confianza</td>
+</tr>
+<tr>
+<td>Calendario</td>
+<td>holidays</td>
+<td>Festivos nacionales de España</td>
+</tr>
+<tr>
+<td>Visualización</td>
+<td>matplotlib, Plotly, <a class="wiki" href="../objetivos/dashboard/#tecnologias" title="Librería de Python para crear aplicaciones web de datos sin escribir JavaScript.">Streamlit</a></td>
+<td>Informes y dashboard</td>
+</tr>
+<tr>
+<td>Geodatos</td>
+<td>GeoPandas, Shapely, rasterio</td>
+<td>Contornos municipales, distancias y pendiente</td>
+</tr>
+<tr>
+<td>Explicabilidad</td>
+<td>SHAP</td>
+<td>Contribución de cada variable al clasificador de validación</td>
+</tr>
+<tr>
+<td>Mapa</td>
+<td><a class="wiki" href="../experimentos/dashboard/#mapa" title="Interfaz de Python de deck.gl. Dibuja mapas con WebGL; aquí, los 8.132 polígonos municipales.">pydeck</a> (deck.gl)</td>
+<td>8.132 polígonos con WebGL y selección por clic</td>
+</tr>
+<tr>
+<td>Calidad</td>
+<td>pytest, ruff, GitHub Actions</td>
+<td>Tests, estilo y CI</td>
+</tr>
+<tr>
+<td>Documentación</td>
+<td>MkDocs Material</td>
+<td>Web de documentación con buscador, versionada con el código</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie">
+        
+          
+          <a href="../planteamiento/preguntas/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Preguntas del enunciado">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Preguntas del enunciado
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../objetivos/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Objetivos y tecnologías">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Objetivos y tecnologías
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Proyecto 3 · Máster de FP en Inteligencia Artificial y Big Data (Stucom) · 2026
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.instant", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.view"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

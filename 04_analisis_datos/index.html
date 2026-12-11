@@ -1,0 +1,5004 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Plataforma que puntúa la viabilidad de instalar un centro de procesamiento de datos (CPD) en cada municipio español y estima su CAPEX y OPEX.">
+      
+      
+        <meta name="author" content="Mario Pérez y Arnau Higueras">
+      
+      
+        <link rel="canonical" href="https://mario-perez30.github.io/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos/04_analisis_datos/">
+      
+      
+        <link rel="prev" href="../03_almacenamiento/">
+      
+      
+        <link rel="next" href="../05_visualizacion/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../figuras/favicon_emplaza.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Análisis de los datos - Emplaza · Documentación</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../estilos/emplaza.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-informe-de-analisis-de-los-datos" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Emplaza · Documentación" class="md-header__button md-logo" aria-label="Emplaza · Documentación" data-md-component="logo">
+      
+  <img src="../figuras/logo_emplaza_icono.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Emplaza · Documentación
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Análisis de los datos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="cyan" aria-label="Cambiar a modo oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan" aria-label="Cambiar a modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Proyecto 3 en GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../planteamiento/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Planteamiento
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../objetivos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Objetivos y tecnologías
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../experimentos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Experimentos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../conclusiones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Conclusiones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../manual/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Manual de uso
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../video/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vídeo
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../informes/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Informes
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Emplaza · Documentación" class="md-nav__button md-logo" aria-label="Emplaza · Documentación" data-md-component="logo">
+      
+  <img src="../figuras/logo_emplaza_icono.svg" alt="logo">
+
+    </a>
+    Emplaza · Documentación
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Proyecto 3 en GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../planteamiento/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planteamiento
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planteamiento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planteamiento/preguntas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preguntas del enunciado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_especificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificación completa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../objetivos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objetivos y tecnologías
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objetivos y tecnologías
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1-3 · Fuentes, ETL y limpieza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/almacenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Data Lake y Data Warehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/analisis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5-6 · Análisis y correlaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/modelos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 y 10 · Modelos y series temporales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/simulador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 · Simulador de escenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objetivos/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9 · Cuadro de mandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../experimentos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimentos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Experimentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experimentos/prevision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Previsión eléctrica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experimentos/puntuacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nota de viabilidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experimentos/costes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Costes CAPEX y OPEX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experimentos/validacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validación con aprendizaje automático
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experimentos/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conclusiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../manual/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual de uso
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual de uso
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Instalación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Datos y modelos desde cero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Usar el dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/linea-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Línea de comandos y Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/mantenimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · Mantenimiento y despliegue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/problemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 · Problemas frecuentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vídeo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../informes/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Informes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_origen_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Origen de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_almacenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Almacenamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis de los datos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis de los datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#41-calidad-de-los-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Calidad de los datos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-demanda-electrica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Demanda eléctrica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-precio-de-la-electricidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Precio de la electricidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-correlacion-entre-demanda-y-precio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Correlación entre demanda y precio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-distribucion-territorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Distribución territorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-demanda-horaria-y-potencia-punta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Demanda horaria y potencia punta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-modelos-predictivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Modelos predictivos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 Modelos predictivos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ingenieria-de-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingeniería de variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultados-consumo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados: consumo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultados-potencia-punta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados: potencia punta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultados-precio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados: precio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-aplicacion-al-cpd-coste-energetico-y-peso-en-la-punta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Aplicación al CPD: coste energético y peso en la punta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49-puntuacion-de-viabilidad-por-municipio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 Puntuación de viabilidad por municipio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.9 Puntuación de viabilidad por municipio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#datos-territoriales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datos territoriales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodo-analisis-multicriterio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Método: análisis multicriterio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accesibilidad-por-transporte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accesibilidad por transporte
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validacion-con-los-cpd-existentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validación con los CPD existentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultado-tras-la-integracion-cpd-de-50-mw-las-siete-dimensiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado tras la integración (CPD de 50 MW, las siete dimensiones)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resultado tras la integración (CPD de 50 MW, las siete dimensiones)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estabilidad-del-ranking-ante-los-pesos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estabilidad del ranking ante los pesos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultado-de-la-version-anterior-a-la-integracion-referencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado de la versión anterior a la integración (referencia)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-conclusiones-y-limitaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 Conclusiones y limitaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#411-indicadores-territoriales-de-la-integracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 Indicadores territoriales de la integración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.11 Indicadores territoriales de la integración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nota-de-agua-de-la-saturacion-a-una-escala-absoluta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nota de agua: de la saturación a una escala absoluta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#412-modelo-de-costes-m2-capex-y-opex-por-municipio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 Modelo de costes M2: CAPEX y OPEX por municipio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.12 Modelo de costes M2: CAPEX y OPEX por municipio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivo-y-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo y decisión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datos-y-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datos y fórmulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incertidumbre-monte-carlo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incertidumbre: Monte Carlo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tamanos-de-ejemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tamaños de ejemplo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitaciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#413-validacion-con-cpd-reales-clasificador-y-shap-m4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.13 Validación con CPD reales: clasificador y SHAP (M4)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.13 Validación con CPD reales: clasificador y SHAP (M4)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resultados_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitaciones_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitaciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#414-comparacion-con-la-estructura-de-los-modelos-de-mario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.14 Comparación con la estructura de los modelos de Mario
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.14 Comparación con la estructura de los modelos de Mario">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fortalezas-y-debilidades-de-los-modelos-de-mario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fortalezas y debilidades de los modelos de Mario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#los-modelos-de-arnau-antes-de-la-revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los modelos de Arnau antes de la revisión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-se-ha-imitado-y-mejorado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué se ha imitado y mejorado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-no-se-ha-imitado-y-por-que" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué no se ha imitado y por qué
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#415-fiabilidad-de-la-nota-municipal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.15 Fiabilidad de la nota municipal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.15 Fiabilidad de la nota municipal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#validacion-por-municipio-con-referencia-ingenua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validación por municipio con referencia ingenua
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robustez-interna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robustez interna
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitaciones-que-siguen-abiertas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitaciones que siguen abiertas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_visualizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_cuadro_mandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cuadro de mandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_gestion_proyecto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión y decisiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_bitacora_arnau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora de Arnau
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../informes/figuras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice de figuras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glosario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#41-calidad-de-los-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Calidad de los datos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-demanda-electrica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Demanda eléctrica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-precio-de-la-electricidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Precio de la electricidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-correlacion-entre-demanda-y-precio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Correlación entre demanda y precio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-distribucion-territorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Distribución territorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-demanda-horaria-y-potencia-punta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Demanda horaria y potencia punta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-modelos-predictivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Modelos predictivos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 Modelos predictivos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ingenieria-de-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingeniería de variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultados-consumo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados: consumo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultados-potencia-punta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados: potencia punta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultados-precio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados: precio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-aplicacion-al-cpd-coste-energetico-y-peso-en-la-punta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Aplicación al CPD: coste energético y peso en la punta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49-puntuacion-de-viabilidad-por-municipio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 Puntuación de viabilidad por municipio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.9 Puntuación de viabilidad por municipio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#datos-territoriales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datos territoriales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodo-analisis-multicriterio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Método: análisis multicriterio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accesibilidad-por-transporte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accesibilidad por transporte
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validacion-con-los-cpd-existentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validación con los CPD existentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultado-tras-la-integracion-cpd-de-50-mw-las-siete-dimensiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado tras la integración (CPD de 50 MW, las siete dimensiones)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resultado tras la integración (CPD de 50 MW, las siete dimensiones)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estabilidad-del-ranking-ante-los-pesos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estabilidad del ranking ante los pesos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultado-de-la-version-anterior-a-la-integracion-referencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado de la versión anterior a la integración (referencia)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-conclusiones-y-limitaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 Conclusiones y limitaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#411-indicadores-territoriales-de-la-integracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 Indicadores territoriales de la integración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.11 Indicadores territoriales de la integración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nota-de-agua-de-la-saturacion-a-una-escala-absoluta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nota de agua: de la saturación a una escala absoluta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#412-modelo-de-costes-m2-capex-y-opex-por-municipio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 Modelo de costes M2: CAPEX y OPEX por municipio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.12 Modelo de costes M2: CAPEX y OPEX por municipio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivo-y-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo y decisión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datos-y-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datos y fórmulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incertidumbre-monte-carlo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incertidumbre: Monte Carlo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tamanos-de-ejemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tamaños de ejemplo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitaciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#413-validacion-con-cpd-reales-clasificador-y-shap-m4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.13 Validación con CPD reales: clasificador y SHAP (M4)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.13 Validación con CPD reales: clasificador y SHAP (M4)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resultados_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitaciones_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitaciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#414-comparacion-con-la-estructura-de-los-modelos-de-mario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.14 Comparación con la estructura de los modelos de Mario
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.14 Comparación con la estructura de los modelos de Mario">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fortalezas-y-debilidades-de-los-modelos-de-mario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fortalezas y debilidades de los modelos de Mario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#los-modelos-de-arnau-antes-de-la-revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los modelos de Arnau antes de la revisión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-se-ha-imitado-y-mejorado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué se ha imitado y mejorado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-no-se-ha-imitado-y-por-que" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué no se ha imitado y por qué
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#415-fiabilidad-de-la-nota-municipal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.15 Fiabilidad de la nota municipal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.15 Fiabilidad de la nota municipal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#validacion-por-municipio-con-referencia-ingenua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validación por municipio con referencia ingenua
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robustez-interna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robustez interna
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitaciones-que-siguen-abiertas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitaciones que siguen abiertas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos/raw/main/docs/04_analisis_datos.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"></path></svg>
+    </a>
+  
+
+
+<h1 id="4-informe-de-analisis-de-los-datos">4. Informe de análisis de los datos<a class="headerlink" href="#4-informe-de-analisis-de-los-datos" title="Permanent link">¶</a></h1>
+<p>Análisis exploratorio de la demanda y el precio de la electricidad en España, y desarrollo y validación de los modelos predictivos. Las figuras y cifras se regeneran con <code>python scripts/informe_analisis.py</code> (resumen numérico en <code>docs/figuras/resumen_analisis.json</code>).</p>
+<h2 id="41-calidad-de-los-datos">4.1 Calidad de los datos<a class="headerlink" href="#41-calidad-de-los-datos" title="Permanent link">¶</a></h2>
+<p>Resultado del informe de validación del <a class="wiki" href="../objetivos/datos/#etl" title="Extracción, transformación y carga. El proceso que descarga cada fuente, la limpia y la guarda.">ETL</a> (<code>data/processed/validacion_electricidad.json</code>), última ejecución el 23-11-2026:</p>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Filas</th>
+<th>Periodo</th>
+<th>Duplicados</th>
+<th>Huecos</th>
+<th>Fuera de rango</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demanda diaria</td>
+<td>5.805</td>
+<td>01-01-2011 → 22-11-2026</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>Serie completa</td>
+</tr>
+<tr>
+<td>Demanda mensual por CCAA</td>
+<td>2.520</td>
+<td>01-2015 → 08-2026</td>
+<td>0</td>
+<td>0</td>
+<td>0 (2 anulados)</td>
+<td>Melilla sin datos en la API. Dos valores <strong>negativos</strong> de Cantabria (jul. y ago. 2026) son un error de la fuente: la limpieza los anula</td>
+</tr>
+<tr>
+<td>Precio horario</td>
+<td>113.016</td>
+<td>01-01-2014 → 22-11-2026</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>El PVPC solo existe desde el 01-06-2021 (nueva tarifa 2.0TD): 64.991 horas anteriores sin PVPC</td>
+</tr>
+<tr>
+<td>Temperatura diaria (<a class="wiki" href="../02_origen_datos/#22-temperatura-aemet-opendata" title="Agencia Estatal de Meteorología. Su API OpenData da la temperatura, el clima y la previsión a 7 días; necesita una clave gratuita.">AEMET</a>)</td>
+<td>5.803</td>
+<td>01-01-2011 → 20-11-2026</td>
+<td>0</td>
+<td>0</td>
+<td>—</td>
+<td>18 estaciones (17,7 con dato de media al día). AEMET publica con ~2 días de retraso; esos días se rellenan con la temperatura normal</td>
+</tr>
+</tbody>
+</table>
+<p>Incidencias encontradas y corregidas durante el desarrollo, todas con un test automático asociado:</p>
+<ol>
+<li>La API <strong>añade el día en curso</strong> (provisional e incompleto) aunque se pida hasta ayer. Se recorta.</li>
+<li>La API devuelve error 502 permanente para Melilla. El ETL avisa y continúa.</li>
+<li>Demanda autonómica negativa en la fuente. Se anula en la limpieza y no se carga en el warehouse.</li>
+<li>Desde octubre de 2025 el precio es cuartohorario. Se agrega a la hora.</li>
+<li>AEMET limita las consultas a 6 meses y a unas pocas peticiones por minuto (error 429). El cliente trocea por semestres, pide las 18 estaciones en una sola consulta y espera más tras un 429. Si falta la previsión de una comunidad, los pesos de las demás se reescalan.</li>
+</ol>
+<h2 id="42-demanda-electrica">4.2 Demanda eléctrica<a class="headerlink" href="#42-demanda-electrica" title="Permanent link">¶</a></h2>
+<p class="leyenda" id="inf-01-demanda-diaria"><span class="leyenda-numero">Figura 39</span> Demanda eléctrica nacional diaria</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/01_demanda_diaria.png" data-desc-position="bottom"><img alt="Demanda eléctrica nacional diaria" src="../figuras/01_demanda_diaria.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>Año</th>
+<th>2011</th>
+<th>2013</th>
+<th>2015</th>
+<th>2017</th>
+<th>2019</th>
+<th>2020</th>
+<th>2021</th>
+<th>2022</th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TWh</td>
+<td>270,0</td>
+<td>260,6</td>
+<td>262,8</td>
+<td>267,9</td>
+<td>264,7</td>
+<td>250,1</td>
+<td>256,5</td>
+<td>250,5</td>
+<td>246,7</td>
+<td>249,0</td>
+<td>256,3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Tendencia</strong>: la demanda nacional es prácticamente plana desde 2011 (≈ 711 GWh/día de media), con una ligera bajada hasta 2023 por eficiencia energética y autoconsumo solar, que no pasa por la red. 2025 marca un repunte (+2,9 % sobre 2024), coherente con la electrificación y los nuevos consumos como los <a class="wiki" href="../glosario/#cpd" title="Centro de procesamiento de datos o data center. Edificio con los servidores, la refrigeración y la conexión eléctrica y de red que necesitan.">CPD</a>.</li>
+<li><strong>Eventos</strong>: el confinamiento de 2020 bajó la demanda anual un 5,5 %. El día de menor demanda de toda la serie es el <strong>28-04-2025 (403 GWh)</strong>, el día del apagón peninsular. El máximo es el 25-01-2011 (926 GWh), una ola de frío.</li>
+</ul>
+<p class="leyenda" id="inf-02-estacionalidad-demanda"><span class="leyenda-numero">Figura 40</span> Estacionalidad de la demanda</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/02_estacionalidad_demanda.png" data-desc-position="bottom"><img alt="Estacionalidad de la demanda" src="../figuras/02_estacionalidad_demanda.png"></a></p>
+<ul>
+<li><strong>Estacionalidad anual doble</strong>: máximos en invierno (calefacción) y verano (aire acondicionado) y mínimos en primavera y otoño.</li>
+<li><strong>Estacionalidad semanal</strong>: el fin de semana la demanda cae un <strong>13,2 %</strong> respecto a los laborables. Por eso el calendario (fin de semana, festivos, puentes) es imprescindible en el modelo.</li>
+</ul>
+<h2 id="43-precio-de-la-electricidad">4.3 Precio de la electricidad<a class="headerlink" href="#43-precio-de-la-electricidad" title="Permanent link">¶</a></h2>
+<p class="leyenda" id="inf-03-precio-diario"><span class="leyenda-numero">Figura 41</span> Precio del mercado diario</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/03_precio_diario.png" data-desc-position="bottom"><img alt="Precio del mercado diario" src="../figuras/03_precio_diario.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>Año</th>
+<th>2014</th>
+<th>2016</th>
+<th>2018</th>
+<th>2019</th>
+<th>2020</th>
+<th>2021</th>
+<th>2022</th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026 (hasta 19-11)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>€/MWh</td>
+<td>42,1</td>
+<td>39,7</td>
+<td>57,3</td>
+<td>47,7</td>
+<td>34,0</td>
+<td>111,9</td>
+<td>167,5</td>
+<td>87,1</td>
+<td>63,0</td>
+<td>65,3</td>
+<td>88,2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Tres regímenes</strong>: estable entre 35 y 60 €/MWh (2014-2020); <strong>crisis del gas</strong> (2021-2023), con un máximo diario de <strong>545 €/MWh el 08-03-2022</strong>; y vuelta a niveles de 60-90 €/MWh con mucha más volatilidad desde 2024.</li>
+<li><strong>Precios cero y negativos</strong>: 2.820 horas con precio ≤ 0 €/MWh, el 90 % desde 2024 (784, 797 y 950 horas en 2024, 2025 y 2026) por exceso de producción renovable. Antes solo hubo episodios aislados (177 horas en la primavera de 2014, muy eólica, y 112 en 2022-2023).</li>
+<li>2026 muestra una subida fuerte en el segundo semestre (167 €/MWh de media en octubre).</li>
+</ul>
+<p class="leyenda" id="inf-04-perfil-horario-precio"><span class="leyenda-numero">Figura 42</span> Perfil horario del precio</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/04_perfil_horario_precio.png" data-desc-position="bottom"><img alt="Perfil horario del precio" src="../figuras/04_perfil_horario_precio.png"></a></p>
+<p>El <strong>perfil horario se ha invertido</strong>. En 2018 la hora más cara era por la noche y la diferencia entre horas era pequeña. En 2026 el precio cae a unos 25 €/MWh entre las 12 y las 15 h (la "curva de pato" de la solar) y supera los 140 €/MWh a las 20-21 h. Para un CPD con consumo constante, esto implica que la <strong>producción fotovoltaica propia</strong> o un contrato a largo plazo (<a class="wiki" href="../glosario/#ppa" title="Contrato de compra de electricidad a largo plazo con precio fijo, normalmente con una planta renovable. Protege de las subidas del mercado.">PPA</a>) solar cubre justo las horas baratas, y que el riesgo de coste está en las horas nocturnas.</p>
+<h2 id="44-correlacion-entre-demanda-y-precio">4.4 Correlación entre demanda y precio<a class="headerlink" href="#44-correlacion-entre-demanda-y-precio" title="Permanent link">¶</a></h2>
+<p class="leyenda" id="inf-05-correlacion-demanda-precio"><span class="leyenda-numero">Figura 43</span> Demanda frente a precio</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/05_correlacion_demanda_precio.png" data-desc-position="bottom"><img alt="Demanda frente a precio" src="../figuras/05_correlacion_demanda_precio.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>Periodo</th>
+<th>Correlación de Pearson (demanda diaria, precio diario)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2014-2020</td>
+<td>0,42</td>
+</tr>
+<tr>
+<td>2021-2023 (crisis)</td>
+<td>0,19</td>
+</tr>
+<tr>
+<td>2024-hoy</td>
+<td>0,39</td>
+</tr>
+</tbody>
+</table>
+<p>Existe una correlación positiva moderada: los días de más demanda necesitan centrales más caras (ciclos combinados de gas). Durante la crisis la relación casi desaparece, porque el precio lo dominaba el precio del gas y no la demanda. Conclusión para el modelo: la demanda explica solo una parte del precio, y las variables más determinantes (precio del gas, del CO₂, viento y sol) no están en los datos actuales. Es una <strong>mejora identificada</strong> para versiones futuras.</p>
+<h2 id="45-distribucion-territorial">4.5 Distribución territorial<a class="headerlink" href="#45-distribucion-territorial" title="Permanent link">¶</a></h2>
+<p class="leyenda" id="inf-06-demanda-ccaa"><span class="leyenda-numero">Figura 44</span> Demanda por comunidad autónoma</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/06_demanda_ccaa.png" data-desc-position="bottom"><img alt="Demanda por comunidad autónoma" src="../figuras/06_demanda_ccaa.png"></a></p>
+<p>En 2025, <strong>Cataluña (45,3 TWh), Andalucía (41,4 TWh), la Comunidad de Madrid (29,0 TWh) y la Comunitat Valenciana (27,8 TWh)</strong> concentran el 56 % de la demanda. Son también las zonas con más CPD en España (Madrid y Barcelona, según <a class="wiki" href="../02_origen_datos/#24-conectividad-modulo-de-arnau-higueras" title="Base de datos abierta de puntos neutros y centros de datos. Da los IXP y los CPD existentes.">PeeringDB</a>). Para la viabilidad, la demanda autonómica sirve para medir el <strong>peso relativo</strong> de un CPD nuevo sobre la red regional: un CPD de 50 MW pesa mucho más en La Rioja (1,5 TWh) que en Cataluña.</p>
+<h2 id="46-demanda-horaria-y-potencia-punta">4.6 Demanda horaria y potencia punta<a class="headerlink" href="#46-demanda-horaria-y-potencia-punta" title="Permanent link">¶</a></h2>
+<p>La red eléctrica no se dimensiona para la energía diaria sino para la <strong>punta</strong>: la hora de máxima demanda. Para saber si hay "disponibilidad energética" para un CPD hay que mirar la punta. Desde 2019 <a class="wiki" href="../02_origen_datos/#21-electricidad-red-electrica-de-espana-redata" title="Red Eléctrica de España, operador del sistema. Publica la demanda, los precios y la generación renovable.">REE</a> publica la demanda peninsular cada 5 minutos: 68.969 horas.</p>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Filas</th>
+<th>Periodo</th>
+<th>Huecos</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demanda horaria peninsular</td>
+<td>68.969</td>
+<td>01-01-2019 → 22-11-2026</td>
+<td>223 horas</td>
+<td>Unos 11 días en los que la fuente no tiene lecturas de 03:00 a 21:00 (comprobado pidiéndolos uno a uno). No se inventan: la vista <code>vw_punta_diaria</code> cuenta las horas de cada día y el modelo interpola esos días. El apagón del 28-04-2025 (mínimo de unos 2.100 MW) se conserva porque es un dato real</td>
+</tr>
+</tbody>
+</table>
+<p class="leyenda" id="inf-11-punta-perfil-y-estaciones"><span class="leyenda-numero">Figura 45</span> Curva diaria y punta por estación</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/11_punta_perfil_y_estaciones.png" data-desc-position="bottom"><img alt="Curva diaria y punta por estación" src="../figuras/11_punta_perfil_y_estaciones.png"></a></p>
+<ul>
+<li><strong>La forma del día cambia con la estación.</strong> En invierno la punta es a las <strong>20 h</strong> (iluminación y calefacción al volver a casa). En verano es a las <strong>14 h</strong>, con una meseta de 41-42 GW entre las 12 y las 18 h (aire acondicionado). En primavera la curva es mucho más baja.</li>
+<li><strong>La punta de verano ya supera a la de invierno.</strong> Hasta 2025 el máximo anual solía ser invernal (récord de 44.153 MW en 2021). En 2026 el verano marcó <strong>45.772 MW el 23-07-2026 a las 14 h</strong>, y las cinco puntas más altas de la serie son de julio y septiembre de 2026, todas a las 14 h.</li>
+<li><strong>Consecuencia para un CPD</strong>: su consumo de refrigeración es máximo justo en las horas punta de verano. A cambio, esas mismas horas de mediodía son las de precio más bajo gracias a la solar (sección 4.3), así que la fotovoltaica propia reduce a la vez el coste y el peso sobre la punta.</li>
+</ul>
+<h2 id="47-modelos-predictivos">4.7 Modelos predictivos<a class="headerlink" href="#47-modelos-predictivos" title="Permanent link">¶</a></h2>
+<h3 id="ingenieria-de-variables">Ingeniería de variables<a class="headerlink" href="#ingenieria-de-variables" title="Permanent link">¶</a></h3>
+<p>Aplicando las técnicas de la sesión de <em>Advanced Feature Engineering</em>, el modelo de corto plazo usa estas variables, todas calculadas solo con información disponible antes del día a predecir:</p>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Variables</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calendario</td>
+<td>Día de la semana, mes, día del año, fin de semana, agosto, Navidad</td>
+<td>La demanda cae un ~15-20 % el fin de semana y en agosto</td>
+</tr>
+<tr>
+<td>Festivos</td>
+<td>Festivo nacional y <strong>puente</strong> (laborable entre festivo y fin de semana)</td>
+<td>Conocimiento del dominio: un puente se comporta casi como un festivo</td>
+</tr>
+<tr>
+<td>Estacionalidad</td>
+<td>3 pares seno/coseno de periodo anual (Fourier)</td>
+<td>Describen de forma suave el ciclo invierno-primavera-verano</td>
+</tr>
+<tr>
+<td>Retardos (lags)</td>
+<td>Valor de hace 1, 2, 7, 14 y 364 días (precio: también 28)</td>
+<td>Lo más informativo: cómo fue el pasado reciente y el mismo día del año anterior</td>
+</tr>
+<tr>
+<td>Ventanas móviles</td>
+<td>Media, desviación, mínimo y máximo de 7 y 28 días (precio: también 90)</td>
+<td>Nivel y volatilidad recientes, suavizando el ruido</td>
+</tr>
+<tr>
+<td>Diferencias</td>
+<td>Variación respecto a la semana anterior</td>
+<td>Captura la tendencia de corto plazo</td>
+</tr>
+<tr>
+<td>Eventos</td>
+<td>Confinamiento, crisis del gas, excepción ibérica, apagón</td>
+<td>Periodos anómalos que el modelo no puede deducir solo</td>
+</tr>
+<tr>
+<td><strong>Temperatura</strong> (consumo y punta)</td>
+<td>Temperatura media, máxima y mínima; grados-día de frío (base 15 °C) y de calor (base 21 °C); media de grados-día de los últimos 3 días; máxima del día anterior</td>
+<td>La demanda tiene forma de U frente a la temperatura (ver 4.7). La media de 3 días recoge la <strong>inercia térmica</strong> de los edificios en las olas de calor</td>
+</tr>
+</tbody>
+</table>
+<p>Las ventanas se calculan sobre la serie desplazada un día para evitar la <strong><a class="wiki" href="../glosario/#fuga-de-informacion" title="Error de validación en el que el modelo ve, al entrenar, información que no tendría al predecir. Infla las métricas.">fuga de información</a></strong> (<em>data leakage</em>): un test automático comprueba que la variable del día <em>t</em> nunca usa el valor de <em>t</em>.</p>
+<p>Para la demanda se modela el <strong>logaritmo</strong>, que estabiliza la varianza y convierte los errores en relativos. Para el precio diario no se puede usar, porque desde 2024 hay días a 0 €/MWh y horas negativas.</p>
+<h3 id="modelos">Modelos<a class="headerlink" href="#modelos" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Horizonte</th>
+<th>Modelo</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corto plazo (días)</td>
+<td><code>HistGradientBoostingRegressor</code> (scikit-learn)</td>
+<td>600 árboles, tasa de aprendizaje 0,05, 31 hojas, regularización L2. <strong>Predicción recursiva</strong>: cada día predicho alimenta los retardos del siguiente.</td>
+</tr>
+<tr>
+<td>Largo plazo del consumo (meses, 10 años)</td>
+<td><a class="wiki" href="../objetivos/modelos/#prevision" title="Modelo de series temporales con nivel, tendencia y estacionalidad. Con la tendencia amortiguada no extrapola en línea recta.">Holt-Winters</a> (statsmodels)</td>
+<td>Nivel + tendencia <strong>amortiguada</strong> + estacionalidad anual sobre el logaritmo. La amortiguación evita extrapolar en línea recta durante 10 años.</td>
+</tr>
+<tr>
+<td>Largo plazo del precio (meses, 10 años)</td>
+<td>AR(1) con constante sobre el logaritmo (SARIMAX de statsmodels)</td>
+<td><strong><a class="wiki" href="../experimentos/prevision/#precio" title="Modelo autorregresivo en el que, tras un periodo extremo, la previsión vuelve poco a poco a la media histórica.">Reversión a la media</a></strong>: tras un periodo extremo, la previsión vuelve gradualmente a la media histórica y el intervalo queda acotado.</td>
+</tr>
+<tr>
+<td>Referencias</td>
+<td><a class="wiki" href="../glosario/#modelo-ingenuo" title="Previsión trivial que sirve de referencia, como repetir el mismo día de la semana anterior. Un modelo solo vale si la mejora.">Ingenuo semanal</a> (mismo día de la semana anterior), ingenuo anual (mismo día del año anterior) e ingenuo mensual (mismo mes del año anterior)</td>
+<td>Un modelo solo es útil si los mejora.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="validacion">Validación<a class="headerlink" href="#validacion" title="Permanent link">¶</a></h3>
+<p>Se usa <strong><a class="wiki" href="../glosario/#backtesting" title="Validar un modelo de series temporales como si se usara en el pasado. Se entrena hasta una fecha, se predice lo siguiente y se repite avanzando.">validación con origen móvil</a></strong> (<em>walk-forward</em>), que respeta el orden temporal:</p>
+<ul>
+<li><strong>Corto plazo</strong>: 12 cortes consecutivos. En cada uno se entrena con todo el histórico anterior y se predicen recursivamente los 30 días siguientes, lo que cubre el último año completo.</li>
+<li><strong>Largo plazo</strong>: 3 cortes separados 6 meses, prediciendo 24 meses en cada uno.</li>
+</ul>
+<p>Métricas: MAE, RMSE, <a class="wiki" href="../glosario/#mape" title="Error porcentual absoluto medio. Cuánto se equivoca el modelo en porcentaje del valor real.">MAPE</a> (solo con valores lejos de cero), R² y <strong><a class="wiki" href="../glosario/#mase" title="Error medio dividido entre el del modelo ingenuo semanal. Por debajo de 1, el modelo mejora al ingenuo.">MASE</a></strong>, que es el MAE dividido por el del modelo ingenuo semanal en todo el histórico: un valor por debajo de 1 indica que el modelo lo mejora.</p>
+<p><strong>Intervalos de confianza.</strong> En el corto plazo, el <a class="wiki" href="../glosario/#intervalo-del-90" title="Rango en el que se espera que caigan 9 de cada 10 valores reales. Acompaña a todas las previsiones y costes.">intervalo del 90 %</a> se calibra con los cuantiles 5 % y 95 % del error real del backtesting en cada paso del horizonte (día 1, día 2…). Así refleja lo que el modelo se equivoca de verdad y se abre con el horizonte. En el largo plazo, para el consumo se simulan 1.000 trayectorias del modelo Holt-Winters; para el precio se usa el intervalo analítico del modelo AR(1).</p>
+<h3 id="resultados-consumo">Resultados: consumo<a class="headerlink" href="#resultados-consumo" title="Permanent link">¶</a></h3>
+<p><strong>Temperatura.</strong> El análisis de errores del primer modelo mostró que fallaba sobre todo en verano: un 5,6 % de MAPE en septiembre frente a un 1,9 % en octubre, con los peores días del 4 al 8 de septiembre de 2026, una ola de calor. Por eso se añadió la temperatura de AEMET: una estación por comunidad autónoma, ponderada por la demanda eléctrica de cada comunidad.</p>
+<p class="leyenda" id="inf-10-temperatura-demanda"><span class="leyenda-numero">Figura 46</span> Temperatura y demanda</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/10_temperatura_demanda.png" data-desc-position="bottom"><img alt="Temperatura y demanda" src="../figuras/10_temperatura_demanda.png"></a></p>
+<p>La demanda laborable tiene <strong>forma de U</strong> frente a la temperatura media ponderada: es mínima hacia los <strong>18 °C (658 GWh/día)</strong> y sube con el frío (calefacción) y, más todavía, con el calor (aire acondicionado): <strong>817 GWh/día a 28 °C, un 24 % más</strong>.</p>
+<p>Para predecir hace falta la temperatura <strong>futura</strong>, que no se conoce. Se comparan cuatro formas de usarla:</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Temperatura en los días a predecir</th>
+<th>MAPE días 1-7</th>
+<th>MAPE días 8-30</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin temperatura</td>
+<td>—</td>
+<td>2,51 %</td>
+<td>3,99 %</td>
+</tr>
+<tr>
+<td>Temperatura normal</td>
+<td>La media histórica de esa fecha (climatología)</td>
+<td>2,99 %</td>
+<td>3,44 %</td>
+</tr>
+<tr>
+<td><strong>Previsión a 7 días (elegido)</strong></td>
+<td><strong>La previsión de AEMET los 7 primeros días y la normal después</strong></td>
+<td><strong>1,82 %</strong></td>
+<td><strong>3,28 %</strong></td>
+</tr>
+<tr>
+<td>Temperatura real</td>
+<td>La observada (solo como máximo teórico; en la práctica no se conoce)</td>
+<td>1,82 %</td>
+<td>2,47 %</td>
+</tr>
+</tbody>
+</table>
+<p>En el backtesting, la "previsión" de los 7 primeros días es la temperatura observada. Es una aproximación optimista, porque los errores de la previsión de AEMET a 1-3 días son de 1-2 °C. En producción se usa la previsión real, que el ETL descarga cada día (<code>prevision_temperatura.parquet</code>). Usar la temperatura normal desde el primer día empeora los días 1-7: cuando hace un tiempo anormal, la temperatura normal engaña al modelo más que no usar ninguna.</p>
+<p><strong>Corto plazo</strong> (12 cortes de 30 días, del 28-11-2025 al 22-11-2026, 360 días predichos):</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>MAE (MWh/día)</th>
+<th>RMSE (MWh/día)</th>
+<th>MAPE</th>
+<th>MASE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a class="wiki" href="../objetivos/modelos/#prevision" title="Modelo de aprendizaje automático que suma muchos árboles de decisión pequeños, cada uno corrigiendo los errores del anterior.">Gradient boosting</a> con temperatura (previsión 7 días)</strong></td>
+<td><strong>21.395</strong></td>
+<td><strong>28.265</strong></td>
+<td><strong>2,94 %</strong></td>
+<td><strong>0,71</strong></td>
+</tr>
+<tr>
+<td>Gradient boosting sin temperatura</td>
+<td>26.623</td>
+<td>33.949</td>
+<td>3,65 %</td>
+<td>0,88</td>
+</tr>
+<tr>
+<td>Gradient boosting con temperatura normal</td>
+<td>24.182</td>
+<td>30.505</td>
+<td>3,34 %</td>
+<td>0,80</td>
+</tr>
+<tr>
+<td>Gradient boosting con temperatura real (máximo teórico)</td>
+<td>16.490</td>
+<td>21.147</td>
+<td>2,32 %</td>
+<td>0,55</td>
+</tr>
+<tr>
+<td>Ingenuo semanal</td>
+<td>41.252</td>
+<td>56.690</td>
+<td>5,69 %</td>
+<td>1,37</td>
+</tr>
+<tr>
+<td>Ingenuo anual</td>
+<td>35.762</td>
+<td>49.544</td>
+<td>4,89 %</td>
+<td>1,18</td>
+</tr>
+</tbody>
+</table>
+<p>Con la temperatura, el modelo <strong>reduce el error un 19 %</strong> respecto al mismo modelo sin ella, un 48 % respecto al ingenuo semanal y un 40 % respecto al ingenuo anual. Hasta el 2,32 % de la previsión perfecta queda margen, que se podría aprovechar con previsiones meteorológicas a más de 7 días.</p>
+<p class="leyenda" id="inf-07-backtesting-consumo"><span class="leyenda-numero">Figura 47</span> Backtesting del consumo</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/07_backtesting_consumo.png" data-desc-position="bottom"><img alt="Backtesting del consumo" src="../figuras/07_backtesting_consumo.png"></a></p>
+<p><strong>Largo plazo</strong> (3 cortes de 24 meses):</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>MAE (MWh/mes)</th>
+<th>MAPE</th>
+<th>MASE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Holt-Winters amortiguado</strong></td>
+<td><strong>610.594</strong></td>
+<td><strong>2,78 %</strong></td>
+<td><strong>0,89</strong></td>
+</tr>
+<tr>
+<td>Ingenuo anual</td>
+<td>722.125</td>
+<td>3,32 %</td>
+<td>1,05</td>
+</tr>
+</tbody>
+</table>
+<p class="leyenda" id="inf-08-prevision-consumo"><span class="leyenda-numero">Figura 48</span> Previsión del consumo a 10 años</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/08_prevision_consumo.png" data-desc-position="bottom"><img alt="Previsión del consumo a 10 años" src="../figuras/08_prevision_consumo.png"></a></p>
+<p><strong>Previsión</strong>: la demanda nacional se estabiliza en torno a <strong>265 TWh/año</strong> (escenario central), con un intervalo del 90 % que se abre de 245-285 TWh en 2027 a 213-330 TWh en 2035. El modelo estadístico no incorpora cambios estructurales futuros (vehículo eléctrico, bombas de calor, hidrógeno, nuevos CPD), que empujarían la demanda hacia la parte alta del intervalo. Por eso el <a class="wiki" href="../objetivos/simulador/" title="El dashboard entero actúa como simulador. Al cambiar el CPD, la zona o el escenario se recalculan la nota, el ranking y los costes.">simulador</a> permite añadir el consumo de un CPD concreto sobre esta base (<code>consumo.anadir_cpd</code>).</p>
+<h3 id="resultados-potencia-punta">Resultados: potencia punta<a class="headerlink" href="#resultados-potencia-punta" title="Permanent link">¶</a></h3>
+<p>Objetivo: la <strong><a class="wiki" href="../objetivos/modelos/#prevision" title="La hora de máxima demanda eléctrica del día o del año. La red se dimensiona para ella.">punta horaria</a></strong> de cada día (la mayor de las 24 medias horarias, en MW), la misma definición que usa la previsión oficial de REE. Se usan los modelos genéricos con temperatura y, a largo plazo, la punta máxima de cada mes.</p>
+<p><strong>Corto plazo</strong> (12 cortes de 30 días):</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>MAPE días 1-7</th>
+<th>MAPE días 8-30</th>
+<th>MAPE total</th>
+<th>MAE (MW)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Temperatura los días 1-7 y sin ella después (elegido)</strong></td>
+<td><strong>2,78 %</strong></td>
+<td><strong>5,92 %</strong></td>
+<td><strong>5,19 %</strong></td>
+<td><strong>1.978</strong></td>
+</tr>
+<tr>
+<td>Sin temperatura</td>
+<td>3,90 %</td>
+<td>5,92 %</td>
+<td>5,45 %</td>
+<td>2.078</td>
+</tr>
+<tr>
+<td>Temperatura prevista 7 días y normal después</td>
+<td>2,78 %</td>
+<td>6,87 %</td>
+<td>5,91 %</td>
+<td>2.253</td>
+</tr>
+<tr>
+<td>Temperatura real (máximo teórico)</td>
+<td>2,78 %</td>
+<td>4,96 %</td>
+<td>4,45 %</td>
+<td>1.668</td>
+</tr>
+<tr>
+<td>Ingenuo semanal</td>
+<td>4,04 %</td>
+<td>6,26 %</td>
+<td>5,74 %</td>
+<td>2.115</td>
+</tr>
+<tr>
+<td>Ingenuo anual</td>
+<td>8,00 %</td>
+<td>7,39 %</td>
+<td>7,53 %</td>
+<td>2.863</td>
+</tr>
+</tbody>
+</table>
+<p>A diferencia de la energía diaria, en la punta <strong>usar la temperatura normal a partir del día 8 empeora el modelo</strong>. La punta depende tanto del calor que, en un verano anómalo como el de 2026, suponer un tiempo normal la infravalora (sesgo del −4,8 %; los peores errores son la ola de calor de septiembre). Se probó a mantener durante unos días la anomalía de temperatura de la última semana, pero mejoraba poco la punta y empeoraba el consumo. La solución elegida es un <strong>modelo por horizonte</strong> (<code>ModeloPorHorizonte</code>): el modelo con temperatura los 7 primeros días y el modelo sin temperatura después, que conserva en sus retardos si el periodo está siendo anómalo.</p>
+<p class="leyenda" id="inf-07-backtesting-punta"><span class="leyenda-numero">Figura 49</span> Backtesting de la punta</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/07_backtesting_punta.png" data-desc-position="bottom"><img alt="Backtesting de la punta" src="../figuras/07_backtesting_punta.png"></a></p>
+<p><strong>Comparación a 1 día con la previsión oficial de REE</strong> (últimos 60 días):</p>
+<table>
+<thead>
+<tr>
+<th>Previsión</th>
+<th>MAE (MW)</th>
+<th>MAPE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Previsión oficial de REE</td>
+<td>265</td>
+<td>0,78 %</td>
+</tr>
+<tr>
+<td>Modelo propio (con la temperatura del día)</td>
+<td>700</td>
+<td>2,04 %</td>
+</tr>
+</tbody>
+</table>
+<p>A 1 día, la previsión de REE es claramente mejor: usa información que no es pública, como la previsión meteorológica horaria o la demanda en tiempo real. El modelo propio no compite en ese horizonte. Su valor está en los horizontes que REE no publica (30 días y 10 años), que son los que importan para decidir la ubicación de un CPD.</p>
+<p><strong>Largo plazo</strong> (3 cortes de 24 meses): Holt-Winters MAPE 5,18 % frente a 5,55 % del ingenuo anual.</p>
+<p class="leyenda" id="inf-08-prevision-punta"><span class="leyenda-numero">Figura 50</span> Previsión de la punta a 10 años</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/08_prevision_punta.png" data-desc-position="bottom"><img alt="Previsión de la punta a 10 años" src="../figuras/08_prevision_punta.png"></a></p>
+<p>La previsión sitúa la punta anual en unos <strong>47 GW</strong> desde 2027, con un intervalo del 90 % que se abre hasta 35-64 GW en 2035. Hay que tomarla con cautela: con solo 7 años de historia, el modelo extrapola el salto de 2026. Si ese salto es estructural (calor más frecuente, electrificación, nuevos CPD), se marcarían récords cada verano; si fue un año excepcional, la punta volverá a 41-44 GW.</p>
+<h3 id="resultados-precio">Resultados: precio<a class="headerlink" href="#resultados-precio" title="Permanent link">¶</a></h3>
+<p><strong>Corto plazo</strong> (12 cortes de 30 días):</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>MAE (€/MWh)</th>
+<th>RMSE (€/MWh)</th>
+<th>R²</th>
+<th>MASE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gradient boosting</strong></td>
+<td><strong>29,0</strong></td>
+<td><strong>37,5</strong></td>
+<td><strong>0,53</strong></td>
+<td>1,83</td>
+</tr>
+<tr>
+<td>Ingenuo semanal</td>
+<td>30,7</td>
+<td>42,3</td>
+<td>0,40</td>
+<td>1,93</td>
+</tr>
+<tr>
+<td>Ingenuo anual</td>
+<td>52,3</td>
+<td>65,9</td>
+<td>-0,46</td>
+<td>3,29</td>
+</tr>
+</tbody>
+</table>
+<p>El gradient boosting mejora a los dos modelos de referencia, sobre todo en RMSE (-11 %), es decir, en los errores grandes. La mejora es mucho menor que en la demanda: el precio diario depende del viento, del sol y del gas, que el modelo no conoce. El MASE es mayor que 1 porque el último año ha sido mucho más volátil que la media histórica con la que se calcula la escala, y en ese año los modelos de referencia también fallan más.</p>
+<p class="leyenda" id="inf-07-backtesting-precio"><span class="leyenda-numero">Figura 51</span> Backtesting del precio</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/07_backtesting_precio.png" data-desc-position="bottom"><img alt="Backtesting del precio" src="../figuras/07_backtesting_precio.png"></a></p>
+<p><strong>Largo plazo</strong> (3 cortes de 24 meses):</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>MAE (€/MWh)</th>
+<th>RMSE (€/MWh)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reversión a la media AR(1) (elegido)</td>
+<td>31,6</td>
+<td>40,2</td>
+</tr>
+<tr>
+<td>Holt-Winters amortiguado (descartado)</td>
+<td>35,7</td>
+<td>44,7</td>
+</tr>
+<tr>
+<td>Ingenuo anual</td>
+<td>29,0</td>
+<td>35,5</td>
+</tr>
+</tbody>
+</table>
+<p>Ningún modelo estadístico predice bien el precio a 24 meses: los periodos de validación (2023-2026) incluyen la salida de la crisis del gas y la subida de 2026. Se descartó Holt-Winters porque, además de ser peor, su intervalo a 10 años iba de 3 a más de 7.000 €/MWh. Se elige el modelo de <strong>reversión a la media</strong>, que tiene sentido económico (los precios extremos tienden a volver a su media) y da un intervalo acotado. Aunque el ingenuo anual tiene menos error a 24 meses, no sirve a 10 años: repetiría indefinidamente el último año.</p>
+<p class="leyenda" id="inf-08-prevision-precio"><span class="leyenda-numero">Figura 52</span> Previsión del precio a 10 años</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/08_prevision_precio.png" data-desc-position="bottom"><img alt="Previsión del precio a 10 años" src="../figuras/08_prevision_precio.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>Año</th>
+<th>2027</th>
+<th>2028</th>
+<th>2029</th>
+<th>2030-2036</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Central (€/MWh)</td>
+<td>82,2</td>
+<td>62,3</td>
+<td>59,9</td>
+<td>59,5</td>
+</tr>
+<tr>
+<td>Intervalo 90 %</td>
+<td>34-198</td>
+<td>24-160</td>
+<td>23-154</td>
+<td>23-153</td>
+</tr>
+</tbody>
+</table>
+<h2 id="48-aplicacion-al-cpd-coste-energetico-y-peso-en-la-punta">4.8 Aplicación al CPD: coste energético y peso en la punta<a class="headerlink" href="#48-aplicacion-al-cpd-coste-energetico-y-peso-en-la-punta" title="Permanent link">¶</a></h2>
+<p>Escenario de ejemplo: CPD de <strong>50 MW de <a class="wiki" href="../glosario/#potencia-ti" title="Potencia eléctrica de los equipos informáticos del CPD, en MW. Es la entrada principal del simulador.">potencia TI</a></strong>, <a class="wiki" href="../glosario/#pue" title="Energía total del CPD dividida entre la energía de los equipos informáticos. Un PUE de 1,5 significa que por cada kWh de TI se gasta medio más en refrigeración y pérdidas.">PUE</a> 1,3 y factor de carga del 75 %.</p>
+<ul>
+<li>Consumo: 50 × 0,75 × 1,3 × 8.760 h = <strong>427 GWh/año</strong>, el <strong>0,16 %</strong> de la demanda nacional prevista.</li>
+<li>Coste de la energía (solo precio de mercado, sin peajes ni cargos):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Año</th>
+<th>Optimista</th>
+<th>Central</th>
+<th>Pesimista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027</td>
+<td>14,6 M€</td>
+<td><strong>35,1 M€</strong></td>
+<td>84,4 M€</td>
+</tr>
+<tr>
+<td>2028</td>
+<td>10,4 M€</td>
+<td><strong>26,7 M€</strong></td>
+<td>68,6 M€</td>
+</tr>
+<tr>
+<td>2030 en adelante</td>
+<td>9,9 M€</td>
+<td><strong>25,4 M€</strong></td>
+<td>65,3 M€</td>
+</tr>
+</tbody>
+</table>
+<p class="leyenda" id="inf-09-coste-cpd-ejemplo"><span class="leyenda-numero">Figura 53</span> Coste anual de la energía del CPD</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/09_coste_cpd_ejemplo.png" data-desc-position="bottom"><img alt="Coste anual de la energía del CPD" src="../figuras/09_coste_cpd_ejemplo.png"></a></p>
+<p><strong>Peso en la punta.</strong> En la hora punta hay que suponer el CPD a plena potencia: 50 MW × 1,3 = <strong>65 MW</strong>, un <strong>0,14 %</strong> de la punta prevista de 47 GW (<code>punta.peso_en_punta</code>). A nivel nacional es poco, pero las redes de distribución y los nudos de conexión tienen capacidades de decenas o centenares de MW. Por eso la disponibilidad real se decidirá por la capacidad de acceso del nudo cercano a cada municipio, que se integrará en la puntuación de viabilidad.</p>
+<p>La amplitud entre escenarios (de 10 a 65 M€ al año) muestra que <strong>el precio de la energía es el principal riesgo económico</strong> del CPD. Recomendaciones que se derivan del análisis:</p>
+<ol>
+<li>Asegurar parte del suministro con <strong>contratos a largo plazo (PPA)</strong> para reducir la exposición al escenario pesimista.</li>
+<li>Instalar <strong>fotovoltaica propia</strong>: cubre las horas de mediodía, que ya son las más baratas, así que su valor está en la reducción de consumo de red más que en el arbitraje de precio.</li>
+<li>Mejorar el <strong>PUE</strong>: pasar de 1,3 a 1,2 ahorra un 7,7 % de la factura (unos 2 M€/año en el escenario central).</li>
+</ol>
+<h2 id="49-puntuacion-de-viabilidad-por-municipio">4.9 Puntuación de viabilidad por municipio<a class="headerlink" href="#49-puntuacion-de-viabilidad-por-municipio" title="Permanent link">¶</a></h2>
+<h3 id="datos-territoriales">Datos territoriales<a class="headerlink" href="#datos-territoriales" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Fuente</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Municipios</td>
+<td>INE (relación 2026 y padrón 2025 y 2015) + Eurostat GISCO (LAU 2024)</td>
+<td>8.132 municipios y 49.114.494 habitantes; población, crecimiento a 10 años, superficie, densidad y centroide. Todos con coordenadas dentro de España; 15 sin población de 2015 porque se crearon después</td>
+</tr>
+<tr>
+<td>Clima municipal</td>
+<td>AEMET, datos diarios 2023-2025 de todas las estaciones</td>
+<td>831 estaciones válidas (≥ 80 % de días) de 926. Cada municipio recibe la más cercana: 12 km de media, 41 km como máximo. Ejemplos: Córdoba tiene 84 días al año ≥ 35 °C y 841 grados-día; Lugo, 5 días y 83 grados-día</td>
+</tr>
+<tr>
+<td>Transporte</td>
+<td><a class="wiki" href="../02_origen_datos/#27-infraestructura-electrica-puertos-y-suelo-industrial-openstreetmap" title="Mapa colaborativo del mundo. Da las subestaciones, las salidas de autovía, los puertos, el suelo industrial y más CPD.">OpenStreetMap</a> + OurAirports</td>
+<td>9.968 salidas de autovía y 42 aeropuertos. Mediana de los 8.132 municipios: 9,1 km a la salida y 55,2 km al aeropuerto; entre los <a class="wiki" href="../glosario/#candidato" title="Municipio que pasa los filtros y los requisitos del CPD. La nota se calcula comparando solo los candidatos entre sí.">candidatos</a>, 2,9 km y 32 km</td>
+</tr>
+<tr>
+<td>CPD existentes</td>
+<td>PeeringDB</td>
+<td>69 CPD con coordenadas (21 en Madrid capital, 6 en Barcelona…), usados solo para <strong>validar</strong></td>
+</tr>
+<tr>
+<td>Conectividad, red eléctrica, relieve, sismicidad, agua y datos por comunidad</td>
+<td><a class="wiki" href="../02_origen_datos/#24-conectividad-modulo-de-arnau-higueras" title="Secretaría de Estado de Telecomunicaciones e Infraestructuras Digitales. Publica la cobertura de banda ancha por municipio.">SETID</a>, PeeringDB, OpenStreetMap, Copernicus, BOE, <a class="wiki" href="../02_origen_datos/#210-estres-hidrico-wri-aqueduct-40" title="Atlas mundial de riesgo hídrico del World Resources Institute, por subcuenca.">WRI Aqueduct</a>, REE, INE y MIVAU</td>
+<td>Variables nuevas de cada dimensión (tabla siguiente y secciones 4.11 a 4.13); origen en el <a href="../02_origen_datos/">informe 2</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="metodo-analisis-multicriterio">Método: análisis multicriterio<a class="headerlink" href="#metodo-analisis-multicriterio" title="Permanent link">¶</a></h3>
+<ol>
+<li>Para cada municipio se calculan las variables según el CPD que se quiere instalar (por defecto, 50 MW TI, PUE 1,3 y carga del 75 %).</li>
+<li><strong>Exclusiones</strong>: municipios con menos de 5.000 habitantes (sin suelo industrial, servicios ni accesos para un CPD grande) o con menos de 100.000 habitantes a 50 km (sin personal técnico). Son dos filtros distintos y los dos se pueden cambiar en el <a class="wiki" href="../objetivos/dashboard/" title="Página web de Emplaza para el usuario final, con el mapa, la ficha, el ranking y el simulador.">dashboard</a> (a 0 se desactivan); el motivo de exclusión dice cuál no se cumple. Opcionalmente, islas, Ceuta y Melilla. Quedan <strong>1.293 candidatos</strong>.
+   <strong>Datos ausentes</strong>: una variable sin dato no excluye el municipio, sino que puntúa con la <strong>nota neutra de 50</strong> (el centro de la escala, ni premia ni penaliza), y la columna <code>variables_sin_dato</code> lo registra. Afecta a 16 municipios: 15 creados hace menos de 10 años, sin crecimiento de población, y Melilla, cuya demanda no publica REE. Antes quedaban excluidos por «datos incompletos»; ahora solo se excluye si falta la población, sin la que no se pueden aplicar los filtros.
+   Si se elige una <strong>zona</strong> (comunidades o provincias), también se excluyen los municipios de fuera.</li>
+<li>Cada variable se normaliza de 0 a 100 entre los candidatos (min-max recortado a los percentiles 2 y 98), salvo las que tienen una <strong><a class="wiki" href="../experimentos/puntuacion/#agua" title="Puntuar una variable contra un mejor y un peor valor fijos, en lugar de contra los demás candidatos. Se usa en el agua y en el peso en la red.">escala absoluta</a></strong> <code>(mejor, peor)</code>: las del agua y el consumo del CPD sobre la demanda de su comunidad, que tienen significado físico, se puntúan contra esos dos extremos fijos y no contra el resto de candidatos (sección 4.11). En el consumo la escala va de 0 % (nota 100) a un 25 % o más de la demanda regional (nota 0); así la nota cambia con la potencia del CPD, cosa que el min-max impedía. Con una zona elegida, la escala se calcula solo dentro de ella: la nota responde a "¿cuál es el mejor municipio de esta zona?" y <strong>no se puede comparar con la de otra zona</strong>.</li>
+<li>Las variables se agregan en dimensiones y las dimensiones, con sus pesos, en la puntuación global. Las dimensiones sin datos se excluyen y se reescalan las demás.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Dimensión</th>
+<th>Variables (peso interno)</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clima</td>
+<td><a class="wiki" href="../glosario/#grados-dia-de-refrigeracion" title="Suma de los grados por encima de una temperatura base de cada día del año. Mide cuánto calor hay que quitar y corrige el PUE de cada municipio.">Grados-día de refrigeración</a> (50 %), días ≥ 35 °C (30 %), máxima absoluta (20 %)</td>
+<td>20 %</td>
+</tr>
+<tr>
+<td>Energía</td>
+<td>Consumo del CPD sobre la demanda de su comunidad, con escala absoluta 0-25 % (24 %), sistema peninsular (16 %), distancia a subestación de 220 kV (25 %) y de 400 kV (15 %), ambas en escala logarítmica, y % renovable de la comunidad (20 %)</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Conectividad</td>
+<td>Distancia al <a class="wiki" href="../glosario/#punto-neutro" title="Punto de intercambio de Internet donde se conectan los operadores. Estar cerca de uno reduce la latencia y el coste de la conectividad.">punto neutro</a>, en escala logarítmica (50 %); cobertura de 1 Gbps (30 %); cobertura de fibra FTTH (20 %)</td>
+<td>20 %</td>
+</tr>
+<tr>
+<td>Talento</td>
+<td>Población a 50 km, en escala logarítmica (58 %); crecimiento a 10 años (25 %); % con estudios superiores de la comunidad (17 %)</td>
+<td>25 %</td>
+</tr>
+<tr>
+<td>Transporte</td>
+<td>Distancia a la salida de autovía, en escala logarítmica (52 %); al aeropuerto con vuelos regulares (35 %); al puerto, en escala logarítmica (13 %)</td>
+<td>15 %</td>
+</tr>
+<tr>
+<td>Suelo</td>
+<td>Cercanía a una densidad periurbana de 1.000 hab/km² (40 %); % de terreno llano (30 %); sismicidad <a class="wiki" href="../02_origen_datos/#29-sismicidad-ncsr-02-boe" title="Norma de construcción sismorresistente española. Su anejo 1 da la aceleración sísmica de cada municipio.">NCSR-02</a> (20 %); % de suelo industrial (10 %)</td>
+<td>5 %</td>
+</tr>
+<tr>
+<td>Agua</td>
+<td><a class="wiki" href="../glosario/#estres-hidrico" title="Proporción del agua disponible que ya se extrae en la cuenca, según WRI Aqueduct. Por encima del 80 % se considera extremadamente alto.">Estrés hídrico</a> actual (35 %) y a 2050 (15 %), riesgo de sequía (30 %), variabilidad interanual (10 %) y estacional (10 %), WRI Aqueduct; los cinco con escala absoluta (sección 4.11)</td>
+<td>5 %</td>
+</tr>
+</tbody>
+</table>
+<p>Los pesos entre dimensiones son los de Mario y no cambian: las variables de Arnau entran <strong>como criterios dentro de sus dimensiones</strong> (<code>CRITERIOS</code> en <code>src/cpd/viabilidad.py</code>). En energía y suelo, las variables de Mario conservan su proporción y pasan a pesar el 40 % de la dimensión. Si una tabla territorial aún no se ha generado, sus criterios se ignoran y la dimensión se calcula con el resto; si una dimensión entera no tiene datos, se excluye y se reescalan las demás.</p>
+<p>Con todas las tablas generadas (clima de AEMET incluido) no queda ninguna dimensión pendiente, así que el <strong>peso efectivo coincide con el nominal</strong>: clima 20 %, energía 10 %, conectividad 20 %, talento 25 %, transporte 15 %, suelo 5 % y agua 5 % (<code>models/viabilidad/resumen.json</code>).</p>
+<h3 id="accesibilidad-por-transporte">Accesibilidad por transporte<a class="headerlink" href="#accesibilidad-por-transporte" title="Permanent link">¶</a></h3>
+<p>No es un modelo predictivo: son dos distancias medidas que entran en la puntuación como una dimensión más.</p>
+<ul>
+<li><strong>Carretera (60 %)</strong>: la obra, los equipos pesados, los repuestos y los técnicos llegan por carretera. Se mide la distancia a la <strong>salida</strong> y no a la vía, porque una autovía que cruza un municipio sin salida no le da acceso. La escala es logarítmica: pasar de 1 a 5 km importa más que pasar de 40 a 44 km.</li>
+<li><strong>Aeropuerto (40 %)</strong>: facilita la llegada de personal especializado y clientes.</li>
+</ul>
+<p>Limitaciones:</p>
+<ul>
+<li>Las distancias son <strong>en línea recta</strong> desde el <strong>centroide</strong> del municipio: no son kilómetros por carretera ni tiempo de viaje. En municipios muy extensos, el centroide puede quedar lejos del casco urbano y de sus accesos.</li>
+<li>En las islas, Ceuta y Melilla, el punto más cercano puede estar al otro lado del mar (Melilla, a 162 km de una salida).</li>
+<li>Solo cuentan los enlaces etiquetados como <code>motorway_junction</code> en OpenStreetMap; puede faltar alguno.</li>
+<li>No se incluye el ferrocarril. El puerto más cercano entra con un 13 % de la dimensión (sección 4.11).</li>
+</ul>
+<h3 id="validacion-con-los-cpd-existentes">Validación con los CPD existentes<a class="headerlink" href="#validacion-con-los-cpd-existentes" title="Permanent link">¶</a></h3>
+<p>Si la puntuación tiene sentido, los municipios donde el mercado ya ha construido CPD deberían salir bien puntuados. Cada uno de los 69 CPD de PeeringDB se asigna al municipio candidato más cercano y se mira su percentil. Los CPD a más de 25 km de cualquier candidato no cuentan; con toda España cuentan los 69:</p>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Percentil mediano</th>
+<th>En el 25 % superior</th>
+<th>En el 10 % superior</th>
+<th>Comentario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primera</td>
+<td>24</td>
+<td>0 %</td>
+<td>—</td>
+<td>Premiaba pueblos de montaña remotos: Capileira, en Sierra Nevada, salía 2.º</td>
+</tr>
+<tr>
+<td>Segunda, sin transporte</td>
+<td>77,4</td>
+<td>52,2 %</td>
+<td>5,8 %</td>
+<td>Cambios explicados más abajo</td>
+</tr>
+<tr>
+<td>Con transporte (peso 0,10), sin tocar el resto de pesos</td>
+<td>80,3</td>
+<td>55,1 %</td>
+<td>17,4 %</td>
+<td>Efecto de añadir solo el transporte</td>
+</tr>
+<tr>
+<td><strong>Actual: transporte al 15 % y pesos revisados</strong></td>
+<td><strong>81,3</strong></td>
+<td><strong>59,4 %</strong></td>
+<td><strong>21,7 %</strong></td>
+<td>Clima, energía y talento bajan 5 puntos cada uno para que los pesos sumen el 100 %</td>
+</tr>
+</tbody>
+</table>
+<p>Los cambios entre la primera versión y la segunda tienen sentido por sí mismos, no solo porque mejoren el resultado:</p>
+<ul>
+<li>el mínimo de 5.000 habitantes por municipio;</li>
+<li>más peso al talento, que mide la cercanía a un área metropolitana (personal, clientes y fibra);</li>
+<li>el suelo valora una densidad <strong>periurbana</strong> (polígonos industriales) y no "cuanto menos denso, mejor";</li>
+<li>menos peso a la energía, que apenas distingue entre municipios peninsulares;</li>
+<li>la escala se calcula solo entre candidatos.</li>
+</ul>
+<p><strong>Cómo leer esta mejora.</strong> Los pesos actuales se eligieron comparando siete combinaciones con transporte sobre <strong>los mismos 69 CPD</strong> con los que se valida, así que no es una prueba independiente: las cifras pueden ser optimistas. Además, los 69 CPD se reparten en solo 37 municipios, y los que comparten municipio cuentan varias veces. No se eligió la combinación con el percentil mediano más alto (84,1), porque dejaba la energía en solo un 5 %. Los pesos se presentan como configurables, no como verdad.</p>
+<p><strong>Dentro de una zona, la validación puede ser más débil.</strong> Al elegir solo la Comunidad de Madrid (31 CPD), el percentil mediano baja a 57,8 y solo el 35,5 % está en el 25 % superior: la puntuación distingue peor entre municipios de una misma área metropolitana. Ahí pueden pesar factores que la puntuación no recoge, como el suelo realmente disponible y la capacidad de la red en los nudos. En Cataluña (12 CPD) el percentil es 81,5 y en Andalucía (4 CPD), 80,3, pero son muy pocos casos para sacar conclusiones.</p>
+<p class="leyenda" id="inf-12-mapa-viabilidad"><span class="leyenda-numero">Figura 54</span> Mapa de viabilidad</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/12_mapa_viabilidad.png" data-desc-position="bottom"><img alt="Mapa de viabilidad" src="../figuras/12_mapa_viabilidad.png"></a></p>
+<h3 id="resultado-tras-la-integracion-cpd-de-50-mw-las-siete-dimensiones">Resultado tras la integración (CPD de 50 MW, las siete dimensiones)<a class="headerlink" href="#resultado-tras-la-integracion-cpd-de-50-mw-las-siete-dimensiones" title="Permanent link">¶</a></h3>
+<p>Con las siete dimensiones, las variables nuevas, la nota de agua con escala absoluta (sección 4.11) y el análisis de estabilidad (<code>python -m cpd puntuar</code>, <code>models/viabilidad/puntuacion_municipios.csv</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Puesto</th>
+<th>Municipio</th>
+<th>Provincia</th>
+<th>Puntuación</th>
+<th>Clima</th>
+<th>Conectividad</th>
+<th>Agua</th>
+<th>Prob. top 10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Tres Cantos</strong></td>
+<td>Madrid</td>
+<td>82,1</td>
+<td>65,4</td>
+<td>97,2</td>
+<td>34,2</td>
+<td>99 %</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Abrera</td>
+<td>Barcelona</td>
+<td>79,3</td>
+<td>82,5</td>
+<td>89,6</td>
+<td>58,7</td>
+<td>92 %</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sant Adrià de Besòs</td>
+<td>Barcelona</td>
+<td>79,1</td>
+<td>68,0</td>
+<td>99,1</td>
+<td>48,8</td>
+<td>95 %</td>
+</tr>
+<tr>
+<td>4</td>
+<td>El Prat de Llobregat</td>
+<td>Barcelona</td>
+<td>78,8</td>
+<td>68,5</td>
+<td>99,4</td>
+<td>58,7</td>
+<td>85,2 %</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sant Boi de Llobregat</td>
+<td>Barcelona</td>
+<td>78,6</td>
+<td>68,5</td>
+<td>99,3</td>
+<td>58,7</td>
+<td>85,8 %</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Cornellà de Llobregat</td>
+<td>Barcelona</td>
+<td>78,5</td>
+<td>68,5</td>
+<td>99,9</td>
+<td>58,7</td>
+<td>85 %</td>
+</tr>
+<tr>
+<td>7</td>
+<td>L'Hospitalet de Llobregat</td>
+<td>Barcelona</td>
+<td>78,4</td>
+<td>63,3</td>
+<td>100,0</td>
+<td>58,7</td>
+<td>84 %</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Colmenar Viejo</td>
+<td>Madrid</td>
+<td>77,9</td>
+<td>65,8</td>
+<td>91,6</td>
+<td>34,2</td>
+<td>56,4 %</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Sant Joan Despí</td>
+<td>Barcelona</td>
+<td>77,6</td>
+<td>61,7</td>
+<td>99,2</td>
+<td>58,7</td>
+<td>48,4 %</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Viladecans</td>
+<td>Barcelona</td>
+<td>77,6</td>
+<td>68,5</td>
+<td>97,1</td>
+<td>40,2</td>
+<td>46,4 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Validación con los 69 CPD de PeeringDB</strong> (<code>models/viabilidad/resumen.json</code>): contados por CPD, el percentil mediano era <strong>91,0</strong> (antes 81,3), con un <strong>75,4 %</strong> en el 25 % superior. Desde el 03-12-2026 se cuenta <strong>cada municipio una vez</strong> (37 municipios), porque por CPD Madrid pesaba tantas veces como CPD tiene: percentil mediano <strong>88,7</strong>, <strong>64,9 %</strong> en el 25 % superior y <strong>48,6 %</strong> en el 10 % superior. La validación con intervalo y referencia de población está en la sección 4.15. La conectividad (distancia al punto neutro y fibra) es la que más acerca la puntuación a los CPD reales: los municipios del Llobregat, junto al punto neutro de Barcelona, suben a los primeros puestos. <strong>No es una validación independiente</strong>: los pesos entre dimensiones se eligieron con estos mismos CPD y los pesos internos de las variables nuevas son de criterio propio; la validación independiente es la de la sección 4.13.</p>
+<p>Otros municipios: Colmenar Viejo 8.º, Guadarrama 12.º, Barcelona 35.ª, Alcobendas 46.º, Madrid 90.ª y Sevilla 836.ª. El agua penaliza al centro peninsular (Madrid y Tres Cantos, 34,2 sobre 100), pero ya no lo hunde a 0 y solo pesa un 5 %.</p>
+<h4 id="estabilidad-del-ranking-ante-los-pesos">Estabilidad del ranking ante los pesos<a class="headerlink" href="#estabilidad-del-ranking-ante-los-pesos" title="Permanent link">¶</a></h4>
+<p>Los pesos entre dimensiones son una elección, no una verdad, así que se mide cuánto se mueve el ranking si cambian. <code>src/cpd/estabilidad.py</code> sortea <strong>500 combinaciones de pesos</strong> alrededor de los oficiales (distribución de Dirichlet con concentración 40: un peso del 20 % varía unos ±6 puntos en una desviación típica) y recalcula el puesto de cada candidato. Salidas: <code>models/viabilidad/estabilidad_ranking.csv</code> (percentiles 5, 50 y 95 del puesto, probabilidad de top 10 y de top 50) y la clave <code>estabilidad_ranking</code> de <code>resumen.json</code>. El dashboard mostró estas dos columnas (<strong>«Puestos si cambian los pesos»</strong>, P5-P95, y <strong>«Prob. top 10»</strong>) hasta la decisión I22, que fijó los pesos; el análisis sigue aquí y en la línea de comandos.</p>
+<ul>
+<li><strong>8 de los 10 primeros</strong> siguen en el top 10 en más de la mitad de las combinaciones; la probabilidad media de top 10 de los 10 oficiales es del 77,7 %.</li>
+<li><strong>Tres Cantos</strong> es el más robusto: top 10 en el 99 % de las combinaciones (puesto entre 1 y 3 en P5-P95).</li>
+<li>El <strong>Llobregat</strong> es sólido (84-95 %); Colmenar Viejo, Sant Joan Despí y Viladecans están en el borde (46-56 %).</li>
+<li>La <strong>amplitud</strong> P5-P95 mediana de los 50 primeros es de 42 puestos: el top 50 es un grupo de buenos candidatos, no un orden fijo. Guadarrama, 12.º, puede ir del 2.º al 75.º (top 10 en el 33 %).</li>
+</ul>
+<p>La lectura prudente es citar <strong>grupos</strong> (norte de Madrid y Llobregat) y no un único «mejor» municipio.</p>
+<h3 id="resultado-de-la-version-anterior-a-la-integracion-referencia">Resultado de la versión anterior a la integración (referencia)<a class="headerlink" href="#resultado-de-la-version-anterior-a-la-integracion-referencia" title="Permanent link">¶</a></h3>
+<p>Versión de Mario, <strong>sin conectividad, agua ni las variables nuevas</strong>; se conserva para comparar.</p>
+<table>
+<thead>
+<tr>
+<th>Puesto</th>
+<th>Municipio</th>
+<th>Provincia</th>
+<th>Puntuación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Tres Cantos</strong></td>
+<td>Madrid</td>
+<td>87,0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Guadarrama</td>
+<td>Madrid</td>
+<td>85,4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Abrera</td>
+<td>Barcelona</td>
+<td>84,6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Vacarisses</td>
+<td>Barcelona</td>
+<td>84,5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Colmenar Viejo</td>
+<td>Madrid</td>
+<td>83,9</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sant Pol de Mar</td>
+<td>Barcelona</td>
+<td>83,0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Viladecavalls</td>
+<td>Barcelona</td>
+<td>82,9</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Becerril de la Sierra</td>
+<td>Madrid</td>
+<td>82,3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Esparreguera</td>
+<td>Barcelona</td>
+<td>82,3</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Sant Vicenç de Montalt</td>
+<td>Barcelona</td>
+<td>82,0</td>
+</tr>
+</tbody>
+</table>
+<p>Los mejores municipios están en el <strong>norte de Madrid</strong> y en el <strong>entorno de Barcelona</strong>. El transporte y los nuevos pesos cambian el orden. <strong>Tres Cantos</strong>, uno de los polos reales de CPD de Madrid, pasa del puesto 10.º al 1.º: está a 0,2 km de una salida de autovía y a 18 km de Barajas. Algunos municipios de la sierra bajan: Becerril de la Sierra (a 10,3 km de una salida) pasa del 1.º al 8.º, y Cercedilla, del 3.º al 47.º. Las grandes ciudades tienen buen transporte, pero siguen lejos de los primeros puestos: Barcelona, 175.ª; Madrid capital, 242.ª; y Sevilla, 935.ª, con una nota de clima de 0,6 sobre 100.</p>
+<p><strong>Cambio tras la integración:</strong> la <strong>conectividad</strong> (puntos neutros, fibra y latencia con los clientes) entra ya con un 20 % de peso y el <strong>agua</strong> con un 5 %, sin cambiar los pesos entre dimensiones. Como se esperaba, mejora la posición de los CPD reales: el percentil mediano, contado por CPD, pasa de 81,3 a 91,0 (apartado anterior).</p>
+<h2 id="410-conclusiones-y-limitaciones">4.10 Conclusiones y limitaciones<a class="headerlink" href="#410-conclusiones-y-limitaciones" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Conclusión</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La demanda es muy predecible a corto plazo</td>
+<td>MAPE del 2,94 % a 30 días (1,82 % en la primera semana), un 48 % mejor que el modelo ingenuo</td>
+</tr>
+<tr>
+<td>Con los factores disponibles, las mejores ubicaciones para un CPD grande están en la periferia bien comunicada de Madrid y Barcelona</td>
+<td>Puntuación multicriterio contrastada con los CPD reales (percentil mediano 88,7 por municipio; los pesos entre dimensiones se ajustaron sobre esos mismos CPD). Con los CPD no usados para ajustar no supera a la población del municipio (sección 4.15)</td>
+</tr>
+<tr>
+<td>La punta del sistema ya es de verano y está creciendo</td>
+<td>Récord de 45.772 MW el 23-07-2026 a las 14 h; en 2026 la punta de verano supera a la de invierno</td>
+</tr>
+<tr>
+<td>La punta es predecible a 1 semana pero difícil a 30 días</td>
+<td>MAPE de 2,78 % en los días 1-7 y de 5,92 % en los días 8-30; a 1 día, REE es el referente (0,78 %)</td>
+</tr>
+<tr>
+<td>La temperatura es el principal factor externo de la demanda</td>
+<td>Forma de U con mínimo a 18 °C; +24 % a 28 °C; −19 % de error al incluirla</td>
+</tr>
+<tr>
+<td>La demanda nacional está estable; el crecimiento vendrá de nuevos consumos</td>
+<td>Serie plana 2011-2025 y previsión de unos 265 TWh/año</td>
+</tr>
+<tr>
+<td>El precio es poco predecible y muy volátil</td>
+<td>Mejora pequeña frente al ingenuo; crisis de 2021-2023 y subida de 2026</td>
+</tr>
+<tr>
+<td>El perfil horario del precio ha cambiado por la solar</td>
+<td>Valle de 25 €/MWh a mediodía en 2026</td>
+</tr>
+<tr>
+<td>El coste energético de un CPD grande es de decenas de M€ al año con gran incertidumbre</td>
+<td>25 M€ central (10-65 M€) para 50 MW</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Limitaciones y mejoras previstas</strong>:</p>
+<ul>
+<li>Añadir como variables el precio del gas (MIBGAS), los derechos de CO₂ y la previsión de producción eólica y solar de REE para mejorar el modelo de precio.</li>
+<li>Probar previsiones meteorológicas a más de 7 días (AEMET publica tendencias) para acercarse al 2,32 % del máximo teórico.</li>
+<li>Bajar al nivel municipal: la demanda por municipio no es pública en abierto. Se usará la demanda autonómica y la capacidad de acceso de la red en los nudos (REE) para el factor energético de la puntuación de viabilidad.</li>
+<li>Incluir peajes, cargos e impuestos de la tarifa de acceso de alta tensión en el coste (<code>cargos_eur_mwh</code>).</li>
+</ul>
+<h2 id="411-indicadores-territoriales-de-la-integracion">4.11 Indicadores territoriales de la integración<a class="headerlink" href="#411-indicadores-territoriales-de-la-integracion" title="Permanent link">¶</a></h2>
+<p>Variables nuevas por municipio (8.132, sin nulos) que alimentan las dimensiones de la puntuación y los costes. Las cifras salen de <code>data/processed/*.parquet</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Dimensión</th>
+<th>Variable</th>
+<th>Mediana</th>
+<th>Mínimo</th>
+<th>Máximo</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conectividad</td>
+<td>Cobertura FTTH (fracción)</td>
+<td>0,92</td>
+<td>0</td>
+<td>1</td>
+<td>877 municipios con menos de la mitad de hogares con fibra: son rurales</td>
+</tr>
+<tr>
+<td>Conectividad</td>
+<td>Cobertura de 1 Gbps (fracción)</td>
+<td>0,90</td>
+<td>0</td>
+<td>1</td>
+<td>La mitad de los municipios supera el 90 %</td>
+</tr>
+<tr>
+<td>Conectividad</td>
+<td>Distancia al IXP (km)</td>
+<td>180,4</td>
+<td>0,5</td>
+<td>1.929</td>
+<td>683 municipios a menos de 50 km de un punto neutro; los máximos son Canarias</td>
+</tr>
+<tr>
+<td>Energía</td>
+<td>Distancia a subestación de ≥ 220 kV (km)</td>
+<td>16,1</td>
+<td>0,04</td>
+<td>226,9</td>
+<td>2.445 municipios a menos de 10 km</td>
+</tr>
+<tr>
+<td>Energía</td>
+<td>Distancia a subestación de ≥ 400 kV (km)</td>
+<td>27,0</td>
+<td>0,2</td>
+<td>1.483</td>
+<td>5.822 municipios a menos de 40 km</td>
+</tr>
+<tr>
+<td>Transporte</td>
+<td>Distancia al puerto (km)</td>
+<td>141,9</td>
+<td>2,0</td>
+<td>377,7</td>
+<td>Solo cuenta si el CPD depende de cables o logística marítima</td>
+</tr>
+<tr>
+<td>Suelo</td>
+<td>Suelo industrial (% del término)</td>
+<td>0</td>
+<td>0</td>
+<td>53,9</td>
+<td>3.998 municipios con algo de suelo industrial en OpenStreetMap</td>
+</tr>
+<tr>
+<td>Suelo</td>
+<td>Pendiente media (%)</td>
+<td>7,6</td>
+<td>0,07</td>
+<td>53,4</td>
+<td>1.817 municipios con al menos el 80 % del terreno llano (&lt; 5 %)</td>
+</tr>
+<tr>
+<td>Suelo</td>
+<td>Aceleración sísmica básica (g)</td>
+<td>0</td>
+<td>0</td>
+<td>0,25</td>
+<td>2.608 municipios figuran en el anejo 1 de la NCSR-02; 5.524 valen 0 g</td>
+</tr>
+<tr>
+<td>Agua</td>
+<td>Estrés hídrico actual (<code>bws_score</code>, 0-5)</td>
+<td>3,7</td>
+<td>0</td>
+<td>5</td>
+<td>3.358 municipios en la categoría más alta; se satura en 5</td>
+</tr>
+<tr>
+<td>Agua</td>
+<td>Estrés hídrico en 2050 (0-5)</td>
+<td>4,6</td>
+<td>0</td>
+<td>5</td>
+<td>Sube en el escenario <em>business as usual</em></td>
+</tr>
+<tr>
+<td>Agua</td>
+<td>Índice de estrés actual, sin tope</td>
+<td>3,7</td>
+<td>0</td>
+<td>7,6</td>
+<td>Distingue los municipios que la escala 0-5 empata en el máximo</td>
+</tr>
+<tr>
+<td>Agua</td>
+<td>Índice de estrés en 2050, sin tope</td>
+<td>4,6</td>
+<td>0</td>
+<td>7,6</td>
+<td>Mismo índice con el escenario de 2050</td>
+</tr>
+<tr>
+<td>Agua</td>
+<td>Riesgo de sequía (0-5)</td>
+<td>3,1</td>
+<td>1,8</td>
+<td>3,6</td>
+<td>Poca dispersión entre municipios</td>
+</tr>
+<tr>
+<td>Agua</td>
+<td>Variabilidad interanual (0-5)</td>
+<td>2,3</td>
+<td>1,5</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Agua</td>
+<td>Variabilidad estacional (0-5)</td>
+<td>1,5</td>
+<td>0,6</td>
+<td>2,7</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Puntos a tener en cuenta al interpretarlos:</p>
+<ul>
+<li><strong>Canarias distorsiona las distancias a la infraestructura peninsular</strong> (punto neutro, subestación de 400 kV): sus municipios están a más de 1.000 km. La puntuación usa escala logarítmica y límites por percentiles para que no aplasten al resto, pero cualquier correlación sin separar las islas es engañosa.</li>
+<li><strong>Variables por comunidad</strong> (renovables, salario, estudios superiores): solo tienen 19 valores distintos, así que identifican la región más que el municipio. Se usan en la puntuación, pero conviene no sobreinterpretarlas.</li>
+<li><strong>Redundancias</strong>: el estrés hídrico actual y el de 2050 (y, con menos fuerza, las demás señales de Aqueduct), y las coberturas FTTH y de 1 Gbps, miden casi lo mismo. Cuentan dos veces la misma señal dentro de su dimensión; por eso el segundo criterio tiene menos peso.</li>
+<li><strong>Sismicidad</strong>: la mayoría de municipios vale 0 g (no figuran en el anejo), por lo que la variable distingue sobre todo entre «listado» y «no listado».</li>
+<li>Las distancias son en línea recta desde el centroide del municipio.</li>
+</ul>
+<h3 id="nota-de-agua-de-la-saturacion-a-una-escala-absoluta">Nota de agua: de la saturación a una escala absoluta<a class="headerlink" href="#nota-de-agua-de-la-saturacion-a-una-escala-absoluta" title="Permanent link">¶</a></h3>
+<p>La primera versión daba <strong>0 a 415 de los 1.293 candidatos (32 %)</strong>, incluidos Madrid, Tres Cantos y Alcobendas. Había tres causas:</p>
+<ol>
+<li>El <code>bws_score</code> de Aqueduct se <strong>satura en 5</strong> a partir de un ratio extracciones/recurso de 1,6: 1.783 municipios empatan en el máximo.</li>
+<li>La puntuación normaliza entre candidatos (min-max), así que el peor recibe 0 y <strong>todos los empatados en el máximo sacaban 0</strong>.</li>
+<li>Había <strong>una sola señal</strong> (el estrés de la subcuenca): las alternativas agregadas de Aqueduct se correlacionan 0,96-0,99 con ella, así que no aportaban información nueva.</li>
+</ol>
+<p>Solución (<code>src/cpd/etl/agua.py</code> y <code>src/cpd/viabilidad.py</code>):</p>
+<ul>
+<li><strong>Índice de estrés sin tope</strong>, <code>estres_hidrico_indice = 1 + log2(ratio / 0,1)</code>, con la misma escala logarítmica de Aqueduct (1 = 10 % del recurso, 4 = 80 %, 5 = 160 %…; 0 por debajo del 5 %). Se calcula para el momento actual (<code>bws_raw</code>) y para 2050 (<code>bau50_ws_x_r</code>). En España va de 0 a 7,6 (mediana 3,7).</li>
+<li><strong>Tres indicadores nuevos</strong> de Aqueduct (0-5): riesgo de sequía (<code>drr_score</code>), variabilidad interanual (<code>iav_score</code>) y estacional (<code>sev_score</code>).</li>
+<li><code>Criterio</code> admite ahora una <strong>escala absoluta</strong> <code>(mejor, peor)</code>: la nota se calcula contra esos dos extremos fijos y no contra los demás candidatos. Es adecuada para variables con significado físico, donde «cuánto estrés» importa más que «más o menos que el vecino».</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Criterio de agua</th>
+<th>Peso en la dimensión</th>
+<th>Escala absoluta (mejor-peor)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estrés hídrico actual (índice)</td>
+<td>35 %</td>
+<td>0-8</td>
+</tr>
+<tr>
+<td>Estrés hídrico en 2050 (índice)</td>
+<td>15 %</td>
+<td>0-8</td>
+</tr>
+<tr>
+<td>Riesgo de sequía</td>
+<td>30 %</td>
+<td>0-5</td>
+</tr>
+<tr>
+<td>Variabilidad interanual</td>
+<td>10 %</td>
+<td>0-5</td>
+</tr>
+<tr>
+<td>Variabilidad estacional</td>
+<td>10 %</td>
+<td>0-5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resultado</strong> (<code>models/viabilidad/puntuacion_municipios.csv</code>): la nota de agua de los candidatos va de 19,3 a 82,5 (mediana 48,6) y <strong>ya no hay ningún 0</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Municipio</th>
+<th>Nota de agua</th>
+<th>Antes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Madrid</td>
+<td>34,2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Tres Cantos</td>
+<td>34,2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Barcelona</td>
+<td>48,8</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Sevilla</td>
+<td>38,4</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Murcia</td>
+<td>26,9 (extrae el 756 % de su recurso)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Zaragoza</td>
+<td>63,9</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Bilbao</td>
+<td>66,0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lugo</td>
+<td>67,3</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Limitación.</strong> Aqueduct mide el estrés de la <strong>subcuenca donde está el municipio</strong>. Las grandes ciudades se abastecen de embalses de otras subcuencas (Canal de Isabel II para Madrid, Ter-Llobregat para Barcelona), así que el estrés local <strong>exagera el riesgo de suministro</strong> de esos casos. La escala absoluta y el peso del 5 % de la dimensión limitan el efecto, pero no lo eliminan.</p>
+<p>Cada ETL se ha verificado con tests sintéticos (<code>tests/etl/test_&lt;módulo&gt;.py</code>).</p>
+<p><strong>Correlaciones</strong> (Spearman, 7.975 municipios peninsulares, sin islas, Ceuta ni Melilla para que las distancias no queden dominadas por el mar). Ningún par de indicadores de dimensiones distintas supera |ρ| = 0,41, así que las dimensiones no se duplican entre sí:</p>
+<table>
+<thead>
+<tr>
+<th>Par de indicadores</th>
+<th>ρ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distancia a subestación de 220 kV – distancia a salida de autovía</td>
+<td>0,41</td>
+</tr>
+<tr>
+<td>Cobertura de 1 Gbps – población</td>
+<td>0,40</td>
+</tr>
+<tr>
+<td>Población – distancia a salida de autovía</td>
+<td>−0,38</td>
+</tr>
+<tr>
+<td>Grados-día de refrigeración – población</td>
+<td>0,36</td>
+</tr>
+<tr>
+<td>Distancia a subestación de 220 kV – población</td>
+<td>−0,33</td>
+</tr>
+<tr>
+<td>Grados-día de refrigeración – estrés hídrico</td>
+<td>0,32</td>
+</tr>
+</tbody>
+</table>
+<p>Las redundancias fuertes están <strong>dentro</strong> de cada dimensión (cobertura FTTH y de 1 Gbps; estrés hídrico actual y 2050), donde se reparte el peso. La comparación de los municipios con CPD frente al resto está en la sección 4.13 (<a class="wiki" href="../experimentos/validacion/#sensibilidad" title="Método que reparte cada predicción entre las variables del modelo, con su signo. Explica qué ha aprendido el clasificador.">SHAP</a> y contraste).</p>
+<h2 id="412-modelo-de-costes-m2-capex-y-opex-por-municipio">4.12 Modelo de costes M2: CAPEX y OPEX por municipio<a class="headerlink" href="#412-modelo-de-costes-m2-capex-y-opex-por-municipio" title="Permanent link">¶</a></h2>
+<h3 id="objetivo-y-decision">Objetivo y decisión<a class="headerlink" href="#objetivo-y-decision" title="Permanent link">¶</a></h3>
+<p>Estimar para cada municipio cuánto costaría <strong>construir (<a class="wiki" href="../objetivos/modelos/#costes" title="Inversión inicial para construir el CPD. Edificio, conexión eléctrica, suelo y, si se piden, equipos y fotovoltaica.">CAPEX</a>)</strong> y <strong>operar (<a class="wiki" href="../objetivos/modelos/#costes" title="Coste anual de operar el CPD. Energía, agua, personal, mantenimiento, seguros y alquiler del suelo si se alquila.">OPEX</a>)</strong> un CPD, con un rango bajo, central y alto. Código: <code>src/cpd/costes/</code>; salidas en <code>models/costes/</code>; se lanza con <code>python -m cpd costes</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Alternativa</th>
+<th>¿Elegida?</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ML supervisado para predecir el coste</td>
+<td>No</td>
+<td>No hay datos públicos de costes reales de CPD con los que entrenar; con pocos proyectos anunciados, sin desglose ni año homogéneo, un modelo aprendería ruido</td>
+</tr>
+<tr>
+<td><strong>Modelo paramétrico <em>bottom-up</em></strong></td>
+<td><strong>Sí</strong></td>
+<td>Cada partida es una fórmula explícita a partir de la potencia, la refrigeración y los indicadores del municipio: es transparente y explica <em>por qué</em> un municipio cuesta más</td>
+</tr>
+<tr>
+<td>Coste fijo por MW</td>
+<td>No</td>
+<td>Daría el mismo precio en todos los municipios y no usaría ningún indicador territorial. Se conserva como base del CAPEX sobre la que actúan los factores</td>
+</tr>
+</tbody>
+</table>
+<p>No hay entrenamiento: los supuestos son constantes con nombre en <code>src/cpd/costes/supuestos.py</code>, cada una con su unidad y tipo de fuente. La mayoría son <strong>órdenes de magnitud</strong> de tipos de fuente (índices de consultoras, Uptime Institute, regulación de red) y deben contrastarse antes de usarlos en una decisión real. La excepción es el <strong>coste por MW</strong>, calibrado con una referencia externa: el <em>Data Centre Construction Cost Index 2025</em> de Turner &amp; Townsend da <strong>10,0 US$/W en Madrid</strong>, unos <strong>8,9 M€/MW</strong> con ~1,12 US$/€ (antes se usaban 8,0 M€/MW). Es una fuente citada, no descargada (<a href="https://reports.turnerandtownsend.com/data-centre-construction-cost-index-2025/data-centre-cost-trends">enlace</a>); se comprueba en <code>data/FUENTES.md</code>.</p>
+<h3 id="datos-y-formulas">Datos y fórmulas<a class="headerlink" href="#datos-y-formulas" title="Permanent link">¶</a></h3>
+<p>Entradas: los indicadores de <code>cpd.territorio</code> (grados-día de refrigeración, pendiente, sismicidad, distancias a subestaciones, precio del suelo y del agua, salario, % renovable) y la <strong>previsión mensual del precio de Mario</strong> (<code>models/precio/prevision_mensual.csv</code>, con sus escenarios central, inferior y superior). Cada año de operación es un bloque de 12 meses y su precio es la media de ellos; si la vida útil supera la previsión se mantiene el último nivel anual. La previsión de precio de Arnau se descartó (ver la sección 9.7).</p>
+<table>
+<thead>
+<tr>
+<th>Partida de CAPEX</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edificio e instalaciones</td>
+<td><code>P · coste_mw_base · f_tier · f_pendiente · f_sísmico</code></td>
+</tr>
+<tr>
+<td>Conexión eléctrica</td>
+<td>Por debajo de 10 MW, coste fijo de distribución. Desde 10 MW: posición + <code>distancia a 220 kV · coste/km</code>; con P ≥ 100 MW y sin subestación de 400 kV a menos de 40 km se suma una subestación de transformación</td>
+</tr>
+<tr>
+<td>Suelo (si se compra)</td>
+<td><code>m² de parcela · precio del suelo urbano · factor industrial</code></td>
+</tr>
+<tr>
+<td>Equipos TI (opcional)</td>
+<td>Servidores y racks</td>
+</tr>
+<tr>
+<td>Fotovoltaica propia (opcional)</td>
+<td><code>MWp · coste/MWp</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Partida de OPEX anual</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Energía</td>
+<td><code>P · uso · PUE · 8.760 · (precio del año + peajes) − energía fotovoltaica · precio</code></td>
+</tr>
+<tr>
+<td>Agua</td>
+<td><code>P · uso · 8.760 · WUE · precio del agua</code></td>
+</tr>
+<tr>
+<td>Personal</td>
+<td><code>plantilla · salario medio de la comunidad · factor de coste de empresa</code></td>
+</tr>
+<tr>
+<td>Mantenimiento y otros</td>
+<td>Porcentajes del CAPEX de edificio y total</td>
+</tr>
+<tr>
+<td>Alquiler (si se alquila)</td>
+<td><code>m² · precio del suelo · rentabilidad · (1 + IPC)^(t−1)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ajustes por municipio: el <strong>PUE</strong> y el <strong><a class="wiki" href="../glosario/#wue" title="Litros de agua por kWh de energía de los equipos TI. Depende del tipo de refrigeración y del calor del lugar; con aire o inmersión es casi 0.">WUE</a></strong> reales dependen de los grados-día de refrigeración (la variable de clima de Mario: más calor, más PUE), con el PUE acotado entre 1,05 y 2,0; el factor de pendiente va de 1,00 a 1,20 (tramos de 0, 5, 10, 15 y 25 %) y el sísmico de 1,00 a 1,08 (tramos de 0, 0,04, 0,08, 0,12 y 0,16 g, los de la NCSR-02). El <strong>rango</strong> bajo-alto ya no combina todos los extremos a la vez (antes, ×0,85 y ×1,20 con el precio inferior y superior, un caso que casi nunca ocurre): son los <strong>percentiles 5 y 95 de 200 simulaciones de <a class="wiki" href="../experimentos/costes/#intervalo" title="Repetir un cálculo muchas veces sorteando los supuestos inciertos para obtener la distribución del resultado.">Monte Carlo</a></strong> (apartado siguiente). Además se calculan el CO₂ (factor nacional corregido por la cuota renovable de la comunidad), el coste total en la vida útil (con y sin descuento) y, si se indica un ingreso por kW y mes, el <a class="wiki" href="../glosario/#roi" title="Retorno de la inversión. Ingresos de la vida útil menos el coste total, dividido entre el CAPEX; se acompaña de los años para recuperarla.">ROI</a> y el plazo de recuperación.</p>
+<p><strong>Escenario de crisis</strong>: sustituye los dos primeros años de la serie de precios por 167,5 €/MWh (media anual del spot de 2022) en los tres escenarios. El CAPEX no cambia.</p>
+<p><strong>Avisos de encaje</strong> por municipio: conexión eléctrica costosa (P ≥ 50 MW y subestación de 220 kV a más de 30 km), subestación de 400 kV lejana (P ≥ 50 MW y a más de 40 km), riesgo hídrico (refrigeración evaporativa o adiabática y estrés ≥ 4) y refuerzo sísmico (≥ 0,16 g).</p>
+<h3 id="incertidumbre-monte-carlo">Incertidumbre: Monte Carlo<a class="headerlink" href="#incertidumbre-monte-carlo" title="Permanent link">¶</a></h3>
+<p><code>src/cpd/costes/incertidumbre.py</code> repite el cálculo 200 veces (semilla 42, reproducible). En cada simulación:</p>
+<ul>
+<li>los <strong>supuestos inciertos</strong> se multiplican por un factor sorteado con distribución <strong>triangular</strong> entre un valor bajo y uno alto, con el valor central como moda (tabla <code>INCERTIDUMBRES</code> del módulo);</li>
+<li>la <strong>trayectoria del precio eléctrico</strong> se desplaza, con un único número aleatorio por simulación, hacia las bandas del 90 % de la previsión de Mario (que son sus percentiles 5 y 95). Así un año caro tiende a venir con otros años caros.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Supuesto</th>
+<th>Factor (bajo – alto)</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coste por MW</td>
+<td>×0,80 – ×1,30</td>
+<td>Turner &amp; Townsend: los mercados europeos van de unos 8 a 13 US$/W</td>
+</tr>
+<tr>
+<td>Posición, línea, subestación de transformación y conexión de distribución</td>
+<td>×0,70 – ×1,50</td>
+<td>Costes unitarios de red: ±30-50 % según el trazado</td>
+</tr>
+<tr>
+<td>Factor de suelo industrial</td>
+<td>×0,66 – ×1,20</td>
+<td>Entre un tercio y algo más de la mitad del urbano</td>
+</tr>
+<tr>
+<td>Mantenimiento (% del CAPEX)</td>
+<td>×0,75 – ×2,00</td>
+<td>Del 1,5 % al 4 % del CAPEX de edificio</td>
+</tr>
+<tr>
+<td>Otros: seguros, IBI (% del CAPEX)</td>
+<td>×0,50 – ×1,50</td>
+<td>Del 0,5 % al 1,5 %</td>
+</tr>
+<tr>
+<td>Peajes y cargos</td>
+<td>×0,67 – ×1,40</td>
+<td>De 12 a 25 €/MWh según tarifa y periodo</td>
+</tr>
+<tr>
+<td>Personal (FTE por MW)</td>
+<td>×0,60 – ×1,50</td>
+<td>De 0,6 a 1,5 personas por MW según automatización y escala</td>
+</tr>
+</tbody>
+</table>
+<p>Es la misma idea que las bandas de error de Mario (intervalos empíricos del backtesting), aplicada a un modelo sin serie histórica con la que medir el error.</p>
+<h3 id="tamanos-de-ejemplo">Tamaños de ejemplo<a class="headerlink" href="#tamanos-de-ejemplo" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Potencia TI</th>
+<th><a class="wiki" href="../glosario/#tier" title="Nivel de redundancia del CPD según el Uptime Institute, de I a IV. Más Tier significa más disponibilidad y más coste por MW.">Tier</a></th>
+<th>Refrigeración</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="wiki" href="../glosario/#tamano-de-referencia" title="Tres CPD tipo que rellenan los parámetros de golpe. Edge de 1 MW, empresa de 10 MW y hyperscale de 100 MW.">edge</a></td>
+<td>1 MW</td>
+<td>II</td>
+<td>aire</td>
+<td>60 %</td>
+</tr>
+<tr>
+<td>empresa</td>
+<td>10 MW</td>
+<td>III</td>
+<td>aire</td>
+<td>70 %</td>
+</tr>
+<tr>
+<td>hyperscale</td>
+<td>100 MW</td>
+<td>III</td>
+<td>evaporativa</td>
+<td>80 %</td>
+</tr>
+</tbody>
+</table>
+<h3 id="resultados">Resultados<a class="headerlink" href="#resultados" title="Permanent link">¶</a></h3>
+<p>Medianas de los 8.132 municipios (todos con datos completos), con el precio previsto por Mario (<code>models/costes/resumen.json</code>). El rango bajo-alto son los percentiles 5 y 95 de la simulación (<code>_bajo</code> y <code>_alto</code> en el JSON):</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>CAPEX (P5 – P95)</th>
+<th>OPEX del año 1</th>
+<th>PUE real (mediana)</th>
+<th>Avisos más frecuentes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>edge (1 MW)</td>
+<td>9,0 M€ (8,1 – 10,7)</td>
+<td>1,2 M€</td>
+<td>1,49</td>
+<td>Refuerzo sísmico (131 municipios)</td>
+</tr>
+<tr>
+<td>empresa (10 MW)</td>
+<td>108,6 M€ (97,8 – 129,1)</td>
+<td>13,6 M€</td>
+<td>1,49</td>
+<td>Refuerzo sísmico (131)</td>
+</tr>
+<tr>
+<td>hyperscale (100 MW)</td>
+<td>963,0 M€ (850,6 – 1.148,5)</td>
+<td>131,4 M€</td>
+<td>1,24</td>
+<td>Riesgo hídrico (3.358), subestación de 400 kV lejana (2.310), conexión costosa (1.621)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>La <strong>energía</strong> es la partida dominante del OPEX (97,2 M€ de los 131,4 M€ del hyperscale) y el <strong>edificio</strong> la del CAPEX (916,7 M€ de 963,0 M€).</li>
+<li>El CAPEX varía por municipio sobre todo por la <strong>conexión eléctrica</strong> (empresa: de 93 a 243 M€, con el máximo en Haría, Lanzarote) y por la pendiente y la sismicidad.</li>
+<li>El <strong>escenario de crisis</strong> (2022) sube el OPEX del año 1 alrededor de un 50 % en los tres tamaños (48-50 %).</li>
+<li><strong>Calibración del clima</strong>: el PUE se corrige con los grados-día de refrigeración de Mario. La equivalencia se ajustó con los 8.132 municipios: 77 °C·día por cada °C de temperatura media (r = 0,88) y 334 °C·día a 15 °C, la temperatura de referencia del PUE base.</li>
+</ul>
+<p><strong><a class="wiki" href="../experimentos/costes/#sensibilidad" title="Mover cada supuesto a sus extremos, uno a uno, y medir cuánto cambia el resultado.">Análisis de sensibilidad</a></strong> (<code>sensibilidad_coste_vida_util</code> en <code>models/costes/resumen.json</code>): cada supuesto se lleva a su extremo bajo y alto, uno a uno, y se mide cuánto oscila el coste total en la vida útil. Hyperscale (central: 2.516,9 M€):</p>
+<table>
+<thead>
+<tr>
+<th>Supuesto</th>
+<th>Oscilación del coste de vida útil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Precio eléctrico</strong></td>
+<td><strong>1.756 M€</strong></td>
+</tr>
+<tr>
+<td>Coste por MW</td>
+<td>670 M€</td>
+</tr>
+<tr>
+<td>Mantenimiento (% del CAPEX)</td>
+<td>346 M€</td>
+</tr>
+<tr>
+<td>Peajes y cargos</td>
+<td>174 M€</td>
+</tr>
+<tr>
+<td>Otros (% del CAPEX)</td>
+<td>144 M€</td>
+</tr>
+<tr>
+<td>Personal (FTE por MW)</td>
+<td>49 M€</td>
+</tr>
+</tbody>
+</table>
+<p>El orden es el mismo en edge y empresa. <strong>La entrada más influyente de M2 es el modelo de precio de Mario</strong>: más que el coste de construir. Por eso su previsión (y sus bandas) importa más que afinar los supuestos de coste.</p>
+<p>Comprobación de orden de magnitud: el CAPEX central de un hyperscale de 100 MW debe caer entre 600 y 1.200 M€, el rango que suele citarse para proyectos anunciados en España. <code>python -m cpd costes</code> lo comprueba y devuelve un código de error si no se cumple. Con los supuestos actuales, la mediana (963,0 M€) y el mínimo (900 M€) están dentro del rango; el máximo (1.242 M€, municipio de Frigiliana) lo supera ligeramente.</p>
+<h3 id="limitaciones">Limitaciones<a class="headerlink" href="#limitaciones" title="Permanent link">¶</a></h3>
+<ul>
+<li>La mayoría de supuestos son órdenes de magnitud; solo el coste por MW tiene una referencia externa (Turner &amp; Townsend, para Madrid). Los factores de la tabla de incertidumbre son un juicio razonado, no estimaciones estadísticas: el rango P5-P95 es tan bueno como esos factores.</li>
+<li>Sigue sin haber validación contra costes reales de CPD: no existe una serie pública con la que medir el error del modelo.</li>
+<li>Sin economías de escala: el coste por MW es el mismo para 1 MW que para 100 MW.</li>
+<li>El salto de 10 MW en la conexión es discontinuo: con 9,9 MW se paga la conexión de distribución y con 10 MW, la posición y la línea.</li>
+<li>Los salarios, el agua y los peajes se mantienen constantes (solo el alquiler sube con el IPC) y el agua tiene un único precio nacional, así que el estrés hídrico se refleja en los avisos y en la puntuación, no en el OPEX.</li>
+<li>La fotovoltaica usa unas horas equivalentes únicas para toda España y no vende excedentes.</li>
+<li>El suelo industrial no tiene fuente abierta: se usa el precio del suelo urbano con un factor de 0,5.</li>
+<li>El <strong>ROI</strong> del dashboard usa por defecto un ingreso todo incluido de 220 €/kW/mes por kW de TI vendido (alquiler mayorista de colocation de unos 130 €/kW/mes más la energía repercutida, porque el OPEX del modelo incluye la energía). Es un orden de magnitud: con 140 €/kW/mes, el alquiler sin energía, el CPD no se recuperaría nunca. El usuario lo cambia en la barra lateral.</li>
+</ul>
+<h2 id="413-validacion-con-cpd-reales-clasificador-y-shap-m4">4.13 Validación con CPD reales: clasificador y SHAP (M4)<a class="headerlink" href="#413-validacion-con-cpd-reales-clasificador-y-shap-m4" title="Permanent link">¶</a></h2>
+<p>Complementa la validación por percentiles de 4.9 con un modelo de aprendizaje automático. Código: <code>src/cpd/validacion/</code>; métricas en <code>models/validacion/metricas.json</code> y figuras <code>docs/figuras/13_validacion_*.png</code>; se lanza con <code>python -m cpd validar</code>.</p>
+<p><strong>No es el modelo que da la puntuación ni los costes</strong>: es una validación externa con dos preguntas: (1) ¿permiten los indicadores territoriales distinguir los municipios que ya tienen un CPD de los que no, incluso en una comunidad que el modelo no ha visto?; (2) ¿puntúa más alto la nota 0-100 de la plataforma en los municipios donde ya hay CPD?</p>
+<table>
+<thead>
+<tr>
+<th>Alternativa</th>
+<th>¿Elegida?</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regresión logística</td>
+<td>Sí</td>
+<td>Modelo lineal de referencia, interpretable y estable con pocos positivos</td>
+</tr>
+<tr>
+<td><a class="wiki" href="../experimentos/validacion/#modelos" title="Clasificador que promedia muchos árboles de decisión entrenados con muestras distintas. Es el modelo del parecido al mercado.">Random Forest</a></td>
+<td>Sí</td>
+<td>Captura no linealidades sin escalar; hojas de al menos 5 muestras</td>
+</tr>
+<tr>
+<td>Gradient boosting (HGB)</td>
+<td>Sí</td>
+<td>Alternativa de árboles potenciados</td>
+</tr>
+<tr>
+<td><code>DummyClassifier</code> (prevalencia)</td>
+<td>Sí, como suelo</td>
+<td>Fija el nivel de «no saber nada»</td>
+</tr>
+<tr>
+<td>Redes neuronales</td>
+<td>No</td>
+<td>Con tan pocos positivos sobreajustarían y serían opacas</td>
+</tr>
+<tr>
+<td>Búsqueda de hiperparámetros</td>
+<td>No</td>
+<td>Con pocos positivos elegirlos por validación cruzada sobreajusta; se fijan de antemano</td>
+</tr>
+</tbody>
+</table>
+<p>El modelo de referencia se elige con un criterio fijado de antemano: el <strong>mejor <a class="wiki" href="../glosario/#pr-auc" title="Área bajo la curva de precisión y exhaustividad. Métrica adecuada con pocos positivos; su referencia es la prevalencia.">PR-AUC</a> espacial agrupado</strong> (con la etiqueta ampliada, el Random Forest). Para SHAP se usa el mejor modelo de <strong>árboles</strong> (admite <code>TreeExplainer</code> exacto).</p>
+<p><strong>Etiqueta</strong>: <code>hay_cpd</code>, si el municipio contiene al menos un centro de datos. La lista (<code>src/cpd/etl/centros_datos.py</code>) <strong>une PeeringDB (69) con OpenStreetMap</strong>: los elementos <code>telecom=data_center</code> y <code>building=data_center</code> (98 elementos, consulta Overpass del 03-12-2026, licencia ODbL), descartando los de OSM que están a menos de 500 m de uno de PeeringDB (22). Quedan <strong>145 centros</strong>, de los que 99 se asignan a municipios españoles (los otros 46 están fuera: Portugal, Francia, Andorra). Se amplió porque PeeringDB solo recoge centros de colocación y con 34 positivos las métricas tenían mucha varianza. Cada instalación se asigna al municipio cuyo contorno la contiene y, si cae fuera de todos (costa, límite simplificado), al de centroide más cercano a menos de 10 km; si no, queda sin asignar.</p>
+<p><strong>Variables</strong>: los indicadores numéricos de <code>cpd.territorio</code> (distancias, coberturas, clima, estrés hídrico, sismicidad, relieve, población, renovables, estudios, salario y precio del suelo). Se excluyen, con su motivo registrado en el JSON, las que filtran la etiqueta (<code>n_cpd_existentes</code>, <code>hay_cpd</code>, <code>dist_cpd_km</code>), las coordenadas, las marcas de imputación, las que dependen del CPD hipotético (<code>peso_cpd_red_ccaa_pct</code>) y las salidas de la puntuación.</p>
+<p><strong>Validación</strong>: <code>GroupKFold</code> de 5 particiones agrupando por comunidad autónoma, de modo que ninguna comunidad esté a la vez en entrenamiento y prueba y no se filtren vecinos. Se repite 5 veces con semillas distintas (42 más la repetición) y se compara con una partición aleatoria estratificada, que mide cuánto infla las métricas ignorar la geografía. Todo va dentro de un <code>Pipeline</code> (imputación por mediana, escalado solo en la logística) que se reajusta en cada partición. Métricas: <a class="wiki" href="../glosario/#roc-auc" title="Probabilidad de que un caso positivo reciba más puntuación que uno negativo. 0,5 es el azar y 1 la perfección.">ROC-AUC</a>, <strong>PR-AUC</strong> (la principal; su referencia es la prevalencia y no 0,5) y recall entre los 100 municipios con más probabilidad.</p>
+<p><strong>Sensibilidad</strong>: se repite la <a class="wiki" href="../experimentos/validacion/#espacial" title="Validación cruzada que separa los datos por comunidad autónoma, para medir el modelo en territorios que no ha visto.">validación espacial</a> sin <code>poblacion_50km</code> ni <code>dist_ixp_km</code> (variables que codifican «ser gran ciudad») para ver si el modelo solo aprende que los CPD están en las ciudades.</p>
+<p><strong>Explicabilidad</strong>: SHAP (<code>TreeExplainer</code>) sobre el mejor modelo de árboles reentrenado con todos los municipios, sobre la probabilidad de CPD, comprobando la aditividad.</p>
+<p><strong>Contraste con la puntuación</strong>: la nota 0-100 se usa como si fuera la probabilidad de un clasificador y se mide con las mismas métricas. Es un contraste <strong>optimista</strong>, porque los pesos por defecto se ajustaron mirando estos mismos CPD.</p>
+<h3 id="resultados_1">Resultados<a class="headerlink" href="#resultados_1" title="Permanent link">¶</a></h3>
+<p>Ejecución del 03-12-2026 (<code>models/validacion/metricas.json</code>): 145 centros (PeeringDB y OpenStreetMap), 99 asignados por contorno, en <strong>51 municipios positivos de 8.132</strong> (prevalencia del 0,63 %), repartidos en 14 comunidades (antes, 34 municipios en 9). Los 25 pliegues espaciales tienen positivos (antes, 21 de 25). Medias de 5 repeticiones, métricas agrupadas sobre las predicciones fuera de muestra:</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>ROC-AUC espacial</th>
+<th><strong>PR-AUC espacial</strong></th>
+<th>Recall en el top 100 (espacial)</th>
+<th>ROC-AUC aleatoria</th>
+<th>PR-AUC aleatoria</th>
+<th>Recall top 100 (aleatoria)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Referencia (prevalencia)</td>
+<td>0,31</td>
+<td>0,005</td>
+<td>0,6 %</td>
+<td>0,49</td>
+<td>0,006</td>
+<td>1,2 %</td>
+</tr>
+<tr>
+<td>Regresión logística</td>
+<td>0,90</td>
+<td>0,256</td>
+<td>37 %</td>
+<td>0,96</td>
+<td>0,352</td>
+<td>52 %</td>
+</tr>
+<tr>
+<td><strong>Random Forest (elegido)</strong></td>
+<td>0,95</td>
+<td><strong>0,274</strong></td>
+<td>51 %</td>
+<td>0,97</td>
+<td>0,326</td>
+<td>56 %</td>
+</tr>
+<tr>
+<td>Gradient boosting (HGB)</td>
+<td>0,93</td>
+<td>0,260</td>
+<td>49 %</td>
+<td>0,97</td>
+<td>0,301</td>
+<td>53 %</td>
+</tr>
+</tbody>
+</table>
+<p class="leyenda" id="inf-13-validacion-cv"><span class="leyenda-numero">Figura 55</span> Validación cruzada espacial frente a aleatoria</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/13_validacion_cv.png" data-desc-position="bottom"><img alt="Validación cruzada espacial frente a aleatoria" src="../figuras/13_validacion_cv.png"></a></p>
+<ul>
+<li><strong>Hay señal muy por encima del azar</strong> aun prediciendo comunidades que el modelo no ha visto: un PR-AUC de 0,274 es unas 44 veces la prevalencia (0,0063). Pero la precisión absoluta es baja: entre los 100 municipios más probables, el modelo acierta unos 26 de los 51 con CPD (recall del 51 %); la mitad queda fuera.</li>
+<li><strong>Ignorar la geografía infla las métricas</strong>: la partición aleatoria da un PR-AUC de 0,35 en la logística frente a 0,26 de la espacial.</li>
+<li><strong>Sensibilidad sin «gran ciudad»</strong> (sin población a 50 km ni distancia al IXP): el PR-AUC espacial casi no cambia (Random Forest, 0,282; logística, 0,262; HGB, 0,261). El modelo reconstruye la señal urbana con otras variables (densidad, aeropuerto, suelo industrial), así que aprende sobre todo <strong>dónde está hoy el mercado</strong>.</li>
+<li><strong>SHAP</strong> (Random Forest): las variables que más pesan son la población de hace 10 años (10,8 % de la importancia), la población (10,5 %), el % de suelo industrial (9,0 %), la densidad (8,8 %), la distancia al aeropuerto (8,5 %) y a la salida de autovía (8,0 %; menos distancia, más CPD). Pesan sobre todo las variables de tamaño urbano.</li>
+</ul>
+<p class="leyenda" id="inf-13-validacion-shap"><span class="leyenda-numero">Figura 56</span> SHAP del mejor modelo de árboles</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/13_validacion_shap.png" data-desc-position="bottom"><img alt="SHAP del mejor modelo de árboles" src="../figuras/13_validacion_shap.png"></a></p>
+<p><strong>Contraste con la puntuación 0-100</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+<th>Referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROC-AUC de la puntuación como clasificador</td>
+<td>0,87</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td>Recall en sus 100 primeros municipios</td>
+<td>17,6 %</td>
+<td>1,2 % al azar</td>
+</tr>
+<tr>
+<td>Puntuación media de los municipios con CPD / sin CPD</td>
+<td>63,5 / 46,9</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Spearman entre puntuación y probabilidad del modelo</td>
+<td>0,39</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Municipios en común entre ambos top 100</td>
+<td>27</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ROC-AUC solo entre los 1.293 candidatos</td>
+<td>0,70</td>
+<td>0,5</td>
+</tr>
+</tbody>
+</table>
+<p>Por dimensión (ROC-AUC), las que mejor separan los municipios con CPD son transporte (0,93), suelo (0,89), talento (0,84) y conectividad (0,80); la energía apenas (0,65). <strong>Clima (0,36) y agua (0,45) van al revés o no separan</strong>: los CPD reales están en Madrid y Barcelona, más cálidas y con más estrés hídrico que el norte. No es un error: la puntuación valora lo que conviene a un CPD nuevo (refrigeración y agua más baratas), mientras que el mercado actual se ha instalado cerca de los clientes. Es la diferencia entre <strong>idoneidad del sitio</strong> y <strong>ubicación del mercado</strong>, y conviene explicarla en la defensa.</p>
+<p><strong>Lectura honesta.</strong> Con más CPD y más variados, el modelo de aprendizaje automático <strong>mantiene la señal</strong>, pero la puntuación encaja <strong>peor</strong> que con los 69 de PeeringDB: ROC-AUC de 0,90 a 0,87 y recall del top 100 del 27 % al 18 %. Era esperable: los pesos de la puntuación se revisaron con esos 69 centros de colocación, mientras que los CPD corporativos y públicos que añade OpenStreetMap se reparten de otra forma. Por eso esta es <strong>la validación menos circular de las dos</strong>: la etiqueta ya no es la misma con la que se eligieron los pesos.</p>
+<p class="leyenda" id="inf-13-validacion-contraste"><span class="leyenda-numero">Figura 57</span> Contraste con la puntuación</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../figuras/13_validacion_contraste.png" data-desc-position="bottom"><img alt="Contraste con la puntuación" src="../figuras/13_validacion_contraste.png"></a></p>
+<p><strong>En el dashboard (decisión I17).</strong> La probabilidad fuera de muestra del Random Forest con la partición espacial (cada municipio la recibe de un modelo que no ha visto su comunidad) se guarda en <code>models/validacion/probabilidad_municipios.csv</code> y se muestra como <strong><a class="wiki" href="../objetivos/modelos/#mercado" title="Percentil, de 0 a 100, de la probabilidad que da el clasificador de que el municipio tenga un CPD. Dice dónde está hoy el mercado, no dónde conviene construir.">parecido al mercado</a></strong>: su percentil entre los 8.132 municipios. El 90 % de los municipios con CPD está por encima de 90 (mediana 98,9) y el resto, en torno a 50. La ficha lo cruza con la nota: con nota de 7 o más y parecido de 90 o más, «zona consolidada»; con buena nota y parecido menor, «posible oportunidad». Entre los 1.293 candidatos hay 273 del primer grupo y 119 del segundo (por ejemplo Guadarrama, nota 8,0 y parecido 73). La nota (calificación 1-10) no entra en el clasificador: sería una fuga y el contraste dejaría de ser independiente.</p>
+<h3 id="limitaciones_1">Limitaciones<a class="headerlink" href="#limitaciones_1" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Pocos positivos</strong> (51 municipios): todas las métricas tienen mucha varianza y un solo municipio mueve el recall varios puntos. No hay conjunto de prueba aparte.</li>
+<li><strong>Etiqueta incompleta y heterogénea</strong>: PeeringDB es voluntario y OpenStreetMap lo editan colaboradores, así que ambos infrarrepresentan los CPD reales (parte de los «falsos positivos» pueden ser CPD sin registrar) y la calidad de las coordenadas varía. Tampoco distinguen tamaño: un armario y un campus cuentan igual.</li>
+<li><strong>Sesgo urbano</strong>: los positivos se concentran en pocas áreas metropolitanas; el modelo aprende la geografía del mercado actual, no la idoneidad del sitio.</li>
+<li>Las variables por comunidad no varían dentro de ella y sirven en parte para identificarla; con la partición por comunidad no pueden memorizarse, pero tampoco aportan información municipal.</li>
+<li><strong>Correlación no es causalidad</strong>: que el modelo asocie cercanía a un aeropuerto con «hay CPD» no demuestra que el aeropuerto atraiga CPD.</li>
+</ul>
+<h2 id="414-comparacion-con-la-estructura-de-los-modelos-de-mario">4.14 Comparación con la estructura de los modelos de Mario<a class="headerlink" href="#414-comparacion-con-la-estructura-de-los-modelos-de-mario" title="Permanent link">¶</a></h2>
+<p>Los modelos de previsión de Mario (consumo, punta y precio) son el estándar de rigor del proyecto. Esta sección los compara con los modelos de Arnau (M2, M4 y la puntuación) para decidir qué merecía imitarse.</p>
+<h3 id="fortalezas-y-debilidades-de-los-modelos-de-mario">Fortalezas y debilidades de los modelos de Mario<a class="headerlink" href="#fortalezas-y-debilidades-de-los-modelos-de-mario" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fortalezas</th>
+<th>Debilidades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marco común (<code>ConfiguracionEntrenamiento</code> y <code>entrenar_y_guardar</code>), igual para consumo, punta y precio</td>
+<td>El precio a 24 meses no mejora al ingenuo anual en MAE</td>
+</tr>
+<tr>
+<td>Backtesting con origen móvil y siempre contra modelos ingenuos (MASE)</td>
+<td>Solo 3 cortes mensuales (72 puntos) para el largo plazo</td>
+</tr>
+<tr>
+<td>Intervalos empíricos a partir de los errores del backtesting (<code>bandas_de_error</code>)</td>
+<td>Bandas a 10 años extrapoladas de errores a 24 meses</td>
+</tr>
+<tr>
+<td>Comparación con una referencia externa (la previsión de REE)</td>
+<td>Pesos de la puntuación revisados con los mismos 69 CPD que la validan</td>
+</tr>
+<tr>
+<td>Resultados versionados (<code>metricas.json</code> y previsiones en CSV)</td>
+<td>Normalización relativa (origen del fallo del agua)</td>
+</tr>
+<tr>
+<td>Mucho volumen de datos: 5.800 días de demanda desde 2011 y 113.000 horas de precio</td>
+<td>Sin variables exógenas de gas ni CO₂</td>
+</tr>
+</tbody>
+</table>
+<h3 id="los-modelos-de-arnau-antes-de-la-revision">Los modelos de Arnau antes de la revisión<a class="headerlink" href="#los-modelos-de-arnau-antes-de-la-revision" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>M2</strong>: sin validación externa y con un rango que combinaba todos los extremos a la vez.</li>
+<li><strong>M4</strong>: solo 34 municipios positivos.</li>
+<li><strong>Puntuación</strong>: los pesos internos de las variables se eligieron a criterio, sin medir su efecto, y el agua se saturaba.</li>
+</ul>
+<h3 id="que-se-ha-imitado-y-mejorado">Qué se ha imitado y mejorado<a class="headerlink" href="#que-se-ha-imitado-y-mejorado" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Práctica de Mario</th>
+<th>Adaptación</th>
+<th>Sección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intervalos de error (bandas)</td>
+<td>Intervalos de probabilidad en M2 por Monte Carlo (P5-P95 de 200 simulaciones)</td>
+<td>4.12</td>
+</tr>
+<tr>
+<td>Referencia externa (REE)</td>
+<td>Referencia externa para M2: Turner &amp; Townsend, 10,0 US$/W en Madrid</td>
+<td>4.12</td>
+</tr>
+<tr>
+<td>Mucho volumen de datos</td>
+<td>Más datos en M4: OpenStreetMap, de 34 a 51 positivos (+50 %)</td>
+<td>4.13</td>
+</tr>
+<tr>
+<td>Medir en lugar de suponer</td>
+<td>Análisis de sensibilidad: tornado en M2 y estabilidad del ranking ante los pesos</td>
+<td>4.9 y 4.12</td>
+</tr>
+<tr>
+<td>Normalización relativa como debilidad</td>
+<td>Escala absoluta opcional en la puntuación para variables con significado físico (agua)</td>
+<td>4.11</td>
+</tr>
+</tbody>
+</table>
+<h3 id="que-no-se-ha-imitado-y-por-que">Qué no se ha imitado y por qué<a class="headerlink" href="#que-no-se-ha-imitado-y-por-que" title="Permanent link">¶</a></h3>
+<p>El <strong>backtesting temporal</strong> no aplica a M2, porque no hay una serie de costes reales de CPD con la que comparar, ni a M4, que es un corte transversal (un municipio, una etiqueta) y no una serie. El equivalente en M4 es la validación cruzada espacial por comunidad autónoma (sección 4.13), que cumple el mismo papel: medir el modelo con datos que no ha visto.</p>
+<h2 id="415-fiabilidad-de-la-nota-municipal">4.15 Fiabilidad de la nota municipal<a class="headerlink" href="#415-fiabilidad-de-la-nota-municipal" title="Permanent link">¶</a></h2>
+<p>Auditoría del 03-12-2026 de la puntuación 0-100 de <code>cpd.viabilidad</code>. Código de la validación: <code>src/cpd/fiabilidad.py</code>; cifras en <code>models/viabilidad/resumen.json</code> (<code>validacion_por_municipio</code>); se lanza con <code>python -m cpd puntuar</code>.</p>
+<h3 id="validacion-por-municipio-con-referencia-ingenua">Validación por municipio con referencia ingenua<a class="headerlink" href="#validacion-por-municipio-con-referencia-ingenua" title="Permanent link">¶</a></h3>
+<p>Entre los 1.293 candidatos y contando cada municipio una vez, se mide el <strong>ROC-AUC</strong> de la nota: la probabilidad de que un municipio con CPD puntúe más que uno sin él (0,5 = azar). El intervalo del 95 % sale de 1.000 réplicas bootstrap estratificadas (semilla 42). Se compara con una <strong>referencia ingenua</strong>: ordenar los municipios solo por su población.</p>
+<table>
+<thead>
+<tr>
+<th>Conjunto de CPD</th>
+<th>Municipios con CPD</th>
+<th>AUC de la nota</th>
+<th>AUC solo con la población</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grandes operadores</strong> de colocation e hiperescala (principal)</td>
+<td>15</td>
+<td><strong>0,90</strong> [0,81-0,96]</td>
+<td>0,89 [0,81-0,96]</td>
+</tr>
+<tr>
+<td>Todos (PeeringDB y OpenStreetMap)</td>
+<td>49</td>
+<td>0,70 [0,63-0,78]</td>
+<td>0,88 [0,81-0,93]</td>
+</tr>
+<tr>
+<td>Solo OpenStreetMap, <strong>no usados para ajustar</strong></td>
+<td>16</td>
+<td>0,60 [0,45-0,73]</td>
+<td>0,78 [0,63-0,89]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Conjunto principal</strong>: los grandes operadores (Equinix, Digital Realty, Data4, NTT, Microsoft, Amazon…, lista en <code>OPERADORES_GRANDES</code>) son los comparables a un CPD grande como el que evalúa la plataforma. La nota los separa muy bien, pero <strong>igual que la población</strong>.</li>
+<li><strong>Muestra no vista</strong>: los CPD que solo están en OpenStreetMap no se usaron para revisar los pesos (los municipios de PeeringDB se quitan también de los negativos). Ahí la nota <strong>no se distingue del azar</strong> (el intervalo incluye 0,5). Muchos son CPD de gobiernos y bancos, que se ubican donde está la organización y no por idoneidad del sitio. <strong>Esta muestra no debe usarse para reajustar los pesos</strong>: es la única independiente.</li>
+<li>Comparando municipios de tamaño parecido (cuartiles de población) la nota sigue separando (AUC 0,65-0,69), y en una regresión logística aporta información más allá de la población (p = 0,007). La nota no es solo «ciudad grande», pero tampoco predice mejor que ella dónde está hoy el mercado.</li>
+</ul>
+<h3 id="robustez-interna">Robustez interna<a class="headerlink" href="#robustez-interna" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normalización min-max p2-p98 frente a rangos percentiles</td>
+<td>Spearman 0,98; 41 de los 50 primeros coinciden</td>
+</tr>
+<tr>
+<td>Variables sin dato (nota neutra 50) frente a 0 o 100</td>
+<td>55 candidatos afectados (casi todos por <code>riesgo_sequia</code>), ninguno del top 50; cambio máximo 6,3 puntos</td>
+</tr>
+<tr>
+<td>Pesos sorteados (Dirichlet) con concentración 40 / 10 / 3</td>
+<td>8 / 7 / 1 de los 10 primeros siguen arriba; amplitud p05-p95 del puesto en el top 50: 43 / 134 / 372 puestos</td>
+</tr>
+<tr>
+<td>Compensación entre dimensiones</td>
+<td>Ningún municipio del top 50 tiene una dimensión por debajo de 25</td>
+</tr>
+<tr>
+<td>Potencia del CPD (5, 50 y 300 MW)</td>
+<td>Antes, ranking idéntico; con la escala absoluta del peso en la red (decisión I09), hasta 2 puntos de cambio y el mismo top 10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="limitaciones-que-siguen-abiertas">Limitaciones que siguen abiertas<a class="headerlink" href="#limitaciones-que-siguen-abiertas" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Resolución</strong>: entre el puesto 10 y el 50 hay solo 3,8 puntos. Por eso el dashboard muestra la <strong><a class="wiki" href="../objetivos/modelos/#nota" title="Calificación de 1 a 10 de cada municipio para el CPD configurado. Media ponderada de siete dimensiones puntuadas entre los candidatos.">nota de 1 a 10</a> en medios puntos</strong> (<code>viabilidad.calificacion</code>: 1 + 9 · puntuación / 100, redondeada a 0,5) y, junto al puesto, mostró su <strong>rango p05-p95</strong> si cambian los pesos (decisión I11) hasta que la decisión I22 fijó los pesos. La puntuación 0-100 se conserva para los cálculos y la validación.</li>
+<li><strong>Variables por comunidad</strong>: el 23 % del peso está en variables casi constantes dentro de cada comunidad (distancia al IXP, renovables, estudios superiores, peso en la red). La comunidad explica el 61 % de la variación de la nota.</li>
+<li><strong>Escala relativa</strong>: la nota compara candidatos entre sí, así que cambia con los filtros. Sevilla saca 51,6 por defecto y 41,7 si se exige un millón de habitantes a 50 km.</li>
+<li><strong>Variables que faltan</strong>: la capacidad de acceso a la red eléctrica por nudo, el principal cuello de botella real, y el precio del suelo municipal.</li>
+<li><strong>Clima y agua</strong> están correlacionadas (Spearman 0,63): en parte cuentan dos veces lo mismo.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie">
+        
+          
+          <a href="../03_almacenamiento/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Almacenamiento">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Almacenamiento
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05_visualizacion/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Visualización">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Visualización
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Proyecto 3 · Máster de FP en Inteligencia Artificial y Big Data (Stucom) · 2026
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.instant", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.view"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
