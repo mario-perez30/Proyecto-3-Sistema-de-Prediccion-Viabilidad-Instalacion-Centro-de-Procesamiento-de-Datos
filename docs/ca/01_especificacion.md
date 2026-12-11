@@ -45,7 +45,7 @@ El projecte es divideix en mòduls amb responsable propi que s'integren en un ú
 | **Xarxa elèctrica, relleu, sismicitat i aigua** | Hi ha subestació a prop? Terreny pla i sense risc sísmic? Existeix risc hídric? | Arnau Higueras |
 | **Costos CAPEX i OPEX** | Quant costa construir i operar un CPD a cada municipi? | Arnau Higueras |
 | **Validació amb CPD reals** | Expliquen els indicadors on és el mercat? | Arnau Higueras |
-| Sòl disponible i demografia | Quines zones tenen menys risc ambiental i més personal? | Pendent d'assignar |
+| Sòl, riscos i demografia | Quines zones tenen menys risc ambiental i més personal? | Arnau Higueras |
 | Puntuació, simulador i dashboard | Quins municipis són els més adequats? Quin serà el retorn de la inversió? | Comú |
 
 ## 1.5 Requisits funcionals
@@ -80,10 +80,14 @@ El projecte es divideix en mòduls amb responsable propi que s'integren en un ú
 | RF-28 | Mesurar per municipi la cobertura de fibra i la distància al punt neutre més proper | Alta | Fet |
 | RF-29 | Mesurar la distància a subestacions de 220 i 400 kV i a ports, el sòl industrial, el relleu, la sismicitat i l'estrès hídric de cada municipi | Alta | Fet |
 | RF-30 | Calcular el CAPEX i l'OPEX d'un CPD a cada municipi, amb rang baix-central-alt i avisos d'encaix | Alta | Fet |
-| RF-31 | Validar amb un classificador de ML (validació espacial i SHAP) si els indicadors expliquen on hi ha CPD | Mitjana | Fet (execució amb el clima pendent) |
+| RF-31 | Validar amb un classificador de ML (validació espacial i SHAP) si els indicadors expliquen on hi ha CPD | Mitjana | Fet (amb el clima; la seva probabilitat es mostra com a «semblança al mercat», decisió I17) |
 | RF-32 | Mapa de municipis clicable amb fitxa de puntuació i costos | Alta | Fet |
-| RF-16 | Dashboard interactiu amb simulador d'escenaris | Alta | Pendent (integració) |
-| RF-17 | Estimació del retorn de la inversió | Mitjana | Pendent (integració) |
+| RF-16 | Dashboard interactiu amb simulador d'escenaris | Alta | Fet (pàgina única amb mapa, fitxa, rànquing i simulador) |
+| RF-17 | Estimació del retorn de la inversió | Mitjana | Fet (ROI i anys de recuperació a la fitxa, decisió I16) |
+| RF-33 | Requisits del CPD (renovable mínima, latència màxima i WUE màxim) que exclouen municipis, amb avís si no en queda cap | Mitjana | Fet (decisió I20) |
+| RF-34 | Interfície en castellà, anglès i català | Baixa | Fet (decisió I14) |
+| RF-35 | Dashboard utilitzable després de clonar, sense claus ni descàrregues | Alta | Fet (decisió I29) |
+| RF-36 | Web de documentació amb manual d'ús, enllaços entre termes i pàgina del vídeo | Alta | Fet (decisió I31) |
 
 ## 1.6 Requisits no funcionals
 
@@ -155,4 +159,8 @@ El projecte es divideix en mòduls amb responsable propi que s'integren en un ú
 | Sèries temporals | statsmodels | Holt-Winters i SARIMAX amb intervals de confiança |
 | Calendari | holidays | Festius nacionals d'Espanya |
 | Visualització | matplotlib, Plotly, Streamlit | Informes i dashboard |
+| Geodades | GeoPandas, Shapely, rasterio | Contorns municipals, distàncies i pendent |
+| Explicabilitat | SHAP | Contribució de cada variable al classificador de validació |
+| Mapa | pydeck (deck.gl) | 8.132 polígons amb WebGL i selecció per clic |
 | Qualitat | pytest, ruff, GitHub Actions | Tests, estil i CI |
+| Documentació | MkDocs Material | Web de documentació amb cercador, versionada amb el codi |

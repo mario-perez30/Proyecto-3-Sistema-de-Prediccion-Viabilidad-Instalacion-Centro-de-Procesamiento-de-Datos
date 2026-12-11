@@ -67,7 +67,16 @@ python -m cpd validar          # validación con CPD reales
 pytest -m "not red"            # tests sin conexión
 ```
 
-El manual completo de instalación y uso está en [`docs/`](docs/), también en inglés ([`docs/en/`](docs/en/)) y en catalán ([`docs/ca/`](docs/ca/)).
+## Documentación
+
+La documentación de entrega es una **web** (MkDocs Material) con el planteamiento, los objetivos y las tecnologías, los experimentos, las conclusiones, el **manual de uso** completo y el vídeo. Se publica en GitHub Pages: <https://mario-perez30.github.io/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos/>. Para verla en local:
+
+```bash
+pip install -e ".[docs]"
+mkdocs serve                   # abre http://127.0.0.1:8000
+```
+
+Las páginas están en [`docs/`](docs/); los informes también en inglés ([`docs/en/`](docs/en/)) y en catalán ([`docs/ca/`](docs/ca/)).
 
 ## Estructura
 
@@ -77,7 +86,7 @@ El manual completo de instalación y uso está en [`docs/`](docs/), también en 
 ├── data/             Data Lake y Data Warehouse (no se versionan los datos generados)
 │   └── FUENTES.md    Catálogo de fuentes de datos
 ├── models/           Modelos entrenados y métricas
-├── docs/             Documentación de entrega (en/ y ca/: traducciones)
+├── docs/             Web de documentación (mkdocs.yml) e informes (en/ y ca/: traducciones)
 └── .github/          CI y plantillas de PR e issues
 ```
 

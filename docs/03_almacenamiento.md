@@ -19,7 +19,7 @@ El almacenamiento sigue una arquitectura de **Data Lake + Data Warehouse**:
 | Data Warehouse | `data/warehouse/cpd.duckdb` | DuckDB | Modelo en estrella para análisis, modelos y dashboard. | `cpd.warehouse.construir()` |
 | Modelos | `models/<objetivo>/` | joblib, JSON, CSV | Modelos entrenados, métricas y previsiones. | `cpd.models.*` |
 
-Las zonas generadas no se suben al repositorio (`.gitignore`): se regeneran con los comandos del [manual de instalación](07_manual_instalacion.md). Así el repositorio es ligero y siempre reproducible.
+La zona bruta y el almacén no se suben al repositorio (`.gitignore`): se regeneran con los comandos del [manual de uso](manual/datos.md). La zona refinada sí se sube (unos 14 MB de datos públicos), para que el dashboard funcione nada más clonar (decisión I29). Así el repositorio es ligero y siempre reproducible.
 
 ## 3.2 Por qué estas tecnologías
 
@@ -123,6 +123,7 @@ consultar("""
 
 Los ETL de `cpd.etl` (conectividad, infraestructura, relieve, sismicidad, agua, renovables y socioeconomía) escriben una tabla Parquet por fuente en `data/processed/`, con la misma clave `codigo_ine` que `municipios.parquet` y una fila por cada uno de sus 8.132 municipios (sin fila, el dato es nulo y, si se imputa, hay una columna `<x>_imputado`). Los datos por comunidad (`codigo_ccaa`) y provincia (`cpro`) tienen su propia tabla.
 
+<!-- diagrama: inf-flujo-indicadores | De los ficheros brutos a la tabla de indicadores -->
 ```mermaid
 flowchart LR
     A[data/raw] --> B[cpd.etl.*]

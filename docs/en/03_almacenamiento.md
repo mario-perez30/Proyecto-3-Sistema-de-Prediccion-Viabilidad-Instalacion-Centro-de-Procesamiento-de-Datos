@@ -19,7 +19,7 @@ Storage follows a **Data Lake + Data Warehouse** architecture:
 | Data Warehouse | `data/warehouse/cpd.duckdb` | DuckDB | Star schema for analysis, models and the dashboard. | `cpd.warehouse.construir()` |
 | Models | `models/<objetivo>/` | joblib, JSON, CSV | Trained models, metrics and forecasts. | `cpd.models.*` |
 
-The generated zones are not uploaded to the repository (`.gitignore`): they are regenerated with the commands in the [installation manual](07_manual_instalacion.md). This keeps the repository light and always reproducible.
+The raw zone and the warehouse are not uploaded to the repository (`.gitignore`): they are regenerated with the commands in the [installation manual](07_manual_instalacion.md) or the user manual on the documentation website. The refined zone is uploaded (about 14 MB of public data) so that the dashboard works right after cloning (decision I29). This keeps the repository light and always reproducible.
 
 ## 3.2 Why these technologies
 

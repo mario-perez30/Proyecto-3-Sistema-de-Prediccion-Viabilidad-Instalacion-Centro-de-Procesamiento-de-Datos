@@ -19,7 +19,7 @@ L'emmagatzematge segueix una arquitectura de **Data Lake + Data Warehouse**:
 | Data Warehouse | `data/warehouse/cpd.duckdb` | DuckDB | Model en estrella per a anàlisi, models i dashboard. | `cpd.warehouse.construir()` |
 | Models | `models/<objetivo>/` | joblib, JSON, CSV | Models entrenats, mètriques i previsions. | `cpd.models.*` |
 
-Les zones generades no es pugen al repositori (`.gitignore`): es regeneren amb les ordres del [manual d'instal·lació](07_manual_instalacion.md). Així el repositori és lleuger i sempre reproduïble.
+La zona bruta i el magatzem no es pugen al repositori (`.gitignore`): es regeneren amb les ordres del [manual d'instal·lació](07_manual_instalacion.md) o del manual d'ús de la web de documentació. La zona refinada sí que es puja (uns 14 MB de dades públiques), perquè el dashboard funcioni tot just clonar (decisió I29). Així el repositori és lleuger i sempre reproduïble.
 
 ## 3.2 Per què aquestes tecnologies
 

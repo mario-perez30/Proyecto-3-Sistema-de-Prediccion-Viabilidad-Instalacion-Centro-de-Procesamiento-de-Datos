@@ -96,7 +96,7 @@ Result (`data/processed/conectividad_municipios.parquet`, 8,132 rows, no nulls):
 
 The other connectivity sources that Arnau downloaded (CNMC speed test, Ookla, TeleGeography, CNMC provincial series) are left out of the integration: they do not enter the score and their download is not part of `python -m cpd descargar` (see section 9.7).
 
-## 2.5 Pending sources (remaining modules)
+## 2.5 Missing sources
 
 | Area | Planned source | Variables in the brief |
 |---|---|---|

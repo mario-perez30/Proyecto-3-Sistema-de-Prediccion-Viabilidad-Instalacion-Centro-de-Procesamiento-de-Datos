@@ -83,7 +83,7 @@ Los servidores públicos de Overpass se saturan a menudo. El ETL reintenta con e
 
 ## 2.4 Conectividad (módulo de Arnau Higueras)
 
-El catálogo completo, con URL y licencia de cada fuente, está en [`data/FUENTES.md`](../data/FUENTES.md). Código: `src/cpd/etl/conectividad.py`.
+El catálogo completo, con URL y licencia de cada fuente, está en [`data/FUENTES.md`](https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Instalacion-Centro-de-Procesamiento-de-Datos/blob/main/data/FUENTES.md). Código: `src/cpd/etl/conectividad.py`.
 
 | Fuente | Contenido | Uso | Licencia |
 |---|---|---|---|
@@ -96,7 +96,7 @@ Resultado (`data/processed/conectividad_municipios.parquet`, 8.132 filas, sin nu
 
 Las demás fuentes de conectividad que descargó Arnau (test de velocidad de la CNMC, Ookla, TeleGeography, series provinciales de la CNMC) quedan fuera de la integración: no entran en la puntuación y su descarga no forma parte de `python -m cpd descargar` (ver la sección 9.7).
 
-## 2.5 Fuentes pendientes (resto de módulos)
+## 2.5 Fuentes que faltan
 
 | Área | Fuente prevista | Variables del enunciado |
 |---|---|---|

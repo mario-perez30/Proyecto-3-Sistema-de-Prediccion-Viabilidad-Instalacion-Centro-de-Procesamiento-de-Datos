@@ -44,7 +44,7 @@ El dashboard (`streamlit run app.py`) usa **Plotly**, que és interactiu: zoom, 
 | Visualització | Tipus | Pregunta que respon | Decisió de disseny |
 |---|---|---|---|
 | Mapa de viabilitat (secció 01 · Explora el mapa) | Mapa coroplètic dels 8.132 municipis (pydeck) | On són els millors municipis? | Cada municipi es pinta amb l'escala de color de la secció 5.5 (vermell → verd, o *viridis* en mode daltònic) amb la seva frontera; amb l'interruptor «Mostra CPD reals», els CPD existents apareixen com a punts rosa (#f472b6) amb vora blanca per contrastar amb el mercat real; els exclosos, en gris |
-| Taula del rànquing | Taula amb barres de progrés per dimensió | Per què un municipi puntua alt o baix? Quant canviaria el seu lloc amb altres pesos? | Cada nota de 0 a 100 es veu com una barra, així es comparen dimensions d'un cop d'ull; punt fort i punt feble en text |
+| Taula del rànquing | Taula amb la nota de cada dimensió | Per què un municipi puntua alt o baix? | Els 150 millors amb la nota de 1 a 10 i les set notes de 0 a 100 en columnes estretes, per comparar dimensions d'un cop d'ull i que càpiga d'ample (decisió I25); el rang de llocs si canvien els pesos es va treure amb la decisió I22 |
 | Indicadors del simulador | Targetes (KPI) | Quant consumirà i costarà el CPD? Quant pesa a la xarxa? | El valor central en gran i el rang amb el preu baix i alt a l'etiqueta, perquè la incertesa estigui sempre a la vista |
 | Demanda nacional a 10 anys (simulador) | Línia amb banda del 90 % i línia puntejada rosa amb el CPD sumat | Com evolucionarà la demanda i quant pesa el CPD en aquesta? | La banda es dibuixa sempre; el pes del CPD es dona també en text perquè, en un CPD de 50 MW (0,2 % de la demanda), les dues línies gairebé es toquen (decisió I16) |
 | Nota per dimensió | Barres horitzontals 0-100 | En què falla el municipi triat? | Escala fixa de 0 a 100 perquè dos municipis siguin comparables |
@@ -58,7 +58,7 @@ La secció «01 · Explora el mapa» incorpora tres visualitzacions del mòdul d
 
 | Visualització | Tipus | Pregunta que respon | Decisió de disseny |
 |---|---|---|---|
-| Mapa de municipis | Mapa coroplètic (polígons amb frontera) | On és cada municipi i quina nota té? | Escala de color de menys a més viable amb llegenda; els exclosos pels filtres, en gris. S'acoloreix per la puntuació global o per la nota d'una dimensió, i hi ha tres vistes (Península i Balears, Canàries i Espanya sencera). El GeoJSON se simplifica (300 m) perquè carregui en pocs segons |
+| Mapa de municipis | Mapa coroplètic (polígons amb frontera) | On és cada municipi i quina nota té? | Escala de color de menys a més viable amb llegenda; els exclosos pels filtres, en gris. S'acoloreix per la nota global o per la nota d'una dimensió. Una sola vista d'Espanya amb les Canàries en un requadre a baix a l'esquerra, zoom mínim i límits (decisió I24). El GeoJSON se simplifica (300 m) perquè carregui en pocs segons |
 | Radar de dimensions | Gràfic de radar | En què és bo o dolent el municipi triat? | Set eixos amb escala fixa 0-100 per comparar municipis; una sola forma per municipi |
 | Desglossament de CAPEX i OPEX | Barres per partida | On se'n va els diners? | Les partides s'ordenen per mida i l'import va en M€ |
 | OPEX any a any | Línia amb banda | Com evoluciona el cost d'operar i amb quina incertesa? | La banda és el rang entre el preu elèctric inferior i superior de la previsió de Mario: la incertesa del preu és la que domina l'OPEX |

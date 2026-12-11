@@ -50,3 +50,6 @@ models/**/*.joblib
 # Documento de entrega generado (se construye desde docs/ con scripts/generar_docx.py)
 docs/entrega/*.docx
 ~$*.docx
+
+# Web de documentación compilada (mkdocs build)
+site/

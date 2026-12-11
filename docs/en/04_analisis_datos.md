@@ -358,7 +358,7 @@ Other municipalities: Colmenar Viejo 8th, Guadarrama 12th, Barcelona 35th, Alcob
 
 #### Stability of the ranking under the weights
 
-The weights between dimensions are a choice, not a truth, so we measure how much the ranking moves if they change. `src/cpd/estabilidad.py` draws **500 weight combinations** around the official ones (Dirichlet distribution with concentration 40: a weight of 20% varies by about ±6 points in one standard deviation) and recomputes the rank of each candidate. Outputs: `models/viabilidad/estabilidad_ranking.csv` (5th, 50th and 95th percentiles of the rank, probability of top 10 and of top 50) and the `estabilidad_ranking` key of `resumen.json`. In the dashboard, the Ranking table adds **"Positions if the weights change"** (P5-P95) and **"Top-10 prob."**.
+The weights between dimensions are a choice, not a truth, so we measure how much the ranking moves if they change. `src/cpd/estabilidad.py` draws **500 weight combinations** around the official ones (Dirichlet distribution with concentration 40: a weight of 20% varies by about ±6 points in one standard deviation) and recomputes the rank of each candidate. Outputs: `models/viabilidad/estabilidad_ranking.csv` (5th, 50th and 95th percentiles of the rank, probability of top 10 and of top 50) and the `estabilidad_ranking` key of `resumen.json`. The dashboard showed these two columns (**"Positions if the weights change"**, P5-P95, and **"Top-10 prob."**) until decision I22 fixed the weights; the analysis remains here and in the command line.
 
 - **8 of the top 10** stay in the top 10 in more than half of the combinations; the average top 10 probability of the 10 official ones is 77.7%.
 - **Tres Cantos** is the most robust: top 10 in 99% of the combinations (rank between 1 and 3 at P5-P95).
@@ -741,7 +741,7 @@ Among the 1,293 candidates and counting each municipality once, the **ROC-AUC** 
 
 ### Limitations that remain open
 
-- **Resolution**: between rank 10 and rank 50 there are only 3.8 points. This is why the dashboard shows the **score from 1 to 10 in half points** (`viabilidad.calificacion`: 1 + 9 · score / 100, rounded to 0.5) and, next to the rank, its **p05-p95 range** if the weights change (decision I11). The 0-100 score is kept for the calculations and the validation.
+- **Resolution**: between rank 10 and rank 50 there are only 3.8 points. This is why the dashboard shows the **score from 1 to 10 in half points** (`viabilidad.calificacion`: 1 + 9 · score / 100, rounded to 0.5) and, next to the rank, showed its **p05-p95 range** if the weights change (decision I11) until decision I22 fixed the weights. The 0-100 score is kept for the calculations and the validation.
 - **Variables by community**: 23% of the weight is on variables that are almost constant within each community (distance to the IXP, renewables, higher education, weight on the grid). The community explains 61% of the variation of the score.
 - **Relative scale**: the score compares candidates with each other, so it changes with the filters. Sevilla gets 51.6 by default and 41.7 if a million inhabitants within 50 km are required.
 - **Missing variables**: the grid access capacity by node, the main real bottleneck, and the municipal land price.

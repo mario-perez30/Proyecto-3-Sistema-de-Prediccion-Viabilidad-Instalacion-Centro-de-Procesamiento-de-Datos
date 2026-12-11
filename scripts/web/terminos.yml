@@ -1,0 +1,294 @@
+# Términos resaltados de la web (enlaces tipo Wikipedia) y glosario.
+#
+# Cada término se enlaza la primera vez que aparece en cada página. Campos:
+#   termino:     nombre en el glosario
+#   variantes:   formas en que aparece en el texto (por defecto, el término); las largas ganan
+#   destino:     página dentro de docs/, con ancla opcional
+#   definicion:  una o dos frases; sin comillas dobles, barras verticales, paréntesis ni corchetes
+#   mayusculas:  true para distinguir mayúsculas (siglas)
+
+# ---------------------------------------------------------------- conceptos del CPD
+- termino: CPD
+  variantes: [CPD, centro de procesamiento de datos, centros de procesamiento de datos]
+  destino: glosario.md#cpd
+  definicion: Centro de procesamiento de datos o data center. Edificio con los servidores, la refrigeración y la conexión eléctrica y de red que necesitan.
+  mayusculas: true
+
+- termino: PUE
+  variantes: [PUE, Power Usage Effectiveness]
+  destino: glosario.md#pue
+  definicion: Energía total del CPD dividida entre la energía de los equipos informáticos. Un PUE de 1,5 significa que por cada kWh de TI se gasta medio más en refrigeración y pérdidas.
+  mayusculas: true
+
+- termino: WUE
+  variantes: [WUE, Water Usage Effectiveness]
+  destino: glosario.md#wue
+  definicion: Litros de agua por kWh de energía de los equipos TI. Depende del tipo de refrigeración y del calor del lugar; con aire o inmersión es casi 0.
+  mayusculas: true
+
+- termino: Tier
+  variantes: [nivel Tier, Tier]
+  destino: glosario.md#tier
+  definicion: Nivel de redundancia del CPD según el Uptime Institute, de I a IV. Más Tier significa más disponibilidad y más coste por MW.
+
+- termino: Potencia TI
+  variantes: [potencia TI]
+  destino: glosario.md#potencia-ti
+  definicion: Potencia eléctrica de los equipos informáticos del CPD, en MW. Es la entrada principal del simulador.
+
+- termino: Tamaño de referencia
+  variantes: [tamaño de referencia, hyperscale, edge]
+  destino: glosario.md#tamano-de-referencia
+  definicion: Tres CPD tipo que rellenan los parámetros de golpe. Edge de 1 MW, empresa de 10 MW y hyperscale de 100 MW.
+  mayusculas: true
+
+- termino: CAPEX
+  destino: objetivos/modelos.md#costes
+  definicion: Inversión inicial para construir el CPD. Edificio, conexión eléctrica, suelo y, si se piden, equipos y fotovoltaica.
+  mayusculas: true
+
+- termino: OPEX
+  destino: objetivos/modelos.md#costes
+  definicion: Coste anual de operar el CPD. Energía, agua, personal, mantenimiento, seguros y alquiler del suelo si se alquila.
+  mayusculas: true
+
+- termino: ROI
+  variantes: [ROI, retorno de la inversión]
+  destino: glosario.md#roi
+  definicion: Retorno de la inversión. Ingresos de la vida útil menos el coste total, dividido entre el CAPEX; se acompaña de los años para recuperarla.
+
+- termino: Punto neutro
+  variantes: [punto neutro, puntos neutros, IXP]
+  destino: glosario.md#punto-neutro
+  definicion: Punto de intercambio de Internet donde se conectan los operadores. Estar cerca de uno reduce la latencia y el coste de la conectividad.
+
+- termino: Grados-día de refrigeración
+  variantes: [grados-día de refrigeración]
+  destino: glosario.md#grados-dia-de-refrigeracion
+  definicion: Suma de los grados por encima de una temperatura base de cada día del año. Mide cuánto calor hay que quitar y corrige el PUE de cada municipio.
+
+- termino: Potencia punta
+  variantes: [potencia punta, punta horaria]
+  destino: objetivos/modelos.md#prevision
+  definicion: La hora de máxima demanda eléctrica del día o del año. La red se dimensiona para ella.
+
+- termino: Estrés hídrico
+  variantes: [estrés hídrico]
+  destino: glosario.md#estres-hidrico
+  definicion: Proporción del agua disponible que ya se extrae en la cuenca, según WRI Aqueduct. Por encima del 80 % se considera extremadamente alto.
+
+- termino: PPA
+  destino: glosario.md#ppa
+  definicion: Contrato de compra de electricidad a largo plazo con precio fijo, normalmente con una planta renovable. Protege de las subidas del mercado.
+  mayusculas: true
+
+- termino: Código INE
+  variantes: [código INE]
+  destino: glosario.md#codigo-ine
+  definicion: Código de cinco cifras con el que el INE identifica cada municipio. Es la clave que une todas las tablas.
+
+- termino: Candidato
+  variantes: [municipios candidatos, municipio candidato, candidatos]
+  destino: glosario.md#candidato
+  definicion: Municipio que pasa los filtros y los requisitos del CPD. La nota se calcula comparando solo los candidatos entre sí.
+
+- termino: Gate 2
+  destino: glosario.md#gate-2
+  definicion: Revisión intermedia del proyecto con el profesorado en la que se aprobaron los pesos de la nota para un CPD grande.
+
+# ---------------------------------------------------------------- plataforma y modelos
+- termino: Emplaza
+  destino: index.md
+  definicion: Nombre de la plataforma. Elige con datos dónde vivirán tus datos.
+
+- termino: Nota de viabilidad
+  variantes: [nota de viabilidad, nota de 1 a 10, análisis multicriterio]
+  destino: objetivos/modelos.md#nota
+  definicion: Calificación de 1 a 10 de cada municipio para el CPD configurado. Media ponderada de siete dimensiones puntuadas entre los candidatos.
+
+- termino: Parecido al mercado
+  variantes: [parecido al mercado]
+  destino: objetivos/modelos.md#mercado
+  definicion: Percentil, de 0 a 100, de la probabilidad que da el clasificador de que el municipio tenga un CPD. Dice dónde está hoy el mercado, no dónde conviene construir.
+
+- termino: Simulador
+  variantes: [simulador de escenarios, simulador]
+  destino: objetivos/simulador.md
+  definicion: El dashboard entero actúa como simulador. Al cambiar el CPD, la zona o el escenario se recalculan la nota, el ranking y los costes.
+
+- termino: Dashboard
+  variantes: [cuadro de mandos, dashboard]
+  destino: objetivos/dashboard.md
+  definicion: Página web de Emplaza para el usuario final, con el mapa, la ficha, el ranking y el simulador.
+
+- termino: Requisitos del CPD
+  variantes: [requisitos del CPD]
+  destino: experimentos/dashboard.md#requisitos
+  definicion: Condiciones de sí o no del cliente. Renovable mínima, latencia máxima y WUE máximo; excluyen municipios en lugar de cambiar la nota.
+
+- termino: Escala absoluta
+  variantes: [escala absoluta]
+  destino: experimentos/puntuacion.md#agua
+  definicion: Puntuar una variable contra un mejor y un peor valor fijos, en lugar de contra los demás candidatos. Se usa en el agua y en el peso en la red.
+
+# ---------------------------------------------------------------- datos y almacenamiento
+- termino: ETL
+  variantes: [ETL]
+  destino: objetivos/datos.md#etl
+  definicion: Extracción, transformación y carga. El proceso que descarga cada fuente, la limpia y la guarda.
+  mayusculas: true
+
+- termino: Data Lake
+  destino: objetivos/almacenamiento.md#capas
+  definicion: Almacén de ficheros con los datos tal como llegan en la zona bruta y ya limpios en la zona refinada.
+
+- termino: Data Warehouse
+  destino: objetivos/almacenamiento.md#capas
+  definicion: Base de datos analítica organizada para consultar. En Emplaza, un fichero DuckDB con modelo en estrella.
+
+- termino: Modelo en estrella
+  variantes: [modelo en estrella]
+  destino: objetivos/almacenamiento.md#estrella
+  definicion: Diseño de almacén con tablas de hechos, lo que se mide, unidas a tablas de dimensiones, cómo se filtra.
+
+- termino: DuckDB
+  destino: objetivos/almacenamiento.md#por-que
+  definicion: Base de datos analítica en un único fichero, sin servidor, con SQL estándar.
+
+- termino: Parquet
+  destino: objetivos/almacenamiento.md#por-que
+  definicion: Formato de fichero columnar y comprimido que conserva los tipos de dato.
+
+# ---------------------------------------------------------------- fuentes
+- termino: REE
+  variantes: [REE, Red Eléctrica de España]
+  destino: 02_origen_datos.md#21-electricidad-red-electrica-de-espana-redata
+  definicion: Red Eléctrica de España, operador del sistema. Publica la demanda, los precios y la generación renovable.
+  mayusculas: true
+
+- termino: AEMET
+  destino: 02_origen_datos.md#22-temperatura-aemet-opendata
+  definicion: Agencia Estatal de Meteorología. Su API OpenData da la temperatura, el clima y la previsión a 7 días; necesita una clave gratuita.
+  mayusculas: true
+
+- termino: PeeringDB
+  destino: 02_origen_datos.md#24-conectividad-modulo-de-arnau-higueras
+  definicion: Base de datos abierta de puntos neutros y centros de datos. Da los IXP y los CPD existentes.
+
+- termino: OpenStreetMap
+  destino: 02_origen_datos.md#27-infraestructura-electrica-puertos-y-suelo-industrial-openstreetmap
+  definicion: Mapa colaborativo del mundo. Da las subestaciones, las salidas de autovía, los puertos, el suelo industrial y más CPD.
+
+- termino: SETID
+  destino: 02_origen_datos.md#24-conectividad-modulo-de-arnau-higueras
+  definicion: Secretaría de Estado de Telecomunicaciones e Infraestructuras Digitales. Publica la cobertura de banda ancha por municipio.
+  mayusculas: true
+
+- termino: WRI Aqueduct
+  variantes: [WRI Aqueduct, Aqueduct]
+  destino: 02_origen_datos.md#210-estres-hidrico-wri-aqueduct-40
+  definicion: Atlas mundial de riesgo hídrico del World Resources Institute, por subcuenca.
+
+- termino: NCSR-02
+  destino: 02_origen_datos.md#29-sismicidad-ncsr-02-boe
+  definicion: Norma de construcción sismorresistente española. Su anejo 1 da la aceleración sísmica de cada municipio.
+  mayusculas: true
+
+- termino: SNCZI
+  destino: 02_origen_datos.md#215-riesgo-de-inundacion-snczi-miteco
+  definicion: Sistema Nacional de Cartografía de Zonas Inundables del MITECO. Sus láminas se descargan a mano.
+  mayusculas: true
+
+# ---------------------------------------------------------------- modelos y validación
+- termino: Gradient boosting
+  variantes: [gradient boosting]
+  destino: objetivos/modelos.md#prevision
+  definicion: Modelo de aprendizaje automático que suma muchos árboles de decisión pequeños, cada uno corrigiendo los errores del anterior.
+
+- termino: Holt-Winters
+  destino: objetivos/modelos.md#prevision
+  definicion: Modelo de series temporales con nivel, tendencia y estacionalidad. Con la tendencia amortiguada no extrapola en línea recta.
+
+- termino: Reversión a la media
+  variantes: [reversión a la media]
+  destino: experimentos/prevision.md#precio
+  definicion: Modelo autorregresivo en el que, tras un periodo extremo, la previsión vuelve poco a poco a la media histórica.
+
+- termino: Backtesting
+  variantes: [backtesting, validación con origen móvil, validación de origen móvil]
+  destino: glosario.md#backtesting
+  definicion: Validar un modelo de series temporales como si se usara en el pasado. Se entrena hasta una fecha, se predice lo siguiente y se repite avanzando.
+
+- termino: Modelo ingenuo
+  variantes: [modelos ingenuos, modelo ingenuo, ingenuo semanal, ingenuo anual]
+  destino: glosario.md#modelo-ingenuo
+  definicion: Previsión trivial que sirve de referencia, como repetir el mismo día de la semana anterior. Un modelo solo vale si la mejora.
+
+- termino: MAPE
+  destino: glosario.md#mape
+  definicion: Error porcentual absoluto medio. Cuánto se equivoca el modelo en porcentaje del valor real.
+  mayusculas: true
+
+- termino: MASE
+  destino: glosario.md#mase
+  definicion: Error medio dividido entre el del modelo ingenuo semanal. Por debajo de 1, el modelo mejora al ingenuo.
+  mayusculas: true
+
+- termino: Intervalo del 90 %
+  variantes: [intervalo del 90 %]
+  destino: glosario.md#intervalo-del-90
+  definicion: Rango en el que se espera que caigan 9 de cada 10 valores reales. Acompaña a todas las previsiones y costes.
+
+- termino: Fuga de información
+  variantes: [fuga de información]
+  destino: glosario.md#fuga-de-informacion
+  definicion: Error de validación en el que el modelo ve, al entrenar, información que no tendría al predecir. Infla las métricas.
+
+- termino: Random Forest
+  destino: experimentos/validacion.md#modelos
+  definicion: Clasificador que promedia muchos árboles de decisión entrenados con muestras distintas. Es el modelo del parecido al mercado.
+
+- termino: Validación cruzada espacial
+  variantes: [validación cruzada espacial, validación espacial]
+  destino: experimentos/validacion.md#espacial
+  definicion: Validación cruzada que separa los datos por comunidad autónoma, para medir el modelo en territorios que no ha visto.
+
+- termino: PR-AUC
+  destino: glosario.md#pr-auc
+  definicion: Área bajo la curva de precisión y exhaustividad. Métrica adecuada con pocos positivos; su referencia es la prevalencia.
+  mayusculas: true
+
+- termino: ROC-AUC
+  variantes: [ROC-AUC, AUC]
+  destino: glosario.md#roc-auc
+  definicion: Probabilidad de que un caso positivo reciba más puntuación que uno negativo. 0,5 es el azar y 1 la perfección.
+  mayusculas: true
+
+- termino: SHAP
+  destino: experimentos/validacion.md#sensibilidad
+  definicion: Método que reparte cada predicción entre las variables del modelo, con su signo. Explica qué ha aprendido el clasificador.
+  mayusculas: true
+
+- termino: Monte Carlo
+  variantes: [Monte Carlo]
+  destino: experimentos/costes.md#intervalo
+  definicion: Repetir un cálculo muchas veces sorteando los supuestos inciertos para obtener la distribución del resultado.
+
+- termino: Análisis de sensibilidad
+  variantes: [análisis de sensibilidad]
+  destino: experimentos/costes.md#sensibilidad
+  definicion: Mover cada supuesto a sus extremos, uno a uno, y medir cuánto cambia el resultado.
+
+# ---------------------------------------------------------------- herramientas
+- termino: Streamlit
+  destino: objetivos/dashboard.md#tecnologias
+  definicion: Librería de Python para crear aplicaciones web de datos sin escribir JavaScript.
+
+- termino: pydeck
+  destino: experimentos/dashboard.md#mapa
+  definicion: Interfaz de Python de deck.gl. Dibuja mapas con WebGL; aquí, los 8.132 polígonos municipales.
+
+- termino: GitHub Actions
+  variantes: [GitHub Actions, integración continua]
+  destino: manual/mantenimiento.md#ci
+  definicion: Servicio de GitHub que ejecuta los tests, el estilo y la compilación de esta web en cada cambio.

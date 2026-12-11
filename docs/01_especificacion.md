@@ -45,8 +45,10 @@ El proyecto se divide en módulos con responsable propio que se integran en un �
 | **Red eléctrica, relieve, sismicidad y agua** | ¿Hay subestación cerca? ¿Terreno llano y sin riesgo sísmico? ¿Existe riesgo hídrico? | Arnau Higueras |
 | **Costes CAPEX y OPEX** | ¿Cuánto cuesta construir y operar un CPD en cada municipio? | Arnau Higueras |
 | **Validación con CPD reales** | ¿Explican los indicadores dónde está el mercado? | Arnau Higueras |
-| Suelo disponible y demografía | ¿Qué zonas tienen menor riesgo ambiental y más personal? | Pendiente de asignar |
+| Suelo, riesgos y demografía | ¿Qué zonas tienen menor riesgo ambiental y más personal? | Arnau Higueras |
 | Puntuación, simulador y dashboard | ¿Qué municipios son los más adecuados? ¿Cuál será el retorno de la inversión? | Común |
+
+La correspondencia completa entre las preguntas y variables del enunciado y lo que cubre la plataforma está en [Preguntas y variables del enunciado](planteamiento/preguntas.md).
 
 ## 1.5 Requisitos funcionales
 
@@ -80,10 +82,14 @@ El proyecto se divide en módulos con responsable propio que se integran en un �
 | RF-28 | Medir por municipio la cobertura de fibra y la distancia al punto neutro más cercano | Alta | Hecho |
 | RF-29 | Medir la distancia a subestaciones de 220 y 400 kV y a puertos, el suelo industrial, el relieve, la sismicidad y el estrés hídrico de cada municipio | Alta | Hecho |
 | RF-30 | Calcular el CAPEX y el OPEX de un CPD en cada municipio, con rango bajo-central-alto y avisos de encaje | Alta | Hecho |
-| RF-31 | Validar con un clasificador de ML (validación espacial y SHAP) si los indicadores explican dónde hay CPD | Media | Hecho (ejecución con el clima pendiente) |
+| RF-31 | Validar con un clasificador de ML (validación espacial y SHAP) si los indicadores explican dónde hay CPD | Media | Hecho (con el clima; su probabilidad se muestra como «parecido al mercado», decisión I17) |
 | RF-32 | Mapa de municipios clicable con ficha de puntuación y costes | Alta | Hecho |
-| RF-16 | Dashboard interactivo con simulador de escenarios | Alta | Pendiente (integración) |
-| RF-17 | Estimación del retorno de la inversión | Media | Pendiente (integración) |
+| RF-16 | Dashboard interactivo con simulador de escenarios | Alta | Hecho (página única con mapa, ficha, ranking y simulador) |
+| RF-17 | Estimación del retorno de la inversión | Media | Hecho (ROI y años de recuperación en la ficha, decisión I16) |
+| RF-33 | Requisitos del CPD (renovable mínima, latencia máxima y WUE máximo) que excluyen municipios, con aviso si no queda ninguno | Media | Hecho (decisión I20) |
+| RF-34 | Interfaz en castellano, inglés y catalán | Baja | Hecho (decisión I14) |
+| RF-35 | Dashboard utilizable tras clonar, sin claves ni descargas | Alta | Hecho (decisión I29) |
+| RF-36 | Web de documentación con manual de uso, enlaces entre términos y página del vídeo | Alta | Hecho (decisión I31) |
 
 ## 1.6 Requisitos no funcionales
 
@@ -155,4 +161,8 @@ El proyecto se divide en módulos con responsable propio que se integran en un �
 | Series temporales | statsmodels | Holt-Winters y SARIMAX con intervalos de confianza |
 | Calendario | holidays | Festivos nacionales de España |
 | Visualización | matplotlib, Plotly, Streamlit | Informes y dashboard |
+| Geodatos | GeoPandas, Shapely, rasterio | Contornos municipales, distancias y pendiente |
+| Explicabilidad | SHAP | Contribución de cada variable al clasificador de validación |
+| Mapa | pydeck (deck.gl) | 8.132 polígonos con WebGL y selección por clic |
 | Calidad | pytest, ruff, GitHub Actions | Tests, estilo y CI |
+| Documentación | MkDocs Material | Web de documentación con buscador, versionada con el código |
