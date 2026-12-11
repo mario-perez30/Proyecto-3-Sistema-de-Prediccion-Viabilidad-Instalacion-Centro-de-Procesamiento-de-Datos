@@ -48,3 +48,48 @@
 | Catastro y planeamiento urbanístico | Parcelas concretas y su calificación |
 | Validación con costes de proyectos reales | Medir el error del modelo de costes |
 | Economías de escala en el coste por MW | Un hyperscale cuesta menos por MW que un edge |
+
+## Conclusión final: cómo llegamos hasta aquí { #conclusion-final }
+
+**1. Qué hay que tener en cuenta.** Empezamos por la pregunta de fondo: ¿qué hace que un sitio sea bueno para un CPD? Las primeras ideas fueron el consumo eléctrico, el precio de la electricidad, el clima y la población. A partir de ahí añadimos lo que pide un CPD grande: la conexión a la red de alta tensión, la fibra y la distancia a un punto neutro (IXP), el transporte, el suelo y el agua. Con esos factores fuimos buscando fuentes abiertas que los midieran, como REE, AEMET, el INE, OpenStreetMap, PeeringDB o WRI Aqueduct.
+
+No todos los datos llegan al nivel de municipio, y no todos acaban en la nota:
+
+- **El consumo eléctrico no se publica por municipio.** REE lo da para toda España y por comunidad autónoma. Por eso, en la nota, la energía mide **cuánto pesaría el CPD sobre la demanda de su comunidad** y no el consumo del municipio.
+- **El precio de la electricidad no entra en la nota.** Es el mismo en toda la península, porque hay un único mercado, así que no distingue entre municipios. Donde sí entra es en el **coste de operación (OPEX)**.
+
+**2. De los datos brutos al almacén.** Descargamos, limpiamos y unificamos los datos con un proceso ETL. Guardamos los ficheros originales en un **Data Lake**, con una zona `raw` para los datos tal como se descargan y una zona `processed` con ficheros Parquet ya limpios. Después los cargamos en un **Data Warehouse en DuckDB**, con un modelo en estrella de dimensiones y hechos. Allí la vista `vw_indicadores_municipio` junta en una sola fila los 8.132 municipios con todas sus variables. Así, la nota, los costes, la validación y el dashboard trabajan siempre con los mismos datos.
+
+**3. Modelos solo donde hacen falta.** Usamos modelos de predicción donde había que prever el futuro:
+
+- Para el **consumo eléctrico**, la **potencia punta** y el **precio**:
+  - A corto plazo, un *gradient boosting* con predicción recursiva.
+  - A largo plazo, Holt-Winters para el consumo y la punta, y un modelo con reversión a la media para el precio.
+  - Todos se validan con *backtesting* frente a modelos ingenuos. El consumo diario, por ejemplo, se predice con un error medio del 2,9 %.
+- La previsión del precio alimenta el OPEX de los costes, y la del consumo, el simulador de escenarios.
+
+Donde el dato ya describe el presente no hacía falta un modelo. El **transporte** es el ejemplo más claro. Su nota sale de tres distancias: a la salida de autovía más cercana, al aeropuerto con vuelos regulares y al puerto comercial. Cada distancia se pasa a una escala de 0 a 100 y se combinan con pesos internos (52 %, 35 % y 13 %). Un modelo no habría añadido nada: la accesibilidad de un municipio se puede medir directamente. Con el clima, el suelo, el agua y la conectividad hicimos lo mismo: cada variable se puntúa de 0 a 100 y se combina dentro de su dimensión.
+
+**4. Los pesos: criterio, contraste con la realidad y comprobación de estabilidad.** La nota global suma siete dimensiones con pesos fijos:
+
+| Clima | Energía | Conectividad | Talento | Transporte | Suelo | Agua |
+|---|---|---|---|---|---|---|
+| 20 % | 10 % | 20 % | 25 % | 15 % | 5 % | 5 % |
+
+Fijamos los pesos en tres pasos:
+
+1. **Criterio de experto.** Pensamos qué importa más y qué menos. La **energía**, por ejemplo, es imprescindible, pero pesa poco en la nota porque apenas distingue entre municipios. El precio es el mismo en toda la península y la red llega a casi todas partes. Lo que sí cambia de un sitio a otro, la distancia a una subestación de 220 o 400 kV y el peso del CPD en la red de su comunidad, ya está dentro de la dimensión. El **talento**, en cambio, pesa más porque mide la cercanía a un área metropolitana: personal, clientes y fibra.
+2. **Contraste con los CPD reales.** Probamos **7 combinaciones** de pesos. Para cada una miramos en qué percentil del ranking quedaban los municipios donde ya hay CPD, usando los 69 de PeeringDB. No elegimos la que más se acercaba (percentil mediano 84,1), porque dejaba la energía en solo un 5 %. Elegimos una muy cercana (81,3) que le da un peso moderado pero real, porque la energía no puede ser decisiva, pero tampoco irrelevante.
+3. **Estabilidad con Monte Carlo.** Con los pesos ya elegidos, sorteamos **500 combinaciones parecidas**, con una distribución de Dirichlet en la que cada peso varía unos ±6 puntos, y recalculamos el ranking con cada una. El Monte Carlo **no sirvió para elegir los pesos**. Sirvió para comprobar que el ranking **no depende de un ajuste fino**: los mejores municipios siguen arriba aunque los pesos cambien un poco.
+
+Somos conscientes de que el paso 2 no es una validación independiente, porque los pesos se ajustaron con los mismos CPD con los que se comprueban. Por eso la validamos aparte con aprendizaje automático. Un Random Forest que aprende solo de las variables, sin nuestros pesos y con validación espacial por comunidad, distingue los municipios con CPD con un **ROC-AUC de 0,95**. Los factores elegidos sí contienen la señal. Lo que sigue siendo una propuesta razonada, configurable y no una verdad demostrada es el reparto exacto de los pesos.
+
+**5. El resultado.** Al seleccionar un municipio en el dashboard, Emplaza muestra:
+
+- su **nota de 1 a 10**;
+- un **gráfico de radar** con la nota de 0 a 100 en cada una de las siete dimensiones, que explica **por qué** el municipio puntúa alto o bajo;
+- el **CAPEX y el OPEX** del CPD configurado, con su rango P5–P95 calculado por Monte Carlo;
+- el **retorno de la inversión** y los años en que se recupera;
+- su impacto sobre la red eléctrica y el agua de la zona.
+
+La nota no es una caja negra: se puede leer dimensión a dimensión, con unos datos y unos pesos documentados.
