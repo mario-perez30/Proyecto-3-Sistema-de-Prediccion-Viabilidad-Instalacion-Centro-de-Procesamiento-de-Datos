@@ -34,20 +34,18 @@ https://github.com/mario-perez30/Proyecto-3-Sistema-de-Prediccion-Viabilidad-Ins
 
 ## 9.3 Flux de branques
 
-Se segueix un flux tipus *Git Flow* simplificat:
+Fins al 30-11-2026 es va seguir un flux tipus *Git Flow* simplificat (`feature/* → desarrollo → main`). La integració final (PR #21, 10-12-2026) va entrar directament a `main` i, des de l'11-12-2026, **`main` és la branca per defecte i l'única d'integració**; `desarrollo` es conserva sense ús com a registre històric:
 
 ```
-main ─────────────────────────────────●───────────── versiones entregables (v0.1.0, v1.0.0)
-                                     ╱
-desarrollo ──●────●────●────●────●──●──────────────── integración (todo entra por Pull Request)
-              ╲  ╱ ╲  ╱ ╲  ╱ ╲  ╱
-feature/...    ●    ●    ●    ●                       una rama por funcionalidad
+main ──●────●────●────●────●────●─────────── versió lliurable (tot entra per Pull Request)
+        ╲  ╱ ╲  ╱ ╲  ╱ ╲  ╱ ╲  ╱
+ramas    ●    ●    ●    ●    ●               una branca per implementació
 ```
 
 | Branca | Ús |
 |---|---|
-| `main` | Versió estable i lliurable. Només rep merges des de `desarrollo` i s'etiqueta. |
-| `desarrollo` | Branca d'integració i **branca per defecte** del repositori (els PR hi apunten sense triar-la). Sempre ha de passar la CI. |
+| `main` | Branca per defecte, d'integració i lliurable. Tots els PR hi apunten, sempre ha de passar la CI i els lliuraments s'etiqueten (`v1.0.0`). |
+| `desarrollo` | Branca d'integració fins al 30-11-2026 (PR #1 a #19). Es conserva sense ús. |
 | `feature/<tema>` | Funcionalitat nova (`feature/etl-electricidad`, `feature/prediccion-consumo`) |
 | `fix/<tema>` | Correcció d'errors |
 | `docs/<tema>` | Documentació |
@@ -55,14 +53,14 @@ feature/...    ●    ●    ●    ●                       una rama por funci
 
 Regles:
 
-1. Ningú fa push directe a `main` ni a `desarrollo`.
+1. Ningú fa push directe a `main`.
 2. Cada canvi entra per **Pull Request** amb la plantilla omplerta (què canvia, com s'ha provat, checklist).
 3. La **CI ha d'estar en verd** i un altre membre ha d'aprovar el PR.
 4. S'integra amb *squash and merge* per mantenir un historial net i s'esborra la branca.
 
 ### Protecció de branques recomanada a GitHub
 
-*Settings → Branches → Add branch ruleset* per a `main` i `desarrollo`:
+*Settings → Branches → Add branch ruleset* per a `main`:
 
 - Require a pull request before merging (1 aprovació).
 - Require status checks to pass: `Estilo (ruff)` i `Tests (Python 3.11/3.12/3.13)`.
