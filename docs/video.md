@@ -7,40 +7,31 @@ hide:
 
 El vídeo muestra **Emplaza funcionando** con varios casos de prueba, como pide el enunciado.
 
-<!--
-Cuando el vídeo esté publicado, sustituye el aviso por el reproductor. Por ejemplo, con YouTube:
-
 <div class="video">
-  <iframe src="https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO" title="Emplaza en funcionamiento"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
-
-o con un fichero dentro de docs/ (por ejemplo docs/video/emplaza.mp4):
-
-<div class="video">
-  <video controls preload="metadata" poster="capturas/01-portada.jpg">
-    <source src="video/emplaza.mp4" type="video/mp4">
+  <video controls preload="metadata" poster="../capturas/01-portada.jpg">
+    <source src="../videos/emplaza.mp4" type="video/mp4">
+    Tu navegador no puede reproducir el vídeo: <a href="../videos/emplaza.mp4">descárgalo aquí</a>.
   </video>
 </div>
--->
 
-!!! info "Vídeo en preparación"
-    El vídeo se publicará aquí antes de la defensa del 12 de diciembre de 2026. Mientras tanto, el [manual del dashboard](manual/dashboard.md) recorre la plataforma paso a paso con capturas.
+Duración: 3 min. Si no se reproduce, puedes [descargar el vídeo](videos/emplaza.mp4) (MP4, 13 MB). Para ver la plataforma paso a paso con capturas, consulta el [manual del dashboard](manual/dashboard.md).
 
-## Casos de prueba que se muestran { #casos }
+## Qué se ve en el vídeo { #contenido }
 
-| Caso | Configuración | Qué demuestra |
+El vídeo tiene dos partes: una **introducción corta en vertical (9:16)**, pensada para redes, y una **demostración en horizontal (16:9)** con el dashboard real.
+
+| Parte | Qué se ve | Qué demuestra |
 |---|---|---|
-| **1 · Un hyperscale en toda España** | Tamaño hyperscale (100 MW, evaporativa), sin zona | El mapa, el ranking y la ficha del mejor municipio; los avisos de encaje (subestación de 400 kV, riesgo hídrico con refrigeración evaporativa) |
-| **2 · Un CPD verde** | Empresa (10 MW), renovable mínima del 60 %, latencia máxima de 2 ms | Los requisitos como filtros: Madrid y Cataluña quedan fuera y se ve qué comunidades quedan |
-| **3 · El mejor sitio de una comunidad** | Solo Andalucía, refrigeración por inmersión | La nota reescalada dentro de la zona; el PUE de inmersión y el agua a 0 |
-| **4 · Comparar y simular** | Tres Cantos frente a Abrera y Cornellà; escenario de crisis tipo 2022 | La comparación lado a lado, el OPEX con y sin crisis, el ROI y la demanda nacional con el CPD |
-| **5 · Requisitos imposibles e idiomas** | Renovable mínima del 100 %; cambio a inglés | El aviso que explica qué filtro relajar; la interfaz traducida |
+| **Introducción** | El problema (calor, agua y red eléctrica), la escala de un CPD grande y la propuesta de Emplaza | Por qué es difícil elegir dónde poner un CPD |
+| **Datos** | Las fuentes abiertas (REE, AEMET, INE, OpenStreetMap, PeeringDB, WRI Aqueduct…) y qué calcula Emplaza a partir de ellas | Qué datos son originales y cuáles son calculados |
+| **Caso 1 · Configurar el CPD** | La barra lateral: tamaño, potencia de TI y refrigeración | El CPD lo define el usuario |
+| **Mapa** | El mapa de España en semáforo, con Canarias en su recuadro y los CPD reales | La nota de 8.132 municipios de un vistazo |
+| **Ficha del municipio** | Abrera: nota de 1 a 10, punto fuerte y débil, y el **gráfico de radar** explicado eje por eje | Por qué un municipio puntúa alto o bajo |
+| **Costes** | CAPEX por partidas, OPEX a lo largo de la vida útil con su banda y el retorno de la inversión | Cuánto costaría construirlo y operarlo |
+| **Los mejores municipios** | El ranking y la validación con los CPD reales | Que los sitios donde ya hay CPD salen arriba |
+| **Caso 2 · Elegir una zona** | Solo Andalucía: el mapa y el ranking se recalculan y el mejor sitio pasa a ser Marbella | La búsqueda por zona |
+| **Caso 3 · Simulador** | Consumo anual, coste de la energía, huella de carbono, comparación de municipios y peso del CPD en la demanda eléctrica | El impacto del CPD en el sistema eléctrico |
+| **Escenario de crisis** | El coste de la energía si se repite un año como 2022 | El precio eléctrico como principal riesgo |
+| **Exportar y cierre** | La descarga del ranking en CSV y la pantalla final | Que los resultados se pueden llevar a otra herramienta |
 
-## Guion { #guion }
-
-1. **El problema** (30 s): por qué elegir dónde poner un CPD es difícil y qué datos hacen falta.
-2. **Qué es Emplaza** (30 s): la portada, las 16 fuentes y la nota de 1 a 10.
-3. **Casos 1 a 5** (de 3 a 4 min): los cinco casos de la tabla.
-4. **Cómo está hecho** (1 min): de las fuentes al almacén, los modelos y su validación.
-5. **Conclusiones** (30 s): qué responde la plataforma y sus límites.
+La locución es una voz sintética (Microsoft Edge, voz neuronal) y el montaje se hizo con scripts de Python a partir de grabaciones del dashboard real.
